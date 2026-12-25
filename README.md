@@ -1,8 +1,17 @@
-# Nocturne Custom & Passe-partout Custom
+# Kodi Custom Skins
 
-A personal Kodi skin for CoreELEC (Kodi 22), forked from
-[Nocturne](https://github.com/KarmaMole/kodi-skins) v0.9.19 by KarmaMole.
-Licensed under GPL-2.0-or-later, same as the original (see `skin.nocturne.custom/LICENSE.txt`).
+Five skins for Kodi 22 (made on CoreELEC), each its own way to find a film or series, with POV, TMDb and Trakt in place of
+Kodi's own library. They are forks of [KarmaMole's skins](https://github.com/KarmaMole/kodi-skins), under the same licence
+(GPL-2.0-or-later; see each skin's `LICENSE.txt`).
+
+- **Six Degrees Custom**: a map of linked films
+- **Majan Custom**: an index in big type
+- **Daylight Custom**: picks that suit the time of day
+- **Passe-partout Custom**: an exhibition
+- **Nocturne Custom**: the first one
+
+To install them, or to move from the old address (`kodi-nocturne-custom`), see
+[Install on Kodi](#install-on-kodi-for-anyone).
 
 ## Passe-partout Custom
 
@@ -15,7 +24,11 @@ from POV; Music is hidden. OK opens Kodi's info page, its Play runs POV, Back st
 `skin.sixdegrees.custom/` is Six Degrees 0.9.22 by KarmaMole with POV in place of the Kodi library. The map's four
 lines come from TMDb through the grid helper (`plugin.video.ppgrid`, modes `sd_station` / `sd_line`): Up the
 director's films, Right the lead actor's, Left the second star's, Down the same year and genre - most popular
-first, loaded one line at a time (Kodi 22 RC crashes when several add-on Pythons start together). Home has three
+first, released titles only, loaded one line at a time (Kodi 22 RC crashes when several add-on Pythons start
+together). On a line, the focused film gets the white frame and its title, and the rest of the map steps back
+(`tools/make_sd_map_focus.py`). Each line's label says how it is related (Directed by, Starring, With, More from), and
+the remote's keys are explained at the bottom left (`tools/make_sd_map_text.py`, run before `make_sd_map_focus.py`).
+Home has three
 tabs: Home, Movies (where Kodi starts) and Series. The Home tab shows your collections from a Nuvio / Xperience
 export (`tools/make_sd_hub.py`, data in `tools/data/`): each collection is a line of folder tiles, and a folder opens
 the grid with its catalogs as tabs. A streaming service's folder shows that service's logo at the top: the grid helper
@@ -64,26 +77,71 @@ loop); and the Up Next card gets the next episode's still. POV loads them throug
 the line on every call (before any play) and `deploy.sh` runs it too. If a POV update renames something a fix wraps,
 that fix turns off and says so in the log ("POV hook"); POV runs as it is.
 
+## Daylight Custom
+
+`skin.daylight.custom/` is Daylight 0.9.21 by KarmaMole with POV and Trakt in place of the Kodi library. Its colours follow
+the clock (morning, afternoon, evening, night) and so does Home: the big pick and the first card are films whose running
+time suits the time of day (before midnight, or your bedtime in Skin settings: only what still fits), then Continue watching
+(Trakt) and Just released (rain or snow picks when a weather add-on is set in Kodi). The skin says which slot it is
+(`DL_Slot` in `1080i/Includes_Daylight.xml`), `plugin.video.ppgrid/daylight.py` picks the films - TMDb's discover, unwatched
+only, a new draw each day - and the rows load one after another. Home looks at the clock again every 10 minutes. OK opens
+the info page everywhere, and its Play runs POV. Films and Shows open POV's menus; Search looks for films and series.
+Music is hidden. POV's source picker, loading page and Up Next card have the skin's look (`tools/make_dl_sources.py`).
+`tools/make_dl_4k.py` draws every rounded shape at the size it is used and twice the resolution, so edges stay sharp on a
+4K screen: run it after changing the skin's shapes or `make_dl_sources.py` (a second run changes nothing).
+
+## Majan Custom
+
+`skin.majan.custom/` is Majan 1.0.23 by KarmaMole with POV, Trakt and TMDb in place of the Kodi library.
+
+- **Home**: the spotlight (five unwatched, well rated films, new ones each day), Continue watching, then the rows of your
+  Xperience (the link goes in Skin settings) in their order. A row of folders shows their covers; OK on a folder opens a page with a row for each of
+  its lists, a streaming service's under its own logo. In a row of posters, the title in
+  focus is written out below them and the rows under it make room. Without a link, Home shows the collections the helper ships with.
+- **Movies** and **TV shows**: POV's own menus as rows, in POV's order and with your changes to them (Trending, Popular, Genres,
+  Networks, Because you watched ...). What you have started is only in
+  Home's Continue watching. Empty rows are left out.
+- **See all**, a genre, a year or a network opens the whole list, 20 posters to a page. Right on a row's last poster turns the page, Left on
+  its first one turns back; arrows at the sides show which way there is more. Back returns to the row you came from.
+- **A series** opens its own page: the info page's look, a button to go on where you were, its seasons, episodes, cast and details.
+  A film or an episode opens the info page. Play runs POV.
+- **The player**: the options at the bottom right are icons; the one in focus opens to its name and its choice. With POV, Episodes
+  lists the season and Sources the other copies (a new copy carries on from the same second). Stats is a page of live numbers:
+  bitrate over the last minute, video, audio, HDMI, network and system.
+
+Search looks for films and shows. Music is hidden. `plugin.video.ppgrid/majan.py` fills the rows, one after another
+(`1080i/Timers.xml`), because Kodi 22 RC can crash when several add-ons start together. After changing the skin, run these in this
+order (each can be run again; nothing changes the second time):
+
+- `tools/make_mj_rows.py` - the rows of Home, Movies, TV shows and the folder page
+- `tools/make_mj_show.py` - the series page, from the info page's own parts
+- `tools/make_mj_grid.py` - the whole lists, 20 titles to a page
+- `tools/make_mj_sources.py` - POV's source picker, loading page and Up Next card in the skin's look
+- `tools/make_mj_player.py` - the player's Episodes and Sources panels and the stats page
+- `tools/make_mj_4k.py` - every frame, button and rounded corner at twice the resolution, sharp on a 4K screen
+- `tools/make_mj_font.py` - an empty edge on the title font's letters: without it Kodi draws a thin line beside some of them in 4K
+
 ## Layout
 
-- `skin.nocturne.custom/` – the skin add-on itself (installed to `/storage/.kodi/addons/` on the box)
+- `skin.<name>.custom/` – the skin add-ons (installed to `/storage/.kodi/addons/` on the box)
   - `colors/defaults.xml` – color palette
   - `1080i/` – window and include XML
   - `media/` – textures
-- `tools/make_pov_rows.py` – generates `1080i/Includes_PovRows.xml`, the POV sections on the Films tab
+- `tools/make_pov_rows.py` – generates `1080i/Includes_PovRows.xml`, the POV sections on Nocturne's Films tab
   (layout rules, lists and seeds are at the top of the script)
 - `skin.nocturne.custom/keymaps/nocturne_ok.xml` – OK opens Kodi's info page in video lists; Back stops playback
   (the skin installs it itself via `Timers.xml` → `scripts/install_keymap.py`)
-- `repository.nocturne.custom/` – the Kodi repository add-on; `tools/build_repo.py` + `.github/workflows/publish.yml`
-  publish it with the skin to GitHub Pages on every push to `main`
-- `deploy.sh` – syncs the skin and keymaps to the box over SSH and reloads them
+- `plugin.video.ppgrid/` – the helper the skins share: it fills their rows from POV, TMDb and Trakt
+- `repository.nocturne.custom/` – the Kodi repository add-on (it keeps its first id, so installed copies can update); `tools/build_repo.py` + `.github/workflows/publish.yml`
+  publish it with the skins to GitHub Pages on every push to `main`
+- `deploy.sh` – syncs a skin and its keymaps to the box over SSH and restarts Kodi
 
 ## Deploy
 
 ```sh
 echo <your box's address> > local/kodi_host   # once; git ignores it
-./deploy.sh
-KODI_HOST=<another box> ./deploy.sh
+./deploy.sh skin.majan.custom                 # without a name: Six Degrees
+KODI_HOST=<another box> ./deploy.sh skin.majan.custom
 ```
 
 Requires SSH key login as `root` on the CoreELEC box.
@@ -94,12 +152,14 @@ Install through the Kodi repository, not from GitHub's "Code → Download ZIP" o
 `addon.xml` files here say `1.0.0`, and only the repository's zips carry the real, current version.
 
 1. Kodi → Settings → System → Add-ons → turn on **Unknown sources**.
-2. Settings → File manager → Add source → `https://animate98.github.io/kodi-nocturne-custom/` (name it e.g. `pp`).
-3. Add-ons → Install from zip file → `pp` → `repository.nocturne.custom.zip`.
-4. Add-ons → Install from repository → Nocturne Custom Repository → Look and feel → Skin →
-   **Passe-partout Custom** (or Nocturne Custom). Kodi installs the grid helper and the other dependencies
-   with it; POV (`plugin.video.pov`) must already be installed and set up.
-5. Settings → Interface → Skin → Passe-partout Custom.
+2. Settings → File manager → Add source → `https://animate98.github.io/kodi-custom-skins/` (name it e.g. `skins`).
+3. Add-ons → Install from zip file → `skins` → `repository.nocturne.custom.zip`.
+4. Add-ons → Install from repository → **Kodi Custom Skins** → Look and feel → Skin → pick one. Kodi installs the
+   helper and the other dependencies with it; POV (`plugin.video.pov`) must already be installed and set up.
+5. Settings → Interface → Skin → the one you picked.
+
+**Coming from the old address (`kodi-nocturne-custom`)?** It no longer updates. Do steps 2 and 3 once: the new repository
+takes the old one's place, your skins and their settings stay, and updates carry on. Then remove the old source in File manager.
 
 Every push to `main` publishes new versions (`1.0.<run number>`) of all add-ons; Kodi picks them up with its
 normal add-on updates (or Add-ons → My add-ons → … → Check for updates).

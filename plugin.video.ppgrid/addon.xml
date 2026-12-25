@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.ppgrid" name="Passe-partout grid helper" version="1.0.0" provider-name="animate98">
+<addon id="plugin.video.ppgrid" name="Custom skins helper" version="1.0.0" provider-name="animate98">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
 		<import addon="plugin.video.pov"/>
@@ -11,11 +11,11 @@
 	<extension point="xbmc.addon.metadata">
 		<!-- one Python kept between calls: POV's code loads once, not on every list (about 0.7 s each on the box) -->
 		<reuselanguageinvoker>true</reuselanguageinvoker>
-		<summary lang="en_GB">POV lists with small posters, for Passe-partout Custom's View all grid.</summary>
-		<description lang="en_GB">Runs POV's own list code and adds a small TMDb poster (342 px wide) to every title as "gridposter", so a page of 20 small prints does not decode 20 full-size posters. POV's own poster stays for the info page. One page of 20 per call, no "Next page" item. Used by skin.passepartout.custom; not meant to be opened on its own.</description>
+		<summary lang="en_GB">Fills the custom skins' rows, grids and pages from POV, TMDb and Trakt.</summary>
+		<description lang="en_GB">Runs POV's own list code and adds a small TMDb poster (342 px wide) to every title as "gridposter", so a page of 20 small prints does not decode 20 full-size posters. POV's own poster stays for the info page. One page of 20 per call, no "Next page" item. Used by the custom skins; not meant to be opened on its own.</description>
 		<platform>all</platform>
 		<license>GPL-3.0-or-later</license>
-		<source>https://github.com/animate98/kodi-nocturne-custom</source>
+		<source>https://github.com/animate98/kodi-custom-skins</source>
 		<assets>
 			<icon>icon.png</icon>
 		</assets>

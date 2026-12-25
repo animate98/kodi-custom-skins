@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.nocturne.custom" name="Nocturne Custom Repository" version="1.0.0" provider-name="animate98">
-	<extension point="xbmc.addon.repository" name="Nocturne Custom Repository">
+<addon id="repository.nocturne.custom" name="Kodi Custom Skins" version="1.0.0" provider-name="animate98">
+	<extension point="xbmc.addon.repository" name="Kodi Custom Skins">
 		<dir>
-			<info compressed="false">https://animate98.github.io/kodi-nocturne-custom/addons.xml</info>
-			<checksum>https://animate98.github.io/kodi-nocturne-custom/addons.xml.md5</checksum>
-			<datadir zip="true">https://animate98.github.io/kodi-nocturne-custom/</datadir>
+			<info compressed="false">https://animate98.github.io/kodi-custom-skins/addons.xml</info>
+			<checksum>https://animate98.github.io/kodi-custom-skins/addons.xml.md5</checksum>
+			<datadir zip="true">https://animate98.github.io/kodi-custom-skins/</datadir>
 		</dir>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Passe-partout Custom and Nocturne Custom skins for Kodi.</summary>
-		<description lang="en_GB">Installs and updates Passe-partout Custom (skin.passepartout.custom, with its grid helper) and Nocturne Custom (skin.nocturne.custom), built from github.com/animate98/kodi-nocturne-custom.</description>
+		<summary lang="en_GB">Six Degrees, Majan, Daylight, Passe-partout and Nocturne: custom skins for Kodi.</summary>
+		<description lang="en_GB">Installs and updates the custom skins (Six Degrees, Majan, Daylight, Passe-partout, Nocturne) and the helper they share, built from github.com/animate98/kodi-custom-skins.</description>
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
-		<source>https://github.com/animate98/kodi-nocturne-custom</source>
+		<source>https://github.com/animate98/kodi-custom-skins</source>
 		<assets>
 			<icon>icon.png</icon>
 		</assets>

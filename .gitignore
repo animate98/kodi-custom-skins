@@ -4,3 +4,6 @@ dist/
 screenshots/
 local/
 mockups/
+.claude/
+.impeccable/
+PRODUCT.md
