@@ -794,6 +794,7 @@
 	     params: id, icon, caption, value, width (open), room (width - 72), onclick, onleft, onright, visible -->
 	<include name="OSD_Option">
 		<param name="visible">true</param>
+		<param name="onclick2">noop</param>
 		<definition>
 			<control type="group">
 				<top>8</top>  <!-- room for the focus frame: the grouplist clips to its own rect -->
@@ -810,6 +811,7 @@
 					<texturefocus />
 					<texturenofocus />
 					<onclick>$PARAM[onclick]</onclick>
+					<onclick>$PARAM[onclick2]</onclick>
 					<onleft>$PARAM[onleft]</onleft>
 					<onright>$PARAM[onright]</onright>
 					<onup>87</onup>

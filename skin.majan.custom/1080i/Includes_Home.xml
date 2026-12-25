@@ -6,6 +6,7 @@
 	                      9005 Search, 9006 Gear
 	  9101 spotlight data list (5 random, majan_spotlight.xsp), 9102 spotlight pool counter (caption n)
 	  9110-9112 Play / Details / Trailer, 9119 rows, 9120 Continue watching, 9301-9324 Xperience's (Includes_Rows.xml)
+	  9430-9442 / 9530-9542 tonight's surprise in Movies / TV: the spotlight's 9101-9112 again (tools/make_mj_rows.py, hero())
 	  9411-9428 Movies hub rows (Includes_Rows.xml), 9218 Movies rest timer
 	  9511-9528 TV hub rows (Includes_Rows.xml), 9228 TV rest timer
 	  9231-9233 Music hub rows, 9237 recently-played probe, 9238 Music rest timer
@@ -236,7 +237,9 @@
 
 	<!-- Container TMDb Helper reads for the blurred background, per section (row focus overrides it) -->
 	<variable name="Home_BlurContainer">
+		<value condition="String.IsEqual(Window(Home).Property(majan.section),movies) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0)">9430</value>
 		<value condition="String.IsEqual(Window(Home).Property(majan.section),movies)">9411</value>
+		<value condition="String.IsEqual(Window(Home).Property(majan.section),tv) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0)">9530</value>
 		<value condition="String.IsEqual(Window(Home).Property(majan.section),tv)">9511</value>
 		<value condition="String.IsEqual(Window(Home).Property(majan.section),music)">9231</value>
 		<value>9101</value>
@@ -303,8 +306,10 @@
 	<include name="Home_MenuDown">
 		<ondown condition="$EXP[Home_SecHome] + Integer.IsGreater(Container(9101).NumItems,0)">9110</ondown>
 		<ondown condition="$EXP[Home_SecHome] + !Integer.IsGreater(Container(9101).NumItems,0)">9120</ondown>
-		<ondown condition="$EXP[Home_HubMovies]">9411</ondown>
-		<ondown condition="$EXP[Home_HubTV]">9511</ondown>
+		<ondown condition="$EXP[Home_HubMovies] + Integer.IsGreater(Container(9430).NumItems,0)">9440</ondown>
+		<ondown condition="$EXP[Home_HubMovies] + !Integer.IsGreater(Container(9430).NumItems,0)">9411</ondown>
+		<ondown condition="$EXP[Home_HubTV] + Integer.IsGreater(Container(9530).NumItems,0)">9540</ondown>
+		<ondown condition="$EXP[Home_HubTV] + !Integer.IsGreater(Container(9530).NumItems,0)">9511</ondown>
 		<ondown condition="$EXP[Home_HubMusic]">9231</ondown>
 		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomRow1On]">9881</ondown>
 		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomRow1On] + $EXP[CustomRow2On]">9882</ondown>
@@ -529,7 +534,7 @@
 				<param name="active" value="String.IsEqual(Window(Home).Property(majan.section),movies)"/>
 				<param name="reset_a" value="9228"/>
 				<param name="reset_b" value="9238"/>
-				<param name="blur" value="9411"/>
+				<param name="blur" value="9430"/>
 				<param name="onclick" value="ActivateWindow(Videos,&quot;plugin://plugin.video.pov/?mode=navigator.main&amp;action=MovieList&quot;,return)"/>
 				<param name="onleft" value="9001"/>
 				<param name="onright" value="9003"/>
@@ -550,7 +555,7 @@
 				<param name="active" value="String.IsEqual(Window(Home).Property(majan.section),tv)"/>
 				<param name="reset_a" value="9218"/>
 				<param name="reset_b" value="9238"/>
-				<param name="blur" value="9511"/>
+				<param name="blur" value="9530"/>
 				<param name="onclick" value="ActivateWindow(Videos,&quot;plugin://plugin.video.pov/?mode=navigator.main&amp;action=TVShowList&quot;,return)"/>
 				<param name="onleft" value="9002"/>
 				<param name="onright" value="9004"/>
@@ -607,7 +612,7 @@
 					<!-- A horizontal grouplist REPLACES its children's Left / Right with the neighbouring child's id
 					     (Omega CGUIControlGroupList::AddControl), so every child has an id and Left / Right walk the
 					     chain, skipping hidden or unfocusable children (CGUIWindow::OnMove follows their actions):
-					     9020 pad, 9007, 9030, 9031, 9021, 9008, ... 9023, 9025 (Search), 9024, 9026 (gear). The ends come
+					     9020 pad, 9007, 9030, 9031, 9021, 9008, ... 9023, 9025 (Search), 9024, 9028 (Watch party), 9027, 9026 (gear). The ends come
 					     from the grouplist's own onleft / onright (Music / Home). Buttons inside the icon groups keep
 					     their own onleft / onright, which point at the neighbouring chain ids. -->
 					<onleft>9004</onleft>
@@ -632,6 +637,22 @@
 						</include>
 					</control>
 					<include content="Home_MenuGap"><param name="id" value="9024"/><param name="w" value="56"/><param name="visible" value="!Skin.HasSetting(HideMenu.Search)"/></include>
+					<!-- Watch party: while the add-on (script.watchparty) runs -->
+					<control type="group" id="9028">
+						<width>topbar_icon</width>
+						<height>topbar_h</height>
+						<visible>!String.IsEmpty(Window(Home).Property(watchparty.ready))</visible>
+						<include content="Home_MenuIcon">
+							<param name="id" value="9029"/>
+							<param name="x" value="0"/>
+							<param name="icon" value="icons/osd_party.png"/>
+							<param name="shown" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
+							<param name="onclick" value="NotifyAll(script.watchparty,open)"/>
+							<param name="onleft" value="9024"/>
+							<param name="onright" value="9027"/>
+						</include>
+					</control>
+					<include content="Home_MenuGap"><param name="id" value="9027"/><param name="w" value="56"/><param name="visible" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/></include>
 					<!-- Gear: System menu (Omar approved 2026-10-18) - the never-stranded route -->
 					<control type="group" id="9026">
 						<width>topbar_icon</width>
@@ -641,7 +662,7 @@
 							<param name="x" value="0"/>
 							<param name="icon" value="icons/settings.png"/>
 							<param name="onclick" value="ActivateWindow(1151)"/>
-							<param name="onleft" value="9024"/>
+							<param name="onleft" value="9027"/>
 							<param name="onright" value="9001"/>
 						</include>
 					</control>
@@ -1006,6 +1027,8 @@
 			<focusedlayout width="1" height="1"/>
 			<content target="videos" limit="5" sortby="playlist" browse="never">$VAR[Home_PathSpotlight]</content>
 		</control>
+		<include>Home_SpotlightList_movies</include>
+		<include>Home_SpotlightList_tv</include>
 		<control type="list" id="9118">
 			<description>custom: at its second item once Home has started its rows (make_mj_rows.py); a skin reload puts it back</description>
 			<left>offscreen</left>
@@ -1355,20 +1378,24 @@
 
 	<!-- ============================================================ hub pieces -->
 	<!-- Row label column (Hub.dc.html): rule, mono index (accent), label 24/700 (2 lines max), mono sub.
-	     params: index, label, sub -->
+	     params: index, label, sub, rule (when its rule shows) -->
 	<include name="Home_RowLabel">
+		<param name="rule">true</param>
 		<definition>
 			<control type="group">
 				<left>page_margin</left>
 				<top>0</top>
 				<width>home_hub_label_w</width>
 				<height>210</height>
-				<include content="Majan_Rule">
-					<param name="top" value="0"/>
-					<param name="left" value="0"/>
-					<param name="width" value="home_hub_label_w"/>
-					<param name="color" value="$VAR[ColorRuleStrong]"/>
-				</include>
+				<control type="group">
+					<visible>$PARAM[rule]</visible>
+					<include content="Majan_Rule">
+						<param name="top" value="0"/>
+						<param name="left" value="0"/>
+						<param name="width" value="home_hub_label_w"/>
+						<param name="color" value="$VAR[ColorRuleStrong]"/>
+					</include>
+				</control>
 				<control type="grouplist">
 					<left>0</left>
 					<top>12</top>
@@ -1468,6 +1495,7 @@
 		<param name="mask_round">masks/poster_round8.png</param>
 		<param name="mask_square">masks/poster_square.png</param>
 		<param name="delay">0</param>
+		<param name="rule">true</param>
 		<definition>
 			<control type="group">
 				<top>$PARAM[top]</top>
@@ -1475,6 +1503,7 @@
 					<param name="delay" value="$PARAM[delay]"/>
 				</include>
 				<include content="Home_RowLabel">
+					<param name="rule" value="$PARAM[rule]"/>
 					<param name="index" value="$PARAM[index]"/>
 					<param name="label" value="$PARAM[label]"/>
 					<param name="sub" value="$PARAM[sub]"/>
@@ -1540,6 +1569,7 @@
 		<param name="customdown">false</param>
 		<param name="home">true</param>
 		<param name="delay">0</param>
+		<param name="rule">true</param>
 		<definition>
 			<control type="group">
 				<top>$PARAM[top]</top>
@@ -1547,6 +1577,7 @@
 					<param name="delay" value="$PARAM[delay]"/>
 				</include>
 				<include content="Home_RowLabel">
+					<param name="rule" value="$PARAM[rule]"/>
 					<param name="index" value="$PARAM[index]"/>
 					<param name="label" value="$PARAM[label]"/>
 					<param name="sub" value="$PARAM[sub]"/>
@@ -2230,7 +2261,7 @@
 				</control>
 			</control>
 		</control>
-		<!-- caption: FIG. 01 ... pool count · n / 5 -->
+		<!-- caption: where the picks come from · n / 5 -->
 		<control type="label">
 			<left>spot_img_x</left>
 			<top>722</top>
@@ -2300,10 +2331,10 @@
 			<control type="textbox">
 				<left>8</left>
 				<width>spot_text_w</width>
-				<height max="206">auto</height>  <!-- 2 lines at 64 = 144, 3 lines = 205 (natural: same title-to-rule gap as the other tiers) -->
+				<height max="146">auto</height>  <!-- 2 lines at 64 = 144: a longer title comes cut, with its "..." (SpotlightTitle) -->
 				<font>display_64</font>
 				<textcolor>00000000</textcolor>
-				<label>$INFO[Container(9101).ListItem.Title]</label>
+				<label>$VAR[SpotlightTitle]</label>
 				<visible>$EXP[Home_SpotTitle64]</visible>
 			</control>
 			<!-- facts strip: rules above/below, 4 cells, empty cells hidden (others keep width).
@@ -2511,7 +2542,7 @@
 			<label>$INFO[Container(9101).ListItem.Title]</label>
 			<visible>$EXP[Home_SpotTitle100]</visible>
 		</control>
-		<!-- 1.0.14: titles longer than two lines at 100 step down to 72 (2 lines) and then 64 (up to 3 lines).
+		<!-- 1.0.14: titles longer than two lines at 100 step down to 72 and then 64, two lines each.
 		     Heights: last line's "g" (1.215 em below its line top) stays inside; the next line's caps
 		     (0.303 em) would start below the box. Pitches: 72 = 68.5, 64 = 60.9. -->
 		<control type="textbox">
@@ -2528,10 +2559,10 @@
 			<left>page_margin</left>
 			<top>202</top>
 			<width>spot_text_w</width>
-			<height>200</height>  <!-- line 3 descenders end at 199.5; a 4th line's caps would start at 202 -->
+			<height>140</height>  <!-- line 2 descenders end at 138.7; a 3rd line\'s caps would start at 141 -->
 			<font>display_64</font>
 			<textcolor>text_primary</textcolor>
-			<label>$INFO[Container(9101).ListItem.Title]</label>
+			<label>$VAR[SpotlightTitle]</label>
 			<visible>$EXP[Home_SpotTitle64]</visible>
 		</control>
 		<!-- tier probes (clear, at the title's real place; LESSONS: offscreen probes report 0 pages).

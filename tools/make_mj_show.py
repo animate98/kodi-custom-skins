@@ -86,13 +86,20 @@ def buttons():
     acts = play(f"$ESCINFO[{P('next.poster')}]", f"$ESCINFO[{P('next.label')}]", f"$ESCINFO[{P('next.path')}]")
     nav = dict(down="$VAR[Show_Down]", down_if="true")
     trailer = f"$EXP[ShowTrailerButton] + !String.IsEmpty({S}.Trailer)"
+    party = "!String.IsEmpty(Window(Home).Property(watchparty.ready))"
     return ('\t\t\t<control type="grouplist" id="9000">\n\t\t\t\t<left>673</left>\n\t\t\t\t<top>883</top>\n\t\t\t\t<width>1165</width>\n\t\t\t\t<height>72</height>\n'
             '\t\t\t\t<orientation>horizontal</orientation>\n\t\t\t\t<usecontrolcoords>true</usecontrolcoords>\n\t\t\t\t<itemgap>9</itemgap>\n'
             + include("VidInfo_ButtonPrimary", 4, id=9201, width=420, label="$VAR[Show_Start]",
-                      **{f"onclick{n if n > 1 else ''}": a for n, a in enumerate(acts[1:], 1)}, right1=9202, right1_if=trailer, **nav)
+                      **{f"onclick{n if n > 1 else ''}": a for n, a in enumerate(acts[1:], 1)}, right1=9202, right1_if=trailer, right2=9203, right2_if=f"![{trailer}] + {party}", **nav)
             + include("VidInfo_ButtonSecondary", 4, id=9202, width="button_w_trailer", label="$LOCALIZE[31593]",
-                      onclick=f"PlayMedia($ESCINFO[{S}.Trailer],playlist_type_hint=1)", visible=trailer, left1=9201, left1_if="true", **nav)
-            + f'\t\t\t</control>\n\t\t\t<control type="label"><left>1264</left><top>890</top><width>560</width><height>58</height><aligny>center</aligny><font>credits_22</font>'
+                      onclick=f"PlayMedia($ESCINFO[{S}.Trailer],playlist_type_hint=1)", visible=trailer, left1=9201, left1_if="true", right1=9203, right1_if=party, **nav)
+            + include("VidInfo_ButtonSecondary", 4, id=9203, width=172, label="Watch party",
+                      onclick="SetProperty(watchparty.new.type,tvshow,home)", onclick2="SetProperty(watchparty.new.imdb,,home)",
+                      onclick3="SetProperty(watchparty.new.tmdb,$INFO[Window(Home).Property(sd.series.tmdb)],home)",
+                      onclick4="SetProperty(watchparty.new.title,$ESCINFO[Window(Home).Property(sd.series.title)],home)",
+                      onclick5="ClearProperty(watchparty.new.season,home)", onclick6="ClearProperty(watchparty.new.episode,home)",
+                      onclick7="NotifyAll(script.watchparty,create)", visible=party, left1=9202, left1_if=trailer, left2=9201, left2_if=f"![{trailer}]", **nav)
+            + f'\t\t\t</control>\n\t\t\t<control type="label"><left>1464</left><top>890</top><width>360</width><height>58</height><aligny>center</aligny><font>credits_22</font>'
             f'<textcolor>text_secondary</textcolor><label>$INFO[{P("next.title")}]$INFO[{P("next.sub")},  ·  ,]</label></control>\n')
 
 

@@ -7,7 +7,7 @@
 	Focus map
 	  top bar 9001-9006 (Left/Right wrap) -Down-> content of the active section
 	  Home:   Play 9110 -Right-> Details 9111 -Right-> Trailer 9112; buttons -Down-> Continue watching 9120 -> Xperience's rows 9301..
-	  Hubs:   Movies 9411.., TV Shows 9511.. (Includes_Rows.xml); Up from row 01 -> its menu item
+	  Hubs:   tonight's surprise 9440-9442 / 9540-9542 as on Home, -Down-> rows: Movies 9411.., TV Shows 9511.. (Includes_Rows.xml)
 	  Back from any content -> top bar (group 9000 remembers the item). Back on the bar does nothing.
 	Main menu items can be hidden in Skin settings (HideMenu.Home/Movies/TVShows/Music/Search, Includes_Home.xml):
 	  hidden items vanish, the rest close up, Left/Right fall through hidden ids. The gear always stays.

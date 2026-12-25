@@ -18,40 +18,84 @@
 	     mj_busy lets go if a row never answers. -->
 	<!-- BEGIN make_mj_rows.py -->
 	<timer>
-		<name>mj_rows_home</name>
+		<name>mj_rows_home_a</name>
 		<description>home: load the next row</description>
-		<start reset="true">Window.IsActive(home) + [String.IsEmpty(Window(Home).Property(majan.section)) | String.IsEqual(Window(Home).Property(majan.section),home)] + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.home))</start>
+		<start reset="true">Window.IsActive(home) + [String.IsEmpty(Window(Home).Property(majan.section)) | String.IsEqual(Window(Home).Property(majan.section),home)] + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.home)) + !String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,a,home)</onstart>
 		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.home)],home)</onstart>
 		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.home)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
 		<onstart>ClearProperty(mj.next.home,home)</onstart>
-		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.home)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_home),0)</stop>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
 	</timer>
 	<timer>
-		<name>mj_rows_movies</name>
+		<name>mj_rows_home_b</name>
+		<description>home: load the next row</description>
+		<start reset="true">Window.IsActive(home) + [String.IsEmpty(Window(Home).Property(majan.section)) | String.IsEqual(Window(Home).Property(majan.section),home)] + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.home)) + String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,b,home)</onstart>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.home)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.home)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.home,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
+	</timer>
+	<timer>
+		<name>mj_rows_movies_a</name>
 		<description>movies: load the next row</description>
-		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),movies) + Integer.IsEqual(Container(9218).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.movies))</start>
+		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),movies) + Integer.IsEqual(Container(9218).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.movies)) + !String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,a,home)</onstart>
 		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.movies)],home)</onstart>
 		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.movies)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
 		<onstart>ClearProperty(mj.next.movies,home)</onstart>
-		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.movies)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_movies),0)</stop>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
 	</timer>
 	<timer>
-		<name>mj_rows_tv</name>
+		<name>mj_rows_movies_b</name>
+		<description>movies: load the next row</description>
+		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),movies) + Integer.IsEqual(Container(9218).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.movies)) + String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,b,home)</onstart>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.movies)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.movies)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.movies,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
+	</timer>
+	<timer>
+		<name>mj_rows_tv_a</name>
 		<description>tv: load the next row</description>
-		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),tv) + Integer.IsEqual(Container(9228).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.tv))</start>
+		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),tv) + Integer.IsEqual(Container(9228).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.tv)) + !String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,a,home)</onstart>
 		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.tv)],home)</onstart>
 		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.tv)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
 		<onstart>ClearProperty(mj.next.tv,home)</onstart>
-		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.tv)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_tv),0)</stop>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
 	</timer>
 	<timer>
-		<name>mj_rows_folder</name>
+		<name>mj_rows_tv_b</name>
+		<description>tv: load the next row</description>
+		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),tv) + Integer.IsEqual(Container(9228).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.tv)) + String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,b,home)</onstart>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.tv)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.tv)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.tv,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
+	</timer>
+	<timer>
+		<name>mj_rows_folder_a</name>
 		<description>folder: load the next row</description>
-		<start reset="true">Window.IsActive(1158) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.folder))</start>
+		<start reset="true">Window.IsActive(1158) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.folder)) + !String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,a,home)</onstart>
 		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.folder)],home)</onstart>
 		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.folder)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
 		<onstart>ClearProperty(mj.next.folder,home)</onstart>
-		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.folder)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_folder),0)</stop>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
+	</timer>
+	<timer>
+		<name>mj_rows_folder_b</name>
+		<description>folder: load the next row</description>
+		<start reset="true">Window.IsActive(1158) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.folder)) + String.IsEqual(Window(Home).Property(mj.turn),a)</start>
+		<onstart>SetProperty(mj.turn,b,home)</onstart>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.folder)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.folder)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.folder,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.turn))</stop>
 	</timer>
 	<timer>
 		<name>mj_home_here</name>
@@ -59,6 +103,15 @@
 		<start reset="true">Window.IsActive(home) + Integer.IsEqual(Container(9118).CurrentItem,1)</start>
 		<onstart>Control.Move(9118,1)</onstart>
 		<stop>Integer.IsEqual(Container(9118).CurrentItem,2) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_home_here),0)</stop>
+	</timer>
+	<timer>
+		<name>mj_details_back</name>
+		<description>Details of a spotlight's film is closed: the focus back on its button (Down means the rows again, not the next pick)</description>
+		<start reset="true">Window.IsActive(home) + !System.HasActiveModalDialog + [Control.HasFocus(9101) | Control.HasFocus(9430) | Control.HasFocus(9530)]</start>
+		<onstart condition="Control.HasFocus(9101)">SetFocus(9111)</onstart>
+		<onstart condition="Control.HasFocus(9430)">SetFocus(9441)</onstart>
+		<onstart condition="Control.HasFocus(9530)">SetFocus(9541)</onstart>
+		<stop>![Control.HasFocus(9101) | Control.HasFocus(9430) | Control.HasFocus(9530)] | Integer.IsGreater(Skin.TimerElapsedSecs(mj_details_back),0)</stop>
 	</timer>
 	<timer>
 		<name>mj_folder_focus</name>

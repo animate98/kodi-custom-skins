@@ -139,6 +139,20 @@
 	     anyway. They get their own Play (9014), which runs POV (it offers to resume) and closes this page. Versions /
 	     Extras crash Kodi on a film outside the library: library films only. -->
 	<expression name="VidInfo_IsPov">String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !$EXP[VidView_IsFolderType]</expression>
+	<!-- custom: the watch party button, for films, series and episodes -->
+	<expression name="VidInfo_Party">!String.IsEmpty(Window(Home).Property(watchparty.ready)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]</expression>
+	<variable name="VidInfo_PartyTitle">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value>$INFO[ListItem.Title]</value>
+	</variable>
+	<variable name="VidInfo_BeforeMore">
+		<value condition="$EXP[VidInfo_Party]">SetFocus(9015)</value>
+		<value>SetFocus(11)</value>
+	</variable>
+	<variable name="VidInfo_Last">
+		<value condition="$EXP[VidInfo_Party]">SetFocus(9015)</value>
+		<value>SetFocus(9010)</value>
+	</variable>
 	<variable name="VidInfo_FirstButton">
 		<value condition="$EXP[VidInfo_IsPov]">SetFocus(9014)</value>
 		<value>SetFocus(9012)</value>
@@ -275,6 +289,12 @@
 	</include>
 	<!-- Secondary: 1px outline. params: id, width, label, onclick, visible + nav -->
 	<include name="VidInfo_ButtonSecondary">
+		<param name="onclick2">noop</param>
+		<param name="onclick3">noop</param>
+		<param name="onclick4">noop</param>
+		<param name="onclick5">noop</param>
+		<param name="onclick6">noop</param>
+		<param name="onclick7">noop</param>
 		<param name="onclick">noop</param>
 		<param name="visible">true</param>
 		<param name="left1">noop</param>
@@ -312,6 +332,12 @@
 					<include content="Majan_Tex_ButtonSecondary_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<include content="Majan_Tex_ButtonSecondary" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<onclick>$PARAM[onclick]</onclick>
+					<onclick>$PARAM[onclick2]</onclick>
+					<onclick>$PARAM[onclick3]</onclick>
+					<onclick>$PARAM[onclick4]</onclick>
+					<onclick>$PARAM[onclick5]</onclick>
+					<onclick>$PARAM[onclick6]</onclick>
+					<onclick>$PARAM[onclick7]</onclick>
 					<include content="VidInfo_ButtonNav">
 						<param name="left1" value="$PARAM[left1]"/>
 						<param name="left1_if" value="$PARAM[left1_if]"/>
@@ -591,7 +617,7 @@
 				<param name="visible" value="$EXP[VidInfo_IsPov]"/>
 				<param name="right1" value="11"/>
 				<param name="right1_if" value="$EXP[VidInfo_ShowTrailer]"/>
-				<param name="right2" value="9010"/>
+				<param name="right2" value="$VAR[VidInfo_Last]"/>
 				<param name="right2_if" value="!$EXP[VidInfo_ShowTrailer]"/>
 			</include>
 			<!-- Resume (only with a resume point) -->
@@ -611,7 +637,7 @@
 				<param name="visible" value="$EXP[VidInfo_ShowPlay]"/>
 				<param name="right1" value="11"/>
 				<param name="right1_if" value="$EXP[VidInfo_ShowTrailer]"/>
-				<param name="right2" value="9010"/>
+				<param name="right2" value="$VAR[VidInfo_Last]"/>
 				<param name="right2_if" value="!$EXP[VidInfo_ShowTrailer]"/>
 			</include>
 			<!-- From start (next to Resume) = Kodi play button 8 -->
@@ -625,7 +651,7 @@
 				<param name="left1_if" value="true"/>
 				<param name="right1" value="11"/>
 				<param name="right1_if" value="$EXP[VidInfo_ShowTrailer]"/>
-				<param name="right2" value="9010"/>
+				<param name="right2" value="$VAR[VidInfo_Last]"/>
 				<param name="right2_if" value="!$EXP[VidInfo_ShowTrailer]"/>
 			</include>
 			<!-- Browse (tvshow / season / set) = Kodi play button 8 -->
@@ -638,7 +664,7 @@
 				<param name="visible" value="$EXP[VidView_IsFolderType]"/>
 				<param name="right1" value="11"/>
 				<param name="right1_if" value="$EXP[VidInfo_ShowTrailer]"/>
-				<param name="right2" value="9010"/>
+				<param name="right2" value="$VAR[VidInfo_Last]"/>
 				<param name="right2_if" value="!$EXP[VidInfo_ShowTrailer]"/>
 			</include>
 			<!-- Trailer (setting + only when ListItem.Trailer is set) -->
@@ -653,6 +679,30 @@
 				<param name="left2_if" value="$EXP[VidInfo_ShowPlay]"/>
 				<param name="left3" value="$VAR[VidInfo_FirstButton]"/>
 				<param name="left3_if" value="[$EXP[VidView_IsFolderType] | $EXP[VidInfo_IsPov]]"/>
+				<param name="right1" value="$VAR[VidInfo_Last]"/>
+				<param name="right1_if" value="true"/>
+			</include>
+			<!-- custom: a watch party with this title (script.watchparty) -->
+			<include content="VidInfo_ButtonSecondary">
+				<param name="id" value="9015"/>
+				<param name="width" value="172"/>
+				<param name="label" value="Watch party"/>
+				<param name="onclick" value="SetProperty(watchparty.new.type,$INFO[ListItem.DBType],home)"/>
+				<param name="onclick2" value="SetProperty(watchparty.new.imdb,$INFO[ListItem.IMDBNumber],home)"/>
+				<param name="onclick3" value="SetProperty(watchparty.new.tmdb,$INFO[ListItem.UniqueID(tmdb)],home)"/>
+				<param name="onclick4" value="SetProperty(watchparty.new.title,$ESCVAR[VidInfo_PartyTitle],home)"/>
+				<param name="onclick5" value="SetProperty(watchparty.new.season,$INFO[ListItem.Season],home)"/>
+				<param name="onclick6" value="SetProperty(watchparty.new.episode,$INFO[ListItem.Episode],home)"/>
+				<param name="onclick7" value="NotifyAll(script.watchparty,create)"/>
+				<param name="visible" value="$EXP[VidInfo_Party]"/>
+				<param name="left1" value="11"/>
+				<param name="left1_if" value="$EXP[VidInfo_ShowTrailer]"/>
+				<param name="left2" value="9013"/>
+				<param name="left2_if" value="!$EXP[VidInfo_ShowTrailer] + $EXP[VidInfo_ShowResume]"/>
+				<param name="left3" value="8"/>
+				<param name="left3_if" value="!$EXP[VidInfo_ShowTrailer] + $EXP[VidInfo_ShowPlay]"/>
+				<param name="left4" value="$VAR[VidInfo_FirstButton]"/>
+				<param name="left4_if" value="!$EXP[VidInfo_ShowTrailer]"/>
 				<param name="right1" value="9010"/>
 				<param name="right1_if" value="true"/>
 			</include>
@@ -662,14 +712,14 @@
 				<param name="width" value="110"/>
 				<param name="label" value="$LOCALIZE[31205]"/>
 				<param name="onclick" value="SetFocus(9100)"/>
-				<param name="left1" value="11"/>
-				<param name="left1_if" value="$EXP[VidInfo_ShowTrailer]"/>
+				<param name="left1" value="$VAR[VidInfo_BeforeMore]"/>
+				<param name="left1_if" value="[$EXP[VidInfo_ShowTrailer] | $EXP[VidInfo_Party]]"/>
 				<param name="left2" value="9013"/>
-				<param name="left2_if" value="!$EXP[VidInfo_ShowTrailer] + $EXP[VidInfo_ShowResume]"/>
+				<param name="left2_if" value="!$EXP[VidInfo_Party] + !$EXP[VidInfo_ShowTrailer] + $EXP[VidInfo_ShowResume]"/>
 				<param name="left3" value="8"/>
-				<param name="left3_if" value="!$EXP[VidInfo_ShowTrailer] + $EXP[VidInfo_ShowPlay]"/>
+				<param name="left3_if" value="!$EXP[VidInfo_Party] + !$EXP[VidInfo_ShowTrailer] + $EXP[VidInfo_ShowPlay]"/>
 				<param name="left4" value="$VAR[VidInfo_FirstButton]"/>
-				<param name="left4_if" value="!$EXP[VidInfo_ShowTrailer] + [$EXP[VidView_IsFolderType] | $EXP[VidInfo_IsPov]]"/>
+				<param name="left4_if" value="!$EXP[VidInfo_Party] + !$EXP[VidInfo_ShowTrailer] + [$EXP[VidView_IsFolderType] | $EXP[VidInfo_IsPov]]"/>
 			</include>
 		</control>
 	</include>

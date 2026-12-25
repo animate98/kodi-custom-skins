@@ -5,6 +5,8 @@
 		<import addon="script.skinvariables" version="2.1.21"/>
 		<!-- custom: Home and Search come from the grid helper (POV / Trakt / TMDb) -->
 		<import addon="plugin.video.ppgrid" version="1.0.0"/>
+		<!-- custom: the Watch Party buttons (Home, info pages, player); same repository, so Kodi installs it with the skin -->
+		<import addon="script.watchparty" version="1.0.0"/>
 		<!-- Optional: artwork-background blur service (SPEC section 8). The skin runs without it. -->
 		<import addon="plugin.video.themoviedb.helper" version="4.0.0" optional="true"/>
 	</requires>

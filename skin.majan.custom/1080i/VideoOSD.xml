@@ -154,8 +154,22 @@
 						<param name="room" value="108"/>
 						<param name="onclick" value="SetProperty(sd.osd.cmd,sources,home)"/>
 						<param name="onleft" value="70060"/>
-						<param name="onright" value="70046"/>
+						<param name="onright" value="70062"/>
 						<param name="visible" value="!String.IsEmpty(Window(Home).Property(sd.osd.sources))"/>
+					</include>
+					<!-- Watch party: while the add-on (script.watchparty) runs -->
+					<include content="OSD_Option">
+						<param name="id" value="70062"/>
+						<param name="icon" value="icons/osd_party.png"/>
+						<param name="caption" value="Watch party"/>
+						<param name="value" value="$INFO[Window(Home).Property(watchparty.value)]"/>
+						<param name="width" value="208"/>
+						<param name="room" value="136"/>
+						<param name="onclick" value="Dialog.Close(videoosd)"/>
+						<param name="onclick2" value="NotifyAll(script.watchparty,player)"/>
+						<param name="onleft" value="70061"/>
+						<param name="onright" value="70046"/>
+						<param name="visible" value="Player.HasVideo + !String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
 					</include>
 					<include content="OSD_Option">
 						<param name="id" value="70046"/>
@@ -165,7 +179,7 @@
 						<param name="width" value="250"/>
 						<param name="room" value="178"/>
 						<param name="onclick" value="ActivateWindow(osdsubtitlesettings)"/>
-						<param name="onleft" value="70061"/>
+						<param name="onleft" value="70062"/>
 						<param name="onright" value="70049"/>
 						<param name="visible" value="Player.HasVideo"/>
 					</include>

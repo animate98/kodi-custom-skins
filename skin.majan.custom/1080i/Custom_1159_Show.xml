@@ -65,6 +65,8 @@
 					<param name="onclick11" value="RunPlugin($ESCINFO[Container(9300).ListItem.Property(next.path)])"/>
 					<param name="right1" value="9202"/>
 					<param name="right1_if" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)"/>
+					<param name="right2" value="9203"/>
+					<param name="right2_if" value="![$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)] + !String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
 					<param name="down" value="$VAR[Show_Down]"/>
 					<param name="down_if" value="true"/>
 				</include>
@@ -76,11 +78,32 @@
 					<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)"/>
 					<param name="left1" value="9201"/>
 					<param name="left1_if" value="true"/>
+					<param name="right1" value="9203"/>
+					<param name="right1_if" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
+					<param name="down" value="$VAR[Show_Down]"/>
+					<param name="down_if" value="true"/>
+				</include>
+				<include content="VidInfo_ButtonSecondary">
+					<param name="id" value="9203"/>
+					<param name="width" value="172"/>
+					<param name="label" value="Watch party"/>
+					<param name="onclick" value="SetProperty(watchparty.new.type,tvshow,home)"/>
+					<param name="onclick2" value="SetProperty(watchparty.new.imdb,,home)"/>
+					<param name="onclick3" value="SetProperty(watchparty.new.tmdb,$INFO[Window(Home).Property(sd.series.tmdb)],home)"/>
+					<param name="onclick4" value="SetProperty(watchparty.new.title,$ESCINFO[Window(Home).Property(sd.series.title)],home)"/>
+					<param name="onclick5" value="ClearProperty(watchparty.new.season,home)"/>
+					<param name="onclick6" value="ClearProperty(watchparty.new.episode,home)"/>
+					<param name="onclick7" value="NotifyAll(script.watchparty,create)"/>
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
+					<param name="left1" value="9202"/>
+					<param name="left1_if" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)"/>
+					<param name="left2" value="9201"/>
+					<param name="left2_if" value="![$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)]"/>
 					<param name="down" value="$VAR[Show_Down]"/>
 					<param name="down_if" value="true"/>
 				</include>
 			</control>
-			<control type="label"><left>1264</left><top>890</top><width>560</width><height>58</height><aligny>center</aligny><font>credits_22</font><textcolor>text_secondary</textcolor><label>$INFO[Container(9300).ListItem.Property(next.title)]$INFO[Container(9300).ListItem.Property(next.sub),  ·  ,]</label></control>
+			<control type="label"><left>1464</left><top>890</top><width>360</width><height>58</height><aligny>center</aligny><font>credits_22</font><textcolor>text_secondary</textcolor><label>$INFO[Container(9300).ListItem.Property(next.title)]$INFO[Container(9300).ListItem.Property(next.sub),  ·  ,]</label></control>
 			</control>
 			<control type="group">
 				<top>1000</top>

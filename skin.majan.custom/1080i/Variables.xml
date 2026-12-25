@@ -154,6 +154,11 @@
 		<value condition="!String.IsEmpty(Container(9101).ListItem.Art(landscape))">$INFO[Container(9101).ListItem.Art(landscape)]</value>
 		<value>$INFO[Container(9101).ListItem.Art(poster)]</value>
 	</variable>
+	<!-- the spotlight's title at its smallest size, cut to two lines by the grid helper (majan.py: two_lines) -->
+	<variable name="SpotlightTitle">
+		<value condition="!String.IsEmpty(Container(9101).ListItem.Property(shorttitle))">$INFO[Container(9101).ListItem.Property(shorttitle)]</value>
+		<value>$INFO[Container(9101).ListItem.Title]</value>
+	</variable>
 	<variable name="SpotlightRuntime">
 		<value condition="Integer.IsGreater(Container(9101).ListItem.Duration(h),0)">$INFO[Container(9101).ListItem.Duration(h),,h ]$INFO[Container(9101).ListItem.Duration(m),,m]</value>
 		<value>$INFO[Container(9101).ListItem.Duration(m),,m]</value>

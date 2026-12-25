@@ -236,20 +236,28 @@ def sd_line(handle, params):
         xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", exclude))
 
 
-def sd_surprise(handle, params):
+def surprise(count=20, out_only=False, further=0):
+    """tonight's surprise: ids from a random Trending / Popular page, the same all day (Six Degrees' line; Majan's heroes,
+    which have a Play button: only what is out). further: the draw from that many pages on"""
     import datetime
     import random as _random
-    # the same picks all day (a fresh set each day; Home loads a line once a session)
-    random = _random.Random(f"{datetime.date.today()}|{params.get('media', 'movies')}")
+    random = _random.Random(f"{datetime.date.today()}|{'tvshows' if is_tv() else 'movies'}")
     from indexers import tmdb_api
     if is_tv():
         fn = random.choice([tmdb_api.tmdb_tv_trending, tmdb_api.tmdb_tv_popular])
     else:
         fn = random.choice([tmdb_api.tmdb_movies_trending, tmdb_api.tmdb_movies_popular])
-    data = fn(random.randint(1, 5)) or {}
+    data = fn((random.randint(1, 5) - 1 + further) % 5 + 1) or {}
     ids = [r["id"] for r in data.get("results", []) if r.get("poster_path")]
     random.shuffle(ids)
-    build_ids(handle, ids[:int(params.get("count", 6))])
+    if out_only:
+        out = {r["id"] for r in data.get("results", []) if is_out(r.get("first_air_date" if is_tv() else "release_date"))}
+        ids = [i for i in ids if i in out]
+    return ids[:count]
+
+
+def sd_surprise(handle, params):
+    build_ids(handle, surprise(int(params.get("count", 6))))
     end(handle)
     if params.get("tag"):
         import xbmcgui
@@ -481,9 +489,22 @@ def mj_row(handle, params):
         majan.begin(row)
         how = majan.spec(row)
         PARAMS["media"] = "tvshows" if majan.get(f"r.{row}.tv") else "movies"
-        if row == "spot":
-            items = [i for i in pov_items(majan.spotlight()) if not i[1].getVideoInfoTag().getPlayCount() and i[1].getArt("fanart")]
-            add_items(handle, items[:majan.SPOTLIGHT])
+        if row in majan.HEROES:
+            if row == "tspot":
+                PARAMS["media"], content = "tvshows", "tvshows"
+            def fit(ids):
+                return [i for i in pov_items(ids) if not i[1].getVideoInfoTag().getPlayCount() and i[1].getArt("fanart")]
+
+            if row == "spot":
+                items = fit(majan.spotlight())[:majan.SPOTLIGHT]
+            else:
+                ids = surprise(out_only=True)
+                items = fit(ids)
+                if len(items) < majan.SURPRISE:         # some aren't out yet, or were watched: the rest from the next page
+                    items += fit([i for i in surprise(out_only=True, further=1) if i not in ids])
+                items = items[:majan.SURPRISE]
+            majan.short_titles(items)
+            add_items(handle, items)
         elif row == "cont":
             content = "videos"
             xbmcplugin.addDirectoryItems(handle, majan.finish(row, daylight.watching()))
@@ -496,11 +517,7 @@ def mj_row(handle, params):
                 return
             content = "tvshows" if is_tv() else "movies"
         elif how.get("mode", "").startswith("navigator."):
-            items = majan.menu_items(how, pov_items)
-            if "because" in how["mode"]:
-                add_items(handle, items)
-            else:
-                xbmcplugin.addDirectoryItems(handle, majan.finish(row, items, words=True))
+            add_items(handle, majan.because_watched(how, pov_items))
         elif how.get("mode"):
             module = {"build_movie_list": "menus.movies", "build_tvshow_list": "menus.tvshows"}.get(how["mode"], "menus.episodes")
             getattr(__import__(module, fromlist=["Menu"]), "Menu")(how).run()       # (it ends the directory itself)

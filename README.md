@@ -9,8 +9,35 @@ Kodi's own library. They are forks of [KarmaMole's skins](https://github.com/Kar
 - **Daylight Custom**: picks that suit the time of day
 - **Passe-partout Custom**: an exhibition
 
+And **[Watch Party](#watch-party)**, an add-on to watch together with friends, for any skin.
+
 To install them, or to move from the old address (`kodi-nocturne-custom`), see
 [Install on Kodi](#install-on-kodi-for-anyone).
+
+## Watch Party
+
+`script.watchparty/` keeps a film or an episode in step with friends in another house: play, pause and jumps are shared,
+everyone plays their own copy. Rooms are the ones of [Nuvio](https://github.com/NuvioMedia)'s apps, so friends can use
+Kodi with this add-on, or Nuvio on their TV or phone. You sign in to a Nuvio account by scanning a code with a phone; no
+password is typed in Kodi. It is unofficial: not made or endorsed by Nuvio, and as the room calls aren't part of Nuvio's
+public API they may change without notice. The room rules are ported from Nuvio's apps, hence GPL-3.0-or-later. No chat,
+and it never shares the address of your stream.
+
+- **Majan Custom installs it by itself** and has its buttons (Home, a film's or series' page, the player). With another skin:
+  Install from repository → **Kodi Custom Skins** → Program add-ons → Watch Party. The first time you open it, sign in to Nuvio.
+- **Open it** from Kodi's add-ons, or from a skin: `NotifyAll(script.watchparty,open)`. While something plays,
+  `NotifyAll(script.watchparty,player)` opens the panel over the film. For a room with a given title, set
+  `watchparty.new.type` (movie / tvshow / episode), `.imdb` or `.tmdb`, `.title`, `.season`, `.episode` on `Window(Home)`,
+  then `NotifyAll(script.watchparty,create)`.
+- **What a skin can show** (`Window(Home)`): `watchparty.ready`, `watchparty.active`, `watchparty.code`,
+  `watchparty.online`, `watchparty.value` ("2 in the room").
+- **Its windows** work in any skin; a skin replaces one by having its own `wp_home.xml`, `wp_signin.xml`, `wp_room.xml` or
+  `wp_player.xml`. `tools/make_party.py` writes the plain ones and Majan's from one layout, and lists the ids.
+- **Choose my source** opens POV, or TMDb Helper; another add-on's address can be set in the settings.
+- Everything runs in one service, and buttons only send it a message: Kodi 22 RC crashes when several add-on Pythons start
+  together, or when an add-on that starts the film itself is opened with PlayMedia (so: `RunPlugin`).
+- Kodi can't play slightly faster or slower while TrueHD or DTS-HD goes out untouched, so the add-on learns how long the
+  box takes to start and to jump, and allows for it (`resources/lib/watchparty/follow.py`).
 
 ## Passe-partout Custom
 
@@ -97,10 +124,11 @@ Music is hidden. POV's source picker, loading page and Up Next card have the ski
   Xperience (the link goes in Skin settings) in their order. A row of folders shows their covers; OK on a folder opens a page with a row for each of
   its lists, a streaming service's under its own logo. In a row of posters, the title in
   focus is written out below them and the rows under it make room. Without a link, Home shows the collections the helper ships with.
-- **Movies** and **TV shows**: POV's own menus as rows, in POV's order and with your changes to them (Trending, Popular, Genres,
-  Networks, Because you watched ...). What you have started is only in
+- **Movies** and **TV shows**: tonight's surprise at the top, in the spotlight's look: twenty films or series drawn at random from what is
+  trending or popular, new ones each day, only ones that are out and you haven't watched. Below it POV's own menus as rows, in POV's order and with your changes to them (Trending, Popular,
+  Because you watched ...; not its genres, years and networks). What you have started is only in
   Home's Continue watching. Empty rows are left out.
-- **See all**, a genre, a year or a network opens the whole list, 20 posters to a page. Right on a row's last poster turns the page, Left on
+- **See all** opens the whole list, 20 posters to a page. Right on a row's last poster turns the page, Left on
   its first one turns back; arrows at the sides show which way there is more. Back returns to the row you came from.
 - **A series** opens its own page: the info page's look, a button to go on where you were, its seasons, episodes, cast and details.
   A film or an episode opens the info page. Play runs POV.
@@ -112,7 +140,7 @@ Search looks for films and shows. Music is hidden. `plugin.video.ppgrid/majan.py
 (`1080i/Timers.xml`), because Kodi 22 RC can crash when several add-ons start together. After changing the skin, run these in this
 order (each can be run again; nothing changes the second time):
 
-- `tools/make_mj_rows.py` - the rows of Home, Movies, TV shows and the folder page
+- `tools/make_mj_rows.py` - the rows of Home, Movies, TV shows and the folder page; also Movies' and TV shows' spotlights, made from Home's
 - `tools/make_mj_show.py` - the series page, from the info page's own parts
 - `tools/make_mj_grid.py` - the whole lists, 20 titles to a page
 - `tools/make_mj_sources.py` - POV's source picker, loading page and Up Next card in the skin's look
@@ -152,7 +180,7 @@ Install through the Kodi repository, not from GitHub's "Code → Download ZIP" o
 2. Settings → File manager → Add source → `https://animate98.github.io/kodi-custom-skins/` (name it e.g. `skins`).
 3. Add-ons → Install from zip file → `skins` → `repository.nocturne.custom.zip`.
 4. Add-ons → Install from repository → **Kodi Custom Skins** → Look and feel → Skin → pick one. Kodi installs the
-   helper and the other dependencies with it; POV (`plugin.video.pov`) must already be installed and set up.
+   helper and the other dependencies with it (with Majan also Watch Party); POV (`plugin.video.pov`) must already be installed and set up.
 5. Settings → Interface → Skin → the one you picked.
 
 **Coming from the old address (`kodi-nocturne-custom`)?** It no longer updates. Do steps 2 and 3 once: the new repository

@@ -45,6 +45,9 @@
 	<constant name="button_w_play">140</constant>
 	<constant name="button_w_details">130</constant>
 	<constant name="button_w_trailer">128</constant>
+	<constant name="button_w_episodes">192</constant>    <!-- custom: the TV tab's hero -->
+	<constant name="button_x_details_tv">208</constant>
+	<constant name="button_x_trailer_tv">354</constant>
 	<constant name="button_x_details">156</constant>      <!-- 140 + 16 -->
 	<constant name="button_x_trailer">302</constant>      <!-- 156 + 130 + 16 -->
 

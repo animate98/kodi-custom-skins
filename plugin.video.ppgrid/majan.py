@@ -4,8 +4,10 @@
              cont  Continue watching: films and episodes (hub.continue_items)
              x1..  the user's Xperience layout, in its order (hub_live.py's layout.json; without a link, the collections
                    the helper ships with, as far as TMDb / Trakt can fill them): folders, or a list's titles
-    movies   m1..  POV's own Movies menu, one row per entry, in its order (with the user's changes to that menu)
-    tv       t1..  POV's own TV Shows menu; t18 Recently watched episodes
+    movies   mspot tonight's surprise: twenty from the day's random draw from Trending / Popular (grid.py's surprise), unwatched
+             m1..  POV's own Movies menu, one row per entry, in its order (with the user's changes to that menu)
+    tv       tspot the same, series
+             t1..  POV's own TV Shows menu; t18 Recently watched episodes
              (what was started, Next up and In progress, is only in Home's Continue watching)
     folder   f1..  one Xperience folder (Window(Home) mj.folder = its key): a row per list in it
 
@@ -16,6 +18,7 @@ titles it got; a row with 0 is hidden by the skin.
 """
 import datetime
 import re
+import struct
 from urllib.parse import parse_qsl, quote, urlencode
 
 import xbmcgui
@@ -24,9 +27,11 @@ import daylight
 
 HOME = xbmcgui.Window(10000)
 ME, POV = "plugin://plugin.video.ppgrid/?", "plugin://plugin.video.pov/?"
-SPOTLIGHT, ROW, SEE_ALL_FROM = 5, 20, 12
+SPOTLIGHT, SURPRISE, ROW, SEE_ALL_FROM = 5, 20, 20, 12
 SLOTS = {"home": ("x", 24), "movies": ("m", 18), "tv": ("t", 18), "folder": ("f", 12)}     # as tools/make_mj_rows.py has them
-FIRST = {"spot": "home", "m1": "movies", "t1": "tv", "f1": "folder"}
+HEROES = {"spot": "home", "mspot": "movies", "tspot": "tv"}
+UNNAMED = (*HEROES, "cont")              # not one of the rows with a number and a name
+FIRST = {**HEROES, "f1": "folder"}
 SOURCES = {"trakt": "Trakt", "tmdb": "TMDb", "mdblist": "MDBList"}
 NAMES = {"Up Coming": "Upcoming", "Because You Watched...": "Because you watched"}
 LAST_EPISODES = "t18"
@@ -43,18 +48,18 @@ def put(k, v):
 
 # ---- the rows of a section --------------------------------------------------------------------------------------------
 def section(row):
-    if row in ("spot", "cont"):
-        return "home"
+    if row in UNNAMED:
+        return HEROES.get(row, "home")
     return next((s for s, (letter, _n) in SLOTS.items() if re.fullmatch(letter + r"\d+", row)), "home")
 
 
 def order(sec):
     letter, n = SLOTS[sec]
-    return (["spot", "cont"] if sec == "home" else []) + [f"{letter}{i}" for i in range(1, n + 1)]
+    return [h for h, s in HEROES.items() if s == sec] + (["cont"] if sec == "home" else []) + [f"{letter}{i}" for i in range(1, n + 1)]
 
 
 def used(row):
-    return row in ("spot", "cont") or bool(get(f"r.{row}.title"))
+    return row in UNNAMED or bool(get(f"r.{row}.title"))
 
 
 def cat_row(title, typ, cat):
@@ -164,12 +169,12 @@ def pov_rows(tv):
         if mode in ("build_movie_list", "build_tvshow_list"):
             row["tv"] = mode == "build_tvshow_list"
             row["sub"] = SOURCES.get(str(item.get("action", "")).split("_")[0], "Your history")
-        elif mode in ("navigator.genres", "navigator.years", "navigator.networks", "navigator.because_you_watched"):
-            row.update(sub="Your history" if "because" in mode else "Browse", open="" if "because" in mode else row["open"])
+        elif mode == "navigator.because_you_watched":
+            row.update(sub="Your history", open="")
         elif mode == "build_last_episode":
             last = dict(row, sub="Your history")
             continue
-        else:                                   # (Next up, episodes in progress: Continue watching too)
+        else:                                   # (genres, years, networks: no titles. Next up, episodes in progress: Continue watching)
             continue
         rows.append(row)
     if not tv:
@@ -181,7 +186,7 @@ def pov_rows(tv):
 def publish(sec):
     """a section starts afresh: its rows' names, none of them loaded yet"""
     rows = {"home": home_rows, "movies": lambda: pov_rows(False), "tv": lambda: pov_rows(True), "folder": folder_rows}[sec]()
-    slots = [r for r in order(sec) if r not in ("spot", "cont")]
+    slots = [r for r in order(sec) if r not in UNNAMED]
     for n, slot in enumerate(slots):
         r = rows[n] if n < len(rows) else {}
         for k in ("title", "sub", "kind", "list", "open"):
@@ -195,7 +200,7 @@ def publish(sec):
 def number(sec):
     n = 0
     for row in order(sec):
-        if row not in ("spot", "cont") and used(row) and get(f"n.{row}") != "0":
+        if row not in UNNAMED and used(row) and get(f"n.{row}") != "0":
             n += 1
             put(f"r.{row}.no", f"{n:02d}")
 
@@ -241,13 +246,12 @@ def done(row):
         put("busy", "")
 
 
-def finish(row, items, words=False):
-    """what a row shows of a list: its first titles, then See all (words, a POV menu's entries: only when some are left out)"""
-    whole = list(items)
-    items = whole[:ROW]
+def finish(row, items):
+    """what a row shows of a list: its first titles, then See all"""
+    items = list(items)[:ROW]
     count[0] += len(items)
     url = get(f"r.{row}.open")
-    if url and len(items) >= (ROW + 1 if words and len(whole) <= ROW else SEE_ALL_FROM):
+    if url and len(items) >= SEE_ALL_FROM:
         li = xbmcgui.ListItem("See all")
         li.setProperties({"terminus": "yes", "open": url})
         whole_list(li, row, url)
@@ -353,38 +357,93 @@ def folder_items(n):
     return out
 
 
-def menu_items(params, build):
-    """POV's genres, years and networks as words; Because you watched as those titles (build(ids) = POV's items), each
-    opening what POV suggests from it"""
+def because_watched(params, build):
+    """POV's Because you watched as those titles (build(ids) = POV's items), each opening what POV suggests from it"""
     from menus import navigator
     got, real = [], navigator.add_item
-    navigator.add_item = lambda _h, url, li, folder=True: got.append((url, li.getLabel(), folder))
+    navigator.add_item = lambda _h, url, li, folder=True: got.append(url) if folder else None
     try:
         nav = navigator.Navigator(dict(params))
         nav._end_directory = lambda: None
-        getattr(nav, params["mode"].split(".")[1])()
+        nav.because_you_watched()
     finally:
         navigator.add_item = real
-    got = [(url, re.sub(r"\[/?[A-Z]+[^\]]*\]", "", label).strip()) for url, label, folder in got if folder]
-    if params["mode"] == "navigator.because_you_watched":
-        urls = {}
-        for url, _label in got:
-            i = dict(parse_qsl(url.partition("?")[2])).get("tmdb_id")
-            if i and len(urls) < ROW:
-                urls.setdefault(str(i), url)
-        items = build(list(urls))
-        for _u, li, _f in items:
-            i = li.getUniqueID("tmdb") or li.getVideoInfoTag().getUniqueID("tmdb")
-            li.setProperty("open", urls.get(str(i), ""))
-            whole_list(li, "", li.getProperty("open"), li.getLabel(), "Because you watched")
-        return items
-    out = []
-    for url, label in got:
-        li = xbmcgui.ListItem(label)
-        li.setProperties({"open": url, "word": "1"})
-        whole_list(li, "", url, label)
-        out.append((ME + "mode=noop", li, False))
-    return out
+    urls = {}
+    for url in got:
+        i = dict(parse_qsl(url.partition("?")[2])).get("tmdb_id")
+        if i and len(urls) < ROW:
+            urls.setdefault(str(i), url)
+    items = build(list(urls))
+    for _u, li, _f in items:
+        i = li.getUniqueID("tmdb") or li.getVideoInfoTag().getUniqueID("tmdb")
+        li.setProperty("open", urls.get(str(i), ""))
+        whole_list(li, "", li.getProperty("open"), li.getLabel(), "Because you watched")
+    return items
+
+
+TITLE_FONT = "special://home/addons/skin.majan.custom/fonts/MajanDisplay-ExtraBold.ttf"
+TITLE_SIZE, TITLE_WIDTH = 64, 704 * 0.98        # the skin's display_64 and spot_text_w (a little to spare)
+widths = {}                     # character -> its width at that size
+
+
+def read_widths():
+    """the title font's own widths: its cmap (format 4) and hmtx tables"""
+    import xbmcvfs
+    with open(xbmcvfs.translatePath(TITLE_FONT), "rb") as f:
+        font = f.read()
+
+    def u(at, n=1):
+        got = struct.unpack_from(f">{n}H", font, at)
+        return got[0] if n == 1 else got
+
+    tables = {font[at:at + 4]: struct.unpack_from(">I", font, at + 8)[0] for at in range(12, 12 + 16 * u(4), 16)}
+    em, metrics, hmtx = u(tables[b"head"] + 18), u(tables[b"hhea"] + 34), tables[b"hmtx"]
+    cmap = tables[b"cmap"]
+    subs = [cmap + struct.unpack_from(">I", font, cmap + 8 + 8 * i)[0] for i in range(u(cmap + 2))]
+    sub = next(at for at in subs if u(at) == 4)
+    n = u(sub + 6) // 2
+    ends, starts = u(sub + 14, n), u(sub + 16 + 2 * n, n)
+    deltas, offsets = u(sub + 16 + 4 * n, n), u(sub + 16 + 6 * n, n)
+    for i in range(n):
+        for c in range(starts[i], min(ends[i], 0xFFFE) + 1):
+            glyph = c
+            if offsets[i]:
+                glyph = u(sub + 16 + 6 * n + 2 * i + offsets[i] + 2 * (c - starts[i]))
+                if not glyph:
+                    continue
+            glyph = (glyph + deltas[i]) & 0xFFFF
+            widths[chr(c)] = u(hmtx + 4 * min(glyph, metrics - 1)) * TITLE_SIZE / em
+
+
+def two_lines(title):
+    """a spotlight's title, cut to two lines with a "…" when it needs more (Kodi's text boxes only cut)"""
+    if not widths:
+        read_widths()
+
+    def fits(text):
+        lines, at = 1, 0.0
+        for word in text.split():
+            wide = sum(widths.get(c, TITLE_SIZE) for c in word)
+            space = widths.get(" ", 0) if at else 0
+            if at and at + space + wide > TITLE_WIDTH:
+                lines, at, space = lines + 1, 0.0, 0
+            at += space + wide
+        return lines <= 2
+
+    if fits(title):
+        return title
+    parts = title.split()
+    while len(parts) > 1 and not fits(" ".join(parts).rstrip(" ,;:-–—&") + "…"):
+        parts.pop()
+    return " ".join(parts).rstrip(" ,;:-–—&") + "…"
+
+
+def short_titles(items):
+    for _u, li, _f in items:
+        try:
+            li.setProperty("shorttitle", two_lines(li.getVideoInfoTag().getTitle() or li.getLabel()))
+        except Exception:                       # (another font, or none: the skin shows the whole title)
+            return
 
 
 def tidy_episodes(items):

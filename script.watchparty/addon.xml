@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.watchparty" name="Watch Party" version="1.0.0" provider-name="animate98">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+		<import addon="script.module.qrcode" version="6.1.0"/>
+	</requires>
+	<extension point="xbmc.python.script" library="default.py">
+		<provides>executable</provides>
+	</extension>
+	<extension point="xbmc.service" library="service.py"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Watch a film or an episode together with friends, in step, on Kodi or in a Nuvio app.</summary>
+		<description lang="en_GB">Create a private room or join one with its six-character code. Everyone plays their own copy; play, pause and jumps are shared. Works with friends who use a Nuvio app or this add-on. You sign in with a Nuvio account, on your phone. An unofficial add-on: not made or endorsed by Nuvio.</description>
+		<platform>all</platform>
+		<license>GPL-3.0-or-later</license>
+		<source>https://github.com/animate98/kodi-custom-skins</source>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>

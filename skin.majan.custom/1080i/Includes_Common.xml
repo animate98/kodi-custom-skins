@@ -332,6 +332,8 @@
 		<param name="cover">false</param>
 		<param name="visible">true</param>
 		<param name="top">0</param>
+		<param name="cover_id">9101</param>
+		<param name="onclick2">noop</param>
 		<param name="icon">icons/play.png</param>
 		<param name="onup">noop</param>
 		<param name="ondown">noop</param>
@@ -360,11 +362,12 @@
 					<include content="Majan_Tex_ButtonPrimary" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<!-- custom: the loading page while POV opens (Includes_Pov.xml) -->
 					<onclick condition="$PARAM[cover]">ClearProperty(sd.pov.back,home)</onclick>
-					<onclick condition="$PARAM[cover]">SetProperty(mj.cover.title,$ESCINFO[Container(9101).ListItem.Title],home)</onclick>
-					<onclick condition="$PARAM[cover]">SetProperty(mj.cover.poster,$INFO[Container(9101).ListItem.Art(poster)],home)</onclick>
-					<onclick condition="$PARAM[cover]">SetProperty(mj.cover.facts,$INFO[Container(9101).ListItem.Year],home)</onclick>
+					<onclick condition="$PARAM[cover]">SetProperty(mj.cover.title,$ESCINFO[Container($PARAM[cover_id]).ListItem.Title],home)</onclick>
+					<onclick condition="$PARAM[cover]">SetProperty(mj.cover.poster,$INFO[Container($PARAM[cover_id]).ListItem.Art(poster)],home)</onclick>
+					<onclick condition="$PARAM[cover]">SetProperty(mj.cover.facts,$INFO[Container($PARAM[cover_id]).ListItem.Year],home)</onclick>
 					<onclick condition="$PARAM[cover]">SetProperty(mj.cover,1,home)</onclick>
 					<onclick>$PARAM[onclick]</onclick>
+					<onclick>$PARAM[onclick2]</onclick>
 					<onup>$PARAM[onup]</onup>
 					<ondown>$PARAM[ondown]</ondown>
 					<onleft condition="$PARAM[onleft_if]">$PARAM[onleft_then]</onleft>

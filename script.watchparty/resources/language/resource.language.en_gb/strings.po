@@ -1,0 +1,417 @@
+# Watch Party
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Watch party"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Create a private room, or join a friend's with its code."
+msgstr ""
+
+msgctxt "#32002"
+msgid "Join a room"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Enter the six-character code from the room's host."
+msgstr ""
+
+msgctxt "#32004"
+msgid "Enter a code"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Create a room"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Choose a film or an episode, then share the room's code."
+msgstr ""
+
+msgctxt "#32007"
+msgid "Choose a title"
+msgstr ""
+
+msgctxt "#32008"
+msgid "Recent rooms"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Rooms start paused. Press Play when everyone is ready."
+msgstr ""
+
+msgctxt "#32010"
+msgid "Account"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Sign in"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Waiting for you to approve it"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Getting a code"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Choose a profile"
+msgstr ""
+
+msgctxt "#32015"
+msgid "Profile {}"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Sign out"
+msgstr ""
+
+msgctxt "#32017"
+msgid "You'll need your phone to sign in again."
+msgstr ""
+
+msgctxt "#32018"
+msgid "Sign in to Nuvio"
+msgstr ""
+
+msgctxt "#32019"
+msgid "Scan this with your phone, or open the address and type the code."
+msgstr ""
+
+msgctxt "#32020"
+msgid "Choose a title"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Room code"
+msgstr ""
+
+msgctxt "#32022"
+msgid "Film or series"
+msgstr ""
+
+msgctxt "#32023"
+msgid "Start a watch party with {}?"
+msgstr ""
+
+msgctxt "#32024"
+msgid "Film"
+msgstr ""
+
+msgctxt "#32025"
+msgid "Series"
+msgstr ""
+
+msgctxt "#32026"
+msgid "Season {}"
+msgstr ""
+
+msgctxt "#32027"
+msgid "Specials"
+msgstr ""
+
+msgctxt "#32028"
+msgid "Change the room to {}? Everyone in it is told."
+msgstr ""
+
+msgctxt "#32029"
+msgid "You're in another room. Leave it?"
+msgstr ""
+
+msgctxt "#32030"
+msgid "Hosted by {}"
+msgstr ""
+
+msgctxt "#32031"
+msgid "{} of {} seats"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Join this room?"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Reconnecting"
+msgstr ""
+
+msgctxt "#32034"
+msgid "Host"
+msgstr ""
+
+msgctxt "#32035"
+msgid "Room code"
+msgstr ""
+
+msgctxt "#32036"
+msgid "Members"
+msgstr ""
+
+msgctxt "#32037"
+msgid "You"
+msgstr ""
+
+msgctxt "#32038"
+msgid "Rooms you create or join are kept here, so you can come back to them."
+msgstr ""
+
+msgctxt "#32039"
+msgid "Watch together"
+msgstr ""
+
+msgctxt "#32040"
+msgid "Browsing"
+msgstr ""
+
+msgctxt "#32041"
+msgid "Loading"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Buffering"
+msgstr ""
+
+msgctxt "#32043"
+msgid "Ready"
+msgstr ""
+
+msgctxt "#32044"
+msgid "Behind"
+msgstr ""
+
+msgctxt "#32045"
+msgid "Waiting for someone"
+msgstr ""
+
+msgctxt "#32046"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#32047"
+msgid "Watching"
+msgstr ""
+
+msgctxt "#32048"
+msgid "Away"
+msgstr ""
+
+msgctxt "#32050"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#32051"
+msgid "Pressed play"
+msgstr ""
+
+msgctxt "#32052"
+msgid "Moved to {}"
+msgstr ""
+
+msgctxt "#32053"
+msgid "Joined"
+msgstr ""
+
+msgctxt "#32054"
+msgid "Left"
+msgstr ""
+
+msgctxt "#32055"
+msgid "Only the host controls playback now"
+msgstr ""
+
+msgctxt "#32056"
+msgid "Everyone can control playback now"
+msgstr ""
+
+msgctxt "#32057"
+msgid "The room moved to {}"
+msgstr ""
+
+msgctxt "#32058"
+msgid "Paused here. Press Play when everyone is ready."
+msgstr ""
+
+msgctxt "#32059"
+msgid "Still loading. The room is waiting."
+msgstr ""
+
+msgctxt "#32060"
+msgid "Couldn't reach the watch party service. Check the connection and try again."
+msgstr ""
+
+msgctxt "#32061"
+msgid "There's no room with that code. Check it with the host."
+msgstr ""
+
+msgctxt "#32062"
+msgid "This room is full."
+msgstr ""
+
+msgctxt "#32063"
+msgid "The host removed you from the room."
+msgstr ""
+
+msgctxt "#32064"
+msgid "This room has ended."
+msgstr ""
+
+msgctxt "#32065"
+msgid "Too many tries. Wait a minute, then try again."
+msgstr ""
+
+msgctxt "#32066"
+msgid "Watch parties are switched off on Nuvio's side right now."
+msgstr ""
+
+msgctxt "#32067"
+msgid "Your sign-in has run out. Sign in again."
+msgstr ""
+
+msgctxt "#32068"
+msgid "Couldn't tell which title this is."
+msgstr ""
+
+msgctxt "#32069"
+msgid "Nothing found."
+msgstr ""
+
+msgctxt "#32070"
+msgid "Join this room"
+msgstr ""
+
+msgctxt "#32071"
+msgid "Then choose your source"
+msgstr ""
+
+msgctxt "#32072"
+msgid "Go back"
+msgstr ""
+
+msgctxt "#32073"
+msgid "Don't join"
+msgstr ""
+
+msgctxt "#32074"
+msgid "On"
+msgstr ""
+
+msgctxt "#32075"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32076"
+msgid "Catch up"
+msgstr ""
+
+msgctxt "#32077"
+msgid "Jump to the room's spot"
+msgstr ""
+
+msgctxt "#32078"
+msgid "Choose my source"
+msgstr ""
+
+msgctxt "#32079"
+msgid "Pick your own copy"
+msgstr ""
+
+msgctxt "#32080"
+msgid "Back to the film"
+msgstr ""
+
+msgctxt "#32081"
+msgid "It's still playing"
+msgstr ""
+
+msgctxt "#32082"
+msgid "Host only"
+msgstr ""
+
+msgctxt "#32083"
+msgid "Only you control it"
+msgstr ""
+
+msgctxt "#32084"
+msgid "Leave the room"
+msgstr ""
+
+msgctxt "#32085"
+msgid "The others carry on"
+msgstr ""
+
+msgctxt "#32086"
+msgid "End for everyone"
+msgstr ""
+
+msgctxt "#32087"
+msgid "Close the room"
+msgstr ""
+
+msgctxt "#32088"
+msgid "This closes the room for everyone in it."
+msgstr ""
+
+msgctxt "#32089"
+msgid "Remove member"
+msgstr ""
+
+msgctxt "#32090"
+msgid "Remove {} from the room?"
+msgstr ""
+
+msgctxt "#32091"
+msgid "No add-on to open this title with. Install POV or TMDb Helper, or set an address in this add-on's settings."
+msgstr ""
+
+msgctxt "#32092"
+msgid "Just you"
+msgstr ""
+
+msgctxt "#32093"
+msgid "{} in the room"
+msgstr ""
+
+msgctxt "#32094"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32095"
+msgid "Check the host and the title before you join."
+msgstr ""
+
+msgctxt "#32096"
+msgid "The room is playing. Choose your source and you'll join where it is."
+msgstr ""
+
+msgctxt "#32100"
+msgid "General"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Say who paused, skipped, joined or left"
+msgstr ""
+
+msgctxt "#32102"
+msgid "Short messages in the corner while you watch."
+msgstr ""
+
+msgctxt "#32103"
+msgid "Choose my source opens"
+msgstr ""
+
+msgctxt "#32104"
+msgid "Films"
+msgstr ""
+
+msgctxt "#32105"
+msgid "Episodes"
+msgstr ""
+
+msgctxt "#32106"
+msgid "Leave empty for POV or TMDb Helper. An add-on address may use {tmdb}, {imdb}, {season}, {episode} and {title}."
+msgstr ""

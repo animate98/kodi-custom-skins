@@ -797,7 +797,7 @@ msgid "Shows in progress"
 msgstr ""
 
 msgctxt "#31551"
-msgid "Fig. 01: random pick from"
+msgid "Random pick from"
 msgstr ""
 
 msgctxt "#31552"
@@ -805,7 +805,7 @@ msgid "unwatched, rated 7.5+"
 msgstr ""
 
 msgctxt "#31553"
-msgid "Fig. 01: unwatched, rated 7+, new picks each day"
+msgid "Unwatched, rated 7+, new picks each day"
 msgstr ""
 
 msgctxt "#31554"
@@ -2468,6 +2468,14 @@ msgctxt "#31996"
 msgid "Continue watching"
 msgstr ""
 
+msgctxt "#31997"
+msgid "Tonight's surprise / picked at random"
+msgstr ""
+
 msgctxt "#31998"
 msgid "Trending now"
+msgstr ""
+
+msgctxt "#31999"
+msgid "Trending or popular, new picks each day"
 msgstr ""
