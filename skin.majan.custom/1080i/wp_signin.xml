@@ -3,7 +3,7 @@
 <window>
 <defaultcontrol always="true">100</defaultcontrol>
 <controls>
-<include>Majan_Background</include><include content="Majan_TopBar"><param name="index" value="04"/><param name="title" value="$ADDON[script.watchparty 32000]"/></include>
+<include>Majan_Background</include><include content="Majan_TopBar"><param name="index_on" value="false"/><param name="title" value="$ADDON[script.watchparty 32000]"/></include>
 <control type="label"><left>96</left><top>196</top><width>1000</width><height>76</height><align>left</align><aligny>center</aligny><font>display_64</font><textcolor>text_primary</textcolor><label>$ADDON[script.watchparty 32018]</label></control>
 <control type="textbox"><left>96</left><top>296</top><width>900</width><height>80</height><font>body_25</font><textcolor>text_body</textcolor><label>$ADDON[script.watchparty 32019]</label></control>
 <control type="image"><left>96</left><top>400</top><width>960</width><height>1</height><texture colordiffuse="hairline_strong">common/white.png</texture></control>

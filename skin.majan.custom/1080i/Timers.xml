@@ -229,4 +229,26 @@
 		<onstop condition="Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),2) | [!String.IsEmpty(Window(Home).Property(mj.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),0)]">ClearProperty(mj.cover,home)</onstop>
 		<onstop condition="Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),2) | [!String.IsEmpty(Window(Home).Property(mj.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),0)]">ClearProperty(mj.cover.seen,home)</onstop>
 	</timer>
+	<!-- BEGIN make_mj_search.py -->
+	<timer>
+		<name>mj_search_clear</name>
+		<description>Search: something else is typed (a second after the last key) or sorted by: empty the rows</description>
+		<start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(mj.q)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating] + !String.IsEmpty(Window(Home).Property(mj.q.sent)) + [!String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + System.IdleTime(1) | String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + !String.IsEqual(Window(Home).Property(mj.s),Window(Home).Property(mj.s.sent))]</start>
+		<onstart>SetProperty(mj.q.go,1,home)</onstart>
+		<onstart>ClearProperty(mj.q.sent,home)</onstart>
+		<onstart>ClearProperty(mj.q.tv,home)</onstart>
+		<stop>!!String.IsEmpty(Window(Home).Property(mj.q.sent))</stop>
+	</timer>
+	<timer>
+		<name>mj_search</name>
+		<description>Search: ask for what is typed</description>
+		<start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(mj.q)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating] + !!String.IsEmpty(Window(Home).Property(mj.q.sent)) + [System.IdleTime(1) | !String.IsEmpty(Window(Home).Property(mj.q.go))]</start>
+		<onstart>ClearProperty(mj.q.go,home)</onstart>
+		<onstart>SetProperty(mj.s.sent,$INFO[Window(Home).Property(mj.s)],home)</onstart>
+		<onstart>SetProperty(mj.new.9101,1,home)</onstart>
+		<onstart>SetProperty(mj.new.9102,1,home)</onstart>
+		<onstart>SetProperty(mj.q.sent,"$INFO[Window(Home).Property(mj.q)]",home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.q.sent)) | !Window.IsActive(1150)</stop>
+	</timer>
+	<!-- END make_mj_search.py -->
 </timers>

@@ -193,6 +193,8 @@
 	</include>
 	<!-- Primary: accent fill, ink text, 18px icon. params: id, width, label, icon, onclick, visible + nav -->
 	<include name="VidInfo_ButtonPrimary">
+		<param name="cond">true</param>  <!-- custom: when it holds onclick ..11, otherwise else -->
+		<param name="else">noop</param>
 		<param name="onclick2">noop</param>
 		<param name="onclick3">noop</param>
 		<param name="onclick4">noop</param>
@@ -236,17 +238,18 @@
 					<include content="Majan_Tex_ButtonPrimary_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<include content="Majan_Tex_ButtonPrimary" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<onclick>ClearProperty(sd.pov.back,home)</onclick>  <!-- custom: the loading page may show again after Back -->
-					<onclick>$PARAM[onclick]</onclick>
-					<onclick>$PARAM[onclick2]</onclick>
-					<onclick>$PARAM[onclick3]</onclick>
-					<onclick>$PARAM[onclick4]</onclick>
-					<onclick>$PARAM[onclick5]</onclick>
-					<onclick>$PARAM[onclick6]</onclick>
-					<onclick>$PARAM[onclick7]</onclick>
-					<onclick>$PARAM[onclick8]</onclick>
-					<onclick>$PARAM[onclick9]</onclick>
-					<onclick>$PARAM[onclick10]</onclick>
-					<onclick>$PARAM[onclick11]</onclick>
+					<onclick condition="![$PARAM[cond]]">$PARAM[else]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick2]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick3]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick4]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick5]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick6]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick7]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick8]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick9]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick10]</onclick>
+					<onclick condition="$PARAM[cond]">$PARAM[onclick11]</onclick>
 					<include content="VidInfo_ButtonNav">
 						<param name="left1" value="$PARAM[left1]"/>
 						<param name="left1_if" value="$PARAM[left1_if]"/>

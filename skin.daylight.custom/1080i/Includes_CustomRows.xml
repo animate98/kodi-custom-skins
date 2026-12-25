@@ -161,10 +161,19 @@
 		<value>special://skin/shortcuts/customrows-none.xsp</value>
 	</variable>
 
-	<!-- <content> of row n (put inside the row's list) -->
+	<!-- <content> of row n (put inside the row's list). custom, by hand: the target is a fixed word, chosen when the window
+	     loads. As a $VAR, Kodi 22 RC works it out on a job thread while it holds the list's lock, and that needs the GUI's
+	     lock: when the lists reloaded as a film stopped, the two threads waited for each other and Kodi froze. -->
+	<include name="CustomRow_ContentFor">
+		<definition>
+			<content target="$PARAM[to]" limit="40" browse="never">$VAR[CustomRow_Path$PARAM[row]]</content>
+		</definition>
+	</include>
 	<include name="CustomRow_Content">
 		<definition>
-			<content target="$VAR[CustomRow_Target$PARAM[row]]" limit="40" browse="never">$VAR[CustomRow_Path$PARAM[row]]</content>
+			<include content="CustomRow_ContentFor" condition="[String.IsEqual(Skin.String(CustomRow.$PARAM[row].Target),music) | [String.IsEmpty(Skin.String(CustomRow.$PARAM[row].Target)) + [String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),musicdb://) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),library://music/) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),plugin://plugin.audio.) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),special://musicplaylists/) | String.Contains(Skin.String(CustomRow.$PARAM[row].Path),/playlists/music/)]]]"><param name="row" value="$PARAM[row]"/><param name="to" value="music"/></include>
+			<include content="CustomRow_ContentFor" condition="[String.IsEqual(Skin.String(CustomRow.$PARAM[row].Target),programs) | [String.IsEmpty(Skin.String(CustomRow.$PARAM[row].Target)) + [String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),plugin://plugin.program.) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),plugin://script.)]]]"><param name="row" value="$PARAM[row]"/><param name="to" value="programs"/></include>
+			<include content="CustomRow_ContentFor" condition="![[String.IsEqual(Skin.String(CustomRow.$PARAM[row].Target),music) | [String.IsEmpty(Skin.String(CustomRow.$PARAM[row].Target)) + [String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),musicdb://) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),library://music/) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),plugin://plugin.audio.) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),special://musicplaylists/) | String.Contains(Skin.String(CustomRow.$PARAM[row].Path),/playlists/music/)]]] | [String.IsEqual(Skin.String(CustomRow.$PARAM[row].Target),programs) | [String.IsEmpty(Skin.String(CustomRow.$PARAM[row].Target)) + [String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),plugin://plugin.program.) | String.StartsWith(Skin.String(CustomRow.$PARAM[row].Path),plugin://script.)]]]]"><param name="row" value="$PARAM[row]"/><param name="to" value="videos"/></include>
 		</definition>
 	</include>
 

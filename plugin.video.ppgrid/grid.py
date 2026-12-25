@@ -317,21 +317,39 @@ def sd_cat(handle, params):
 
 
 def sd_search(handle, params):
+    try:
+        search(handle, params)
+    finally:
+        if params.get("tell"):
+            import xbmcgui
+            xbmcgui.Window(10000).setProperty(params["tell"], f"query={params.get('query', '')}&sort={params.get('sort', '')}")
+
+
+def search(handle, params):
     """Search (Custom_1150_Search.xml): TMDb's matches for the query, films or series (media=tvshows), best match
-    first (TMDb's order), up to 2 pages; titles without a poster left out. The skin sorts them (Newest ...)."""
+    first (TMDb's order), up to 2 pages; titles without a poster left out. Six Degrees sorts them itself (Newest ...);
+    Majan (tools/make_mj_search.py) asks for them sorted: sort=year / votes / rating. tell=<property>: name of the
+    Window(Home) property that gets this query and sort once done: the skin's next row starts from it."""
     from urllib.parse import quote
     from indexers import tmdb_api
     q = (params.get("query") or "").strip().strip('"').strip()
-    ids = []
+    ids, facts = [], {}
     if q:
         fn = tmdb_api.tmdb_tv_search if is_tv() else tmdb_api.tmdb_movies_search
         for page in (1, 2):
             data = fn(quote(q), page) or {}
-            ids += [r["id"] for r in data.get("results", []) if r.get("poster_path") and r["id"] not in ids]
+            for r in data.get("results", []):
+                if r.get("poster_path") and r["id"] not in facts:
+                    ids.append(r["id"])
+                    facts[r["id"]] = {"year": (r.get("release_date") or r.get("first_air_date") or "")[:4],
+                                      "votes": r.get("vote_count") or 0, "rating": r.get("vote_average") or 0}
             if page >= (data.get("total_pages") or 1):
                 break
+    ids, by = ids[:40], params.get("sort")
+    if by in ("year", "votes", "rating"):
+        ids.sort(key=lambda i: facts[i][by], reverse=True)
     if ids:
-        build_ids(handle, ids[:40])
+        build_ids(handle, ids)
     end(handle)
 
 

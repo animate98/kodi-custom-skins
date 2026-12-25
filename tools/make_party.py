@@ -42,6 +42,7 @@ def L(name):
 
 class Majan:
     note = "Majan's copy of the add-on's window"
+    search = "<onload>SetProperty(watchparty.search,1150 1159,home)</onload>\n"       # its own search page, a show's page (app.py, find_in_skin)
     white = "common/white.png"
     fonts = {"title": "display_64", "panel": "font45_title", "head": "header_34", "kicker": "mono_15", "facts": "mono_17", "small": "mono_14", "sub": "small_19",
              "body": "body_25", "name": "menu_26_medium", "button": "button_23_semibold", "code": "display_64", "bigcode": "display_100", "card": "card_21_medium"}
@@ -50,7 +51,7 @@ class Majan:
     slide = '<include content="Anim_SidePanel"><param name="offset" value="80"/></include>'
 
     def page(self, head):
-        return (f'<include>Majan_Background</include><include content="Majan_TopBar"><param name="index" value="04"/>'
+        return (f'<include>Majan_Background</include><include content="Majan_TopBar"><param name="index_on" value="false"/>'
                 f'<param name="title" value="{head}"/></include>')
 
     def button(self, bid, text, x, y, w, nav, visible="true"):
@@ -69,6 +70,7 @@ class Majan:
 
 class Plain(Majan):
     note = "For any skin; a skin may have a wp_*.xml of its own"
+    search = ""
     white = "white.png"
     fonts = {"title": "font45_title", "panel": "font37", "head": "font30", "kicker": "font12", "facts": "font13", "small": "font12", "sub": "font12",
              "body": "font13", "name": "font13", "button": "font13", "code": "font45_title", "bigcode": "font60", "card": "font12"}
@@ -127,8 +129,8 @@ def group(x, y, w, h, inside, visible="", tail=""):
     return f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>{v}{tail}\n' + inside + "</control>"
 
 
-def window(t, name, default, parts):
-    return HEAD.format(t.note) + (f'<window>\n<defaultcontrol always="true">{default}</defaultcontrol>\n<controls>\n' + "\n".join(parts) + "\n</controls>\n</window>\n")
+def window(t, name, default, parts, more=""):
+    return HEAD.format(t.note) + (f'<window>\n<defaultcontrol always="true">{default}</defaultcontrol>\n{more}<controls>\n' + "\n".join(parts) + "\n</controls>\n</window>\n")
 
 
 def container(cid, kind, x, y, w, h, orient, iw, ih, item, nav, extra=""):
@@ -193,7 +195,7 @@ def home(t):
     blocks += [t.box(96, top, 1728, 1, "rule"), t.text(96, top + 18, 900, 40, "head", "text", T(32008)),
                t.text(96, top + 72, 1200, 34, "body", "dim", T(32038), extra="<visible>!Integer.IsGreater(Container(200).NumItems,0)</visible>"),
                container(200, "list", 96 - G, top + 64, 1728 + 2 * G, 400, "horizontal", 220, 400, room, {"up": 100, "down": "noop", "left": "noop", "right": "noop"})]
-    return window(t, "home", 100, [t.page(T(32000))] + blocks)
+    return window(t, "home", 100, [t.page(T(32000))] + blocks, t.search)
 
 
 def signin(t):

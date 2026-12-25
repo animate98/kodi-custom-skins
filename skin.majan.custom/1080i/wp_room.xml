@@ -3,7 +3,7 @@
 <window>
 <defaultcontrol always="true">300</defaultcontrol>
 <controls>
-<include>Majan_Background</include><include content="Majan_TopBar"><param name="index" value="04"/><param name="title" value="$INFO[Window.Property(wp.heading)]"/></include>
+<include>Majan_Background</include><include content="Majan_TopBar"><param name="index_on" value="false"/><param name="title" value="$INFO[Window.Property(wp.heading)]"/></include>
 <control type="group"><left>96</left><top>168</top><width>520</width><height>780</height><include content="Majan_Artwork"><param name="art" value="$INFO[Window.Property(wp.poster)]"/><param name="title" value=""/></include></control>
 <control type="label"><left>680</left><top>164</top><width>1144</width><height>28</height><align>left</align><aligny>center</aligny><font>mono_15</font><textcolor>$VAR[ColorAccent]</textcolor><label>$INFO[Window.Property(wp.host)]$INFO[Window.Property(wp.seats),  ·  ,]$INFO[Window.Property(wp.status),  ·  ,]</label></control>
 <control type="label"><left>680</left><top>194</top><width>1144</width><height>76</height><align>left</align><aligny>center</aligny><font>display_64</font><textcolor>text_primary</textcolor><label>$INFO[Window.Property(wp.title)]</label></control>

@@ -89,9 +89,10 @@
 	</include>
 
 	<!-- Page header for library / settings windows: mono index (accent) + page name.
-	     params: index ("02"), title (label), sub (optional mono caption after the title) -->
+	     params: index ("02"; index_on false: none), title (label), sub (optional mono caption after the title) -->
 	<include name="Majan_PageHeader">
 		<param name="index">01</param>
+		<param name="index_on">true</param>
 		<param name="title"></param>
 		<param name="sub"></param>
 		<definition>
@@ -110,6 +111,7 @@
 					<font>mono_14</font>
 					<textcolor>$VAR[ColorAccent]</textcolor>
 					<label>[UPPERCASE]$PARAM[index][/UPPERCASE]</label>
+					<visible>$PARAM[index_on]</visible>
 				</control>
 				<control type="label">
 					<width max="760">auto</width>
@@ -133,11 +135,13 @@
 	<!-- Full top bar for non-Home windows: header + clock + rule -->
 	<include name="Majan_TopBar">
 		<param name="index">01</param>
+		<param name="index_on">true</param>
 		<param name="title"></param>
 		<param name="sub"></param>
 		<definition>
 			<include content="Majan_PageHeader">
 				<param name="index" value="$PARAM[index]"/>
+				<param name="index_on" value="$PARAM[index_on]"/>
 				<param name="title" value="$PARAM[title]"/>
 				<param name="sub" value="$PARAM[sub]"/>
 			</include>

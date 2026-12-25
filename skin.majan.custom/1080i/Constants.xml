@@ -19,26 +19,20 @@
 	<constant name="topbar_item_top">36</constant>        <!-- top of the 48px tall menu label box -->
 	<constant name="topbar_item_h">48</constant>
 	<constant name="topbar_underline_h">3</constant>
-	<constant name="topbar_index_w">20</constant>         <!-- mono_14 "01" -->
-	<constant name="topbar_label_x">30</constant>         <!-- index 20 + gap 10 -->
 	<constant name="topbar_icon">26</constant>
 	<constant name="topbar_icon_top">47</constant>
 	<constant name="content_top">168</constant>           <!-- first content below the bar (Home, views) -->
 
 	<!-- Top menu x positions: label widths measured from HankenGrotesk-Bold 26 with Pillow
-	     (Home 69, Movies 85, TV Shows 118, Music 71 px) + 30 for the index, 56 between items -->
+	     (Home 69, Movies 85, TV Shows 118, Music 71 px), 56 between items -->
 	<constant name="menu_x_home">96</constant>
-	<constant name="menu_x_movies">251</constant>
-	<constant name="menu_x_tv">422</constant>
-	<constant name="menu_x_music">626</constant>
-	<constant name="menu_w_home">99</constant>
-	<constant name="menu_w_movies">115</constant>
-	<constant name="menu_w_tv">148</constant>
-	<constant name="menu_w_music">101</constant>
-	<constant name="menu_label_w_home">69</constant>
-	<constant name="menu_label_w_movies">85</constant>
-	<constant name="menu_label_w_tv">118</constant>
-	<constant name="menu_label_w_music">71</constant>
+	<constant name="menu_x_movies">221</constant>
+	<constant name="menu_x_tv">362</constant>
+	<constant name="menu_x_music">536</constant>
+	<constant name="menu_w_home">69</constant>
+	<constant name="menu_w_movies">85</constant>
+	<constant name="menu_w_tv">118</constant>
+	<constant name="menu_w_music">71</constant>
 
 	<!-- Buttons (DESIGN 7.6), widths measured from the button fonts + padding 32 / 28 -->
 	<constant name="button_h">58</constant>

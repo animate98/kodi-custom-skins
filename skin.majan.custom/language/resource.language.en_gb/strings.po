@@ -1997,7 +1997,7 @@ msgid "Searching"
 msgstr ""
 
 msgctxt "#31236"
-msgid "Search / films, shows"
+msgid "Best match"
 msgstr ""
 
 msgctxt "#31237"
@@ -2005,11 +2005,11 @@ msgid "Type a title"
 msgstr ""
 
 msgctxt "#31238"
-msgid "OK to type  ·  Down for results  ·  Back to close"
+msgid "No matches for"
 msgstr ""
 
 msgctxt "#31239"
-msgid "Type a film's or a show's title."
+msgid "Type the name of a film or a show. Results show up here as you type."
 msgstr ""
 
 msgctxt "#31240"
@@ -2478,4 +2478,28 @@ msgstr ""
 
 msgctxt "#31999"
 msgid "Trending or popular, new picks each day"
+msgstr ""
+
+msgctxt "#31813"
+msgid "Newest"
+msgstr ""
+
+msgctxt "#31814"
+msgid "Most popular"
+msgstr ""
+
+msgctxt "#31815"
+msgid "Highest rated"
+msgstr ""
+
+msgctxt "#31816"
+msgid "Choose a title for your room"
+msgstr ""
+
+msgctxt "#31817"
+msgid "Choose your room's episode"
+msgstr ""
+
+msgctxt "#31818"
+msgid "Choose an episode"
 msgstr ""

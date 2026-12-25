@@ -115,121 +115,6 @@
 		<value condition="Integer.IsGreater(Container(9237).NumItems,0)">$LOCALIZE[31544]</value>
 		<value>$LOCALIZE[31545]</value>
 	</variable>
-	<!-- Top-bar index numbers, renumbered when items before them are hidden (HideMenu.*) -->
-	<variable name="Home_MenuIdx_movies">
-		<value condition="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]">[UPPERCASE]01[/UPPERCASE]</value>
-	</variable>
-	<variable name="Home_MenuIdx_tv">
-		<value condition="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + !Skin.HasSetting(HideMenu.Movies)">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + Skin.HasSetting(HideMenu.Movies)">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + !Skin.HasSetting(HideMenu.Movies)">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + Skin.HasSetting(HideMenu.Movies)">[UPPERCASE]01[/UPPERCASE]</value>
-	</variable>
-	<variable name="Home_MenuIdx_music">
-		<value condition="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)] + Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows)">[UPPERCASE]01[/UPPERCASE]</value>
-	</variable>
-
-	<!-- 1.0.17: index numbers of the custom menu items: after the shown text items (01-04) and the custom items
-	     before them. Written out per case (scratch script custommenu/patch_majan_home.py, 2026-10-28). -->
-	<variable name="Home_MenuIdx_c1">
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true">[UPPERCASE]01[/UPPERCASE]</value>
-	</variable>
-	<variable name="Home_MenuIdx_c2">
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On]">[UPPERCASE]06[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On]">[UPPERCASE]01[/UPPERCASE]</value>
-	</variable>
-	<variable name="Home_MenuIdx_c3">
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]07[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]06[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]06[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]06[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]06[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]06[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]05[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + !Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]04[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + false + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]03[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + $EXP[CustomMenu2On]">[UPPERCASE]02[/UPPERCASE]</value>
-		<value condition="Skin.HasSetting(HideMenu.Movies) + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomMenu1On] + !$EXP[CustomMenu2On]">[UPPERCASE]01[/UPPERCASE]</value>
-	</variable>
-
 	<!-- Spotlight caption (pool size from the counter list, never hard-coded; Omar decision 6) -->
 	<variable name="Home_SpotlightCaption">
 		<value>$LOCALIZE[31553]</value>
@@ -316,8 +201,8 @@
 		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomRow1On] + !$EXP[CustomRow2On] + $EXP[CustomRow3On]">9883</ondown>
 	</include>
 
-	<!-- One text menu item: mono index + label; active = bold, primary, accent index, 3px underline.
-	     params: id, x, w, label_w, index, label, section, active, onclick, onleft, onright,
+	<!-- One text menu item: its label; active = bold, primary, 3px underline.
+	     params: id, x, w, label, section, active, onclick, onleft, onright,
 	             reset_a / reset_b / reset_c (other sections' rest timers to rewind),
 	             blur (container id TMDb Helper reads while this section is shown) -->
 	<include name="Home_MenuItem">
@@ -373,30 +258,9 @@
 					<onup>noop</onup>
 					<include>Home_MenuDown</include>
 				</control>
-				<!-- index -->
-				<control type="label">
-					<left>0</left>
-					<top>4</top>
-					<width>topbar_index_w</width>
-					<height>topbar_item_h</height>
-					<font>mono_14</font>
-					<textcolor>$VAR[ColorAccent]</textcolor>
-					<label>$PARAM[index]</label>
-					<visible>$PARAM[active]</visible>
-				</control>
-				<control type="label">
-					<left>0</left>
-					<top>4</top>
-					<width>topbar_index_w</width>
-					<height>topbar_item_h</height>
-					<font>mono_14</font>
-					<textcolor>text_secondary</textcolor>
-					<label>$PARAM[index]</label>
-					<visible>!$PARAM[active]</visible>
-				</control>
 				<!-- label: bold/primary when active, medium/secondary otherwise -->
 				<control type="label">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>0</top>
 					<width>200</width>
 					<height>topbar_item_h</height>
@@ -406,7 +270,7 @@
 					<visible>$PARAM[active]</visible>
 				</control>
 				<control type="label">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>0</top>
 					<width>200</width>
 					<height>topbar_item_h</height>
@@ -417,9 +281,9 @@
 				</control>
 				<!-- 3px accent underline -->
 				<control type="image">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>44</top>
-					<width>$PARAM[label_w]</width>
+					<width>$PARAM[w]</width>
 					<height>topbar_underline_h</height>
 					<texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture>
 					<visible>$PARAM[active]</visible>
@@ -507,8 +371,6 @@
 				<param name="id" value="9001"/>
 				<param name="x" value="menu_x_home"/>
 				<param name="w" value="menu_w_home"/>
-				<param name="label_w" value="menu_label_w_home"/>
-				<param name="index" value="[UPPERCASE]01[/UPPERCASE]"/>
 				<param name="label" value="$LOCALIZE[31019]"/>
 				<param name="section" value="home"/>
 				<param name="shown" value="![Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]"/>
@@ -524,18 +386,15 @@
 				<param name="id" value="9002"/>
 				<param name="x" value="menu_x_movies"/>
 				<param name="w" value="menu_w_movies"/>
-				<param name="label_w" value="menu_label_w_movies"/>
-				<param name="index" value="$VAR[Home_MenuIdx_movies]"/>
 				<param name="label" value="$LOCALIZE[342]"/>
 				<param name="section" value="movies"/>
 				<param name="shown" value="!Skin.HasSetting(HideMenu.Movies)"/>
 				<param name="s1" value="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]"/>
-				<param name="d1" value="155"/>
+				<param name="d1" value="125"/>
 				<param name="active" value="String.IsEqual(Window(Home).Property(majan.section),movies)"/>
 				<param name="reset_a" value="9228"/>
 				<param name="reset_b" value="9238"/>
 				<param name="blur" value="9430"/>
-				<param name="onclick" value="ActivateWindow(Videos,&quot;plugin://plugin.video.pov/?mode=navigator.main&amp;action=MovieList&quot;,return)"/>
 				<param name="onleft" value="9001"/>
 				<param name="onright" value="9003"/>
 			</include>
@@ -543,20 +402,17 @@
 				<param name="id" value="9003"/>
 				<param name="x" value="menu_x_tv"/>
 				<param name="w" value="menu_w_tv"/>
-				<param name="label_w" value="menu_label_w_tv"/>
-				<param name="index" value="$VAR[Home_MenuIdx_tv]"/>
 				<param name="label" value="$LOCALIZE[20343]"/>
 				<param name="section" value="tv"/>
 				<param name="shown" value="!Skin.HasSetting(HideMenu.TVShows)"/>
 				<param name="s1" value="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]"/>
-				<param name="d1" value="155"/>
+				<param name="d1" value="125"/>
 				<param name="s2" value="Skin.HasSetting(HideMenu.Movies)"/>
-				<param name="d2" value="171"/>
+				<param name="d2" value="141"/>
 				<param name="active" value="String.IsEqual(Window(Home).Property(majan.section),tv)"/>
 				<param name="reset_a" value="9218"/>
 				<param name="reset_b" value="9238"/>
 				<param name="blur" value="9530"/>
-				<param name="onclick" value="ActivateWindow(Videos,&quot;plugin://plugin.video.pov/?mode=navigator.main&amp;action=TVShowList&quot;,return)"/>
 				<param name="onleft" value="9002"/>
 				<param name="onright" value="9004"/>
 			</include>
@@ -564,17 +420,15 @@
 				<param name="id" value="9004"/>
 				<param name="x" value="menu_x_music"/>
 				<param name="w" value="menu_w_music"/>
-				<param name="label_w" value="menu_label_w_music"/>
-				<param name="index" value="$VAR[Home_MenuIdx_music]"/>
 				<param name="label" value="$LOCALIZE[2]"/>
 				<param name="section" value="music"/>
 				<param name="shown" value="false"/>
 				<param name="s1" value="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]"/>
-				<param name="d1" value="155"/>
+				<param name="d1" value="125"/>
 				<param name="s2" value="Skin.HasSetting(HideMenu.Movies)"/>
-				<param name="d2" value="171"/>
+				<param name="d2" value="141"/>
 				<param name="s3" value="Skin.HasSetting(HideMenu.TVShows)"/>
-				<param name="d3" value="204"/>
+				<param name="d3" value="174"/>
 				<param name="active" value="String.IsEqual(Window(Home).Property(majan.section),music)"/>
 				<param name="reset_a" value="9218"/>
 				<param name="reset_b" value="9228"/>
@@ -587,17 +441,17 @@
 			     horizontal grouplist: it closes up by itself when an item is hidden (Search's own Show / Hide too), and the
 			     slides of the hidden text items before it move it as a whole (they used to move Search and the gear).
 			     The grouplist starts 16 px early (pad) so the icons' focus frames are not clipped; with no custom item
-			     Search sits at 767 + 16 = 783 and the gear at 865, as before. The custom items' text, index and underline
+			     Search sits at 647 + 16 = 663. The custom items' text and underline
 			     are drawn by Home_MenuCustomDecor (one grouplist per item with clear copies of the items before it). -->
 			<control type="group">
-				<left>767</left>
+				<left>647</left>
 				<top>0</top>
 				<width>1100</width>
 				<height>topbar_h</height>
-				<animation effect="slide" start="0,0" end="-155,0" time="0" condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]">Conditional</animation>
-				<animation effect="slide" start="0,0" end="-171,0" time="0" condition="Skin.HasSetting(HideMenu.Movies)">Conditional</animation>
-				<animation effect="slide" start="0,0" end="-204,0" time="0" condition="Skin.HasSetting(HideMenu.TVShows)">Conditional</animation>
-				<animation effect="slide" start="0,0" end="-157,0" time="0" condition="true">Conditional</animation>
+				<animation effect="slide" start="0,0" end="-125,0" time="0" condition="[Skin.HasSetting(HideMenu.Home) | Skin.HasSetting(HideMenu.Movies)]">Conditional</animation>
+				<animation effect="slide" start="0,0" end="-141,0" time="0" condition="Skin.HasSetting(HideMenu.Movies)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="-174,0" time="0" condition="Skin.HasSetting(HideMenu.TVShows)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="-127,0" time="0" condition="true">Conditional</animation>
 				<include content="Home_MenuCustomDecor"><param name="n" value="1"/><param name="before1" value="false"/><param name="before2" value="false"/></include>
 				<include content="Home_MenuCustomDecor"><param name="n" value="2"/><param name="before1" value="true"/><param name="before2" value="false"/></include>
 				<include content="Home_MenuCustomDecor"><param name="n" value="3"/><param name="before1" value="true"/><param name="before2" value="true"/></include>
@@ -690,7 +544,7 @@
 	</include>
 
 	<!-- Custom item n in the tail grouplist (params n, id, wa_id, wb_id, gap_id): the focus holder (a 1 px button at
-	     left -1, so it adds no width), then clear copies of the bold name that give the item its width (index 30 + bold
+	     left -1, so it adds no width), then clear copies of the bold name that give the item its width (bold
 	     label, like Home_MenuItem's fixed widths; at most 260 px, 150 px while all three items show, so the bar ends
 	     clear of the clock), then the 56 px gap. Hidden while the slot is empty or its add-on is missing; Left / Right
 	     then walk past it (the grouplist's id chain). -->
@@ -719,7 +573,7 @@
 				<include>Home_MenuDown</include>
 			</control>
 				<control type="label" id="$PARAM[wa_id]">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="260">auto</width>
 					<height>topbar_item_h</height>
@@ -729,7 +583,7 @@
 					<visible>$EXP[CustomMenu$PARAM[n]On] + !$EXP[CustomMenuCount3]</visible>
 				</control>
 				<control type="label" id="$PARAM[wb_id]">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="150">auto</width>
 					<height>topbar_item_h</height>
@@ -742,7 +596,7 @@
 		</definition>
 	</include>
 
-	<!-- What custom item n looks like (params n, before1, before2): the same index + label + underline as
+	<!-- What custom item n looks like (params n, before1, before2): the same label + underline as
 	     Home_MenuItem. One grouplist per item at the tail's origin; clear copies of the items before it put its text
 	     where its width labels are. The active label is a disabled auto-width button whose texturenofocus is the 3 px
 	     accent underline (rows 44-46 of a 48 px cell), so the line is exactly as wide as the text. -->
@@ -760,7 +614,7 @@
 				<include content="Home_MenuGap"><param name="w" value="16"/></include>
 				<!-- clear copies of item 1 (only in the grouplists of the items after it) -->
 				<control type="label">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="260">auto</width>
 					<height>topbar_item_h</height>
@@ -770,7 +624,7 @@
 					<visible>$EXP[CustomMenu1On] + !$EXP[CustomMenuCount3] + $PARAM[before1]</visible>
 				</control>
 				<control type="label">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="150">auto</width>
 					<height>topbar_item_h</height>
@@ -782,7 +636,7 @@
 				<include content="Home_MenuGap"><param name="w" value="56"/><param name="visible" value="$EXP[CustomMenu1On] + $PARAM[before1]"/></include>
 				<!-- clear copies of item 2 (only in the grouplists of the items after it) -->
 				<control type="label">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="260">auto</width>
 					<height>topbar_item_h</height>
@@ -792,7 +646,7 @@
 					<visible>$EXP[CustomMenu2On] + !$EXP[CustomMenuCount3] + $PARAM[before2]</visible>
 				</control>
 				<control type="label">
-					<left>topbar_label_x</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="150">auto</width>
 					<height>topbar_item_h</height>
@@ -802,31 +656,10 @@
 					<visible>$EXP[CustomMenu2On] + $EXP[CustomMenuCount3] + $PARAM[before2]</visible>
 				</control>
 				<include content="Home_MenuGap"><param name="w" value="56"/><param name="visible" value="$EXP[CustomMenu2On] + $PARAM[before2]"/></include>
-				<!-- index (20 px) -->
-				<control type="label">
-					<left>0</left>
-					<top>40</top>
-					<width>topbar_index_w</width>
-					<height>topbar_item_h</height>
-					<font>mono_14</font>
-					<textcolor>$VAR[ColorAccent]</textcolor>
-					<label>$VAR[Home_MenuIdx_c$PARAM[n]]</label>
-					<visible>String.IsEqual(Window(Home).Property(majan.section),custom$PARAM[n])</visible>
-				</control>
-				<control type="label">
-					<left>0</left>
-					<top>40</top>
-					<width>topbar_index_w</width>
-					<height>topbar_item_h</height>
-					<font>mono_14</font>
-					<textcolor>text_secondary</textcolor>
-					<label>$VAR[Home_MenuIdx_c$PARAM[n]]</label>
-					<visible>!String.IsEqual(Window(Home).Property(majan.section),custom$PARAM[n])</visible>
-				</control>
-				<!-- label at 30 (index 20 + 10): bold / primary + underline when active, medium / secondary otherwise.
+				<!-- label: bold / primary + underline when active, medium / secondary otherwise.
 				     The button keeps Kodi's centred aligny: it lands on the labels' line (aligny top put it 7 px high). -->
 				<control type="button">
-					<left>10</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="260">auto</width>
 					<height>topbar_item_h</height>
@@ -841,7 +674,7 @@
 					<visible>String.IsEqual(Window(Home).Property(majan.section),custom$PARAM[n]) + !$EXP[CustomMenuCount3]</visible>
 				</control>
 				<control type="button">
-					<left>10</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="150">auto</width>
 					<height>topbar_item_h</height>
@@ -856,7 +689,7 @@
 					<visible>String.IsEqual(Window(Home).Property(majan.section),custom$PARAM[n]) + $EXP[CustomMenuCount3]</visible>
 				</control>
 				<control type="label">
-					<left>10</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="260">auto</width>
 					<height>topbar_item_h</height>
@@ -866,7 +699,7 @@
 					<visible>!String.IsEqual(Window(Home).Property(majan.section),custom$PARAM[n]) + !$EXP[CustomMenuCount3]</visible>
 				</control>
 				<control type="label">
-					<left>10</left>
+					<left>0</left>
 					<top>topbar_item_top</top>
 					<width max="150">auto</width>
 					<height>topbar_item_h</height>
@@ -880,7 +713,7 @@
 	</include>
 
 	<!-- Home content while custom item n is the section: a quiet panel in the hub-header language (accent caption,
-	     ghost index, 68 px name), then the item's icon and what OK does. No rows, no artwork of its own. -->
+	     68 px name), then the item's icon and what OK does. No rows, no artwork of its own. -->
 	<include name="Home_SectionCustom">
 		<include content="Home_CustomPanel"><param name="n" value="1"/></include>
 		<include content="Home_CustomPanel"><param name="n" value="2"/></include>
@@ -900,17 +733,7 @@
 					<height>20</height>
 					<font>mono_15</font>
 					<textcolor>$VAR[ColorAccent]</textcolor>
-					<label>$VAR[Home_MenuIdx_c$PARAM[n]] / $VAR[CustomMenu_Kind$PARAM[n]]</label>
-				</control>
-				<control type="label">
-					<left>0</left>
-					<top>-3</top>
-					<width>page_width</width>
-					<height>160</height>
-					<align>right</align>
-					<font>ghost_150</font>
-					<textcolor>bg_ghost</textcolor>
-					<label>$VAR[Home_MenuIdx_c$PARAM[n]]</label>
+					<label>$VAR[CustomMenu_Kind$PARAM[n]]</label>
 				</control>
 				<control type="label">
 					<left>0</left>

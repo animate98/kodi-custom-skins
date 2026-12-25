@@ -86,10 +86,10 @@ def buttons():
     acts = play(f"$ESCINFO[{P('next.poster')}]", f"$ESCINFO[{P('next.label')}]", f"$ESCINFO[{P('next.path')}]")
     nav = dict(down="$VAR[Show_Down]", down_if="true")
     trailer = f"$EXP[ShowTrailerButton] + !String.IsEmpty({S}.Trailer)"
-    party = "!String.IsEmpty(Window(Home).Property(watchparty.ready))"
+    party = "!String.IsEmpty(Window(Home).Property(watchparty.ready)) + !$EXP[PartyPick]"
     return ('\t\t\t<control type="grouplist" id="9000">\n\t\t\t\t<left>673</left>\n\t\t\t\t<top>883</top>\n\t\t\t\t<width>1165</width>\n\t\t\t\t<height>72</height>\n'
             '\t\t\t\t<orientation>horizontal</orientation>\n\t\t\t\t<usecontrolcoords>true</usecontrolcoords>\n\t\t\t\t<itemgap>9</itemgap>\n'
-            + include("VidInfo_ButtonPrimary", 4, id=9201, width=420, label="$VAR[Show_Start]",
+            + include("VidInfo_ButtonPrimary", 4, id=9201, width=420, label="$VAR[Show_Start]", cond="!$EXP[PartyPick]", **{"else": "$VAR[Show_Down]"},
                       **{f"onclick{n if n > 1 else ''}": a for n, a in enumerate(acts[1:], 1)}, right1=9202, right1_if=trailer, right2=9203, right2_if=f"![{trailer}] + {party}", **nav)
             + include("VidInfo_ButtonSecondary", 4, id=9202, width="button_w_trailer", label="$LOCALIZE[31593]",
                       onclick=f"PlayMedia($ESCINFO[{S}.Trailer],playlist_type_hint=1)", visible=trailer, left1=9201, left1_if="true", right1=9203, right1_if=party, **nav)
@@ -136,7 +136,13 @@ def seasons():
 def episodes():
     item = lambda on: include("Home_CardItem", 7, id=9320, dim="Show_Dim", markers="true", **({"focused": "true"} if on else {}))
     acts = play("$ESCVAR[Show_Poster]", "$VAR[Show_EpFacts]", "$ESCINFO[ListItem.FileNameAndPath]")
-    click = "".join(f'\t\t\t\t\t<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">{a}</onclick>\n' for a in acts)
+    click = "".join(f'\t\t\t\t\t<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">{a}</onclick>\n' for a in acts)
+    # opened from Watch Party's search: the room's episode
+    click += "".join(f'\t\t\t\t\t<onclick condition="$EXP[PartyPick]">{a}</onclick>\n' for a in (
+        "SetProperty(watchparty.new.type,episode,home)", f"SetProperty(watchparty.new.imdb,$INFO[{S}.UniqueID(imdb)],home)",
+        f"SetProperty(watchparty.new.tmdb,$INFO[{TMDB}],home)", f"SetProperty(watchparty.new.title,$ESCINFO[{HP}(sd.series.title)],home)",
+        "SetProperty(watchparty.new.season,$INFO[ListItem.Season],home)", "SetProperty(watchparty.new.episode,$INFO[ListItem.Episode],home)",
+        "NotifyAll(script.watchparty,create)"))
     e = "Container(9320).ListItem"
     return f'''			<control type="group">
 				<top>{EP_Y}</top>
@@ -262,11 +268,17 @@ def window():
 	<!-- opened (Show_Open clears sd.series.away): the top, and a new load. Back from POV: where you were (mj_show_back) -->
 	<onload condition="{fresh}">SetFocus(9201)</onload>
 	<onload condition="{fresh}">SetProperty(sd.series.focus,9201,home)</onload>
+	<!-- choosing a room's episode: on to the episodes once they are there (mj_show_episode) -->
+	<onload condition="{fresh} + $EXP[PartyPick]">SetProperty(sd.series.focus,9320,home)</onload>
 	<onload condition="{fresh}">ClearProperty(sd.series.nextkey.s,home)</onload>
 	<onload condition="{fresh}">ClearProperty(sd.series.nextkey.e,home)</onload>
 	<onload condition="{fresh}">SetProperty(sd.series.stamp,$INFO[{TMDB}].$INFO[System.Time(hh:mm:ss)],home)</onload>
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9300,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
+	<!-- straight from here to Home: Search, which this page was opened from, forgets its query too (make_mj_search.py) -->
+	<onunload condition="Window.Next(home)">ClearProperty(mj.q,home)</onunload>
+	<onunload condition="Window.Next(home)">ClearProperty(mj.qn,home)</onunload>
+	<onunload condition="Window.Next(home)">ClearProperty(mj.s,home)</onunload>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>Majan_Background</include>
@@ -302,6 +314,7 @@ def window():
 		<include content="Majan_TopBar">
 			<param name="index" value="03"/>
 			<param name="title" value="$VAR[Show_Header]"/>
+			<param name="sub" value="$VAR[Show_Sub]"/>
 		</include>
 		<include>Show_FullPlot</include>
 		<include>MJ_PovCover</include>
@@ -368,10 +381,14 @@ def includes():
 		<value condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | ControlGroup(9200).HasFocus()">$LOCALIZE[31575]</value>
 		<value>$VAR[Show_Title]</value>
 	</variable>
+	<variable name="Show_Sub">
+		<value condition="$EXP[PartyPick]">$LOCALIZE[31817]</value>
+	</variable>
 	<variable name="Show_Watched">
 		<value condition="Integer.IsGreater({S}.Property(TotalEpisodes),0)">$INFO[{S}.Property(WatchedEpisodes)] $LOCALIZE[31419] $INFO[{S}.Property(TotalEpisodes)] $LOCALIZE[31412]</value>
 	</variable>
 	<variable name="Show_Start">
+		<value condition="$EXP[PartyPick]">$LOCALIZE[31818]</value>
 		<value condition="!String.IsEmpty({P('next.label')})">$INFO[{P('next.label')}]</value>
 		<value>Finding your place…</value>
 	</variable>

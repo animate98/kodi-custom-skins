@@ -37,6 +37,9 @@
 	<expression name="ListItemUnwatched">Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable</expression>
 	<expression name="ListItemWatched">Integer.IsGreater(ListItem.PlayCount,0)</expression>
 
+	<!-- custom: Search and the show page were opened by Watch Party to choose a room's title (app.py, find_in_skin): OK takes it -->
+	<expression name="PartyPick">!String.IsEmpty(Window(Home).Property(watchparty.pick))</expression>
+
 	<!-- custom: OK router (Custom_1162_OkRouter.xml) -->
 	<expression name="OkRouter_Info">String.IsEqual(Window(Home).Property(mj.inview),1) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)] + !ListItem.IsParentFolder</expression>
 

@@ -7,11 +7,17 @@
 	<!-- opened (Show_Open clears sd.series.away): the top, and a new load. Back from POV: where you were (mj_show_back) -->
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.series.away))">SetFocus(9201)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.series.away))">SetProperty(sd.series.focus,9201,home)</onload>
+	<!-- choosing a room's episode: on to the episodes once they are there (mj_show_episode) -->
+	<onload condition="String.IsEmpty(Window(Home).Property(sd.series.away)) + $EXP[PartyPick]">SetProperty(sd.series.focus,9320,home)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.series.away))">ClearProperty(sd.series.nextkey.s,home)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.series.away))">ClearProperty(sd.series.nextkey.e,home)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.series.away))">SetProperty(sd.series.stamp,$INFO[Window(Home).Property(sd.series.tmdb)].$INFO[System.Time(hh:mm:ss)],home)</onload>
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9300,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
+	<!-- straight from here to Home: Search, which this page was opened from, forgets its query too (make_mj_search.py) -->
+	<onunload condition="Window.Next(home)">ClearProperty(mj.q,home)</onunload>
+	<onunload condition="Window.Next(home)">ClearProperty(mj.qn,home)</onunload>
+	<onunload condition="Window.Next(home)">ClearProperty(mj.s,home)</onunload>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>Majan_Background</include>
@@ -52,6 +58,8 @@
 					<param name="id" value="9201"/>
 					<param name="width" value="420"/>
 					<param name="label" value="$VAR[Show_Start]"/>
+					<param name="cond" value="!$EXP[PartyPick]"/>
+					<param name="else" value="$VAR[Show_Down]"/>
 					<param name="onclick" value="SetProperty(mj.cover.title,$ESCVAR[Show_Title],home)"/>
 					<param name="onclick2" value="SetProperty(mj.cover.poster,$ESCINFO[Container(9300).ListItem.Property(next.poster)],home)"/>
 					<param name="onclick3" value="SetProperty(mj.cover.facts,$ESCINFO[Container(9300).ListItem.Property(next.label)],home)"/>
@@ -66,7 +74,7 @@
 					<param name="right1" value="9202"/>
 					<param name="right1_if" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)"/>
 					<param name="right2" value="9203"/>
-					<param name="right2_if" value="![$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)] + !String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
+					<param name="right2_if" value="![$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)] + !String.IsEmpty(Window(Home).Property(watchparty.ready)) + !$EXP[PartyPick]"/>
 					<param name="down" value="$VAR[Show_Down]"/>
 					<param name="down_if" value="true"/>
 				</include>
@@ -79,7 +87,7 @@
 					<param name="left1" value="9201"/>
 					<param name="left1_if" value="true"/>
 					<param name="right1" value="9203"/>
-					<param name="right1_if" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
+					<param name="right1_if" value="!String.IsEmpty(Window(Home).Property(watchparty.ready)) + !$EXP[PartyPick]"/>
 					<param name="down" value="$VAR[Show_Down]"/>
 					<param name="down_if" value="true"/>
 				</include>
@@ -94,7 +102,7 @@
 					<param name="onclick5" value="ClearProperty(watchparty.new.season,home)"/>
 					<param name="onclick6" value="ClearProperty(watchparty.new.episode,home)"/>
 					<param name="onclick7" value="NotifyAll(script.watchparty,create)"/>
-					<param name="visible" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property(watchparty.ready)) + !$EXP[PartyPick]"/>
 					<param name="left1" value="9202"/>
 					<param name="left1_if" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9300).ListItem.Trailer)"/>
 					<param name="left2" value="9201"/>
@@ -171,18 +179,25 @@
 					<onleft>noop</onleft>
 					<onright>noop</onright>
 					<onback>9201</onback>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">ClearProperty(sd.pov.back,home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(mj.cover.title,$ESCVAR[Show_Title],home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(mj.cover.poster,$ESCVAR[Show_Poster],home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(mj.cover.facts,$VAR[Show_EpFacts],home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(mj.cover,1,home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(sd.series.away,1,home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(sd.series.back.s,$INFO[Container(9310).CurrentItem],home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(sd.series.back.season,$INFO[Container(9320).ListItem.Season],home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(sd.series.back.e,$INFO[Container(9320).CurrentItem],home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">SetProperty(sd.series.focus,$INFO[System.CurrentControlId],home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">ClearProperty(sd.series.played,home)</onclick>
-					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://)">RunPlugin($ESCINFO[ListItem.FileNameAndPath])</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">ClearProperty(sd.pov.back,home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(mj.cover.title,$ESCVAR[Show_Title],home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(mj.cover.poster,$ESCVAR[Show_Poster],home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(mj.cover.facts,$VAR[Show_EpFacts],home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(mj.cover,1,home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(sd.series.away,1,home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(sd.series.back.s,$INFO[Container(9310).CurrentItem],home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(sd.series.back.season,$INFO[Container(9320).ListItem.Season],home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(sd.series.back.e,$INFO[Container(9320).CurrentItem],home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">SetProperty(sd.series.focus,$INFO[System.CurrentControlId],home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">ClearProperty(sd.series.played,home)</onclick>
+					<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">RunPlugin($ESCINFO[ListItem.FileNameAndPath])</onclick>
+					<onclick condition="$EXP[PartyPick]">SetProperty(watchparty.new.type,episode,home)</onclick>
+					<onclick condition="$EXP[PartyPick]">SetProperty(watchparty.new.imdb,$INFO[Container(9300).ListItem.UniqueID(imdb)],home)</onclick>
+					<onclick condition="$EXP[PartyPick]">SetProperty(watchparty.new.tmdb,$INFO[Window(Home).Property(sd.series.tmdb)],home)</onclick>
+					<onclick condition="$EXP[PartyPick]">SetProperty(watchparty.new.title,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onclick>
+					<onclick condition="$EXP[PartyPick]">SetProperty(watchparty.new.season,$INFO[ListItem.Season],home)</onclick>
+					<onclick condition="$EXP[PartyPick]">SetProperty(watchparty.new.episode,$INFO[ListItem.Episode],home)</onclick>
+					<onclick condition="$EXP[PartyPick]">NotifyAll(script.watchparty,create)</onclick>
 					<itemlayout width="home_card_pitch" height="296">
 							<include content="Home_CardItem">
 								<param name="id" value="9320"/>
@@ -429,6 +444,7 @@
 		<include content="Majan_TopBar">
 			<param name="index" value="03"/>
 			<param name="title" value="$VAR[Show_Header]"/>
+			<param name="sub" value="$VAR[Show_Sub]"/>
 		</include>
 		<include>Show_FullPlot</include>
 		<include>MJ_PovCover</include>

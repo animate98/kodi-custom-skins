@@ -100,7 +100,7 @@ class App(xbmc.Monitor):
                         self.toast(self.t(32060))
                     self.window = None
         finally:
-            for p in ("ready", "active", "code", "online", "value"):
+            for p in ("ready", "active", "code", "online", "value", "pick"):
                 HOME.clearProperty("watchparty." + p)
             room = self.room
             if room:
@@ -230,6 +230,7 @@ class App(xbmc.Monitor):
         while not self.abortRequested():
             if self.room:
                 return self.room_page()
+            HOME.clearProperty("watchparty.search")
             did = self.show(windows.Home, "wp_home.xml")
             if not did:
                 return
@@ -237,9 +238,16 @@ class App(xbmc.Monitor):
                 self.account()
             elif self.signed_in():
                 if did[0] == "title":
-                    m = self.find_title()
-                    if m and self.create(m):
+                    where = HOME.getProperty("watchparty.search")
+                    m = self.find_in_skin(where) if where else self.find_title()
+                    made = m and self.create(m)
+                    if m and where:                 # only now: an OK pressed meanwhile would play something on Home
+                        xbmc.executebuiltin("Dialog.Close(movieinformation,true)")
+                        xbmc.executebuiltin("ActivateWindow(home)")
+                    if made:
                         return self.room_page()
+                    if self.asked:                  # something else was asked for meanwhile
+                        return
                 else:
                     code = did[1] if did[0] == "room" else rules.clean_code(xbmcgui.Dialog().input(self.t(32021)))
                     if code and self.join(code, recent=did[0] == "room"):
@@ -259,13 +267,19 @@ class App(xbmc.Monitor):
                     self.show(windows.PlayerPanel, "wp_player.xml", mode="player")
 
     def do_create(self):
-        """a title's page: Window(Home) watchparty.new.type / imdb / tmdb / title / season / episode"""
+        """a title's page asks for a room"""
+        m = self.title_asked()
+        if m and self.create(m):
+            self.room_page()
+
+    def title_asked(self):
+        """the title in Window(Home) watchparty.new.type / imdb / tmdb / title / season / episode"""
         new = {k: HOME.getProperty("watchparty.new." + k) for k in ("type", "imdb", "tmdb", "title", "season", "episode")}
         kind = "movie" if new["type"].startswith("movie") else "series"
         if new["type"] == "tvshow":
             new["season"] = new["episode"] = ""
         if not self.signed_in():
-            return
+            return None
         if kind == "series" and new["imdb"].startswith("tt"):      # an episode's own id says nothing here
             known, _ = self.busy(lambda: titles.details(kind, new["imdb"]))
             new["imdb"] = new["imdb"] if known else ""
@@ -273,14 +287,38 @@ class App(xbmc.Monitor):
             new["imdb"], _ = self.busy(lambda: titles.imdb_of(kind, new["tmdb"], new["title"]))
         if not new["imdb"]:
             return self.toast(self.t(32068))
-        m = (self.pick_episode(new["imdb"], new["title"]) if kind == "series" and not new["episode"]
-             else self.busy(lambda: titles.media(kind, new["imdb"], new["season"] or None, new["episode"] or None, new["title"]))[0])
-        if m and self.create(m):
-            self.room_page()
+        if kind == "series" and not new["episode"]:
+            return self.pick_episode(new["imdb"], new["title"])
+        return self.busy(lambda: titles.media(kind, new["imdb"], new["season"] or None, new["episode"] or None, new["title"]))[0]
 
     def do_leave(self):
         if self.room:
             self.room.leave()
+
+    def find_in_skin(self, where):
+        """the skin's own search page: its wp_home.xml names it (Window(Home) watchparty.search: its number, then those of
+        the pages it opens). While
+        watchparty.pick is set, OK there (and on the show page it opens) asks for "create" with the title in watchparty.new.*;
+        None once the person has gone back"""
+        HOME.setProperty("watchparty.pick", "1")
+        xbmc.executebuiltin(f"ActivateWindow({where.split()[0]})")
+        try:
+            gone = -15                              # it may take a moment to open
+            while not self.waitForAbort(0.2):
+                if self.asked:
+                    if self.asked[0] != "create":
+                        return None
+                    self.asked.pop(0)
+                    m = self.title_asked()
+                    if m:
+                        return m
+                here = any(yes(f"Window.IsVisible({w})") for w in where.split()) or yes("Player.HasVideo")
+                gone = 0 if here else gone + 1
+                if gone > 3:
+                    return None
+        finally:
+            HOME.clearProperty("watchparty.pick")
+        return None
 
     def find_title(self):
         text = xbmcgui.Dialog().input(self.t(32022)).strip()

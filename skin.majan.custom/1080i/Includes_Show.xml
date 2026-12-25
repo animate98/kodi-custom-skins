@@ -49,10 +49,14 @@
 		<value condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | ControlGroup(9200).HasFocus()">$LOCALIZE[31575]</value>
 		<value>$VAR[Show_Title]</value>
 	</variable>
+	<variable name="Show_Sub">
+		<value condition="$EXP[PartyPick]">$LOCALIZE[31817]</value>
+	</variable>
 	<variable name="Show_Watched">
 		<value condition="Integer.IsGreater(Container(9300).ListItem.Property(TotalEpisodes),0)">$INFO[Container(9300).ListItem.Property(WatchedEpisodes)] $LOCALIZE[31419] $INFO[Container(9300).ListItem.Property(TotalEpisodes)] $LOCALIZE[31412]</value>
 	</variable>
 	<variable name="Show_Start">
+		<value condition="$EXP[PartyPick]">$LOCALIZE[31818]</value>
 		<value condition="!String.IsEmpty(Container(9300).ListItem.Property(next.label))">$INFO[Container(9300).ListItem.Property(next.label)]</value>
 		<value>Finding your place…</value>
 	</variable>
