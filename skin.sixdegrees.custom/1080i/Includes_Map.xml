@@ -53,6 +53,15 @@
 		<value>special://skin/extras/empty/</value>
 	</variable>
 	<!-- ============================================================ labels -->
+	<variable name="Map_Role_up">
+		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">By</value>
+		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">On</value>
+		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.media),tvshows)">Created by</value>
+		<value>Directed by</value>
+	</variable>
+	<variable name="Map_Role_right"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">More</value><value>Starring</value></variable>
+	<variable name="Map_Role_down"><value>More from</value></variable>
+	<variable name="Map_Role_left"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)"></value><value>With</value></variable>
 	<variable name="Map_LineName_up"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Window(Home).Property(sixdegrees.c.dir)]</value><value>$VAR[Map_UpName]</value></variable>
 	<variable name="Map_LineName_right"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Window(Home).Property(sixdegrees.c.genre)]</value><value>$VAR[Map_Cast0]</value></variable>
 	<variable name="Map_LineName_left"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Featured on</value><value>$VAR[Map_CoName]</value></variable>
@@ -1677,7 +1686,7 @@
 	</variable>
 	<variable name="Map_BackHint">
 		<value condition="!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))">$INFO[Window(Home).Property(sixdegrees.r1.title)]</value>
-		<value>home</value>
+		<value>Home</value>
 	</variable>
 	<!-- ============================================================ centre + next stop -->
 	<variable name="Map_CentrePoster">
@@ -1725,58 +1734,51 @@
 	</variable>
 	<variable name="Map_NS_Watched">
 		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)"></value>
-		<value condition="Control.HasFocus(701) + String.IsEqual(Container(611).ListItem.DBType,tvshow)">$INFO[Container(611).ListItem.Property(UnWatchedEpisodes), · , unwatched]</value>
-		<value condition="Control.HasFocus(701) + Container(611).ListItem.IsResumable"> · in progress</value>
-		<value condition="Control.HasFocus(701) + Integer.IsGreater(Container(611).ListItem.PlayCount,0)"> · watched</value>
-		<value condition="Control.HasFocus(701)"> · unwatched</value>
-		<value condition="Control.HasFocus(702) + String.IsEqual(Container(612).ListItem.DBType,tvshow)">$INFO[Container(612).ListItem.Property(UnWatchedEpisodes), · , unwatched]</value>
-		<value condition="Control.HasFocus(702) + Container(612).ListItem.IsResumable"> · in progress</value>
-		<value condition="Control.HasFocus(702) + Integer.IsGreater(Container(612).ListItem.PlayCount,0)"> · watched</value>
-		<value condition="Control.HasFocus(702)"> · unwatched</value>
-		<value condition="Control.HasFocus(703) + String.IsEqual(Container(613).ListItem.DBType,tvshow)">$INFO[Container(613).ListItem.Property(UnWatchedEpisodes), · , unwatched]</value>
-		<value condition="Control.HasFocus(703) + Container(613).ListItem.IsResumable"> · in progress</value>
-		<value condition="Control.HasFocus(703) + Integer.IsGreater(Container(613).ListItem.PlayCount,0)"> · watched</value>
-		<value condition="Control.HasFocus(703)"> · unwatched</value>
-		<value condition="Control.HasFocus(704) + String.IsEqual(Container(614).ListItem.DBType,tvshow)">$INFO[Container(614).ListItem.Property(UnWatchedEpisodes), · , unwatched]</value>
-		<value condition="Control.HasFocus(704) + Container(614).ListItem.IsResumable"> · in progress</value>
-		<value condition="Control.HasFocus(704) + Integer.IsGreater(Container(614).ListItem.PlayCount,0)"> · watched</value>
-		<value condition="Control.HasFocus(704)"> · unwatched</value>
-		<value condition="$EXP[Map_DetailsMatch] + Integer.IsGreater(Container(9001).ListItem.PlayCount,0)"> · watched</value>
-		<value condition="$EXP[Map_DetailsMatch]"> · never watched</value>
+		<value condition="Control.HasFocus(701) + String.IsEqual(Container(611).ListItem.DBType,tvshow)">$INFO[Container(611).ListItem.Property(UnWatchedEpisodes),, unwatched]</value>
+		<value condition="Control.HasFocus(701) + Container(611).ListItem.IsResumable">in progress</value>
+		<value condition="Control.HasFocus(701) + Integer.IsGreater(Container(611).ListItem.PlayCount,0)">watched</value>
+		<value condition="Control.HasFocus(701)">unwatched</value>
+		<value condition="Control.HasFocus(702) + String.IsEqual(Container(612).ListItem.DBType,tvshow)">$INFO[Container(612).ListItem.Property(UnWatchedEpisodes),, unwatched]</value>
+		<value condition="Control.HasFocus(702) + Container(612).ListItem.IsResumable">in progress</value>
+		<value condition="Control.HasFocus(702) + Integer.IsGreater(Container(612).ListItem.PlayCount,0)">watched</value>
+		<value condition="Control.HasFocus(702)">unwatched</value>
+		<value condition="Control.HasFocus(703) + String.IsEqual(Container(613).ListItem.DBType,tvshow)">$INFO[Container(613).ListItem.Property(UnWatchedEpisodes),, unwatched]</value>
+		<value condition="Control.HasFocus(703) + Container(613).ListItem.IsResumable">in progress</value>
+		<value condition="Control.HasFocus(703) + Integer.IsGreater(Container(613).ListItem.PlayCount,0)">watched</value>
+		<value condition="Control.HasFocus(703)">unwatched</value>
+		<value condition="Control.HasFocus(704) + String.IsEqual(Container(614).ListItem.DBType,tvshow)">$INFO[Container(614).ListItem.Property(UnWatchedEpisodes),, unwatched]</value>
+		<value condition="Control.HasFocus(704) + Container(614).ListItem.IsResumable">in progress</value>
+		<value condition="Control.HasFocus(704) + Integer.IsGreater(Container(614).ListItem.PlayCount,0)">watched</value>
+		<value condition="Control.HasFocus(704)">unwatched</value>
+		<value condition="$EXP[Map_DetailsMatch] + Integer.IsGreater(Container(9001).ListItem.PlayCount,0)">watched</value>
+		<value condition="$EXP[Map_DetailsMatch]">unwatched</value>
 	</variable>
 	<variable name="Map_NS_Lead">
-		<value condition="Control.HasFocus(701) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(611).ListItem.Artist, · ,]$INFO[Container(611).ListItem.Year, · ,]</value>
-		<value condition="Control.HasFocus(701) + String.IsEqual(Container(611).ListItem.DBType,tvshow)">$INFO[Container(611).ListItem.Studio, · ,]</value>
-		<value condition="Control.HasFocus(701)">$INFO[Container(611).ListItem.Director, · ,]</value>
-		<value condition="Control.HasFocus(702) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(612).ListItem.Artist, · ,]$INFO[Container(612).ListItem.Year, · ,]</value>
-		<value condition="Control.HasFocus(702) + String.IsEqual(Container(612).ListItem.DBType,tvshow)">$INFO[Container(612).ListItem.Studio, · ,]</value>
-		<value condition="Control.HasFocus(702)">$INFO[Container(612).ListItem.Director, · ,]</value>
-		<value condition="Control.HasFocus(703) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(613).ListItem.Artist, · ,]$INFO[Container(613).ListItem.Year, · ,]</value>
-		<value condition="Control.HasFocus(703) + String.IsEqual(Container(613).ListItem.DBType,tvshow)">$INFO[Container(613).ListItem.Studio, · ,]</value>
-		<value condition="Control.HasFocus(703)">$INFO[Container(613).ListItem.Director, · ,]</value>
-		<value condition="Control.HasFocus(704) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(614).ListItem.Artist, · ,]$INFO[Container(614).ListItem.Year, · ,]</value>
-		<value condition="Control.HasFocus(704) + String.IsEqual(Container(614).ListItem.DBType,tvshow)">$INFO[Container(614).ListItem.Studio, · ,]</value>
-		<value condition="Control.HasFocus(704)">$INFO[Container(614).ListItem.Director, · ,]</value>
-		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">$INFO[Container(9001).ListItem.Property(studio.0), · ,]</value>
-		<value condition="$EXP[Map_DetailsMatch]">$INFO[Container(9001).ListItem.Property(director.0), · ,]</value>
-	</variable>
-	<variable name="Map_KeyRight"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Same genre</value><value>Lead actor</value></variable>
-	<variable name="Map_KeyDown"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Same year</value><value>Year + genre</value></variable>
-	<variable name="Map_KeyLeft"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Featured on</value><value>Second star</value></variable>
-	<variable name="Map_KeyUp">
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Artist</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">Network</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.media),tvshows)">Creator</value>
-		<value>Director</value>
+		<value condition="Control.HasFocus(701) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(611).ListItem.Artist]$INFO[Container(611).ListItem.Year, · ,]</value>
+		<value condition="Control.HasFocus(701) + String.IsEqual(Container(611).ListItem.DBType,tvshow)">$INFO[Container(611).ListItem.Studio]</value>
+		<value condition="Control.HasFocus(701)">$INFO[Container(611).ListItem.Director]</value>
+		<value condition="Control.HasFocus(702) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(612).ListItem.Artist]$INFO[Container(612).ListItem.Year, · ,]</value>
+		<value condition="Control.HasFocus(702) + String.IsEqual(Container(612).ListItem.DBType,tvshow)">$INFO[Container(612).ListItem.Studio]</value>
+		<value condition="Control.HasFocus(702)">$INFO[Container(612).ListItem.Director]</value>
+		<value condition="Control.HasFocus(703) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(613).ListItem.Artist]$INFO[Container(613).ListItem.Year, · ,]</value>
+		<value condition="Control.HasFocus(703) + String.IsEqual(Container(613).ListItem.DBType,tvshow)">$INFO[Container(613).ListItem.Studio]</value>
+		<value condition="Control.HasFocus(703)">$INFO[Container(613).ListItem.Director]</value>
+		<value condition="Control.HasFocus(704) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">$INFO[Container(614).ListItem.Artist]$INFO[Container(614).ListItem.Year, · ,]</value>
+		<value condition="Control.HasFocus(704) + String.IsEqual(Container(614).ListItem.DBType,tvshow)">$INFO[Container(614).ListItem.Studio]</value>
+		<value condition="Control.HasFocus(704)">$INFO[Container(614).ListItem.Director]</value>
+		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">$INFO[Container(9001).ListItem.Property(studio.0)]</value>
+		<value condition="$EXP[Map_DetailsMatch]">$INFO[Container(9001).ListItem.Property(director.0)]</value>
 	</variable>
 	<variable name="Map_HintOK">
-		<value condition="Control.HasFocus(700) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">open the album</value>
-		<value condition="Control.HasFocus(700)">station page and play</value>
-		<value condition="Control.HasFocus(790)">every POV line</value>
-		<value condition="Control.HasFocus(7301)">home</value>
-		<value condition="Control.HasFocus(7300) + String.IsEqual(Window(Home).Property(sd.rsel),0)">back to the map</value>
-		<value condition="Control.HasFocus(7300)">start again from here</value>
-		<value>change here</value>
+		<value condition="Control.HasFocus(700) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Open the album</value>
+		<value condition="Control.HasFocus(700)">Details and play</value>
+		<value condition="Control.HasFocus(9832)">Open options</value>
+		<value condition="Control.HasFocus(7301)">Home</value>
+		<value condition="Control.HasFocus(7300) + String.IsEqual(Window(Home).Property(sd.rsel),0)">Back to the map</value>
+		<value condition="Control.HasFocus(7300)">Go back to this title</value>
+		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Explore this album</value>
+		<value condition="[String.IsEqual(Window(Home).Property(sixdegrees.media),tvshows) | String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)]">Explore this series</value>
+		<value>Explore this film</value>
 	</variable>
 	<variable name="Map_NS_RatingNum">
 		<value condition="Control.HasFocus(701)">$INFO[Container(611).ListItem.Rating]</value>
@@ -1955,7 +1957,7 @@
 		<control type="image"><left>635</left><top>180</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(611).ListItemPosition(0).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>631</left><top>176</top><width>118</width><height>173</height>
-			<texture colordiffuse="$VAR[C_l_dir]">sd/frame_o4_118x173_2x.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -1981,6 +1983,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_up0]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(701) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 		<control type="label">
 			<left>400</left><top>374</top><width>380</width><height>40</height>
 			<font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><aligny>center</aligny>
@@ -2050,7 +2053,7 @@
 		<control type="image"><left>385</left><top>180</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(611).ListItemPosition(1).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>381</left><top>176</top><width>118</width><height>173</height>
-			<texture colordiffuse="$VAR[C_l_dir]">sd/frame_o4_118x173_2x.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2076,6 +2079,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_up1]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(701) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 		<control type="label">
 			<left>250</left><top>374</top><width>380</width><height>40</height>
 			<font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><aligny>center</aligny>
@@ -2145,7 +2149,7 @@
 		<control type="image"><left>135</left><top>180</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(611).ListItemPosition(2).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>131</left><top>176</top><width>118</width><height>173</height>
-			<texture colordiffuse="$VAR[C_l_dir]">sd/frame_o4_118x173_2x.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2171,6 +2175,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_up2]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(701) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 		<control type="label">
 			<left>0</left><top>374</top><width>380</width><height>40</height>
 			<font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><aligny>center</aligny>
@@ -2196,13 +2201,14 @@
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<!-- custom: below the line (under the station titles); while riding it moves down just past the active card's
 		     title, the same treatment as the bottom line's name -->
-		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(701)" reversible="true"><effect type="slide" start="0,0" end="0,92" time="380" tween="sine" easing="inout"/></animation>
+		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(701)" reversible="true"><effect type="slide" start="0,0" end="0,92" time="260" tween="sine" easing="inout"/></animation>
 		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(701)" reversible="true"><effect type="slide" start="0,0" end="0,92" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
 			<texture colordiffuse="$VAR[C_l_dir]">sd/badge_up.png</texture>
 		</control>
-		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_dir]</textcolor><label>$VAR[Map_LineName_up]</label></control>
+		<!-- role: tools/make_sd_map_text.py --><control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_Role_up]</label></control>
+		<control type="label"><left>8</left><top>0</top><width max="370">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_dir]</textcolor><label>$VAR[Map_LineName_up]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_up]</label></control>
 		</control>
 		</control>
@@ -2303,6 +2309,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_down0]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(703) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 			<!-- custom: the active station as the side lines' active card (110 x 165 poster + 4 px frame in the
 			     line's colour, drawn at 120 %), growing in with the same curve -->
 			<animation type="Conditional" condition="true"><effect type="zoom" start="120" end="120" center="1236,898" time="0"/></animation>
@@ -2318,7 +2325,7 @@
 		<control type="image"><left>1181</left><top>816</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(613).ListItemPosition(0).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>1177</left><top>812</top><width>118</width><height>173</height>
-			<texture colordiffuse="$VAR[C_l_yg]">sd/frame_o4_118x173_2x.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2344,6 +2351,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_down0]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(703) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 		<control type="label">
 			<left>1046</left><top>1006</top><width>380</width><height>40</height>
 			<font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><aligny>center</aligny>
@@ -2398,6 +2406,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_down1]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(703) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 			<!-- custom: the active station as the side lines' active card (110 x 165 poster + 4 px frame in the
 			     line's colour, drawn at 120 %), growing in with the same curve -->
 			<animation type="Conditional" condition="true"><effect type="zoom" start="120" end="120" center="1440,898" time="0"/></animation>
@@ -2413,7 +2422,7 @@
 		<control type="image"><left>1385</left><top>816</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(613).ListItemPosition(1).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>1381</left><top>812</top><width>118</width><height>173</height>
-			<texture colordiffuse="$VAR[C_l_yg]">sd/frame_o4_118x173_2x.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2439,6 +2448,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_down1]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(703) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 		<control type="label">
 			<left>1250</left><top>1006</top><width>380</width><height>40</height>
 			<font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><aligny>center</aligny>
@@ -2493,6 +2503,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_down2]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(703) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 			<!-- custom: the active station as the side lines' active card (110 x 165 poster + 4 px frame in the
 			     line's colour, drawn at 120 %), growing in with the same curve -->
 			<animation type="Conditional" condition="true"><effect type="zoom" start="120" end="120" center="1644,898" time="0"/></animation>
@@ -2508,7 +2519,7 @@
 		<control type="image"><left>1589</left><top>816</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(613).ListItemPosition(2).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>1585</left><top>812</top><width>118</width><height>173</height>
-			<texture colordiffuse="$VAR[C_l_yg]">sd/frame_o4_118x173_2x.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2534,6 +2545,7 @@
 		</control>
 		<control type="group">
 			<visible>$EXP[Map_SF_down2]</visible>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(703) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
 		<control type="label">
 			<left>1454</left><top>1006</top><width>380</width><height>40</height>
 			<font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><aligny>center</aligny>
@@ -2559,13 +2571,14 @@
 			<orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<!-- custom: while riding the bottom line, the name rises just above the enlarged card (a mirror of the top
 		     line's slide has no room: the centre film's details and the line's bend sit there) -->
-		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(703)" reversible="true"><effect type="slide" start="0,0" end="0,-106" time="380" tween="sine" easing="inout"/></animation>
+		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(703)" reversible="true"><effect type="slide" start="0,0" end="0,-106" time="260" tween="sine" easing="inout"/></animation>
 		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(703)" reversible="true"><effect type="slide" start="0,0" end="0,-106" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
 			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_down.png</texture>
 		</control>
-		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_yg]</textcolor><label>$VAR[Map_LineName_down]</label></control>
+		<!-- role: tools/make_sd_map_text.py --><control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_Role_down]</label></control>
+		<control type="label"><left>8</left><top>0</top><width max="370">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_yg]</textcolor><label>$VAR[Map_LineName_down]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_down]</label></control>
 		</control>
 		</control>
@@ -2758,6 +2771,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>1155</left><top>392</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_right0]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -2917,6 +2931,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>1295</left><top>392</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_right1]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -3076,6 +3091,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>1435</left><top>392</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_right2]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -3238,6 +3254,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>1575</left><top>392</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_right3]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -3344,14 +3361,15 @@
 		<control type="grouplist">
 			<left>400</left><top>584</top><width>1456</width><height>40</height>
 			<orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-		<!-- custom: the left line's original drop (28 px), on both side lines -->
-		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(702)" reversible="true"><effect type="slide" start="0,0" end="0,28" time="380" tween="sine" easing="inout"/></animation>
-		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(702)" reversible="true"><effect type="slide" start="0,0" end="0,28" time="0"/></animation>
+		<!-- custom: drops below the focused film's title, on both side lines -->
+		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(702)" reversible="true"><effect type="slide" start="0,0" end="0,86" time="260" tween="sine" easing="inout"/></animation>
+		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(702)" reversible="true"><effect type="slide" start="0,0" end="0,86" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
 			<texture colordiffuse="$VAR[C_l_lead]">sd/badge_right.png</texture>
 		</control>
-		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_lead]</textcolor><label>$VAR[Map_LineName_right]</label></control>
+		<!-- role: tools/make_sd_map_text.py --><control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_Role_right]</label></control>
+		<control type="label"><left>8</left><top>0</top><width max="370">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_lead]</textcolor><label>$VAR[Map_LineName_right]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_right]</label></control>
 		</control>
 		</control>
@@ -3548,6 +3566,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>577</left><top>544</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_left0]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -3690,6 +3709,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>435</left><top>544</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_left1]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -3832,6 +3852,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>293</left><top>544</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_left2]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -3977,6 +3998,7 @@
 			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
+		<control type="image"><!-- focus frame --><left>151</left><top>544</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture><visible>$EXP[Map_SF_left3]</visible></control>
 		<control type="group">
 			<visible>[String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		<control type="image">
@@ -4066,14 +4088,15 @@
 		<control type="grouplist">
 			<left>64</left><top>736</top><width>1100</width><height>40</height>
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-		<!-- custom: the left line's original drop (28 px), on both side lines -->
-		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(704)" reversible="true"><effect type="slide" start="0,0" end="0,28" time="380" tween="sine" easing="inout"/></animation>
-		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(704)" reversible="true"><effect type="slide" start="0,0" end="0,28" time="0"/></animation>
+		<!-- custom: drops below the focused film's title, on both side lines -->
+		<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(704)" reversible="true"><effect type="slide" start="0,0" end="0,62" time="260" tween="sine" easing="inout"/></animation>
+		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(704)" reversible="true"><effect type="slide" start="0,0" end="0,62" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
 			<texture colordiffuse="$VAR[C_l_co]">sd/badge_left.png</texture>
 		</control>
-		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_co]</textcolor><label>$VAR[Map_LineName_left]</label></control>
+		<!-- role: tools/make_sd_map_text.py --><control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_Role_left]</label></control>
+		<control type="label"><left>8</left><top>0</top><width max="370">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_co]</textcolor><label>$VAR[Map_LineName_left]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_left]</label></control>
 		</control>
 		</control>
@@ -4214,128 +4237,192 @@
 			<label>$VAR[Map_CentreMeta]</label>
 		</control>
 	</include>
+	<!-- focus: tools/make_sd_map_focus.py -->
+	<include name="Map_FocusVeil">
+		<control type="group">
+			<visible>Control.HasFocus(701)</visible>
+			<animation type="Conditional" condition="true"><effect type="fade" start="62" end="62" time="0"/></animation>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<animation type="Hidden" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="200"/></animation>
+			<control type="image"><left>795</left><top>325</top><width>330</width><height>597</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>0</left><top>520</top><width>795</width><height>402</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>1125</left><top>345</top><width>795</width><height>577</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>1030</left><top>922</top><width>890</width><height>158</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(702)</visible>
+			<animation type="Conditional" condition="true"><effect type="fade" start="62" end="62" time="0"/></animation>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<animation type="Hidden" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="200"/></animation>
+			<control type="image"><left>0</left><top>205</top><width>1125</width><height>717</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>1125</left><top>835</top><width>795</width><height>87</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>1030</left><top>922</top><width>890</width><height>158</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(703)</visible>
+			<animation type="Conditional" condition="true"><effect type="fade" start="62" end="62" time="0"/></animation>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<animation type="Hidden" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="200"/></animation>
+			<control type="image"><left>0</left><top>205</top><width>1125</width><height>600</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>0</left><top>805</top><width>1030</width><height>117</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>1125</left><top>345</top><width>795</width><height>285</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(704)</visible>
+			<animation type="Conditional" condition="true"><effect type="fade" start="62" end="62" time="0"/></animation>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<animation type="Hidden" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="200"/></animation>
+			<control type="image"><left>0</left><top>205</top><width>795</width><height>305</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>795</left><top>205</top><width>330</width><height>717</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>464</left><top>822</top><width>331</width><height>100</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>1125</left><top>345</top><width>795</width><height>577</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+			<control type="image"><left>1030</left><top>922</top><width>890</width><height>158</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+		</control>
+	</include>
+	<include name="Map_FocusCaption">
+		<control type="group">
+			<visible>Control.HasFocus(702) + Container(612).Position(0)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(702) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>1143</left><top>592</top><width>712</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Title]</label></control>
+			<control type="label"><left>1143</left><top>630</top><width>712</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(h), · , h ]$INFO[Container(612).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>1143</left><top>630</top><width>712</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(702) + Container(612).Position(1)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(702) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>1283</left><top>592</top><width>572</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Title]</label></control>
+			<control type="label"><left>1283</left><top>630</top><width>572</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(h), · , h ]$INFO[Container(612).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>1283</left><top>630</top><width>572</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(702) + Container(612).Position(2)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(702) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>1424</left><top>592</top><width>432</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Title]</label></control>
+			<control type="label"><left>1424</left><top>630</top><width>432</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(h), · , h ]$INFO[Container(612).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>1424</left><top>630</top><width>432</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(702) + Container(612).Position(3)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(702) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>1144</left><top>592</top><width>560</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Title]</label></control>
+			<control type="label"><left>1144</left><top>630</top><width>560</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(h), · , h ]$INFO[Container(612).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>1144</left><top>630</top><width>560</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(612).ListItem.Year]$INFO[Container(612).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(612).ListItem.Duration(h),0)</visible></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(704) + Container(614).Position(0)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(704) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>70</left><top>736</top><width>636</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Title]</label></control>
+			<control type="label"><left>70</left><top>774</top><width>636</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(h), · , h ]$INFO[Container(614).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>70</left><top>774</top><width>636</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(704) + Container(614).Position(1)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(704) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>70</left><top>736</top><width>494</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Title]</label></control>
+			<control type="label"><left>70</left><top>774</top><width>494</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(h), · , h ]$INFO[Container(614).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>70</left><top>774</top><width>494</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(704) + Container(614).Position(2)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(704) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>282</left><top>736</top><width>500</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Title]</label></control>
+			<control type="label"><left>282</left><top>774</top><width>500</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(h), · , h ]$INFO[Container(614).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>282</left><top>774</top><width>500</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(704) + Container(614).Position(3)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200"/></animation>
+			<!-- in turn --><animation type="Conditional" condition="Control.HasFocus(704) + !Skin.HasSetting(sixdegrees.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" delay="200" time="160"/></animation>
+			<control type="label"><left>140</left><top>736</top><width>560</width><height>40</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Title]</label></control>
+			<control type="label"><left>140</left><top>774</top><width>560</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(h), · , h ]$INFO[Container(614).ListItem.Duration(mm)]</label><visible>Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+			<control type="label"><left>140</left><top>774</top><width>560</width><height>30</height><font>reg_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Container(614).ListItem.Year]$INFO[Container(614).ListItem.Duration(m), · , min]</label><visible>!Integer.IsGreater(Container(614).ListItem.Duration(h),0)</visible></control>
+		</control>
+	</include>
+	<!-- /focus -->
 	<include name="Map_NextStop">
 		<control type="label">
 			<left>1160</left><top>146</top><width>696</width><height>30</height>
 			<font>caps_21</font><textcolor>$VAR[Map_NS_CaptionCol]</textcolor><align>left</align><aligny>center</aligny>
 			<label>$VAR[Map_NS_Caption]</label>
 		</control>
-		<control type="grouplist">
+		<control type="label" id="7711">
 			<left>1160</left><top>180</top><width>696</width><height>36</height>
-			<orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-			<control type="label" id="7711"><width max="340">auto</width><height>36</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_NS_Title]</label></control>
-			<control type="label" id="7712"><width max="250">auto</width><height>36</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_Lead]</label></control>
-			<control type="label" id="7713"><width>auto</width><height>36</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label> · </label><visible>$EXP[Map_NS_HasRating]</visible></control>
-			<control type="image" id="7714"><top>8</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_ink2]">sd/star.png</texture><visible>$EXP[Map_NS_HasRating]</visible></control>
-			<control type="label" id="7715"><left>6</left><width>auto</width><height>36</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_RatingNum]</label><visible>$EXP[Map_NS_HasRating]</visible></control>
-			<control type="label" id="7716"><width>auto</width><height>36</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_Watched]</label></control>
+			<font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><align>left</align>
+			<label>$VAR[Map_NS_Title]</label>
 		</control>
-		<control type="textbox" id="7720"><left>1160</left><top>216</top><width>696</width><height>68</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_Plot]</label></control>
+		<control type="grouplist">
+			<left>1160</left><top>214</top><width>696</width><height>34</height>
+			<orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
+			<control type="label" id="7712"><width max="380">auto</width><height>34</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_Lead]</label></control>
+			<control type="label" id="7713"><width>auto</width><height>34</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label> · </label><visible>$EXP[Map_NS_HasRating] + !String.IsEmpty(Control.GetLabel(7712))</visible></control>
+			<control type="image" id="7714"><top>8</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_ink2]">sd/star.png</texture><visible>$EXP[Map_NS_HasRating]</visible></control>
+			<control type="label" id="7715"><left>6</left><width>auto</width><height>34</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_RatingNum]</label><visible>$EXP[Map_NS_HasRating]</visible></control>
+			<control type="label" id="7717"><width>auto</width><height>34</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label> · </label><visible>!String.IsEmpty(Control.GetLabel(7716)) + [$EXP[Map_NS_HasRating] | !String.IsEmpty(Control.GetLabel(7712))]</visible></control>
+			<control type="label" id="7716"><width>auto</width><height>34</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_Watched]</label></control>
+		</control>
+		<control type="textbox" id="7720"><left>1160</left><top>250</top><width>696</width><height>68</height><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_NS_Plot]</label></control>
 		<control type="image">
-			<left>1706</left><top>250</top><width>150</width><height>34</height>
+			<left>1706</left><top>284</top><width>150</width><height>34</height>
 			<texture colordiffuse="$VAR[C_ground]">common/gradient_right.png</texture>
 			<visible>Integer.IsGreater(Container(7720).NumPages,1)</visible>
 		</control>
 		<control type="image">
-			<left>1816</left><top>250</top><width>40</width><height>34</height>
+			<left>1816</left><top>284</top><width>40</width><height>34</height>
 			<texture colordiffuse="$VAR[C_ground]">common/white.png</texture>
 			<visible>Integer.IsGreater(Container(7720).NumPages,1)</visible>
 		</control>
 		<control type="label">
-			<left>1816</left><top>250</top><width>40</width><height>34</height>
+			<left>1816</left><top>284</top><width>40</width><height>34</height>
 			<font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><align>right</align><aligny>center</aligny>
 			<label>…</label>
 			<visible>Integer.IsGreater(Container(7720).NumPages,1)</visible>
 		</control>
 	</include>
 	<include name="Map_Hints">
-		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="374,925" time="0" condition="true">Conditional</animation>
-			<left>374</left><top>925</top><width>1200</width><height>64</height>
+		<control type="group">
+			<visible>!Skin.HasSetting(sixdegrees.map.hidekey)</visible>
+		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="69,925" time="0" condition="true">Conditional</animation>
+			<left>69</left><top>925</top><width>1400</width><height>64</height>
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-		<control type="group"><width>0</width><height>80</height><visible>false</visible></control>
 		<control type="button"><width>auto</width><height>60</height><top>2</top><font>xb_15_x2</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>22</textoffsetx><align>center</align><texturenofocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturenofocus><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturefocus><label>OK</label><enable>false</enable></control>
-		<control type="label"><left>24</left><width>auto</width><height>64</height><font>semi_18_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_HintOK]</label></control>
+		<control type="label"><left>24</left><width max="1100">auto</width><height>64</height><font>semi_22_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_HintOK]</label></control>
 		</control>
-		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="374,965" time="0" condition="true">Conditional</animation>
-			<left>374</left><top>965</top><width>1200</width><height>64</height>
+		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="69,965" time="0" condition="true">Conditional</animation>
+			<left>69</left><top>965</top><width>1400</width><height>64</height>
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="button"><width>auto</width><height>60</height><top>2</top><font>xb_15_x2</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>22</textoffsetx><align>center</align><texturenofocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturenofocus><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturefocus><label>$LOCALIZE[31250]</label><enable>false</enable></control>
-		<control type="label"><left>24</left><width max="1040">auto</width><height>64</height><font>semi_18_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_BackHint]</label></control>
+		<control type="label"><left>24</left><width max="1100">auto</width><height>64</height><font>semi_22_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_BackHint]</label></control>
 		</control>
 		<!-- custom: the remote's Home key -->
-		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="374,1006" time="0" condition="true">Conditional</animation>
-			<left>374</left><top>1006</top><width>1200</width><height>64</height>
+		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="69,1006" time="0" condition="true">Conditional</animation>
+			<left>69</left><top>1006</top><width>1400</width><height>64</height>
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
+			<visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))</visible>
 		<control type="button"><width>auto</width><height>60</height><top>2</top><font>xb_15_x2</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>22</textoffsetx><align>center</align><texturenofocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturenofocus><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturefocus><label>HOME</label><enable>false</enable></control>
-		<control type="label"><left>24</left><width max="1040">auto</width><height>64</height><font>semi_18_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>home</label></control>
+		<control type="label"><left>24</left><width max="1100">auto</width><height>64</height><font>semi_22_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>Home</label></control>
+		</control>
+		<control type="group">
+			<visible>$EXP[Map_AnyXdot]</visible>
+		<control type="image">
+			<left>320</left><top>1015</top><width>14</width><height>14</height>
+			<texture colordiffuse="$VAR[C_ink2]">sd/disc_14.png</texture>
+		</control>
+		<control type="label">
+			<left>344</left><top>1006</top><width>300</width><height>32</height>
+			<font>semi_22</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny>
+			<label>$LOCALIZE[31254]</label>
+		</control>
+		</control>
 		</control>
 	</include>
-	<include name="Map_Compass">
-		<control type="group">
-			<description>map key</description>
-			<visible>!Skin.HasSetting(sixdegrees.map.hidekey)</visible>
-		<control type="image">
-			<left>69</left><top>919</top><width>96</width><height>96</height>
-			<texture>sd/compass.png</texture>
-		</control>
-		<control type="label">
-			<left>191</left><top>918</top><width>50</width><height>24</height>
-			<font>xb_16</font><textcolor>$VAR[C_l_dir]</textcolor><align>left</align><aligny>center</aligny>
-			<label>Up</label>
-		</control>
-		<control type="label">
-			<left>242</left><top>918</top><width>130</width><height>24</height>
-			<font>semi_16</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$VAR[Map_KeyUp]</label>
-		</control>
-		<control type="label">
-			<left>191</left><top>942</top><width>50</width><height>24</height>
-			<font>xb_16</font><textcolor>$VAR[C_l_lead]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$LOCALIZE[31251]</label>
-		</control>
-		<control type="label">
-			<left>242</left><top>942</top><width>130</width><height>24</height>
-			<font>semi_16</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$VAR[Map_KeyRight]</label>
-		</control>
-		<control type="label">
-			<left>191</left><top>966</top><width>50</width><height>24</height>
-			<font>xb_16</font><textcolor>$VAR[C_l_yg]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$LOCALIZE[31252]</label>
-		</control>
-		<control type="label">
-			<left>242</left><top>966</top><width>130</width><height>24</height>
-			<font>semi_16</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$VAR[Map_KeyDown]</label>
-		</control>
-		<control type="label">
-			<left>191</left><top>990</top><width>50</width><height>24</height>
-			<font>xb_16</font><textcolor>$VAR[C_l_co]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$LOCALIZE[31253]</label>
-		</control>
-		<control type="label">
-			<left>242</left><top>990</top><width>130</width><height>24</height>
-			<font>semi_16</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$VAR[Map_KeyLeft]</label>
-		</control>
-		<control type="image">
-			<left>192</left><top>1020</top><width>12</width><height>12</height>
-			<texture colordiffuse="$VAR[C_ink2]">sd/disc_14.png</texture>
-			<visible>$EXP[Map_AnyXdot]</visible>
-		</control>
-		<control type="label">
-			<left>210</left><top>1014</top><width>160</width><height>24</height>
-			<font>semi_16</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$LOCALIZE[31254]</label>
-			<visible>$EXP[Map_AnyXdot]</visible>
-		</control>
-		<control type="label">
-			<left>191</left><top>1014</top><width>180</width><height>44</height>
-			<font>semi_16</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>center</aligny>
-			<wrapmultiline>true</wrapmultiline><aligny>top</aligny><label>$LOCALIZE[31255]</label>
-			<visible>!$EXP[Map_AnyXdot]</visible>
-		</control>
-		</control>
+	<include name="Map_Compass"><!-- the lines carry their own roles now -->
 	</include>
 	<include name="SD_BrandAndClock">
 		<control type="image">

@@ -769,7 +769,7 @@ msgid "Hide the player controls after"
 msgstr ""
 
 msgctxt "#31318"
-msgid "Map key"
+msgid "Map button hints"
 msgstr ""
 
 msgctxt "#31319"
@@ -865,7 +865,7 @@ msgid "The transit sign over a playing film closes itself when you leave the rem
 msgstr ""
 
 msgctxt "#31346"
-msgid "The little compass at the bottom left of the map that says which direction rides which line."
+msgid "What the remote's buttons do, at the bottom left of the map."
 msgstr ""
 
 msgctxt "#31347"
