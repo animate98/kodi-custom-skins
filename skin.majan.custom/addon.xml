@@ -8,7 +8,7 @@
 		<!-- custom: the Watch Party buttons (Home, info pages, player); same repository, so Kodi installs it with the skin -->
 		<import addon="script.watchparty" version="1.0.0"/>
 		<!-- Optional: artwork-background blur service (SPEC section 8). The skin runs without it. -->
-		<import addon="plugin.video.themoviedb.helper" version="4.0.0" optional="true"/>
+		<import addon="plugin.video.themoviedb.helper" version="4.0.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false" effectslowdown="1">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>

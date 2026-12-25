@@ -6,7 +6,7 @@
 		     unencoded_paths arrived in 2.1.21) and reads a film's billed cast, first director and first genre
 		     from Kodi's own library (the map's lines); TMDb Helper stays optional. -->
 		<import addon="script.skinvariables" version="2.1.21"/>
-		<import addon="plugin.video.themoviedb.helper" version="4.0.0" optional="true"/>
+		<import addon="plugin.video.themoviedb.helper" version="4.0.0"/>
 		<!-- custom: the map, Home's start lines and the Index grid come from POV through this helper (same repo) -->
 		<import addon="plugin.video.ppgrid" version="1.0.0"/>
 	</requires>

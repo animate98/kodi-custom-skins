@@ -180,8 +180,13 @@ Install through the Kodi repository, not from GitHub's "Code → Download ZIP" o
 2. Settings → File manager → Add source → `https://animate98.github.io/kodi-custom-skins/` (name it e.g. `skins`).
 3. Add-ons → Install from zip file → `skins` → `repository.nocturne.custom.zip`.
 4. Add-ons → Install from repository → **Kodi Custom Skins** → Look and feel → Skin → pick one. Kodi installs the
-   helper and the other dependencies with it (with Majan also Watch Party); POV (`plugin.video.pov`) must already be installed and set up.
+   helper and every other add-on it needs with it (TMDb Helper, Skin Variables, with Majan also Watch Party). Only POV
+   (`plugin.video.pov`) must already be installed and set up. Not needed: Xperience, a Nuvio account (only for Watch Party).
 5. Settings → Interface → Skin → the one you picked.
+
+**"Failed to install a dependency" / an error about `plugin.video.ppgrid` or `script.watchparty`?** The skin was installed
+from its own zip; Kodi then doesn't look in this repository for what it needs. Don't install those one by one: do steps
+2–4, with *Install from repository* for the skin. If POV is missing, Kodi says the same: install POV first.
 
 **Coming from the old address (`kodi-nocturne-custom`)?** It no longer updates. Do steps 2 and 3 once: the new repository
 takes the old one's place, your skins and their settings stay, and updates carry on. Then remove the old source in File manager.

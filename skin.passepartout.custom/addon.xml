@@ -5,7 +5,7 @@
 		<!-- Required: script.skinvariables URL-encodes the search query (get_encoded_string; unencoded_paths since 2.1.21). -->
 		<import addon="script.skinvariables" version="2.1.21"/>
 		<!-- Optional: the art-coloured paper (TMDb Helper colour service). The skin runs on neutral paper without it. -->
-		<import addon="plugin.video.themoviedb.helper" version="4.0.0" optional="true"/>
+		<import addon="plugin.video.themoviedb.helper" version="4.0.0"/>
 		<import addon="script.embuary.helper" version="2.0.0" optional="true"/>
 		<!-- custom: View all (Custom_1158_PovGrid) gets its pages from the grid helper (POV lists, small posters) -->
 		<import addon="plugin.video.ppgrid" version="1.0.0"/>
