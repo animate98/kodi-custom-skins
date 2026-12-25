@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Majan timers (Kodi 21: <start> condition + <onstart> builtins). Conditions are written out in full: timers don't
+	expand $EXP. Modal dialogs guarded: timers evaluate against the focused window (LESSONS, Fold 0.9.7).
+-->
+<timers>
+	<!-- A library page that empties while open (Unwatched on, with Kodi's parent-folder item off): the window's onload
+	     has already run, so nothing has focus and the view can't take it. Hand focus to the header bar. -->
+	<timer>
+		<name>majan_page_focus</name>
+		<start reset="true">[Window.IsActive(videos) | Window.IsActive(music)] + String.IsEmpty(System.CurrentControlId) + !Container.IsUpdating + !System.HasActiveModalDialog</start>
+		<stop>!String.IsEmpty(System.CurrentControlId) | ![Window.IsActive(videos) | Window.IsActive(music)]</stop>
+		<onstart>SetFocus(9000)</onstart>
+	</timer>
+	<!-- custom: Home's rows load one at a time, each when its section is shown (Kodi 22 RC crashes when several add-on Pythons
+	     start together): a timer takes the row named in mj.next.<section>, sets its key (its path,
+	     Includes_Rows.xml) and mj.busy; the grid helper names the next row and clears mj.busy when the row is done (majan.py).
+	     mj_busy lets go if a row never answers. -->
+	<!-- BEGIN make_mj_rows.py -->
+	<timer>
+		<name>mj_rows_home</name>
+		<description>home: load the next row</description>
+		<start reset="true">Window.IsActive(home) + [String.IsEmpty(Window(Home).Property(majan.section)) | String.IsEqual(Window(Home).Property(majan.section),home)] + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.home))</start>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.home)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.home)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.home,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.home)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_home),0)</stop>
+	</timer>
+	<timer>
+		<name>mj_rows_movies</name>
+		<description>movies: load the next row</description>
+		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),movies) + Integer.IsEqual(Container(9218).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.movies))</start>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.movies)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.movies)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.movies,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.movies)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_movies),0)</stop>
+	</timer>
+	<timer>
+		<name>mj_rows_tv</name>
+		<description>tv: load the next row</description>
+		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(majan.section),tv) + Integer.IsEqual(Container(9228).CurrentItem,2) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.tv))</start>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.tv)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.tv)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.tv,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.tv)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_tv),0)</stop>
+	</timer>
+	<timer>
+		<name>mj_rows_folder</name>
+		<description>folder: load the next row</description>
+		<start reset="true">Window.IsActive(1158) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.busy)) + !String.IsEmpty(Window(Home).Property(mj.next.folder))</start>
+		<onstart>SetProperty(mj.busy,$INFO[Window(Home).Property(mj.next.folder)],home)</onstart>
+		<onstart>SetProperty(mj.key.$INFO[Window(Home).Property(mj.next.folder)],$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(mj.next.folder,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.busy)) | String.IsEmpty(Window(Home).Property(mj.next.folder)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_rows_folder),0)</stop>
+	</timer>
+	<timer>
+		<name>mj_home_here</name>
+		<description>Home: this skin's lists have been told to load (Home_RowsOnload)</description>
+		<start reset="true">Window.IsActive(home) + Integer.IsEqual(Container(9118).CurrentItem,1)</start>
+		<onstart>Control.Move(9118,1)</onstart>
+		<stop>Integer.IsEqual(Container(9118).CurrentItem,2) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_home_here),0)</stop>
+	</timer>
+	<timer>
+		<name>mj_folder_focus</name>
+		<description>A folder's page: focus its row once it is there</description>
+		<start reset="true">Window.IsActive(1158) + !String.IsEmpty(Window(Home).Property(mj.folder.ready)) + !System.HasActiveModalDialog</start>
+		<onstart condition="Control.HasFocus(9600)">SetFocus($INFO[Window(Home).Property(mj.folder.ready)],$INFO[Window(Home).Property(mj.folder.at)],absolute)</onstart>
+		<onstart>ClearProperty(mj.folder.ready,home)</onstart>
+		<onstart>ClearProperty(mj.folder.back,home)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(mj.folder.ready))</stop>
+	</timer>
+	<!-- END make_mj_rows.py -->
+	<!-- BEGIN make_mj_show.py -->
+	<timer>
+		<name>mj_show_season</name>
+		<description>Show page: start at the season to watch, once per load</description>
+		<start reset="true">Window.IsActive(1159) + String.IsEqual(Window(Home).Property(sd.loaded.ss),Window(Home).Property(sd.series.stamp)) + !String.IsEqual(Window(Home).Property(sd.series.placed.s),Window(Home).Property(sd.series.stamp)) + Integer.IsGreater(Container(9310).NumItems,0)</start>
+		<onstart condition="!String.StartsWith(Window(Home).Property(sd.series.spos),-)">SetFocus(9310,$INFO[Window(Home).Property(sd.series.spos)],absolute)</onstart>
+		<onstart condition="String.IsEqual(Window(Home).Property(sd.series.focus),9201)">SetFocus(9201)</onstart>
+		<onstart condition="String.IsEqual(Window(Home).Property(sd.series.focus),9310) | [String.IsEqual(Window(Home).Property(sd.series.focus),9320) + [[Integer.IsGreater(Container(9300).NumItems,0) + Integer.IsGreater(Container(9300).ListItem.Property(seasons),1)] | [!Integer.IsGreater(Container(9300).NumItems,0) + Integer.IsGreater(Window(Home).Property(sd.series.nseasons),1)]]]">SetFocus(9310)</onstart>
+		<onstart>SetProperty(sd.series.placed.s,$INFO[Window(Home).Property(sd.series.stamp)],home)</onstart>
+		<stop>String.IsEqual(Window(Home).Property(sd.series.placed.s),Window(Home).Property(sd.series.stamp))</stop>
+	</timer>
+	<timer>
+		<name>mj_show_episode</name>
+		<description>Show page: then at the episode</description>
+		<start reset="true">Window.IsActive(1159) + String.IsEqual(Window(Home).Property(sd.loaded.se),Window(Home).Property(sd.series.stamp)) + !String.IsEqual(Window(Home).Property(sd.series.placed.e),Window(Home).Property(sd.series.stamp)) + Integer.IsGreater(Container(9320).NumItems,0)</start>
+		<onstart condition="!String.StartsWith(Window(Home).Property(sd.series.epos),-)">SetFocus(9320,$INFO[Window(Home).Property(sd.series.epos)],absolute)</onstart>
+		<onstart>SetFocus($INFO[Window(Home).Property(sd.series.focus)])</onstart>
+		<onstart>SetProperty(sd.series.placed.e,$INFO[Window(Home).Property(sd.series.stamp)],home)</onstart>
+		<stop>String.IsEqual(Window(Home).Property(sd.series.placed.e),Window(Home).Property(sd.series.stamp))</stop>
+	</timer>
+	<timer>
+		<name>mj_show_away</name>
+		<description>Show page: POV took over</description>
+		<start reset="true">String.IsEqual(Window(Home).Property(sd.series.away),1) + !String.IsEmpty(Window(Home).Property(sd.pov.busy))</start>
+		<onstart>SetProperty(sd.series.away,2,home)</onstart>
+		<stop>!String.IsEqual(Window(Home).Property(sd.series.away),1)</stop>
+	</timer>
+	<timer>
+		<name>mj_show_played</name>
+		<description>Show page: and something played</description>
+		<start reset="true">String.IsEqual(Window(Home).Property(sd.series.away),2) + Player.HasMedia</start>
+		<onstart>SetProperty(sd.series.played,1,home)</onstart>
+		<stop>!Player.HasMedia | String.IsEmpty(Window(Home).Property(sd.series.away))</stop>
+	</timer>
+	<timer>
+		<name>mj_show_back</name>
+		<description>Show page: back from POV, load again if something played</description>
+		<start reset="true">String.IsEqual(Window(Home).Property(sd.series.away),2) + String.IsEmpty(Window(Home).Property(sd.pov.busy)) + !Player.HasMedia + Window.IsActive(1159)</start>
+		<onstart condition="!String.IsEmpty(Window(Home).Property(sd.series.played))">SetProperty(sd.series.stamp,$INFO[Window(Home).Property(sd.series.tmdb)].$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(sd.series.played,home)</onstart>
+		<onstart>ClearProperty(sd.series.away,home)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(sd.series.away))</stop>
+	</timer>
+	<!-- END make_mj_show.py -->
+	<!-- BEGIN make_mj_grid.py -->
+	<timer>
+		<name>mj_grid_focus</name>
+		<description>A whole list: focus its first title once it is there</description>
+		<start reset="true">Window.IsActive(1160) + Control.HasFocus(9780) + [[String.IsEqual(Window(Home).Property(mj.g.cur),0) + !String.IsEmpty(Window(Home).Property(mj.g.at.0)) + String.IsEqual(Window(Home).Property(mj.g.at.0),Window(Home).Property(mj.g.p.0)) + Integer.IsGreater(Container(9781).NumItems,0) + !Container(9781).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.g.cur),1) + !String.IsEmpty(Window(Home).Property(mj.g.at.1)) + String.IsEqual(Window(Home).Property(mj.g.at.1),Window(Home).Property(mj.g.p.1)) + Integer.IsGreater(Container(9782).NumItems,0) + !Container(9782).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.g.cur),2) + !String.IsEmpty(Window(Home).Property(mj.g.at.2)) + String.IsEqual(Window(Home).Property(mj.g.at.2),Window(Home).Property(mj.g.p.2)) + Integer.IsGreater(Container(9783).NumItems,0) + !Container(9783).IsUpdating]]</start>
+		<onstart condition="String.IsEqual(Window(Home).Property(mj.g.cur),0)">SetFocus(9781,0,absolute)</onstart>
+		<onstart condition="String.IsEqual(Window(Home).Property(mj.g.cur),1)">SetFocus(9782,0,absolute)</onstart>
+		<onstart condition="String.IsEqual(Window(Home).Property(mj.g.cur),2)">SetFocus(9783,0,absolute)</onstart>
+		<stop>!Control.HasFocus(9780) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_grid_focus),0)</stop>
+	</timer>
+	<!-- END make_mj_grid.py -->
+	<timer>
+		<name>mj_busy</name>
+		<description>Home: a row that never answers doesn't hold up the others</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(mj.busy))</start>
+		<stop>String.IsEmpty(Window(Home).Property(mj.busy)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_busy),25)</stop>
+		<onstop>ClearProperty(mj.busy,home)</onstop>
+	</timer>
+	<!-- custom: install the skin's keymap (scripts/install_keymap.py) once per session, after 90 s idle -->
+	<timer>
+		<name>mj_keymap</name>
+		<description>Install the skin's keymaps into userdata</description>
+		<start reset="false">System.IdleTime(90) + String.IsEmpty(Window(Home).Property(mj.keymapcheck))</start>
+		<onstart>SetProperty(mj.keymapcheck,1,home)</onstart>
+		<onstart>RunScript(special://skin/scripts/install_keymap.py)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.keymapcheck))</stop>
+	</timer>
+	<!-- custom: something played: Home reloads Continue watching when it opens next -->
+	<timer>
+		<name>mj_played</name>
+		<description>Note that a video played</description>
+		<start reset="true">Player.HasVideo + String.IsEmpty(Window(Home).Property(mj.played))</start>
+		<onstart>SetProperty(mj.played,1,home)</onstart>
+		<stop>!Player.HasVideo</stop>
+	</timer>
+	<!-- custom: Stop on Up Next (1080i/episodes.xml, or the remote's Stop there: plugin.video.ppgrid/sd_pov_hooks.py) -->
+	<timer>
+		<name>mj_go_home</name>
+		<description>Home after Stop on Up Next</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(sd.go.home)) + !Player.HasMedia</start>
+		<onstart>ClearProperty(sd.go.home,home)</onstart>
+		<onstart>Dialog.Close(all,true)</onstart>
+		<onstart>ActivateWindow(home)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(sd.go.home))</stop>
+	</timer>
+	<!-- custom: the loading page over Home while POV changes windows (Includes_Pov.xml MJ_PovCover): gone when the film
+	     starts, or when POV has shown nothing for 3 s (1 s once it has shown something) -->
+	<timer>
+		<name>mj_cover_seen</name>
+		<description>POV has opened a window</description>
+		<start>!String.IsEmpty(Window(Home).Property(mj.cover)) + String.IsEmpty(Window(Home).Property(mj.cover.seen)) + [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</start>
+		<onstart>SetProperty(mj.cover.seen,1,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(mj.cover.seen))</stop>
+	</timer>
+	<timer>
+		<name>mj_cover</name>
+		<description>Take the loading page away</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(mj.cover)) + [Player.HasMedia | ![Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]]</start>
+		<stop>String.IsEmpty(Window(Home).Property(mj.cover)) | Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),2) | [!String.IsEmpty(Window(Home).Property(mj.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),0)] | [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</stop>
+		<onstop condition="Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),2) | [!String.IsEmpty(Window(Home).Property(mj.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),0)]">ClearProperty(mj.cover,home)</onstop>
+		<onstop condition="Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),2) | [!String.IsEmpty(Window(Home).Property(mj.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(mj_cover),0)]">ClearProperty(mj.cover.seen,home)</onstop>
+	</timer>
+</timers>

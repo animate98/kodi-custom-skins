@@ -12,6 +12,8 @@ sync() (service.py: at startup, every 3 hours, and when the link changes) reads 
   Window(Home) sd.row.* / sd.hub.*       what changes often: the rows' titles, the "recently watched" folders
 A new Includes_HomeHub.xml shows once the skin reloads: reload() does that when nobody is using Home.
 Without a link, or when Xperience can't be reached, Home stays as it is.
+Majan Custom reads layout.json itself (majan.py): it is kept without Six Degrees too, and Majan's rows start afresh when
+Home opens next.
 """
 import hashlib
 import json
@@ -222,6 +224,7 @@ def restore():
 
 def start():
     """at startup: what was known last time, at once"""
+    hub.HOME.setProperty("sd.hub.xp", "1" if hub.xp_base() else "")     # Skin settings: Set / Not set
     d = load()
     if not hub.xp_base():
         restore()
@@ -233,11 +236,11 @@ def start():
 
 def sync():
     """Home as Xperience has it now; a line on what happened, for the log"""
+    hub.HOME.setProperty("sd.hub.xp", "1" if hub.xp_base() else "")     # Skin settings: Set / Not set
     if not hub.xp_base():
         restore()
         return "no link"
-    if not os.path.exists(XML):
-        return "skin not installed"
+    here = os.path.exists(XML)
     widgets = feed()
     if not widgets:
         return "layout not reached"
@@ -245,20 +248,24 @@ def sync():
         shipped = json.load(f)
     manifest = hub.xp_get("manifest.json", 0) or {}
     names = {f'{c["id"]}|{c["type"]}': c.get("name", "") for c in manifest.get("catalogs", [])}
-    d = load() or {}
+    d = before = load() or {}
     memo = d.get("memo", {})
     lines, personal = lines_of(widgets, names, shipped, memo)
     if not lines:
         return "layout empty"
-    text = {f"{ln['row'][0]}|{ln['row'][1]}": titles(*ln["row"]) for ln in lines if ln.get("row")}
+    text = {f"{ln['row'][0]}|{ln['row'][1]}": titles(*ln["row"]) for ln in lines if ln.get("row")} if here else {}
     old = d.get("titles", {})
     d = {"lines": lines, "personal": personal, "titles": {k: v or old.get(k, []) for k, v in text.items()}, "memo": memo}
-    new = build(d)
+    new = build(d) if here else None
+    if json.loads(json.dumps([lines, personal])) != [before.get("lines"), before.get("personal")]:
+        hub.HOME.clearProperty("mj.day")
     with open(LAYOUT + ".new", "w", encoding="utf-8") as f:
         json.dump(d, f)
     os.replace(LAYOUT + ".new", LAYOUT)
-    show(d)
-    changed = write(new)
+    changed = False
+    if here:
+        show(d)
+        changed = write(new)
     return f"{len(lines)} rows, {sum(len(x.get('folders', [])) for x in lines)} folders{', Home rebuilt' if changed else ''}"
 
 

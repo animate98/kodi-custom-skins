@@ -9,7 +9,7 @@ DST = "special://profile/keymaps/"
 
 # another skin's keymaps (Passe-partout Custom's OK router opens its window 1160, which here is the map): only the
 # active skin's stay; that skin's own installer puts them back when it is active again
-OTHERS = ("nocturne_ok.xml",)
+OTHERS = ("nocturne_ok.xml", "daylight_ok.xml", "majan_ok.xml")
 
 changed = False
 for name in OTHERS:

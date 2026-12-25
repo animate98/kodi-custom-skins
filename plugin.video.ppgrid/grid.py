@@ -91,6 +91,11 @@ def add_items(handle, item_list):
                 "pos": str(pos),   # its place in the line (Home keeps each line's place: sd.hpos.<line>)
             })
             listitem.setArt({"icon": listitem.getArt("gridposter") or poster})
+    if PARAMS.get("mode") == "mj_row":              # Majan Custom's rows: the first titles, then See all
+        import majan
+        if PARAMS.get("row") == majan.LAST_EPISODES:
+            majan.tidy_episodes(item_list)
+        item_list = majan.finish(PARAMS.get("row", ""), item_list)
     xbmcplugin.addDirectoryItems(handle, item_list)
     if home and PARAMS.get("seeall") == "1" and item_list:
         import xbmcgui
@@ -126,11 +131,16 @@ def pov_list(ids, id_type="tmdb_id"):
     return [{key: {"ids": {id_type.split("_")[0]: i}}} for i in ids]
 
 
+def series_items(menu):
+    """POV's series items for a Menu: build_tvshow_results since POV 6.12.14, worker before that"""
+    return (getattr(menu, "build_tvshow_results", None) or menu.worker)()
+
+
 def build_ids(handle, ids, extra=None):
     """POV's own film (or series) items for these TMDb ids, in this order"""
     if is_tv():
         from menus.tvshows import Menu
-        items = Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": pov_list(ids)}).worker()
+        items = series_items(Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": pov_list(ids)}))
     else:
         from menus.movies import Menu
         items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
@@ -175,7 +185,14 @@ def sd_station(handle, params):
         xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", str(tmdb_id)))
 
 
+def is_out(date):
+    """released by today (a TMDb date; none yet = announced only): a line offers what can be watched"""
+    from datetime import date as day
+    return bool(date) and date <= day.today().isoformat()
+
+
 def sd_line(handle, params):
+    from datetime import date as day
     from indexers import tmdb_api
     kind, exclude = params.get("kind"), str(params.get("exclude", ""))
     media = "tv" if is_tv() else "movie"
@@ -194,7 +211,8 @@ def sd_line(handle, params):
             pool = [c for c in credits.get("cast", [])
                     if not skip & set(c.get("genre_ids", [])) and "self" not in (c.get("character") or "").lower()
                     and (c.get("episode_count") or 2) > 1]
-        pool = [c for c in pool if c.get("media_type") == media and c.get("poster_path")]
+        pool = [c for c in pool if c.get("media_type") == media and c.get("poster_path")
+                and is_out(c.get("first_air_date" if media == "tv" else "release_date"))]
         pool.sort(key=lambda c: c.get("popularity") or 0, reverse=True)
         for c in pool:
             if str(c["id"]) != exclude and c["id"] not in ids:
@@ -202,9 +220,11 @@ def sd_line(handle, params):
     elif kind == "yg" and params.get("year") and params.get("genre"):
         if media == "tv":
             query = (f"discover/tv?first_air_date_year={params['year']}&with_genres={params['genre']}"
+                     f"&first_air_date.lte={day.today().isoformat()}"
                      "&sort_by=popularity.desc&include_adult=false&page=%s")
         else:
             query = (f"discover/movie?primary_release_year={params['year']}&with_genres={params['genre']}"
+                     f"&primary_release_date.lte={day.today().isoformat()}"
                      "&sort_by=popularity.desc&include_adult=false&page=%s")
         data = tmdb_api.tmdb_media_discover(query, 1) or {}
         ids = [r["id"] for r in data.get("results", []) if str(r["id"]) != exclude and r.get("poster_path")]
@@ -252,7 +272,7 @@ def build_typed(handle, typed):
         if not sub:
             continue
         menu = Menu({"mode": mode, "action": "sd_map", "list": pov_list(sub, id_type), "id_type": id_type})
-        items = menu.worker() if is_tv() else menu.build_movies_results()
+        items = series_items(menu) if is_tv() else menu.build_movies_results()
         uid = "tmdb" if id_type == "tmdb_id" else "imdb"
         for item in items:
             li = item[1]
@@ -411,7 +431,205 @@ def sd_xp_check(handle, params):
         xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
-SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
+def dl_row(handle, params):
+    """one of Daylight Custom's Home rows (daylight.py): hero, a, b (Continue watching), c; when it is done, the next row's
+    key is set, so the skin loads them one at a time (Kodi 22 RC)"""
+    import daylight
+    import xbmcgui
+    row, key = params.get("row", "hero"), params.get("key", "")
+    try:
+        if row == "b":
+            xbmcplugin.addDirectoryItems(handle, daylight.watching())
+        else:
+            ids, count = daylight.films(row, key)
+            items = []
+            if ids:
+                from menus.movies import Menu
+                items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
+            items = [i for i in items if not i[1].getVideoInfoTag().getPlayCount()]
+            longest = daylight.limit(row, key) * 60
+            if longest:
+                items = [i for i in items if i[1].getVideoInfoTag().getDuration() <= longest]
+            if row == "hero":
+                items = [i for i in items if i[1].getArt("fanart")]
+            add_items(handle, items[:count])
+    except Exception as e:
+        xbmc.log(f"Grid helper: Daylight's row {row} ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    xbmcplugin.setContent(handle, "videos" if row == "b" else "movies")
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    after = {"hero": "a", "a": "b", "b": "c"}.get(row)
+    if after:
+        xbmcgui.Window(10000).setProperty(f"dl.key.{after}", key.partition("~")[0])
+
+
+def pov_items(ids):
+    """POV's own items for these TMDb ids, not yet in a directory"""
+    if is_tv():
+        from menus.tvshows import Menu
+        return series_items(Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": pov_list(ids)}))
+    from menus.movies import Menu
+    return Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
+
+
+def mj_row(handle, params):
+    """one of Majan Custom's rows (majan.py): on Home, in the Movies and TV Shows tabs, on a folder's page"""
+    import daylight
+    import majan
+    row = params.get("row", "spot")
+    content = "movies"
+    try:
+        majan.begin(row)
+        how = majan.spec(row)
+        PARAMS["media"] = "tvshows" if majan.get(f"r.{row}.tv") else "movies"
+        if row == "spot":
+            items = [i for i in pov_items(majan.spotlight()) if not i[1].getVideoInfoTag().getPlayCount() and i[1].getArt("fanart")]
+            add_items(handle, items[:majan.SPOTLIGHT])
+        elif row == "cont":
+            content = "videos"
+            xbmcplugin.addDirectoryItems(handle, majan.finish(row, daylight.watching()))
+        elif "line" in how:
+            content = "videos"
+            xbmcplugin.addDirectoryItems(handle, majan.folder_items(int(how["line"])))
+        elif "c" in how:
+            if mj_cat(handle, how["t"], how["c"], 1):
+                majan.done(row)
+                return
+            content = "tvshows" if is_tv() else "movies"
+        elif how.get("mode", "").startswith("navigator."):
+            items = majan.menu_items(how, pov_items)
+            if "because" in how["mode"]:
+                add_items(handle, items)
+            else:
+                xbmcplugin.addDirectoryItems(handle, majan.finish(row, items, words=True))
+        elif how.get("mode"):
+            module = {"build_movie_list": "menus.movies", "build_tvshow_list": "menus.tvshows"}.get(how["mode"], "menus.episodes")
+            getattr(__import__(module, fromlist=["Menu"]), "Menu")(how).run()       # (it ends the directory itself)
+            majan.done(row)
+            return
+    except Exception as e:
+        xbmc.log(f"Grid helper: Majan's row {row} ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    xbmcplugin.setContent(handle, content)
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    majan.done(row)
+
+
+def mj_cat(handle, typ, cat, page):
+    """a page of an Xperience list into the directory; True when POV built and ended it itself"""
+    import hub
+    how, ids = hub.ids_for(typ, cat, page)
+    if how and how[0] == "pov":
+        module = __import__("menus.tvshows" if how[1] == "build_tvshow_list" else "menus.movies", fromlist=["Menu"])
+        module.Menu(dict({"mode": how[1], "action": how[2]}, **({"new_page": str(page)} if page > 1 else {}))).run()
+        return True
+    if ids:
+        build_typed(handle, ids)
+    PARAMS["more"] = len(ids or []) >= hub.PAGE
+    return False
+
+
+def mj_page(handle, params):
+    """a page of 20 of a whole list (the skin's Custom_1160_Grid.xml): run= one of POV's lists, or t= c= one of Xperience's"""
+    import hub
+    import majan
+    page, slot = int(params.get("p") or 1), params.get("k", "1")
+    more, total, pages = False, 0, 0
+    try:
+        run, how = params.get("run"), None
+        q = {k: v for k, v in params.items() if k not in ("mode", "run", "media", "p", "k", "at")}
+        if not run:
+            how, ids = hub.ids_for(params.get("t", "movie"), params.get("c", ""), page)
+            if how and how[0] == "pov":
+                run, q = how[1], {"action": how[2]}
+            else:
+                if ids:
+                    build_typed(handle, ids)
+                more = len(ids or []) >= hub.PAGE
+                total = 0 if more else (page - 1) * hub.PAGE + len(ids or [])
+        if run:
+            items, more, total, pages = pov_page(run, q, page)
+            add_items(handle, items)
+    except Exception as e:
+        xbmc.log(f"Grid helper: page {page} of a list ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    end(handle)
+    majan.page_done(slot, page, more, total, pages)
+
+
+def pov_page(run, params, page):
+    """20 titles of one of POV's lists: POV fetches its own pages (Menu.run, without building or showing anything), the 20
+    are cut from them, and only those are built. -> (items, more, how many in all or 0, how many pages or 0)"""
+    import majan
+    tv = run == "build_tvshow_list"
+    module = __import__("menus.tvshows" if tv else "menus.movies", fromlist=["Menu"])
+    worker = "build_tvshow_results" if tv else "build_movies_results"
+    last, said = {}, {}
+    real_import = module._mj_import = getattr(module, "_mj_import", module.manual_function_import)
+
+    def importing(*a):
+        """(POV's own answer says how long the list is; Menu keeps that to itself)"""
+        function = real_import(*a)
+
+        def call(*b, **k):
+            data = function(*b, **k)
+            if isinstance(data, dict):
+                said.update(total=int(data.get("total_results") or 0), pages=int(data.get("total_pages") or 0))
+            elif isinstance(data, tuple) and len(data) == 2 and isinstance(data[1], int):
+                said.update(total=0, pages=data[1])
+            return data
+        return call
+
+    quiet = ("add_items", "add_dir", "set_category", "set_sort_method", "set_content", "end_directory", "set_view_mode")
+    kept = {n: getattr(kodi_utils, n) for n in quiet}
+
+    def fetch(n):
+        menu = module.Menu(dict(params, mode=run, new_page=str(n)))
+        menu.list = []
+        setattr(menu, worker, lambda: [])
+        module.manual_function_import = importing
+        for name in quiet:
+            setattr(kodi_utils, name, lambda *a, **k: None)
+        try:
+            menu.run()
+        finally:
+            module.manual_function_import = real_import
+            for name, f in kept.items():
+                setattr(kodi_utils, name, f)
+        last["menu"] = menu
+        got = list(menu.list or [])
+        said.setdefault("first", len(got) if n == 1 else 0)
+        return got, bool(menu.new_page)
+
+    titles, more, total = majan.cut(run + repr(sorted(params.items())), page, fetch)
+    menu = last["menu"]
+    delattr(menu, worker)
+    menu.list = titles
+    items = list(getattr(menu, worker)() or []) if titles else []
+    pages = 0
+    if not total and said.get("total"):
+        total = min(said["total"], said["pages"] * 20)
+    elif not total and said.get("pages") and said.get("first") == 20:
+        pages = said["pages"]
+    return items, more, total, pages
+
+
+def mj_list(handle, params):
+    """See all, and a folder with one list: the whole list in the library's views, page by page"""
+    from urllib.parse import urlencode
+    page = int(params.get("new_page", "1") or 1)
+    kodi_utils.add_dir = _add_dir                   # (POV's own Next page, when POV builds it)
+    if mj_cat(handle, params.get("t", "movie"), params.get("c", ""), page):
+        return
+    if PARAMS.get("more"):
+        import xbmcgui
+        li = xbmcgui.ListItem(f"Next page ({page + 1})")
+        icon = kodi_utils.media_path("item_next.png")
+        li.setArt({"icon": icon, "poster": icon, "thumb": icon})
+        again = {k: v for k, v in params.items() if k != "new_page"}
+        xbmcplugin.addDirectoryItem(handle, "plugin://plugin.video.ppgrid/?" + urlencode(dict(again, new_page=page + 1)), li, True)
+    xbmcplugin.setPluginCategory(handle, params.get("name", ""))
+    end(handle)
+
+
+SD_ROUTES = {"dl_row": dl_row, "mj_row": mj_row, "mj_list": mj_list, "mj_page": mj_page, "sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
              "sd_hub": sd_hub, "sd_xp_check": sd_xp_check, "sd_go": sd_go,
              "sd_continue": sd_continue, "sd_search": sd_search,
              "sd_series": sd_series, "sd_seasons": sd_seasons, "sd_episodes": sd_episodes}

@@ -80,6 +80,9 @@ def fail(_e):
     if params.get("tag"):
         stamp = params.get("stamp") or params.get("exclude") or params.get("tmdb_id") or "1"
         xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", stamp)
+    if params.get("mode") == "mj_row":          # Majan Custom's rows start afresh when Home opens next (majan.py)
+        xbmcgui.Window(10000).clearProperty("mj.busy")
+        xbmcgui.Window(10000).clearProperty("mj.day")
     try:
         xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)
     except Exception:

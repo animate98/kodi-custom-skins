@@ -222,9 +222,19 @@ def _place(place, kind, key, back_ok=lambda: True):
     return target
 
 
+def pov_items(menu, args):
+    """what POV's Seasons / Episodes builds: since POV 6.12.14 build_season_list(position, args) fills menu.items, before that
+    build_season_list(args) returned them"""
+    import inspect
+    if "position" in inspect.signature(menu.build_season_list).parameters:
+        menu.build_season_list(None, args)
+        return menu.items
+    return menu.build_season_list(args)
+
+
 def seasons(handle, params, add_items):
     from menus.seasons import Seasons
-    items = Seasons({"mode": "build_season_list", "tmdb_id": params["tmdb_id"]}).build_season_list({"tmdb_id": params["tmdb_id"]})
+    items = pov_items(Seasons({"mode": "build_season_list", "tmdb_id": params["tmdb_id"]}), {"tmdb_id": params["tmdb_id"]})
     want, place = str(params.get("next", "")), 0
     for n, (_u, li, _f) in enumerate(items):
         num = str(li.getVideoInfoTag().getSeason())
@@ -238,7 +248,8 @@ def seasons(handle, params, add_items):
 def episodes(handle, params, add_items):
     from menus.seasons import Episodes
     season = params.get("season") or "1"
-    items = Episodes({"mode": "build_episode_list", "tmdb_id": params["tmdb_id"], "season": season}).build_season_list(
+    items = pov_items(
+        Episodes({"mode": "build_episode_list", "tmdb_id": params["tmdb_id"], "season": season}),
         {"tmdb_id": params["tmdb_id"], "season": int(season) if season.isdigit() else season})
     place = 0
     if str(params.get("next")) == str(season):

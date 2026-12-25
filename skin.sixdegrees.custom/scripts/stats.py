@@ -151,14 +151,14 @@ def wifi():
     std = ""
     if rx and rx.group(3):
         std = {"HE": "Wi-Fi 6", "VHT": "Wi-Fi 5", "MCS": "Wi-Fi 4"}.get(re.sub(r"-.*", "", rx.group(3)), "")
-    parts = [f"{dbm} dBm {quality}", band, std, f"{float(rx.group(1)):.0f} Mb/s link" if rx else ""]
+    parts = [f"{dbm} dBm {quality}", band, " ".join(x for x in (std, f"{float(rx.group(1)):.0f} Mb/s" if rx else "") if x)]
     prop("wifi", "  ·  ".join(p for p in parts if p.strip()))
 
 
 def host():
     url = xbmc.getInfoLabel("Player.Filenameandpath")
     h = urlparse(url).hostname or ""
-    names = {"tb-cdn.io": "TorBox", "torbox.app": "TorBox", "real-debrid.com": "Real-Debrid", "rdeb.io": "Real-Debrid",
+    names = {"tb-cdn.io": "TorBox", "tb-cdn.earth": "TorBox", "torbox.app": "TorBox", "real-debrid.com": "Real-Debrid", "rdeb.io": "Real-Debrid",
              "alldebrid.com": "AllDebrid", "debrid.it": "AllDebrid", "premiumize.me": "Premiumize",
              "offcloud.com": "Offcloud", "easydebrid.com": "EasyDebrid"}
     who = next((v for k, v in names.items() if h.endswith(k)), "")

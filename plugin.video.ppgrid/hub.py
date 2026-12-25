@@ -500,6 +500,9 @@ def continue_items(limit=20):
         left = "Next Up" if nextup else minutes_left(runtime, progress)
         details = "  ·  ".join(x for x in (props["sxe"], props["eptitle"], "next episode" if nextup else left) if x)
         props["poster"] = f"https://image.tmdb.org/t/p/w500{poster}" if poster else ""
+        props["plot"] = meta.get("overview") or ""
+        props["mins"] = str(runtime or meta.get("runtime") or (meta.get("episode_run_time") or [0])[0]
+                            or (meta.get("last_episode_to_air") or {}).get("runtime") or "")
         props["facts"] = "  ·  ".join(x for x in (props["sxe"], props["eptitle"], props["year"]) if x)
         props.update({"tmdb": str(tmdb), "left": left, "pillw": str(pill_width(left)) if left else "",
                       "path": path, "tabs": details, "nextup": "1" if nextup else "",

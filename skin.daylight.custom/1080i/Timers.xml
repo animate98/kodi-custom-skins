@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skin timers. OSD auto-hide is Custom_1152_OSDAutoHide.xml. -->
+<timers>
+	<!-- custom: install the skin's keymap (scripts/install_keymap.py) once per session, after 90 s idle -->
+	<timer>
+		<name>dl_keymap</name>
+		<description>Install the skin's keymaps into userdata</description>
+		<start reset="false">System.IdleTime(90) + String.IsEmpty(Window(Home).Property(dl.keymapcheck))</start>
+		<onstart>SetProperty(dl.keymapcheck,1,home)</onstart>
+		<onstart>RunScript(special://skin/scripts/install_keymap.py)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(dl.keymapcheck))</stop>
+	</timer>
+	<!-- custom: Home left open: look at the clock again every 10 minutes (Includes_Daylight.xml DL_Slot) -->
+	<timer>
+		<name>dl_clock</name>
+		<description>Home: follow the time of day</description>
+		<start reset="true">Window.IsActive(home) + !Player.HasVideo</start>
+		<stop>!Window.IsActive(home) | Player.HasVideo | Integer.IsGreater(Skin.TimerElapsedSecs(dl_clock),600)</stop>
+		<onstop condition="Window.IsActive(home) + !Player.HasVideo">SetProperty(dl.max,$VAR[DL_SlotMax],home)</onstop>
+		<onstop condition="Window.IsActive(home) + !Player.HasVideo">SetProperty(dl.mode,$VAR[DL_Slot],home)</onstop>
+	</timer>
+	<!-- custom: something played: Home reloads Continue watching when it opens next -->
+	<timer>
+		<name>dl_played</name>
+		<description>Note that a video played</description>
+		<start reset="true">Player.HasVideo + String.IsEmpty(Window(Home).Property(dl.played))</start>
+		<onstart>SetProperty(dl.played,1,home)</onstart>
+		<stop>!Player.HasVideo</stop>
+	</timer>
+	<!-- custom: Stop on Up Next (1080i/episodes.xml, or the remote's Stop there: plugin.video.ppgrid/sd_pov_hooks.py) -->
+	<timer>
+		<name>dl_go_home</name>
+		<description>Home after Stop on Up Next</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(sd.go.home)) + !Player.HasMedia</start>
+		<onstart>ClearProperty(sd.go.home,home)</onstart>
+		<onstart>Dialog.Close(all,true)</onstart>
+		<onstart>ActivateWindow(home)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(sd.go.home))</stop>
+	</timer>
+	<!-- custom: the loading page over Home while POV changes windows (Includes_Pov.xml DL_PovCover): gone when the film
+	     starts, or when POV has shown nothing for 3 s (1 s once it has shown something) -->
+	<timer>
+		<name>dl_cover_seen</name>
+		<description>POV has opened a window</description>
+		<start>!String.IsEmpty(Window(Home).Property(dl.cover)) + String.IsEmpty(Window(Home).Property(dl.cover.seen)) + [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</start>
+		<onstart>SetProperty(dl.cover.seen,1,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(dl.cover.seen))</stop>
+	</timer>
+	<timer>
+		<name>dl_cover</name>
+		<description>Take the loading page away</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(dl.cover)) + [Player.HasMedia | ![Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]]</start>
+		<stop>String.IsEmpty(Window(Home).Property(dl.cover)) | Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(dl_cover),2) | [!String.IsEmpty(Window(Home).Property(dl.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(dl_cover),0)] | [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</stop>
+		<onstop condition="Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(dl_cover),2) | [!String.IsEmpty(Window(Home).Property(dl.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(dl_cover),0)]">ClearProperty(dl.cover,home)</onstop>
+		<onstop condition="Player.HasMedia | !String.IsEmpty(Window(Home).Property(sd.pov.back)) | Integer.IsGreater(Skin.TimerElapsedSecs(dl_cover),2) | [!String.IsEmpty(Window(Home).Property(dl.cover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(dl_cover),0)]">ClearProperty(dl.cover.seen,home)</onstop>
+	</timer>
+</timers>

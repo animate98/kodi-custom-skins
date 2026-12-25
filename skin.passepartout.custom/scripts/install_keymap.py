@@ -9,7 +9,7 @@ DST = "special://profile/keymaps/"
 
 # another skin's keymaps (Six Degrees Custom's Play-opens-info on Home): only the active skin's stay; that skin's
 # own installer puts them back when it is active again
-OTHERS = ("sixdegrees_home.xml",)
+OTHERS = ("sixdegrees_home.xml", "daylight_ok.xml", "majan_ok.xml")
 
 changed = False
 for name in OTHERS:

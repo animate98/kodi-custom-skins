@@ -37,6 +37,15 @@ class Watch(threading.Thread):
         self.player, self.state, self.link, self.done = player, state, link, False
         self.results = [r for r in state.get("results") or [] if isinstance(r, dict)]
         self.current = playing_item(self.results, state.get("resolved"), filename)
+        self.named = (None, "")
+
+    def name_release(self):
+        """the stats page's release name (a debrid link plays as an opaque id): pp.nowfile, for the title in pp.nowfor"""
+        name, title = (self.current or {}).get("name") or "", xbmc.getInfoLabel("VideoPlayer.Title")
+        if name and title and self.named != (name, title):      # an episode's title can change once it plays
+            HOME.setProperty("pp.nowfile", name)
+            HOME.setProperty("pp.nowfor", title)
+            self.named = (name, title)
 
     def run(self):
         clear()
@@ -50,6 +59,8 @@ class Watch(threading.Thread):
                         HOME.setProperty("sd.osd.episodes", "1")
                     if len(self.copies()) > 1:
                         HOME.setProperty("sd.osd.sources", str(len(self.copies())))
+                if shown:
+                    self.name_release()
                 # Chapters & bookmarks opened: its pictures, once per opening
                 if xbmc.getCondVisibility("Window.IsVisible(videobookmarks)"):
                     if pictures is None:
