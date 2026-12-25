@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-ADDONS = ["skin.nocturne.custom", "skin.passepartout.custom", "skin.sixdegrees.custom", "skin.daylight.custom", "skin.majan.custom", "plugin.video.ppgrid", "repository.nocturne.custom"]
+ADDONS = ["skin.passepartout.custom", "skin.sixdegrees.custom", "skin.daylight.custom", "skin.majan.custom", "plugin.video.ppgrid", "repository.nocturne.custom"]
 SKIP = {".DS_Store"}
 VERSION_RE = re.compile(r'(<addon\b[^>]*\bversion=")([^"]+)(")')
 

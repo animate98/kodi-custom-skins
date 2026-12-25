@@ -1,6 +1,6 @@
 # Kodi Custom Skins
 
-Five skins for Kodi 22 (made on CoreELEC), each its own way to find a film or series, with POV, TMDb and Trakt in place of
+Four skins for Kodi 22 (made on CoreELEC), each its own way to find a film or series, with POV, TMDb and Trakt in place of
 Kodi's own library. They are forks of [KarmaMole's skins](https://github.com/KarmaMole/kodi-skins), under the same licence
 (GPL-2.0-or-later; see each skin's `LICENSE.txt`).
 
@@ -8,7 +8,6 @@ Kodi's own library. They are forks of [KarmaMole's skins](https://github.com/Kar
 - **Majan Custom**: an index in big type
 - **Daylight Custom**: picks that suit the time of day
 - **Passe-partout Custom**: an exhibition
-- **Nocturne Custom**: the first one
 
 To install them, or to move from the old address (`kodi-nocturne-custom`), see
 [Install on Kodi](#install-on-kodi-for-anyone).
@@ -17,7 +16,7 @@ To install them, or to move from the old address (`kodi-nocturne-custom`), see
 
 `skin.passepartout.custom/` is Passe-partout 0.9.22 by KarmaMole with POV in place of the Kodi library: Home's
 exhibition / Continue watching / the rest of the room, the Films and Series words (POV menus) and Search all come
-from POV; Music is hidden. OK opens Kodi's info page, its Play runs POV, Back stops playback (same pieces as below).
+from POV; Music is hidden. OK opens Kodi's info page, its Play runs POV, Back stops playback.
 
 ## Six Degrees Custom
 
@@ -127,9 +126,7 @@ order (each can be run again; nothing changes the second time):
   - `colors/defaults.xml` – color palette
   - `1080i/` – window and include XML
   - `media/` – textures
-- `tools/make_pov_rows.py` – generates `1080i/Includes_PovRows.xml`, the POV sections on Nocturne's Films tab
-  (layout rules, lists and seeds are at the top of the script)
-- `skin.nocturne.custom/keymaps/nocturne_ok.xml` – OK opens Kodi's info page in video lists; Back stops playback
+- `skin.passepartout.custom/keymaps/nocturne_ok.xml` – OK opens Kodi's info page in video lists; Back stops playback
   (the skin installs it itself via `Timers.xml` → `scripts/install_keymap.py`)
 - `plugin.video.ppgrid/` – the helper the skins share: it fills their rows from POV, TMDb and Trakt
 - `repository.nocturne.custom/` – the Kodi repository add-on (it keeps its first id, so installed copies can update); `tools/build_repo.py` + `.github/workflows/publish.yml`

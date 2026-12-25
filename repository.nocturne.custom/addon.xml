@@ -8,8 +8,8 @@
 		</dir>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Six Degrees, Majan, Daylight, Passe-partout and Nocturne: custom skins for Kodi.</summary>
-		<description lang="en_GB">Installs and updates the custom skins (Six Degrees, Majan, Daylight, Passe-partout, Nocturne) and the helper they share, built from github.com/animate98/kodi-custom-skins.</description>
+		<summary lang="en_GB">Six Degrees, Majan, Daylight and Passe-partout: custom skins for Kodi.</summary>
+		<description lang="en_GB">Installs and updates the custom skins (Six Degrees, Majan, Daylight, Passe-partout) and the helper they share, built from github.com/animate98/kodi-custom-skins.</description>
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
 		<source>https://github.com/animate98/kodi-custom-skins</source>
