@@ -202,6 +202,16 @@
 		<onstart>SetProperty(mj.played,1,home)</onstart>
 		<stop>!Player.HasVideo</stop>
 	</timer>
+	<!-- custom: the remote is picked up after a while: something may have been watched on another device meanwhile -->
+	<timer>
+		<name>mj_cont_again</name>
+		<description>Continue watching loads again after 15 minutes without a key</description>
+		<start reset="true">System.IdleTime(900)</start>
+		<stop>!System.IdleTime(900)</stop>
+		<onstop condition="!Window.IsActive(home)">SetProperty(mj.played,1,home)</onstop>
+		<onstop condition="Window.IsActive(home) + !Player.HasVideo + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEmpty(Window(Home).Property(mj.next.home))">ClearProperty(mj.n.cont,home)</onstop>
+		<onstop condition="Window.IsActive(home) + !Player.HasVideo + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEmpty(Window(Home).Property(mj.next.home))">SetProperty(mj.next.home,cont,home)</onstop>
+	</timer>
 	<!-- custom: Stop on Up Next (1080i/episodes.xml, or the remote's Stop there: plugin.video.ppgrid/sd_pov_hooks.py) -->
 	<timer>
 		<name>mj_go_home</name>

@@ -360,7 +360,7 @@ def sd_hub(handle, params):
 
 
 def sd_continue(handle, params):
-    """Home's Continue Watching line: Trakt's paused playback and Next Up (hub.continue_items); marks sd.loaded.continue"""
+    """Home's Continue Watching line: what is paused and Next Up, from POV's MDBList or Trakt (hub.continue_items); marks sd.loaded.continue"""
     import hub
     import xbmcgui
     try:

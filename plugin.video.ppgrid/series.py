@@ -98,14 +98,26 @@ def _minutes_left(runtime, progress):
 
 
 def next_up(tmdb, imdb, data, lang):
-    """(label, season, episode, title, sub) for the hero's button, from Trakt: a paused episode, else Trakt's next
-    episode, else the first one"""
+    """(label, season, episode, title, sub) for the hero's button, from the service POV uses (MDBList or Trakt):
+    a paused episode, else the next one, else the first one"""
+    import mdbl
     from hub import _trakt_cached
     from indexers import trakt_api
     from modules import settings
     first = next((s for s in sorted(data.get("seasons", []), key=lambda s: s.get("season_number", 0))
                   if s.get("season_number") and s.get("episode_count")), None)
     start = ("Start watching", first["season_number"] if first else 1, 1, "", "")
+    if mdbl.active():
+        try:
+            b = mdbl.button(tmdb, lang)
+        except Exception as e:
+            mdbl.log(f"series page ({e})")
+            b = None
+        if not b:
+            return start
+        if b[0] == "resume":
+            return ("Resume", b[1], b[2], b[3], _minutes_left(b[4] or (data.get("episode_run_time") or [0])[0], b[5]))
+        return ("Next up",) + b[1:] + ("",) if b[0] == "next" else ("Watch again",) + start[1:]
     if settings.watched_indicators() != 1:
         return start
     try:

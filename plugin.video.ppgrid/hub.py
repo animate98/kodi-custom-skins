@@ -406,22 +406,11 @@ def _episode_still(tmdb, season, episode, lang):
         return ""
 
 
-def continue_items(limit=20):
-    """Home's Continue Watching, newest first, one entry per film / show:
-    - Trakt's paused playback (POV saves it when you stop between 5 and 80 %; Nuvio and other Trakt players too): the
-      film or episode, how much is left, POV's play link (POV resumes from it);
-    - Next Up: each show watched in the last NEXT_UP_DAYS days (Trakt's history; not one hidden from progress on Trakt)
-      whose next aired episode is unwatched (Trakt's own progress): that episode, from its start.
-    A show's newest entry wins (a paused episode watched past, a next episode paused in). Finished films drop off:
-    POV clears their paused entry when it marks them watched (80 %).
-    [(path, ListItem, False)] with the backdrop / the episode's still and the tile's properties."""
+def _trakt_entries():
+    """Trakt's paused playback and the shows watched lately, less those hidden from progress: (when, "paused" | "next", row)"""
     import datetime
-    import xbmcgui
-    from indexers import tmdb_api, trakt_api
-    from modules import settings
-    lang = settings.get_language()
+    from indexers import trakt_api
     entries = [((d.get("paused_at") or ""), "paused", d) for d in (trakt_api.trakt_playback_progress() or [])]
-    # Next Up: the shows watched lately (Trakt), less those hidden from progress
     try:
         since = (datetime.datetime.utcnow() - datetime.timedelta(days=NEXT_UP_DAYS)).strftime("%Y-%m-%dT%H:%M:%S")
         watched = trakt_api.call_trakt("/sync/watched/shows", {"extended": "noseasons"}) or []
@@ -435,6 +424,29 @@ def continue_items(limit=20):
     except Exception as e:
         import xbmc
         xbmc.log(f"Grid helper: no Next Up ({e})", xbmc.LOGWARNING)
+    return entries
+
+
+def continue_items(limit=20):
+    """Home's Continue Watching, newest first, one entry per film / show, from the service POV itself uses (its Watched
+    Status Provider): MDBList (mdbl.py) or Trakt, always with POV's own sign-in:
+    - Trakt's paused playback (POV saves it when you stop between 5 and 80 %; Nuvio and other Trakt players too): the
+      film or episode, how much is left, POV's play link (POV resumes from it);
+    - Next Up: each show watched in the last NEXT_UP_DAYS days (Trakt's history; not one hidden from progress on Trakt)
+      whose next aired episode is unwatched (Trakt's own progress): that episode, from its start.
+    A show's newest entry wins (a paused episode watched past, a next episode paused in). Finished films drop off:
+    POV clears their paused entry when it marks them watched (80 %).
+    [(path, ListItem, False)] with the backdrop / the episode's still and the tile's properties."""
+    import mdbl
+    import xbmcgui
+    from indexers import tmdb_api
+    from modules import settings
+    lang = settings.get_language()
+    if mdbl.active():
+        mdbl.sync()
+        entries = mdbl.entries(NEXT_UP_DAYS)
+    else:
+        entries = _trakt_entries()
     entries.sort(key=lambda e: e[0], reverse=True)
     out, seen = [], set()
     for when, how, d in entries:
@@ -448,7 +460,7 @@ def continue_items(limit=20):
                 title = meta.get("title") or d["movie"].get("title", "")
                 runtime = meta.get("runtime") or d["movie"].get("runtime")
                 path = f"plugin://plugin.video.pov/?mode=play_media&mediatype=movie&tmdb_id={tmdb}"
-                props = {"kind": "movie", "sxe": "", "eptitle": "", "year": str(d["movie"].get("year") or "")}
+                props = {"kind": "movie", "sxe": "", "eptitle": "", "year": str(d["movie"].get("year") or (meta.get("release_date") or "")[:4])}
                 progress, still = float(d.get("progress") or 0), ""
             elif how == "paused" and d.get("type") == "episode":
                 tmdb = d["show"]["ids"].get("tmdb")
@@ -470,11 +482,14 @@ def continue_items(limit=20):
                 tmdb = ids.get("tmdb")
                 if not tmdb or ("s", tmdb) in seen:
                     continue
-                # Trakt's progress for the show (its next aired, unwatched episode), cached until you watch more
-                prog = _trakt_cached(f"/shows/{ids['trakt']}/progress/watched",
-                                     {"hidden": "false", "specials": "false", "count_specials": "false"},
-                                     f"sd_trakt_progress_{ids['trakt']}_{when}", 168) or {}
-                nxt = prog.get("next_episode") or {}
+                if "watched" in d:      # MDBList: worked out from the episodes watched
+                    found = mdbl.next_episode(tmdb, d["watched"], lang)
+                    nxt = {"season": found[0], "number": found[1]["episode_number"], "title": found[1].get("name")} if found else {}
+                else:   # Trakt's progress for the show (its next aired, unwatched episode), cached until you watch more
+                    prog = _trakt_cached(f"/shows/{ids['trakt']}/progress/watched",
+                                         {"hidden": "false", "specials": "false", "count_specials": "false"},
+                                         f"sd_trakt_progress_{ids['trakt']}_{when}", 168) or {}
+                    nxt = prog.get("next_episode") or {}
                 s, e = nxt.get("season"), nxt.get("number")
                 if not s or not e:
                     continue

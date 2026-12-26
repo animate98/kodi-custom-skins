@@ -5,7 +5,7 @@ morning, sunday, long, afternoon, evening - Includes_Daylight.xml DL_Slot). The 
 running time to match, unwatched ones only (POV's watched marks), a fresh pick each day and the same one all day.
 
     hero   5 picks          a   12 more from the same pool
-    b      Continue watching: Trakt's paused films / episodes and Next Up (hub.continue_items)
+    b      Continue watching: the paused films / episodes and Next Up, from POV's MDBList or Trakt (hub.continue_items)
     c      Just released (digital, last month) - or, with a weather add-on set in Kodi, something for rain / snow
 """
 import datetime
