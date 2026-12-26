@@ -7,8 +7,12 @@
 	<onunload condition="Window.Next(home)">ClearProperty(mj.q,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.qn,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.s,home)</onunload>
-	<onunload>ClearProperty(mj.q.sent,home)</onunload>
-	<onunload>ClearProperty(mj.q.tv,home)</onunload>
+	<onunload condition="![Window.Next(1163) | Window.Next(1164) | Window.Next(1159)]">ClearProperty(mj.q.sent,home)</onunload>
+	<onunload condition="![Window.Next(1163) | Window.Next(1164) | Window.Next(1159)]">ClearProperty(mj.q.tv,home)</onunload>
+	<onunload condition="![Window.Next(1163) | Window.Next(1164) | Window.Next(1159)]">ClearProperty(mj.q.who,home)</onunload>
+	<onunload condition="![Window.Next(1163) | Window.Next(1164) | Window.Next(1159)]">ClearProperty(mj.q.at,home)</onunload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(mj.q.at))">SetFocus($INFO[Window(Home).Property(mj.q.at)])</onload>
+	<onload>ClearProperty(mj.q.at,home)</onload>
 	<backgroundcolor>bg</backgroundcolor>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
@@ -32,7 +36,7 @@
 			<left>page_margin</left><top>242</top><width>552</width><height>480</height>
 			<orientation>vertical</orientation><scrolltime>0</scrolltime>
 			<onup>noop</onup><ondown>9310</ondown><onleft>noop</onleft>
-			<onright condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</onright><onright condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</onright>
+			<onright condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</onright><onright condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</onright><onright condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</onright>
 			<onclick>SetProperty(mj.qh$INFO[Window(Home).Property(mj.qn)]x,"$INFO[Window(Home).Property(mj.q)]",home)</onclick>
 			<onclick>SetProperty(mj.qn,$INFO[Window(Home).Property(mj.qn)]x,home)</onclick>
 			<onclick condition="!String.IsEmpty(ListItem.Property(ch))">SetProperty(mj.q,"$INFO[Window(Home).Property(mj.q)]$INFO[ListItem.Property(ch)]",home)</onclick>
@@ -255,7 +259,7 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31236]</label>
 				<onclick>SetProperty(mj.s,best,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
 			</control>
 			<control type="button" id="9107">
 				<width>auto</width><height>subnav_h</height>
@@ -264,7 +268,7 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31813]</label>
 				<onclick>SetProperty(mj.s,year,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
 			</control>
 			<control type="button" id="9108">
 				<width>auto</width><height>subnav_h</height>
@@ -273,7 +277,7 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31814]</label>
 				<onclick>SetProperty(mj.s,votes,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
 			</control>
 			<control type="button" id="9109">
 				<width>auto</width><height>subnav_h</height>
@@ -282,11 +286,47 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31815]</label>
 				<onclick>SetProperty(mj.s,rating,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
 			</control>
+		</control>
+		<control type="list" id="9103">
+			<left>684</left><top>288</top><width>1236</width><height>76</height>
+			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime>
+			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+			<onup>9105</onup><ondown condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
+			<onclick>SetProperty(mj.q.at,9103,home)</onclick>
+			<include>Person_Open</include>
+			<visible>!String.IsEmpty(Window(Home).Property(mj.q)) + !$EXP[PartyPick]</visible>
+			<itemlayout width="288" height="76">
+				<control type="group">
+					<left>12</left><top>8</top><width>264</width><height>60</height>
+					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
+					<control type="group"><width>40</width><height>60</height>
+						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/></include>
+					</control>
+					<control type="label"><left>56</left><top>3</top><width>208</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><left>56</left><top>31</top><width>208</width><height>26</height><font>card_21</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label2]</label></control>
+				</control>
+			</itemlayout>
+			<focusedlayout width="288" height="76">
+				<control type="group">
+					<left>12</left><top>8</top><width>264</width><height>60</height>
+					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
+					<control type="group"><width>40</width><height>60</height>
+						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/></include>
+						<include content="Majan_FocusFrameAlways"><param name="visible" value="Control.HasFocus(9103)"/></include>
+					</control>
+					<control type="label"><left>56</left><top>3</top><width>208</width><height>28</height><font>card_21_bold</font><textcolor>$VAR[Search_PersonInk]</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><left>56</left><top>31</top><width>208</width><height>26</height><font>card_21</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label2]</label></control>
+				</control>
+			</focusedlayout>
+			<content target="videos" sortby="playlist" browse="never">$VAR[Search_Path_people]</content>
 		</control>
 		<control type="group">
 			<visible>!String.IsEmpty(Window(Home).Property(mj.q))</visible>
+			<animation type="Conditional" condition="[Integer.IsGreater(Container(9103).NumItems,0) + !$EXP[PartyPick]] + !Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="slide" start="0,0" end="0,84" time="240" tween="cubic" easing="inout"/></animation>
+			<animation type="Conditional" condition="[Integer.IsGreater(Container(9103).NumItems,0) + !$EXP[PartyPick]] + Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="slide" start="0,0" end="0,84" time="0" tween="cubic" easing="inout"/></animation>
 		<!-- movies -->
 		<include content="Majan_Rule"><param name="left" value="696"/><param name="top" value="292"/><param name="width" value="1128"/><param name="color" value="$VAR[ColorRuleStrong]"/></include>
 		<control type="grouplist">
@@ -299,17 +339,19 @@
 			<left>996</left><top>306</top><width>828</width><height>24</height><align>right</align>
 			<font>mono_14</font><textcolor>text_secondary</textcolor><label>$INFO[Container(9101).ListItem.Label]$INFO[Container(9101).ListItem.Year,  ·  ,]$INFO[Container(9101).ListItem.Director,  ·  ,]$INFO[Container(9101).ListItem.Rating,  ·  , / 10]</label><visible>Control.HasFocus(9101)</visible>
 		</control>
-		<control type="label"><left>696</left><top>354</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31235]</label><visible>!Integer.IsGreater(Container(9101).NumItems,0) + ![String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating]]</visible></control>
-		<control type="label"><left>696</left><top>354</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31238] “$INFO[Window(Home).Property(mj.q)]”</label><visible>!Integer.IsGreater(Container(9101).NumItems,0) + String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating]</visible></control>
+		<control type="label"><left>696</left><top>354</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31235]</label><visible>!Integer.IsGreater(Container(9101).NumItems,0) + ![String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]]</visible></control>
+		<control type="label"><left>696</left><top>354</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31238] “$INFO[Window(Home).Property(mj.q)]”</label><visible>!Integer.IsGreater(Container(9101).NumItems,0) + String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]</visible></control>
 		<control type="list" id="9101">
 			<left>680</left><top>332</top><width>1240</width><height>302</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
-			<onup>9105</onup><ondown condition="Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown><ondown condition="!Integer.IsGreater(Container(9102).NumItems,0)">noop</ondown>
+			<onup condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</onup><onup condition="!Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown condition="Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown><ondown condition="!Integer.IsGreater(Container(9102).NumItems,0)">noop</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
 			<!-- the first time after a search: its first title, not the place on screen the last one was left at -->
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9101))">ClearProperty(mj.new.9101,home)</onfocus>
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9101))">SetFocus(9101,0,absolute)</onfocus>
-			<onclick condition="!$EXP[Show_IsShow] + !$EXP[PartyPick]">Action(Info)</onclick>
+			<onclick condition="!$EXP[PartyPick]">SetProperty(mj.q.at,9101,home)</onclick>
+			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is] + !$EXP[PartyPick]">Action(Info)</onclick>
+			<include content="Pages_FilmUnlessParty"/>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">SetProperty(watchparty.new.type,movie,home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">SetProperty(watchparty.new.imdb,$INFO[ListItem.IMDBNumber],home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">SetProperty(watchparty.new.tmdb,$INFO[ListItem.UniqueID(tmdb)],home)</onclick>
@@ -346,17 +388,19 @@
 			<left>996</left><top>670</top><width>828</width><height>24</height><align>right</align>
 			<font>mono_14</font><textcolor>text_secondary</textcolor><label>$INFO[Container(9102).ListItem.Label]$INFO[Container(9102).ListItem.Year,  ·  ,]$INFO[Container(9102).ListItem.Director,  ·  ,]$INFO[Container(9102).ListItem.Rating,  ·  , / 10]</label><visible>Control.HasFocus(9102)</visible>
 		</control>
-		<control type="label"><left>696</left><top>718</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31235]</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + ![String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating]]</visible></control>
-		<control type="label"><left>696</left><top>718</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31238] “$INFO[Window(Home).Property(mj.q)]”</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating]</visible></control>
+		<control type="label"><left>696</left><top>718</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31235]</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + ![String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]]</visible></control>
+		<control type="label"><left>696</left><top>718</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31238] “$INFO[Window(Home).Property(mj.q)]”</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]</visible></control>
 		<control type="list" id="9102">
 			<left>680</left><top>696</top><width>1240</width><height>302</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
-			<onup condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0)">9105</onup><ondown>noop</ondown>
+			<onup condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9103).NumItems,0)">9103</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + !Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown>noop</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
 			<!-- the first time after a search: its first title, not the place on screen the last one was left at -->
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9102))">ClearProperty(mj.new.9102,home)</onfocus>
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9102))">SetFocus(9102,0,absolute)</onfocus>
-			<onclick condition="!$EXP[Show_IsShow] + !$EXP[PartyPick]">Action(Info)</onclick>
+			<onclick condition="!$EXP[PartyPick]">SetProperty(mj.q.at,9102,home)</onclick>
+			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is] + !$EXP[PartyPick]">Action(Info)</onclick>
+			<include content="Pages_FilmUnlessParty"/>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">SetProperty(watchparty.new.type,movie,home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">SetProperty(watchparty.new.imdb,$INFO[ListItem.IMDBNumber],home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">SetProperty(watchparty.new.tmdb,$INFO[ListItem.UniqueID(tmdb)],home)</onclick>

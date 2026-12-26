@@ -209,7 +209,7 @@
 		<start reset="true">System.IdleTime(900)</start>
 		<stop>!System.IdleTime(900)</stop>
 		<onstop condition="!Window.IsActive(home)">SetProperty(mj.played,1,home)</onstop>
-		<onstop condition="Window.IsActive(home) + !Player.HasVideo + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEmpty(Window(Home).Property(mj.next.home))">ClearProperty(mj.n.cont,home)</onstop>
+		<onstop condition="Window.IsActive(home) + !Player.HasVideo + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEmpty(Window(Home).Property(mj.next.home)) + String.IsEqual(Window(Home).Property(mj.n.cont),0)">ClearProperty(mj.n.cont,home)</onstop>
 		<onstop condition="Window.IsActive(home) + !Player.HasVideo + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEmpty(Window(Home).Property(mj.next.home))">SetProperty(mj.next.home,cont,home)</onstop>
 	</timer>
 	<!-- custom: Stop on Up Next (1080i/episodes.xml, or the remote's Stop there: plugin.video.ppgrid/sd_pov_hooks.py) -->
@@ -243,16 +243,17 @@
 	<timer>
 		<name>mj_search_clear</name>
 		<description>Search: something else is typed (a second after the last key) or sorted by: empty the rows</description>
-		<start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(mj.q)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating] + !String.IsEmpty(Window(Home).Property(mj.q.sent)) + [!String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + System.IdleTime(1) | String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + !String.IsEqual(Window(Home).Property(mj.s),Window(Home).Property(mj.s.sent))]</start>
+		<start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(mj.q)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating] + !String.IsEmpty(Window(Home).Property(mj.q.sent)) + [!String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + System.IdleTime(1) | String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + !String.IsEqual(Window(Home).Property(mj.s),Window(Home).Property(mj.s.sent))]</start>
 		<onstart>SetProperty(mj.q.go,1,home)</onstart>
 		<onstart>ClearProperty(mj.q.sent,home)</onstart>
 		<onstart>ClearProperty(mj.q.tv,home)</onstart>
+		<onstart>ClearProperty(mj.q.who,home)</onstart>
 		<stop>!!String.IsEmpty(Window(Home).Property(mj.q.sent))</stop>
 	</timer>
 	<timer>
 		<name>mj_search</name>
 		<description>Search: ask for what is typed</description>
-		<start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(mj.q)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating] + !!String.IsEmpty(Window(Home).Property(mj.q.sent)) + [System.IdleTime(1) | !String.IsEmpty(Window(Home).Property(mj.q.go))]</start>
+		<start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(mj.q)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating] + !!String.IsEmpty(Window(Home).Property(mj.q.sent)) + [System.IdleTime(1) | !String.IsEmpty(Window(Home).Property(mj.q.go))]</start>
 		<onstart>ClearProperty(mj.q.go,home)</onstart>
 		<onstart>SetProperty(mj.s.sent,$INFO[Window(Home).Property(mj.s)],home)</onstart>
 		<onstart>SetProperty(mj.new.9101,1,home)</onstart>
@@ -261,4 +262,31 @@
 		<stop>!String.IsEmpty(Window(Home).Property(mj.q.sent)) | !Window.IsActive(1150)</stop>
 	</timer>
 	<!-- END make_mj_search.py -->
+	<!-- BEGIN make_mj_pages.py -->
+	<timer>
+		<name>mj_page_go</name>
+		<description>A film's, person's or show's page: its first list may load, once Home's row (mj.busy) or the last page's list (mj.pbusy, series.py: mark) is done, and POV with what was played</description>
+		<start reset="true">[[Window.IsActive(1163) + !String.IsEmpty(Window(Home).Property(mj.f.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(mj.f.stamp))] | [Window.IsActive(1164) + !String.IsEmpty(Window(Home).Property(mj.p.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(mj.p.stamp))] | [Window.IsActive(1159) + !String.IsEmpty(Window(Home).Property(sd.series.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(sd.series.stamp))]] + [[String.IsEmpty(Window(Home).Property(mj.busy)) + String.IsEmpty(Window(Home).Property(mj.pbusy))] | System.IdleTime(2)] + [String.IsEmpty(Window(Home).Property(sd.pov.busy)) | System.IdleTime(15)] + !Player.HasVideo</start>
+		<onstart condition="Window.IsActive(1163)">SetProperty(mj.go,$INFO[Window(Home).Property(mj.f.stamp)],home)</onstart>
+		<onstart condition="Window.IsActive(1164)">SetProperty(mj.go,$INFO[Window(Home).Property(mj.p.stamp)],home)</onstart>
+		<onstart condition="Window.IsActive(1159)">SetProperty(mj.go,$INFO[Window(Home).Property(sd.series.stamp)],home)</onstart>
+		<stop>![[Window.IsActive(1163) + !String.IsEmpty(Window(Home).Property(mj.f.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(mj.f.stamp))] | [Window.IsActive(1164) + !String.IsEmpty(Window(Home).Property(mj.p.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(mj.p.stamp))] | [Window.IsActive(1159) + !String.IsEmpty(Window(Home).Property(sd.series.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(sd.series.stamp))]]</stop>
+	</timer>
+	<timer>
+		<name>mj_nav_back</name>
+		<description>Back on a page with one before it (Nav_Back). Not from the onback itself: Kodi would then give the same Back to the page that opens</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(mj.goback))</start>
+		<onstart>ClearProperty(mj.goback,home)</onstart>
+		<onstart>ActivateWindow(1165)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(mj.goback))</stop>
+	</timer>
+	<timer>
+		<name>mj_nav_focus</name>
+		<description>Back on a page: to the card you left it from, once its row is there (unless you have moved on)</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(mj.to.f)) + [Window.IsActive(1163) | Window.IsActive(1164) | Window.IsActive(1159)] + Control.HasFocus(9201) + [[String.IsEqual(Window(Home).Property(mj.to.f),9321) + Integer.IsGreater(Container(9321).NumItems,0) + !Container(9321).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.to.f),9322) + Integer.IsGreater(Container(9322).NumItems,0) + !Container(9322).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.to.f),9323) + Integer.IsGreater(Container(9323).NumItems,0) + !Container(9323).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.to.f),9331) + Integer.IsGreater(Container(9331).NumItems,0) + !Container(9331).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.to.f),9332) + Integer.IsGreater(Container(9332).NumItems,0) + !Container(9332).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.to.f),9341) + Integer.IsGreater(Container(9341).NumItems,0) + !Container(9341).IsUpdating] | [String.IsEqual(Window(Home).Property(mj.to.f),9342) + Integer.IsGreater(Container(9342).NumItems,0) + !Container(9342).IsUpdating]] + [!Window.IsActive(1159) | String.IsEqual(Window(Home).Property(sd.series.placed.e),Window(Home).Property(sd.series.stamp))]</start>
+		<onstart>SetFocus($INFO[Window(Home).Property(mj.to.f)],$INFO[Window(Home).Property(mj.to.g)],absolute)</onstart>
+		<onstart>ClearProperty(mj.to.f,home)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(mj.to.f))</stop>
+	</timer>
+	<!-- END make_mj_pages.py -->
 </timers>

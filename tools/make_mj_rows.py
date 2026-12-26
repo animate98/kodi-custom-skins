@@ -19,7 +19,11 @@ Run from the repo root, then tools/make_mj_4k.py:
     python3 tools/make_mj_rows.py && python3 tools/make_mj_4k.py
 """
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import make_mj_pages as g  # noqa: E402
 
 XML = Path(__file__).resolve().parent.parent / "skin.majan.custom" / "1080i"
 HOME, MOVIES, TV, FOLDER = 24, 18, 18, 12
@@ -158,6 +162,7 @@ def hero(sec):
 
     parts = [cut(home, r'<expression name="Home_Spot[^\n]+</expression>'),
              cut(variables, r'\t<variable name="Spotlight\w+">.*?</variable>'),
+             cut(home, r'\t<variable name="Home_SpotPlot\d">.*?</variable>'),
              cut(home, r'\t<include name="Home_Rotate\d+">[^\n]+</include>')]
     parts += [cut(home, rf'\t<include name="{n}">.*?\n\t</include>') for n in ("Home_SpotlightText", "Home_SpotlightImage", "Home_Spotlight")]
     parts.append('\t<include name="Home_SpotlightList">\n' + cut(home, r'\t\t<control type="list" id="9101">.*?\n\t\t</control>') + "\n\t</include>")
@@ -182,9 +187,7 @@ def hero(sec):
             # a series: how many seasons, not how long (TMDb seldom knows)
             ("$LOCALIZE[31102]", "$LOCALIZE[33054]"), ('value="$VAR[SpotlightRuntime]"', 'value="$INFO[Container(9101).ListItem.Property(TotalSeasons)]"'),
             ('value="Integer.IsGreater(Container(9101).ListItem.Duration(m),0) | Integer.IsGreater(Container(9101).ListItem.Duration(h),0)"',
-             'value="!String.IsEmpty(Container(9101).ListItem.Property(TotalSeasons))"'),
-            # OK on the list (from Episodes): the series' page
-            ("\t\t\t<itemlayout", f'\t\t\t<onclick condition="$EXP[Show_IsShow]">SetProperty(mj.home.back,{base + 10},home)</onclick>\n\t\t\t<include>Show_Open</include>\n\t\t\t<itemlayout')]
+             'value="!String.IsEmpty(Container(9101).ListItem.Property(TotalSeasons))"')]
     for a, b in swaps:
         if a not in text:
             raise SystemExit(f"hero: Home's spotlight no longer has {a}")
@@ -248,7 +251,7 @@ def resets():
         lines.append(f'<onload condition="{fresh}">SetProperty(mj.next.{sec},{first},home)</onload>')
     for sec, row in (("home", "cont"),):    # something played: this row again
         again = f"{same} + !String.IsEmpty({P('played')}) + !String.IsEmpty({P(f'key.{row}')})"
-        lines += [f'<onload condition="{again}">ClearProperty(mj.n.{row},home)</onload>',
+        lines += [f'<onload condition="{again} + String.IsEqual({P(f"n.{row}")},0)">ClearProperty(mj.n.{row},home)</onload>',    # (0: hidden, and a hidden list never loads)
                   f'<onload condition="{again}">SetProperty(mj.next.{sec},{row},home)</onload>']
     lines += ["<onload>ClearProperty(mj.played,home)</onload>",
               "<onload>SetProperty(mj.day,$INFO[System.Date(yyyy-mm-dd)],home)</onload>"]
@@ -351,9 +354,23 @@ def timers():
 '''
 
 
+def cards():
+    """Continue watching and the folders on Home: the card in focus grows (upward: the row stands at the bottom of the screen), those
+    beside it make room"""
+    cid = "$PARAM[id]"
+    face = lambda on, w, h: g.include("Home_CardFace", 8, id=cid, dim=f"Home_Dim_{cid}", focused="true" if on else "false", **g.one_copy(on, w, h, 1.08))
+    line = lambda top, h, font, ink, text, extra="": lambda w: (f'\t\t\t\t\t\t\t\t<control type="label"><top>{top}</top><width>{w}</width><height>{h}</height><font>{font}</font>'
+                                                               f'<textcolor>{ink}</textcolor><label>{text}</label>{extra}</control>\n')
+    one, two = (line(10, 26, "card_21_bold", "text_primary", "$VAR[Home_CardTitle]", "<visible>!$EXP[Home_IsMoreItem]</visible>"),
+                line(38, 20, "num_14", "text_secondary", "$VAR[Home_CardCode]"))
+    return (f'\t<include name="Home_CardCells">\n\t\t<definition>\n'
+            + g.grow_cells(cid, 320, 180, face, lambda w: one(w) + two(w), 296, y=22, grow=1.08, up=True, when=' condition="$PARAM[folders]"')
+            + "\t\t</definition>\n\t</include>\n")
+
+
 def main():
     (XML / "Includes_Rows.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<includes>\n{variables()}{resets()}{home()}'
+        f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<includes>\n{variables()}{resets()}{cards()}{home()}'
         + hub("Home_RowsMovies", 9410, R_MOVIES, 9002, False) + hub("Home_RowsTV", 9510, R_TV, 9003, True)
         + hub("Folder_Page", 9610, R_FOLDER, None, False) + "</includes>\n")
     (XML / "Custom_1158_Folder.xml").write_text(folder())

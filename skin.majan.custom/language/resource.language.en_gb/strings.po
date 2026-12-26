@@ -405,11 +405,11 @@ msgid "Appearance"
 msgstr ""
 
 msgctxt "#31453"
-msgid "Home & playback"
+msgid "Home and player"
 msgstr ""
 
 msgctxt "#31454"
-msgid "Performance"
+msgid "Motion and reset"
 msgstr ""
 
 msgctxt "#31455"
@@ -417,7 +417,7 @@ msgid "Accent colour"
 msgstr ""
 
 msgctxt "#31456"
-msgid "Focus, markers, active menu"
+msgid "Marks where you are"
 msgstr ""
 
 msgctxt "#31457"
@@ -425,7 +425,7 @@ msgid "Poster corners"
 msgstr ""
 
 msgctxt "#31458"
-msgid "Posters, albums, episode thumbs"
+msgid "On posters and buttons"
 msgstr ""
 
 msgctxt "#31459"
@@ -441,15 +441,15 @@ msgid "Focus outline"
 msgstr ""
 
 msgctxt "#31462"
-msgid "Stroke around the selected item"
+msgid "The line around your pick"
 msgstr ""
 
 msgctxt "#31463"
-msgid "Artwork background"
+msgid "Artwork behind the page"
 msgstr ""
 
 msgctxt "#31464"
-msgid "Blurred poster behind spotlight / selection"
+msgid "The title's picture, blurred"
 msgstr ""
 
 msgctxt "#31465"
@@ -469,23 +469,23 @@ msgid "Trailer button"
 msgstr ""
 
 msgctxt "#31469"
-msgid "Only shown when the film has a trailer"
+msgid "Next to Play"
 msgstr ""
 
 msgctxt "#31470"
-msgid "Watched indicators"
+msgid "Marks on posters"
 msgstr ""
 
 msgctxt "#31471"
-msgid "Markers on posters and the TV wall"
+msgid "Shows what you've seen"
 msgstr ""
 
 msgctxt "#31472"
-msgid "Offset bar position"
+msgid "Sync bar"
 msgstr ""
 
 msgctxt "#31473"
-msgid "Subtitle / audio sync strip"
+msgid "While you shift sound or subtitles"
 msgstr ""
 
 msgctxt "#31474"
@@ -501,7 +501,7 @@ msgid "Xperience link"
 msgstr ""
 
 msgctxt "#31477"
-msgid "Home shows its rows"
+msgid "Its rows appear on Home"
 msgstr ""
 
 msgctxt "#31478"
@@ -513,19 +513,19 @@ msgid "Not set"
 msgstr ""
 
 msgctxt "#31480"
-msgid "Spotlight rotation"
+msgid "Top pick changes every"
 msgstr ""
 
 msgctxt "#31481"
-msgid "Auto-advance, paused on the buttons"
+msgid "The big title on Home"
 msgstr ""
 
 msgctxt "#31482"
-msgid "OSD auto-hide"
+msgid "Player controls hide after"
 msgstr ""
 
 msgctxt "#31483"
-msgid "Playback controls close by themselves"
+msgid "When you press nothing"
 msgstr ""
 
 msgctxt "#31484"
@@ -533,7 +533,7 @@ msgid "Reduce motion"
 msgstr ""
 
 msgctxt "#31485"
-msgid "Fades instead of zooms and slides"
+msgid "Things fade, nothing slides"
 msgstr ""
 
 msgctxt "#31486"
@@ -541,11 +541,11 @@ msgid "On"
 msgstr ""
 
 msgctxt "#31487"
-msgid "Reset all skin settings"
+msgid "Reset skin settings"
 msgstr ""
 
 msgctxt "#31488"
-msgid "Back to the defaults"
+msgid "Back to how it came"
 msgstr ""
 
 msgctxt "#31489"
@@ -553,7 +553,7 @@ msgid "Poster size"
 msgstr ""
 
 msgctxt "#31490"
-msgid "11 · 8 · 6 posters across the screen"
+msgid "How many fit across: 11, 8 or 6"
 msgstr ""
 
 msgctxt "#31491"
@@ -569,7 +569,7 @@ msgid "Gap between posters"
 msgstr ""
 
 msgctxt "#31494"
-msgid "16 px of page (Large 24) · edge to edge"
+msgid "Or edge to edge"
 msgstr ""
 
 msgctxt "#31495"
@@ -585,15 +585,15 @@ msgid "Border on the selected poster"
 msgstr ""
 
 msgctxt "#31498"
-msgid "Accent line · off = a slight zoom"
+msgid "Off: the poster grows a little"
 msgstr ""
 
 msgctxt "#31499"
-msgid "Info overlay"
+msgid "Details when you wait"
 msgstr ""
 
 msgctxt "#31500"
-msgid "Title, times, plot, flags beside it"
+msgid "Beside the poster"
 msgstr ""
 
 msgctxt "#31501"
@@ -657,111 +657,111 @@ msgid "No gap · Zoom"
 msgstr ""
 
 msgctxt "#31516"
-msgid "A full-screen wall of posters for films and series. Pick it with VIEW: POSTER WALL in the library header; the other views and their defaults are untouched."
+msgid "A full screen of posters, for the lists you open through your own menu items, favourites or an add-on. Choose it there with View: Poster wall."
 msgstr ""
 
 msgctxt "#31517"
-msgid "Up from the top row shows the header. Back leaves the view."
+msgid "Movies, TV shows and See all have a layout of their own."
 msgstr ""
 
 msgctxt "#31518"
-msgid "Small: 11 posters across (12 with no gap). Medium: 8. Large: 6. Posters are never cropped; the next row peeks in at the bottom of the screen."
+msgid "Small fits 11 posters across, Medium 8 and Large 6. The next row peeks in below."
 msgstr ""
 
 msgctxt "#31519"
-msgid "Gap: a strip of page between posters (16 px, 24 px at Large). No gap: posters edge to edge, with square corners."
+msgid "A little room between the posters, or none at all."
 msgstr ""
 
 msgctxt "#31520"
-msgid "On: the accent line around the selected poster (inside its edge when there is no gap). Off: the selected poster zooms slightly and the others dim."
+msgid "On: a line in your colour around the poster you're on. Off: that poster grows a little and the others dim."
 msgstr ""
 
 msgctxt "#31521"
-msgid "After you rest on a poster for 1 or 2 seconds, a card with the title, times, plot and media details covers the posters beside it. Any button press hides it at once."
+msgid "Wait on a poster for a second or two and a card with its times, plot and format opens beside it. Any key closes it."
 msgstr ""
 
 msgctxt "#31522"
-msgid "Colour, corners, focus outline and the artwork behind the page. Changes apply at once; changing the corners reloads the skin."
+msgid "How Majan looks. Most changes show at once; text size and corners reload the skin."
 msgstr ""
 
 msgctxt "#31523"
-msgid "Up / Down picks a category, Right enters it."
+msgid "Up and Down choose a page, Right goes into it."
 msgstr ""
 
 msgctxt "#31524"
-msgid "What sits under the spotlight on Home, and how often the spotlight moves on."
+msgid "How often Home's top pick changes, the title on its picture, how long the player's controls stay, and your Xperience link."
 msgstr ""
 
 msgctxt "#31525"
-msgid "Motion, and a way back to the defaults."
+msgid "Calmer movement, the welcome tour, and a way back to how it all came."
 msgstr ""
 
 msgctxt "#31526"
-msgid "One colour marks where you are: the focus outline, the active menu item, unwatched markers, progress bars and the Play button."
+msgid "One colour marks where you are: the line around a title, the tab you're on, the Play button and how far you got."
 msgstr ""
 
 msgctxt "#31527"
-msgid "Left / Right picks a colour. Text on the accent is always near-black, so every option stays readable."
+msgid "Left and Right choose. The text on it stays dark, so every colour is easy to read."
 msgstr ""
 
 msgctxt "#31528"
-msgid "Square or slightly rounded (8 px) corners on posters, album covers, episode thumbnails and buttons."
+msgid "Square or slightly rounded corners on posters, episode pictures and buttons."
 msgstr ""
 
 msgctxt "#31529"
-msgid "Changing it reloads the skin, which takes a second."
+msgid "The skin reloads, which takes a few seconds."
 msgstr ""
 
 msgctxt "#31530"
-msgid "The stroke around the selected poster. Off keeps the zoom, so focus never disappears; lists, buttons and dialogs always keep their frame."
+msgid "The line around the poster you're on. With Off it still grows, so you never lose your place; buttons and lists keep their line."
 msgstr ""
 
 msgctxt "#31531"
-msgid "Needs TMDb Helper, which isn't enabled, so the artwork background stays off."
+msgid "This needs the TMDb Helper add-on, which isn't switched on."
 msgstr ""
 
 msgctxt "#31532"
-msgid "A heavily blurred copy of the spotlighted or selected film's poster sits behind the page at low opacity."
+msgid "A soft, blurred copy of the title's picture behind the page."
 msgstr ""
 
 msgctxt "#31533"
-msgid "Made once per film by TMDb Helper from a small thumbnail, then cached. It waits until you stop scrolling, so browsing never slows down. Off uses nothing at all."
+msgid "It appears once you stop scrolling, so browsing stays quick."
 msgstr ""
 
 msgctxt "#31534"
-msgid "Shows a Trailer button next to Play and Details on Home and the info page. It only appears when the film has a trailer link; playback goes through the YouTube add-on."
+msgid "A Trailer button next to Play and Details, when there is a trailer. The YouTube add-on plays it."
 msgstr ""
 
 msgctxt "#31535"
-msgid "Unwatched: a small accent square. Watched: a check tab. TV shows add the unwatched count and a progress bar. Keep either, both or none."
+msgid "Watched: a small tick. Unwatched: a small square in your colour. Choose one, both or none."
 msgstr ""
 
 msgctxt "#31536"
-msgid "Where the subtitle and audio offset strip appears while you sync. Top keeps bottom-aligned subtitles in view; pick Bottom if your subtitles sit at the top of the screen."
+msgid "Where the bar sits while you shift the sound or the subtitles. Choose Bottom if your subtitles are at the top."
 msgstr ""
 
 msgctxt "#31537"
-msgid "Your own link from the Xperience app. It stays on this device. Home shows the rows of your Xperience, in their order."
+msgid "Your own link from the Xperience app; its rows appear on Home in their order. The link stays on this device."
 msgstr ""
 
 msgctxt "#31538"
-msgid "How long the playback controls stay up after your last button press. They stay while paused and while a menu is open."
+msgid "How long the controls stay after your last key press. They stay while paused and while a menu is open."
 msgstr ""
 
 msgctxt "#31539"
-msgid "How often the spotlight moves to the next film. It pauses while focus is on Play, Details or Trailer."
+msgid "How often Home's top pick moves on to the next one. It waits while you're on its buttons."
 msgstr ""
 
 msgctxt "#31540"
-msgid "Replaces zooms and slides with short fades. Focus changes stay instant."
+msgid "Pictures and rows fade instead of growing and sliding."
 msgstr ""
 
 msgctxt "#31541"
-msgid "Puts every Majan setting back to its default and reloads the skin. Press OK twice to confirm."
+msgid "Puts every setting of Majan back to how it came, and shows the welcome tour again. Press OK twice."
 msgstr ""
 
 msgctxt "#31542"
-msgid "Majan's own options. Kodi's settings live under Settings; switch skins in Settings > Interface > Skin."
+msgid "Majan's own settings. Kodi's are under Settings."
 msgstr ""
 
 msgctxt "#31543"
@@ -2289,7 +2289,7 @@ msgid "Unwatched only is on: choose ALL to show everything."
 msgstr ""
 
 msgctxt "#31330"
-msgid "Main menu"
+msgid "Top bar"
 msgstr ""
 
 msgctxt "#31331"
@@ -2301,35 +2301,35 @@ msgid "Hide"
 msgstr ""
 
 msgctxt "#31333"
-msgid "Film spotlight and newest films"
+msgid "Tonight's picks, what you started"
 msgstr ""
 
 msgctxt "#31334"
-msgid "Top-bar item and its hub"
+msgid "The tab and its rows"
 msgstr ""
 
 msgctxt "#31335"
-msgid "Search icon in the top bar"
+msgid "The magnifier"
 msgstr ""
 
 msgctxt "#31336"
-msgid "Choose what the Home top bar shows. Hidden items disappear and the rest close up. The gear (system menu and settings) always stays, so you can always come back here.[CR][CR]Up / Down picks a category, Right enters it."
+msgid "Choose what the top bar on Home shows. What you hide disappears and the rest closes up. Settings always stays, so you can come back here."
 msgstr ""
 
 msgctxt "#31337"
-msgid "The overview with the film spotlight and the newest films. It only shows films, so hiding Films hides it too."
+msgid "Tonight's picks and what you're in the middle of. Hiding Movies hides it too."
 msgstr ""
 
 msgctxt "#31338"
-msgid "Hides the top-bar item and its hub of rows on Home. The library itself is still there: Search finds it, and the system menu has Files."
+msgid "Hides the tab and its rows. Search still finds everything."
 msgstr ""
 
 msgctxt "#31339"
-msgid "Hides the search icon in the top bar."
+msgid "Hides the magnifier in the top bar."
 msgstr ""
 
 msgctxt "#31940"
-msgid "Custom rows"
+msgid "Your own rows"
 msgstr ""
 
 msgctxt "#31941"
@@ -2369,7 +2369,7 @@ msgid "This favourite opens no folder"
 msgstr ""
 
 msgctxt "#31950"
-msgid "Add up to three rows of your own to Home: a folder of an add-on (for example JellyCon's Continue Watching), a smart playlist, a library node or a favourite that opens a folder. A row shows only when it has something in it.[CR][CR]OK opens the row's options: choose what it shows, rename it or clear it."
+msgid "Up to three rows of your own on Home: a list from an add-on such as POV, a playlist or a favourite. A row shows only when there is something in it.[CR][CR]OK opens its options: choose what it shows, rename it or clear it."
 msgstr ""
 
 msgctxt "#31951"
@@ -2389,7 +2389,7 @@ msgid "items"
 msgstr ""
 
 msgctxt "#31955"
-msgid "Add-on · playlist · library · favourite"
+msgid "Choose what it shows"
 msgstr ""
 
 msgctxt "#31956"
@@ -2401,7 +2401,7 @@ msgid "Rows of your own on Home: an add-on folder, a playlist, a library node or
 msgstr ""
 
 msgctxt "#31980"
-msgid "Custom menu items"
+msgid "Your own menu items"
 msgstr ""
 
 msgctxt "#31981"
@@ -2417,11 +2417,11 @@ msgid "Menu item 3"
 msgstr ""
 
 msgctxt "#31984"
-msgid "Put up to three add-ons, favourites or library folders on the main menu, after the skin's own items. An item shows only while its add-on is installed.[CR][CR]OK opens the item's options: choose what it opens, rename it or clear it."
+msgid "Up to three add-ons or favourites in the top bar, after Majan's own tabs.[CR][CR]OK opens its options: choose what it opens, rename it or clear it."
 msgstr ""
 
 msgctxt "#31985"
-msgid "Add-on · favourite · library · folder"
+msgid "Choose what it opens"
 msgstr ""
 
 msgctxt "#31986"
@@ -2502,4 +2502,44 @@ msgstr ""
 
 msgctxt "#31818"
 msgid "Choose an episode"
+msgstr ""
+
+msgctxt "#31116"
+msgid "Text size"
+msgstr ""
+
+msgctxt "#31117"
+msgid "The small labels and lines"
+msgstr ""
+
+msgctxt "#31119"
+msgid "Normal"
+msgstr ""
+
+msgctxt "#31120"
+msgid "Welcome tour"
+msgstr ""
+
+msgctxt "#31122"
+msgid "The first three steps again"
+msgstr ""
+
+msgctxt "#31118"
+msgid "Large makes the small labels, dates and hints easier to read from the sofa. Titles stay as they are.[CR][CR]The skin reloads, which takes a few seconds."
+msgstr ""
+
+msgctxt "#31121"
+msgid "Your accounts, your colour and what the remote does, as on the first start."
+msgstr ""
+
+msgctxt "#31123"
+msgid "Title on the big picture"
+msgstr ""
+
+msgctxt "#31124"
+msgid "In the lettering of its poster"
+msgstr ""
+
+msgctxt "#31125"
+msgid "Shows the title in its own lettering in the corner of the big picture on Home, Movies and TV shows. A title without such lettering shows only the picture."
 msgstr ""

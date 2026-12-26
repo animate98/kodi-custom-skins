@@ -38,7 +38,7 @@
 		<control type="group">
 		<visible>!String.IsEmpty(Window(Home).Property(mj.cover)) + !Player.HasMedia + String.IsEmpty(Window(Home).Property(sd.pov.back))</visible>
 		<include>Majan_Background</include>
-		<include content="Majan_TopBar"><param name="index" value="02"/><param name="title" value="Play"/></include>
+		<include content="Majan_TopBar"><param name="index_on" value="false"/><param name="title" value="Play"/></include>
 		<control type="group">
 			<left>page_margin</left><top>content_top</top><width>vidview_hero_w</width><height>vidview_hero_h</height>
 			<include content="VidView_ArtFallback"><param name="mask" value="masks/poster_round8_xl.png"/><param name="label_visible" value="false"/></include>

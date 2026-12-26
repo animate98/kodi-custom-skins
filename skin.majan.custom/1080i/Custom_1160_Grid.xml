@@ -24,6 +24,7 @@
 			<label></label>
 			<texturefocus />
 			<texturenofocus />
+			<include>Nav_Back</include>
 		</control>
 		<include content="Home_InfoMovie">
 			<param name="id" value="9781"/>
@@ -62,6 +63,7 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="![!String.IsEmpty(Window(Home).Property(mj.g.at.0)) + String.IsEqual(Window(Home).Property(mj.g.at.0),Window(Home).Property(mj.g.p.0)) + Integer.IsGreater(Container(9781).NumItems,0) + !Container(9781).IsUpdating]">Conditional</animation>
 			<onup>noop</onup>
 			<ondown>noop</ondown>
+			<include>Nav_Back</include>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.0)) + !String.IsEmpty(Window(Home).Property(mj.g.at.1)) + String.IsEqual(Window(Home).Property(mj.g.at.1),Window(Home).Property(mj.g.p.1)) + Integer.IsGreater(Container(9782).NumItems,0) + !Container(9782).IsUpdating">SetProperty(mj.g.cur,1,home)</onright>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.0)) + !String.IsEmpty(Window(Home).Property(mj.g.at.1)) + String.IsEqual(Window(Home).Property(mj.g.at.1),Window(Home).Property(mj.g.p.1)) + Integer.IsGreater(Container(9782).NumItems,0) + !Container(9782).IsUpdating">SetProperty(mj.g.p.2,$INFO[Window(Home).Property(mj.g.next.1)],home)</onright>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.0)) + !String.IsEmpty(Window(Home).Property(mj.g.at.1)) + String.IsEqual(Window(Home).Property(mj.g.at.1),Window(Home).Property(mj.g.p.1)) + Integer.IsGreater(Container(9782).NumItems,0) + !Container(9782).IsUpdating + Integer.IsGreater(Container(9781).CurrentItem,10) + Integer.IsGreater(Container(9782).NumItems,10)">SetFocus(9782,10,absolute)</onright>
@@ -80,7 +82,8 @@
 			<onleft condition="!String.IsEmpty(Window(Home).Property(mj.g.prev.0)) + !String.IsEmpty(Window(Home).Property(mj.g.at.2)) + String.IsEqual(Window(Home).Property(mj.g.at.2),Window(Home).Property(mj.g.p.2)) + Integer.IsGreater(Container(9783).NumItems,0) + !Container(9783).IsUpdating + Integer.IsGreater(Container(9781).CurrentItem,10) + Integer.IsEqual(Container(9783).NumItems,19)">SetFocus(9783,18,absolute)</onleft>
 			<onleft condition="!String.IsEmpty(Window(Home).Property(mj.g.prev.0)) + !String.IsEmpty(Window(Home).Property(mj.g.at.2)) + String.IsEqual(Window(Home).Property(mj.g.at.2),Window(Home).Property(mj.g.p.2)) + Integer.IsGreater(Container(9783).NumItems,0) + !Container(9783).IsUpdating + !Integer.IsGreater(Container(9781).CurrentItem,10)">SetFocus(9783,9,absolute)</onleft>
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9781,home)</onfocus>
-			<onclick condition="!$EXP[Show_IsShow]">Action(Info)</onclick>
+			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is]">Action(Info)</onclick>
+			<include>Film_Open</include>
 			<include>Show_Open</include>
 			<itemlayout width="175" height="262">
 				<include content="Home_PosterItem">
@@ -117,6 +120,7 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="![!String.IsEmpty(Window(Home).Property(mj.g.at.1)) + String.IsEqual(Window(Home).Property(mj.g.at.1),Window(Home).Property(mj.g.p.1)) + Integer.IsGreater(Container(9782).NumItems,0) + !Container(9782).IsUpdating]">Conditional</animation>
 			<onup>noop</onup>
 			<ondown>noop</ondown>
+			<include>Nav_Back</include>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.1)) + !String.IsEmpty(Window(Home).Property(mj.g.at.2)) + String.IsEqual(Window(Home).Property(mj.g.at.2),Window(Home).Property(mj.g.p.2)) + Integer.IsGreater(Container(9783).NumItems,0) + !Container(9783).IsUpdating">SetProperty(mj.g.cur,2,home)</onright>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.1)) + !String.IsEmpty(Window(Home).Property(mj.g.at.2)) + String.IsEqual(Window(Home).Property(mj.g.at.2),Window(Home).Property(mj.g.p.2)) + Integer.IsGreater(Container(9783).NumItems,0) + !Container(9783).IsUpdating">SetProperty(mj.g.p.0,$INFO[Window(Home).Property(mj.g.next.2)],home)</onright>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.1)) + !String.IsEmpty(Window(Home).Property(mj.g.at.2)) + String.IsEqual(Window(Home).Property(mj.g.at.2),Window(Home).Property(mj.g.p.2)) + Integer.IsGreater(Container(9783).NumItems,0) + !Container(9783).IsUpdating + Integer.IsGreater(Container(9782).CurrentItem,10) + Integer.IsGreater(Container(9783).NumItems,10)">SetFocus(9783,10,absolute)</onright>
@@ -135,7 +139,8 @@
 			<onleft condition="!String.IsEmpty(Window(Home).Property(mj.g.prev.1)) + !String.IsEmpty(Window(Home).Property(mj.g.at.0)) + String.IsEqual(Window(Home).Property(mj.g.at.0),Window(Home).Property(mj.g.p.0)) + Integer.IsGreater(Container(9781).NumItems,0) + !Container(9781).IsUpdating + Integer.IsGreater(Container(9782).CurrentItem,10) + Integer.IsEqual(Container(9781).NumItems,19)">SetFocus(9781,18,absolute)</onleft>
 			<onleft condition="!String.IsEmpty(Window(Home).Property(mj.g.prev.1)) + !String.IsEmpty(Window(Home).Property(mj.g.at.0)) + String.IsEqual(Window(Home).Property(mj.g.at.0),Window(Home).Property(mj.g.p.0)) + Integer.IsGreater(Container(9781).NumItems,0) + !Container(9781).IsUpdating + !Integer.IsGreater(Container(9782).CurrentItem,10)">SetFocus(9781,9,absolute)</onleft>
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9782,home)</onfocus>
-			<onclick condition="!$EXP[Show_IsShow]">Action(Info)</onclick>
+			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is]">Action(Info)</onclick>
+			<include>Film_Open</include>
 			<include>Show_Open</include>
 			<itemlayout width="175" height="262">
 				<include content="Home_PosterItem">
@@ -172,6 +177,7 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="![!String.IsEmpty(Window(Home).Property(mj.g.at.2)) + String.IsEqual(Window(Home).Property(mj.g.at.2),Window(Home).Property(mj.g.p.2)) + Integer.IsGreater(Container(9783).NumItems,0) + !Container(9783).IsUpdating]">Conditional</animation>
 			<onup>noop</onup>
 			<ondown>noop</ondown>
+			<include>Nav_Back</include>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.2)) + !String.IsEmpty(Window(Home).Property(mj.g.at.0)) + String.IsEqual(Window(Home).Property(mj.g.at.0),Window(Home).Property(mj.g.p.0)) + Integer.IsGreater(Container(9781).NumItems,0) + !Container(9781).IsUpdating">SetProperty(mj.g.cur,0,home)</onright>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.2)) + !String.IsEmpty(Window(Home).Property(mj.g.at.0)) + String.IsEqual(Window(Home).Property(mj.g.at.0),Window(Home).Property(mj.g.p.0)) + Integer.IsGreater(Container(9781).NumItems,0) + !Container(9781).IsUpdating">SetProperty(mj.g.p.1,$INFO[Window(Home).Property(mj.g.next.0)],home)</onright>
 			<onright condition="!String.IsEmpty(Window(Home).Property(mj.g.next.2)) + !String.IsEmpty(Window(Home).Property(mj.g.at.0)) + String.IsEqual(Window(Home).Property(mj.g.at.0),Window(Home).Property(mj.g.p.0)) + Integer.IsGreater(Container(9781).NumItems,0) + !Container(9781).IsUpdating + Integer.IsGreater(Container(9783).CurrentItem,10) + Integer.IsGreater(Container(9781).NumItems,10)">SetFocus(9781,10,absolute)</onright>
@@ -190,7 +196,8 @@
 			<onleft condition="!String.IsEmpty(Window(Home).Property(mj.g.prev.2)) + !String.IsEmpty(Window(Home).Property(mj.g.at.1)) + String.IsEqual(Window(Home).Property(mj.g.at.1),Window(Home).Property(mj.g.p.1)) + Integer.IsGreater(Container(9782).NumItems,0) + !Container(9782).IsUpdating + Integer.IsGreater(Container(9783).CurrentItem,10) + Integer.IsEqual(Container(9782).NumItems,19)">SetFocus(9782,18,absolute)</onleft>
 			<onleft condition="!String.IsEmpty(Window(Home).Property(mj.g.prev.2)) + !String.IsEmpty(Window(Home).Property(mj.g.at.1)) + String.IsEqual(Window(Home).Property(mj.g.at.1),Window(Home).Property(mj.g.p.1)) + Integer.IsGreater(Container(9782).NumItems,0) + !Container(9782).IsUpdating + !Integer.IsGreater(Container(9783).CurrentItem,10)">SetFocus(9782,9,absolute)</onleft>
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9783,home)</onfocus>
-			<onclick condition="!$EXP[Show_IsShow]">Action(Info)</onclick>
+			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is]">Action(Info)</onclick>
+			<include>Film_Open</include>
 			<include>Show_Open</include>
 			<itemlayout width="175" height="262">
 				<include content="Home_PosterItem">
@@ -244,6 +251,7 @@
 			<param name="logo_sub" value="$INFO[Window(Home).Property(mj.g.sub)]"/>
 			<param name="logo_sub_on" value="true"/>
 			<param name="index" value="$INFO[Window(Home).Property(mj.g.kicker)]"/>
+			<param name="index_on" value="!String.IsEmpty(Window(Home).Property(mj.g.kicker))"/>
 			<param name="title" value="$INFO[Window(Home).Property(mj.g.title)]"/>
 			<param name="sub" value="$INFO[Window(Home).Property(mj.g.sub)]"/>
 		</include>

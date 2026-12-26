@@ -22,6 +22,10 @@
 	<include file="Includes_Wall.xml"/>
 	<include file="Includes_VideoInfo.xml"/>
 	<include file="Includes_Show.xml"/>
+	<include file="Includes_Pages.xml"/>
+	<include file="Includes_Fonts.xml"/>
+	<include file="Includes_Welcome.xml"/>
+	<include file="Includes_Open.xml"/>
 	<include file="Includes_Grid.xml"/>
 	<include file="Includes_Music.xml"/>
 	<include file="Includes_Views_Music.xml"/>

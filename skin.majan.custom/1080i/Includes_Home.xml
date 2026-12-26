@@ -50,7 +50,7 @@
 	<constant name="home_card_h">180</constant>
 	<constant name="home_card_pitch">344</constant>       <!-- gap 24 -->
 	<constant name="home_card_item_h">238</constant>      <!-- thumb 180 + 10 + show 26 + 2 + code 20 -->
-	<constant name="home_newest_list_x">84</constant>
+	<constant name="home_newest_list_x">80</constant>     <!-- page_margin - home_item_x -->
 	<constant name="home_newest_list_y">44</constant>     <!-- row top + 66 - pad 22: the lifted focus frame stays clear of the row title -->
 
 	<!-- ============================================================== expressions -->
@@ -81,6 +81,15 @@
 	     its mj.key.<row> (once its section is shown, one row at a time: Kodi 22 RC crashes when several add-on Pythons
 	     start together), and keeps it, so coming back to a section shows it at once. -->
 	<!-- custom: the grid helper's small poster (342 px wide, sharp at this size on a 4K screen) -->
+	<!-- custom: the spotlight's story as it fits in 3 and in 2 lines (the helper's fit.py) -->
+	<variable name="Home_SpotPlot3">
+		<value condition="!String.IsEmpty(Container(9101).ListItem.Property(plot3))">$INFO[Container(9101).ListItem.Property(plot3)]</value>
+		<value>$INFO[Container(9101).ListItem.Plot]</value>
+	</variable>
+	<variable name="Home_SpotPlot2">
+		<value condition="!String.IsEmpty(Container(9101).ListItem.Property(plot2))">$INFO[Container(9101).ListItem.Property(plot2)]</value>
+		<value>$INFO[Container(9101).ListItem.Plot]</value>
+	</variable>
 	<variable name="Home_PosterArt">
 		<value condition="!String.IsEmpty(ListItem.Art(gridposter))">$INFO[ListItem.Art(gridposter)]</value>
 		<value>$INFO[ListItem.Art(poster)]</value>
@@ -292,68 +301,6 @@
 		</definition>
 	</include>
 
-	<!-- Icon item (search, gear): 26px icon, accent frame on focus. params: id, x, icon, onclick, onleft, onright -->
-	<include name="Home_MenuIcon">
-		<param name="shown">true</param>
-		<param name="s1">false</param>
-		<param name="d1">0</param>
-		<param name="s2">false</param>
-		<param name="d2">0</param>
-		<param name="s3">false</param>
-		<param name="d3">0</param>
-		<param name="s4">false</param>
-		<param name="d4">0</param>
-		<param name="s5">false</param>
-		<param name="d5">0</param>
-		<definition>
-			<control type="group">
-				<left>$PARAM[x]</left>
-				<top>topbar_icon_top</top>
-				<width>topbar_icon</width>
-				<height>topbar_icon</height>
-				<visible>$PARAM[shown]</visible>
-				<animation effect="slide" start="0,0" end="-$PARAM[d1],0" time="0" condition="$PARAM[s1]">Conditional</animation>
-				<animation effect="slide" start="0,0" end="-$PARAM[d2],0" time="0" condition="$PARAM[s2]">Conditional</animation>
-				<animation effect="slide" start="0,0" end="-$PARAM[d3],0" time="0" condition="$PARAM[s3]">Conditional</animation>
-				<animation effect="slide" start="0,0" end="-$PARAM[d4],0" time="0" condition="$PARAM[s4]">Conditional</animation>
-				<animation effect="slide" start="0,0" end="-$PARAM[d5],0" time="0" condition="$PARAM[s5]">Conditional</animation>
-				<control type="button" id="$PARAM[id]">
-					<left>0</left>
-					<top>0</top>
-					<width>topbar_icon</width>
-					<height>topbar_icon</height>
-					<visible>$PARAM[shown]</visible>
-					<label></label>
-					<texturefocus />
-					<texturenofocus />
-					<onclick>$PARAM[onclick]</onclick>
-					<onleft>$PARAM[onleft]</onleft>
-					<onright>$PARAM[onright]</onright>
-					<onup>noop</onup>
-					<include>Home_MenuDown</include>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>topbar_icon</width>
-					<height>topbar_icon</height>
-					<texture colordiffuse="text_primary">$PARAM[icon]</texture>
-					<visible>Control.HasFocus($PARAM[id])</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>topbar_icon</width>
-					<height>topbar_icon</height>
-					<texture colordiffuse="text_secondary">$PARAM[icon]</texture>
-					<visible>!Control.HasFocus($PARAM[id])</visible>
-				</control>
-				<include content="Majan_FocusFrameAlways">
-					<param name="visible" value="Control.HasFocus($PARAM[id])"/>
-				</include>
-			</control>
-		</definition>
-	</include>
 
 	<!-- The Home top bar: solid band (content scrolls under it in "both" mode), menu, clock, rule -->
 	<include name="Home_TopBar">
@@ -475,51 +422,14 @@
 					<include content="Home_MenuCustomButton"><param name="n" value="1"/><param name="id" value="9007"/><param name="wa_id" value="9030"/><param name="wb_id" value="9031"/><param name="gap_id" value="9021"/></include>
 					<include content="Home_MenuCustomButton"><param name="n" value="2"/><param name="id" value="9008"/><param name="wa_id" value="9032"/><param name="wb_id" value="9033"/><param name="gap_id" value="9022"/></include>
 					<include content="Home_MenuCustomButton"><param name="n" value="3"/><param name="id" value="9009"/><param name="wa_id" value="9034"/><param name="wb_id" value="9035"/><param name="gap_id" value="9023"/></include>
-					<!-- Search: Majan search window (Custom_1150_Search.xml) -->
-					<control type="group" id="9025">
-						<width>topbar_icon</width>
-						<height>topbar_h</height>
-						<visible>!Skin.HasSetting(HideMenu.Search)</visible>
-						<include content="Home_MenuIcon">
-							<param name="id" value="9005"/>
-							<param name="x" value="0"/>
-							<param name="icon" value="icons/search.png"/>
-							<param name="shown" value="!Skin.HasSetting(HideMenu.Search)"/>
-							<param name="onclick" value="ActivateWindow(1150)"/>
-							<param name="onleft" value="9023"/>
-							<param name="onright" value="9024"/>
-						</include>
-					</control>
+					<!-- Search, Watch party (while its add-on runs), gear: each opens to its name (tools/make_mj_open.py) -->
+					<include>Open_Top1</include>
 					<include content="Home_MenuGap"><param name="id" value="9024"/><param name="w" value="56"/><param name="visible" value="!Skin.HasSetting(HideMenu.Search)"/></include>
 					<!-- Watch party: while the add-on (script.watchparty) runs -->
-					<control type="group" id="9028">
-						<width>topbar_icon</width>
-						<height>topbar_h</height>
-						<visible>!String.IsEmpty(Window(Home).Property(watchparty.ready))</visible>
-						<include content="Home_MenuIcon">
-							<param name="id" value="9029"/>
-							<param name="x" value="0"/>
-							<param name="icon" value="icons/osd_party.png"/>
-							<param name="shown" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
-							<param name="onclick" value="NotifyAll(script.watchparty,open)"/>
-							<param name="onleft" value="9024"/>
-							<param name="onright" value="9027"/>
-						</include>
-					</control>
+					<include>Open_Top2</include>
 					<include content="Home_MenuGap"><param name="id" value="9027"/><param name="w" value="56"/><param name="visible" value="!String.IsEmpty(Window(Home).Property(watchparty.ready))"/></include>
 					<!-- Gear: System menu (Omar approved 2026-10-18) - the never-stranded route -->
-					<control type="group" id="9026">
-						<width>topbar_icon</width>
-						<height>topbar_h</height>
-						<include content="Home_MenuIcon">
-							<param name="id" value="9006"/>
-							<param name="x" value="0"/>
-							<param name="icon" value="icons/settings.png"/>
-							<param name="onclick" value="ActivateWindow(1151)"/>
-							<param name="onleft" value="9027"/>
-							<param name="onright" value="9001"/>
-						</include>
-					</control>
+					<include>Open_Top3</include>
 				</control>
 			</control>
 		</control>
@@ -827,7 +737,7 @@
 	<include name="Home_Rotate15"><autoscroll time="15000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + [String.IsEmpty(Window(Home).Property(majan.section)) | String.IsEqual(Window(Home).Property(majan.section),home)] + !Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Control.HasFocus(9110) + !Control.HasFocus(9111) + !Control.HasFocus(9112) + !Control.HasFocus(9101) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
 	<include name="Home_Rotate30"><autoscroll time="30000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + [String.IsEmpty(Window(Home).Property(majan.section)) | String.IsEqual(Window(Home).Property(majan.section),home)] + !Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !Control.HasFocus(9110) + !Control.HasFocus(9111) + !Control.HasFocus(9112) + !Control.HasFocus(9101) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
 
-	<!-- Always-processed data lists: spotlight (5 random, focusable for Details -> Action(Info)) and the
+	<!-- Always-processed data lists: spotlight (5 random, focusable for Details) and the
 	     unlimited pool used only for its item count (no layouts, no art loaded). -->
 	<include name="Home_DataLists">
 		<control type="list" id="9101">
@@ -846,6 +756,11 @@
 			<ondown>9120</ondown>
 			<onback>9000</onback>
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9101,home)</onfocus>
+			<!-- custom: Details (the button sends OK here): the title's own page, and back to the button -->
+			<onclick condition="!$EXP[Film_Is] + !$EXP[Show_IsShow]">Action(Info)</onclick>
+			<onclick condition="$EXP[Film_Is] | $EXP[Show_IsShow]">SetProperty(mj.home.back,9111,home)</onclick>
+			<include>Film_Open</include>
+			<include>Show_Open</include>
 			<itemlayout width="1" height="1"/>
 			<focusedlayout width="1" height="1"/>
 			<content target="videos" limit="5" sortby="playlist" browse="never">$VAR[Home_PathSpotlight]</content>
@@ -936,11 +851,25 @@
 	<!-- ============================================================== artwork -->
 	<!-- Item artwork with opaque dimming (colordiffuse multiply, never alpha) and corner mask.
 	     params: art, diffuse (colour name/var), mask_round, mask_square, title (fallback label) -->
+	<include name="Home_ArtGrown">
+		<definition>
+			<left>0</left>
+			<top>0</top>
+			<width>$PARAM[gw]</width>
+			<height>$PARAM[gh]</height>
+			<animation effect="zoom" start="$PARAM[gz]" end="$PARAM[gz]" center="0,0" time="0" condition="true">Conditional</animation>
+		</definition>
+	</include>
+
 	<include name="Home_Art">
 		<param name="diffuse">white</param>
 		<param name="mask_round">masks/poster_round8.png</param>
 		<param name="mask_square">masks/poster_square.png</param>
 		<param name="title">$INFO[ListItem.Label]</param>
+		<param name="grown">false</param>
+		<param name="gw">0</param>
+		<param name="gh">0</param>
+		<param name="gz">100</param>
 		<definition>
 			<control type="image">
 				<left>0</left>
@@ -958,23 +887,32 @@
 				<textcolor>text_secondary</textcolor>
 				<label>$PARAM[title]</label>
 			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio>scale</aspectratio>
-				<texture background="true" diffuse="$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-				<visible>$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio>scale</aspectratio>
-				<texture background="true" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-				<visible>!$EXP[IsRounded]</visible>
+			<!-- Kodi 22 RC prepares a picture once per size it is drawn at. A card that grows with the focus was without its picture
+			     for the first frame, so its small self draws the same large copy (gw x gh), shrunk to its own size (gz %) -->
+			<control type="group">
+				<include content="Home_ArtGrown" condition="$PARAM[grown]">
+					<param name="gw" value="$PARAM[gw]"/>
+					<param name="gh" value="$PARAM[gh]"/>
+					<param name="gz" value="$PARAM[gz]"/>
+				</include>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" diffuse="$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
+					<visible>$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
+					<visible>!$EXP[IsRounded]</visible>
+				</control>
 			</control>
 		</definition>
 	</include>
@@ -1074,19 +1012,15 @@
 	</include>
 
 	<!-- TV card: 320x180 thumb + tag + show name + "S02E01 · title". params: id, dim, focused -->
-	<include name="Home_CardItem">
+	<!-- the picture of a landscape card, as large as the group it is in -->
+	<include name="Home_CardFace">
 		<param name="focused">false</param>
 		<param name="markers">false</param>
+		<param name="grown">false</param>
+		<param name="gw">0</param>
+		<param name="gh">0</param>
+		<param name="gz">100</param>
 		<definition>
-			<control type="group">
-				<left>home_item_x</left>
-				<top>home_list_pad</top>
-				<width>home_card_w</width>
-				<height>home_card_item_h</height>
-				<include condition="$PARAM[focused]">Anim_FocusLift</include>
-				<control type="group">
-					<width>home_card_w</width>
-					<height>home_card_h</height>
 					<control type="group">
 						<visible>!$EXP[Home_IsMoreItem]</visible>
 						<include content="Home_Art">
@@ -1095,6 +1029,10 @@
 							<param name="mask_round" value="masks/landscape_round8.png"/>
 							<param name="mask_square" value="masks/landscape_square.png"/>
 							<param name="title" value="$VAR[Home_CardTitle]"/>
+							<param name="grown" value="$PARAM[grown]"/>
+							<param name="gw" value="$PARAM[gw]"/>
+							<param name="gh" value="$PARAM[gh]"/>
+							<param name="gz" value="$PARAM[gz]"/>
 						</include>
 						<include condition="$PARAM[markers]">Majan_WatchedMarkers</include>  <!-- custom: the show page -->
 						<!-- tag: RESUME n% (accent) for part-watched episodes; "n NEW" on show cards (fallback) -->
@@ -1174,6 +1112,27 @@
 					</control>
 					<include content="Majan_FocusFrame" condition="$PARAM[focused]">
 						<param name="visible" value="Control.HasFocus($PARAM[id])"/>
+					</include>
+		</definition>
+	</include>
+	<include name="Home_CardItem">
+		<param name="focused">false</param>
+		<param name="markers">false</param>
+		<definition>
+			<control type="group">
+				<left>home_item_x</left>
+				<top>home_list_pad</top>
+				<width>home_card_w</width>
+				<height>home_card_item_h</height>
+				<include condition="$PARAM[focused]">Anim_FocusLift</include>
+				<control type="group">
+					<width>home_card_w</width>
+					<height>home_card_h</height>
+					<include content="Home_CardFace">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="dim" value="$PARAM[dim]"/>
+						<param name="focused" value="$PARAM[focused]"/>
+						<param name="markers" value="$PARAM[markers]"/>
 					</include>
 				</control>
 				<control type="label">
@@ -1274,11 +1233,12 @@
 	<include name="Home_RowClick">
 		<param name="home">true</param>
 		<definition>
-			<onclick condition="String.IsEmpty(ListItem.Property(open)) + String.IsEmpty(ListItem.Property(folder)) + !$EXP[Show_IsShow]">Action(Info)</onclick>
-			<onclick condition="$PARAM[home] + $EXP[Show_IsShow]">SetProperty(mj.home.back,$PARAM[id],home)</onclick>
-			<onclick condition="!$PARAM[home] + $EXP[Show_IsShow]">SetProperty(mj.folder.back,$PARAM[id],home)</onclick>
+			<onclick condition="String.IsEmpty(ListItem.Property(open)) + String.IsEmpty(ListItem.Property(folder)) + !$EXP[Show_IsShow] + !$EXP[Film_Is]">Action(Info)</onclick>
+			<onclick condition="$PARAM[home] + [$EXP[Show_IsShow] | $EXP[Film_Is]]">SetProperty(mj.home.back,$PARAM[id],home)</onclick>
+			<onclick condition="!$PARAM[home] + [$EXP[Show_IsShow] | $EXP[Film_Is]]">SetProperty(mj.folder.back,$PARAM[id],home)</onclick>
 			<!-- (a folder's rows are filled again when you come back: the place in the row, for majan.py's done) -->
 			<onclick condition="!$PARAM[home]">SetProperty(mj.folder.pos,$INFO[Container($PARAM[id]).CurrentItem],home)</onclick>
+			<include>Film_Open</include>
 			<include>Show_Open</include>
 			<onclick condition="$PARAM[home] + [!String.IsEmpty(ListItem.Property(open)) | !String.IsEmpty(ListItem.Property(folder))]">SetProperty(mj.home.back,$PARAM[id],home)</onclick>
 			<onclick condition="!$PARAM[home] + !String.IsEmpty(ListItem.Property(open))">SetProperty(mj.folder.back,$PARAM[id],home)</onclick>
@@ -1514,9 +1474,19 @@
 				<height>66</height>
 				<font>body_23</font>
 				<textcolor>text_body</textcolor>
+				<label>$INFO[Container($PARAM[id]).ListItem.Property(plotline)]</label>  <!-- custom: ends at a word with "…" (the helper's fit.py), and stands still -->
+				<visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Property(plotline))</visible>
+			</control>
+			<control type="textbox">
+				<left>0</left>
+				<top>139</top>
+				<width>home_hub_text_w</width>
+				<height>66</height>
+				<font>body_23</font>
+				<textcolor>text_body</textcolor>
 				<label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
 				<include>Majan_PlotScroll</include>
-				<visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Plot)</visible>
+				<visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Plot) + String.IsEmpty(Container($PARAM[id]).ListItem.Property(plotline))</visible>
 			</control>
 			<control type="textbox">
 				<left>0</left>
@@ -2050,6 +2020,38 @@
 					<visible>!$EXP[IsRounded]</visible>
 				</control>
 			</control>
+			<!-- the title in its own lettering (the helper's art clearlogo), bottom left: 24 from the edges, at most 35 % of the picture's
+			     width (336) and 25 % of its height (135), whichever comes first. Skin settings > Home and player -->
+			<control type="group">
+				<visible>!Skin.HasSetting(majan.hidelogo) + !$EXP[Home_SpotlightNoWideArt] + !String.IsEmpty(Container(9101).ListItem.Art(clearlogo))</visible>
+				<include>Anim_FadeVisible</include>
+				<!-- a soft shade under it, so that a white title reads on a bright picture -->
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="masks/landscape_round8_large.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>!$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<left>24</left>
+					<bottom>24</bottom>
+					<width>336</width>
+					<height>135</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true">$INFO[Container(9101).ListItem.Art(clearlogo)]</texture>
+				</control>
+			</control>
 			<!-- poster fallback -->
 			<control type="group">
 				<visible>$EXP[Home_SpotlightNoWideArt]</visible>
@@ -2221,25 +2223,8 @@
 				<height max="108">auto</height>
 				<font>body_25</font>
 				<textcolor>text_body</textcolor>
-				<label>$INFO[Container(9101).ListItem.Plot]</label>
+				<label>$VAR[Home_SpotPlot3]</label>
 				<visible>!String.IsEmpty(Container(9101).ListItem.Plot) + !$EXP[Home_SpotTitle100Two]</visible>
-			</control>
-			<!-- "..." just past the column on the last line while the plot runs on (0 px advance: top -14 + gap 14) -->
-			<control type="group">
-				<left>8</left>
-				<top>-14</top>
-				<width>spot_text_w</width>
-				<height>0</height>
-				<visible>Control.IsVisible(9106) + Integer.IsGreater(Container(9108).NumPages,1)</visible>
-				<control type="label">
-					<left>spot_text_w</left>
-					<top>-36</top>
-					<width>40</width>
-					<height>36</height>
-					<font>body_25</font>
-					<textcolor>text_body</textcolor>
-					<label>…</label>
-				</control>
 			</control>
 			<control type="textbox" id="9107">
 				<left>8</left>
@@ -2247,25 +2232,8 @@
 				<height max="72">auto</height>
 				<font>body_25</font>
 				<textcolor>text_body</textcolor>
-				<label>$INFO[Container(9101).ListItem.Plot]</label>
+				<label>$VAR[Home_SpotPlot2]</label>
 				<visible>!String.IsEmpty(Container(9101).ListItem.Plot) + $EXP[Home_SpotTitle100Two]</visible>
-			</control>
-			<!-- "..." just past the column on the last line while the plot runs on (0 px advance: top -14 + gap 14) -->
-			<control type="group">
-				<left>8</left>
-				<top>-14</top>
-				<width>spot_text_w</width>
-				<height>0</height>
-				<visible>Control.IsVisible(9107) + Integer.IsGreater(Container(9109).NumPages,1)</visible>
-				<control type="label">
-					<left>spot_text_w</left>
-					<top>-36</top>
-					<width>40</width>
-					<height>36</height>
-					<font>body_25</font>
-					<textcolor>text_body</textcolor>
-					<label>…</label>
-				</control>
 			</control>
 			<control type="textbox">
 				<left>8</left>
@@ -2325,7 +2293,7 @@
 						<param name="width" value="button_w_details"/>
 						<param name="label" value="$LOCALIZE[31105]"/>
 						<param name="onclick" value="SetFocus(9101)"/>
-						<param name="onclick2" value="Action(Info)"/>
+						<param name="onclick2" value="Action(Select)"/>
 						<param name="focus_also" value="Control.HasFocus(9101)"/>
 						<param name="onup" value="9000"/>
 						<param name="ondown" value="9120"/>
@@ -2545,19 +2513,8 @@
 							<param name="focused" value="true"/>
 						</include>
 					</focusedlayout>
-					<itemlayout width="home_card_pitch" height="296" condition="$PARAM[folders]">
-						<include content="Home_CardItem">
-							<param name="id" value="$PARAM[id]"/>
-							<param name="dim" value="Home_Dim_$PARAM[id]"/>
-						</include>
-					</itemlayout>
-					<focusedlayout width="home_card_pitch" height="296" condition="$PARAM[folders]">
-						<include content="Home_CardItem">
-							<param name="id" value="$PARAM[id]"/>
-							<param name="dim" value="Home_Dim_$PARAM[id]"/>
-							<param name="focused" value="true"/>
-						</include>
-					</focusedlayout>
+					<!-- landscape cards: the one in focus grows, those beside it make room (tools/make_mj_rows.py) -->
+					<include content="Home_CardCells"><param name="id" value="$PARAM[id]"/><param name="folders" value="$PARAM[folders]"/></include>
 					<content target="videos" sortby="playlist" browse="never" limit="24">$PARAM[content]</content>
 				</control>
 			</control>

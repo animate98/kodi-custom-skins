@@ -121,7 +121,7 @@ C = "Window(Home).Property(mj.cover.{})".format
 def page(head, poster, kicker, title, sub):
     """the info page's frame: header, poster, then kicker, title and one line under it, over a rule"""
     return f"""\t\t<include>Majan_Background</include>
-\t\t<include content="Majan_TopBar"><param name="index" value="02"/><param name="title" value="{head}"/></include>
+\t\t<include content="Majan_TopBar"><param name="index_on" value="false"/><param name="title" value="{head}"/></include>
 \t\t<control type="group">
 \t\t\t<left>page_margin</left><top>content_top</top><width>vidview_hero_w</width><height>vidview_hero_h</height>
 \t\t\t<include content="VidView_ArtFallback"><param name="mask" value="masks/poster_round8_xl.png"/><param name="label_visible" value="false"/></include>
@@ -202,7 +202,7 @@ def upnext():
 \t<controls>
 \t\t<control type="group">
 \t\t\t<left>944</left><top>736</top><width>880</width><height>264</height>
-\t\t\t<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="0,24" end="0,0" time="200" tween="cubic" easing="out"/></animation>
+\t\t\t<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="0,24" end="0,0" time="200" tween="cubic" easing="out"/></animation>\n\t\t\t<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" time="80"/></animation>
 \t\t\t<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
 \t\t\t{image(0, 0, 880, 264, "hairline_strong")}
 \t\t\t{image(1, 1, 878, 262, "bg")}

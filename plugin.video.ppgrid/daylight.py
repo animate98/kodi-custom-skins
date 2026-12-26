@@ -112,6 +112,8 @@ def watching():
         episode = get("kind") == "episode"
         tag.setMediaType("episode" if episode else "movie")
         tag.setPlot(get("plot"))
+        if get("tmdb"):
+            tag.setUniqueID(get("tmdb"), "tmdb")
         if episode:
             tag.setTvShowTitle(li.getLabel())
             tag.setTitle(get("eptitle") or li.getLabel())

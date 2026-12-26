@@ -11,7 +11,8 @@
 	and 70061 Sources (POV; plugin.video.ppgrid/sd_player.py).
 
 	Row order (1.0.4): Play/Pause, Stop, Previous, Next, Chapters | Episodes, Sources, Subtitles, Audio,
-	Video, Info, Stats. The right ones are icons (OSD_Option): the one in focus opens to its name and its choice.
+	Video, Info, Stats. All are icons (tools/make_mj_open.py): the one in focus opens to its name, the right
+	ones to their choice as well, and the others move over.
 	Focus map: open -> 602. Left/Right walk the row (wraps; hidden buttons are skipped by Kodi's
 	navigation chain). Up from any button -> 87 (seek; the bubble shows the target), Down from 87
 	-> back to the last focused button (group 200). Back closes the OSD (Kodi default).
@@ -84,155 +85,22 @@
 					<itemgap>6</itemgap>  <!-- box gap 14 - 8 (children carry left 8) -->
 					<!-- 1.0.4 (Omar's OSD rule): Play/Pause, Stop, then skip and chapters. No rewind/forward boxes:
 					     Left/Right seek in fullscreen without the OSD, and Up from the row is the seek stepper 87. -->
-					<include content="OSD_PlayButton">
-						<param name="onleft" value="70051"/>
-						<param name="onright" value="603"/>
-					</include>
-					<include content="OSD_BoxButton">
-						<param name="id" value="603"/>
-						<param name="icon" value="icons/stop.png"/>
-						<param name="onclick" value="PlayerControl(Stop)"/>
-						<param name="onleft" value="602"/>
-						<param name="onright" value="600"/>
-						<param name="icon_size" value="24"/>
-						<param name="icon_pos" value="24"/>
-					</include>
-					<include content="OSD_BoxButton">
-						<param name="id" value="600"/>
-						<param name="icon" value="icons/prev.png"/>
-						<param name="onclick" value="PlayerControl(Previous)"/>
-						<param name="onleft" value="603"/>
-						<param name="onright" value="607"/>
-						<param name="visible" value="$EXP[OSD_HasPrevNext]"/>
-					</include>
-					<include content="OSD_BoxButton">
-						<param name="id" value="607"/>
-						<param name="icon" value="icons/next.png"/>
-						<param name="onclick" value="PlayerControl(Next)"/>
-						<param name="onleft" value="600"/>
-						<param name="onright" value="70044"/>
-						<param name="visible" value="$EXP[OSD_HasPrevNext]"/>
-					</include>
-					<include content="OSD_BoxButton">
-						<param name="id" value="70044"/>
-						<param name="icon" value="icons/chapters.png"/>
-						<param name="onclick" value="ActivateWindow(videobookmarks)"/>
-						<param name="onleft" value="607"/>
-						<param name="onright" value="70060"/>
-						<param name="visible" value="Player.SeekEnabled + !VideoPlayer.Content(livetv)"/>
-					</include>
+					<include>Open_Transport</include>  <!-- tools/make_mj_open.py: each opens to its name -->
 				</control>
 				<!-- streams / settings / info, right -->
 				<control type="grouplist">
 					<left>88</left>  <!-- page_margin - 8, width + 16: frame room both sides (grouplists clip) -->
 					<top>-8</top>
-					<width>1744</width>
+					<width>1944</width>  <!-- (200 past the edge: Kodi cuts a closed box as if it stood open) -->
 					<height>osd_box_f</height>
 					<usecontrolcoords>true</usecontrolcoords>
 					<orientation>horizontal</orientation>
 					<align>right</align>
 					<itemgap>6</itemgap>  <!-- box gap 14 - 8 (children carry left 8) -->
-					<!-- Episodes and Sources: only while POV plays and has them (plugin.video.ppgrid/sd_player.py) -->
-					<include content="OSD_Option">
-						<param name="id" value="70060"/>
-						<param name="icon" value="icons/osd_episodes.png"/>
-						<param name="caption" value="Episodes"/>
-						<param name="value" value="$INFO[VideoPlayer.Season,Season ]"/>
-						<param name="width" value="190"/>
-						<param name="room" value="118"/>
-						<param name="onclick" value="SetProperty(sd.osd.cmd,episodes,home)"/>
-						<param name="onleft" value="70044"/>
-						<param name="onright" value="70061"/>
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(sd.osd.episodes))"/>
-					</include>
-					<include content="OSD_Option">
-						<param name="id" value="70061"/>
-						<param name="icon" value="icons/osd_sources.png"/>
-						<param name="caption" value="Sources"/>
-						<param name="value" value="$INFO[Window(Home).Property(sd.osd.sources),, copies]"/>
-						<param name="width" value="180"/>
-						<param name="room" value="108"/>
-						<param name="onclick" value="SetProperty(sd.osd.cmd,sources,home)"/>
-						<param name="onleft" value="70060"/>
-						<param name="onright" value="70062"/>
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(sd.osd.sources))"/>
-					</include>
-					<!-- Watch party: while the add-on (script.watchparty) runs -->
-					<include content="OSD_Option">
-						<param name="id" value="70062"/>
-						<param name="icon" value="icons/osd_party.png"/>
-						<param name="caption" value="Watch party"/>
-						<param name="value" value="$INFO[Window(Home).Property(watchparty.value)]"/>
-						<param name="width" value="208"/>
-						<param name="room" value="136"/>
-						<param name="onclick" value="Dialog.Close(videoosd)"/>
-						<param name="onclick2" value="NotifyAll(script.watchparty,player)"/>
-						<param name="onleft" value="70061"/>
-						<param name="onright" value="70046"/>
-						<param name="visible" value="Player.HasVideo + !String.IsEmpty(Window(Home).Property(watchparty.ready))"/>
-					</include>
-					<include content="OSD_Option">
-						<param name="id" value="70046"/>
-						<param name="icon" value="icons/osd_subtitles.png"/>
-						<param name="caption" value="$LOCALIZE[31766]"/>
-						<param name="value" value="$VAR[OSD_SubtitleValue]"/>
-						<param name="width" value="250"/>
-						<param name="room" value="178"/>
-						<param name="onclick" value="ActivateWindow(osdsubtitlesettings)"/>
-						<param name="onleft" value="70062"/>
-						<param name="onright" value="70049"/>
-						<param name="visible" value="Player.HasVideo"/>
-					</include>
-					<include content="OSD_Option">
-						<param name="id" value="70049"/>
-						<param name="icon" value="icons/audio.png"/>
-						<param name="caption" value="$LOCALIZE[31790]"/>
-						<param name="value" value="$VAR[OSD_AudioValue]"/>
-						<param name="width" value="268"/>
-						<param name="room" value="196"/>
-						<param name="onclick" value="ActivateWindow(osdaudiosettings)"/>
-						<param name="onleft" value="70046"/>
-						<param name="onright" value="70048"/>
-						<param name="visible" value="true"/>
-					</include>
-					<include content="OSD_Option">
-						<param name="id" value="70048"/>
-						<param name="icon" value="icons/osd_video.png"/>
-						<param name="caption" value="$LOCALIZE[31505]"/>
-						<param name="value" value="$LOCALIZE[31791]"/>
-						<param name="width" value="168"/>
-						<param name="room" value="96"/>
-						<param name="onclick" value="ActivateWindow(osdvideosettings)"/>
-						<param name="onleft" value="70049"/>
-						<param name="onright" value="70043"/>
-						<param name="visible" value="Player.HasVideo"/>
-					</include>
-					<include content="OSD_Option">
-						<param name="id" value="70043"/>
-						<param name="icon" value="icons/osd_info.png"/>
-						<param name="caption" value="$VAR[OSD_InfoCaption]"/>
-						<param name="value" value="$LOCALIZE[31792]"/>
-						<param name="width" value="156"/>
-						<param name="room" value="84"/>
-						<param name="onclick" value="Action(Info,fullscreenvideo)"/>
-						<param name="onleft" value="70048"/>
-						<param name="onright" value="70051"/>
-						<param name="visible" value="true"/>
-					</include>
-					<include content="OSD_Option">
-						<param name="id" value="70051"/>
-						<param name="icon" value="icons/osd_stats.png"/>
-						<param name="caption" value="$LOCALIZE[31793]"/>
-						<param name="value" value="$LOCALIZE[31794]"/>
-						<param name="width" value="156"/>
-						<param name="room" value="84"/>
-						<param name="onclick" value="Action(PlayerProcessInfo)"/>
-						<param name="onleft" value="70043"/>
-						<param name="onright" value="602"/>
-						<param name="visible" value="true"/>
-					</include>
-					<control type="group">  <!-- trailing 2 + itemgap 6 = 8px room for the last button's focus frame (right-aligned grouplist) -->
-						<width>2</width>
+					<!-- (Episodes and Sources only while POV plays and has them: plugin.video.ppgrid/sd_player.py; Watch party while script.watchparty runs) -->
+					<include>Open_Options</include>
+					<control type="group">  <!-- trailing 200, and 2 + itemgap 6 = 8px room for the last button's focus frame (right-aligned grouplist) -->
+						<width>202</width>
 					</control>
 				</control>
 			</control>

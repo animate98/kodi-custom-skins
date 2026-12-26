@@ -508,10 +508,60 @@
 		<onload condition="!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | !Integer.IsEqual(Container(9118).CurrentItem,2)">SetProperty(mj.new.tv,1,home)</onload>
 		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | !Integer.IsEqual(Container(9118).CurrentItem,2)] + String.IsEmpty(Window(Home).Property(mj.r.t1.title))">SetProperty(mj.r.t1.title,$LOCALIZE[31952],home)</onload>
 		<onload condition="!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | !Integer.IsEqual(Container(9118).CurrentItem,2)">SetProperty(mj.next.tv,tspot,home)</onload>
-		<onload condition="String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2) + !String.IsEmpty(Window(Home).Property(mj.played)) + !String.IsEmpty(Window(Home).Property(mj.key.cont))">ClearProperty(mj.n.cont,home)</onload>
+		<onload condition="String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2) + !String.IsEmpty(Window(Home).Property(mj.played)) + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEqual(Window(Home).Property(mj.n.cont),0)">ClearProperty(mj.n.cont,home)</onload>
 		<onload condition="String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2) + !String.IsEmpty(Window(Home).Property(mj.played)) + !String.IsEmpty(Window(Home).Property(mj.key.cont))">SetProperty(mj.next.home,cont,home)</onload>
 		<onload>ClearProperty(mj.played,home)</onload>
 		<onload>SetProperty(mj.day,$INFO[System.Date(yyyy-mm-dd)],home)</onload>
+	</include>
+	<include name="Home_CardCells">
+		<definition>
+					<itemlayout width="344" height="296" condition="$PARAM[folders]">
+						<control type="group">
+								<animation effect="slide" start="0,0" end="-26,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-26,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+							<control type="group">
+								<left>16</left><top>22</top><width>320</width><height>180</height>
+								<include content="Home_CardFace">
+									<param name="id" value="$PARAM[id]"/>
+									<param name="dim" value="Home_Dim_$PARAM[id]"/>
+									<param name="focused" value="false"/>
+									<param name="grown" value="true"/>
+									<param name="gw" value="346"/>
+									<param name="gh" value="194"/>
+									<param name="gz" value="92.486,92.784"/>
+								</include>
+							</control>
+							<control type="group">
+								<left>16</left><top>202</top>
+								<control type="label"><top>10</top><width>320</width><height>26</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Home_CardTitle]</label><visible>!$EXP[Home_IsMoreItem]</visible></control>
+								<control type="label"><top>38</top><width>320</width><height>20</height><font>num_14</font><textcolor>text_secondary</textcolor><label>$VAR[Home_CardCode]</label></control>
+							</control>
+						</control>
+					</itemlayout>
+					<focusedlayout width="370" height="296" condition="$PARAM[folders]">
+						<control type="group">
+							<animation effect="slide" start="26,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="Container($PARAM[id]).OnNext + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
+							<animation effect="slide" start="-26,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="Container($PARAM[id]).OnPrevious + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+							<control type="group">
+								<left>16</left><top>8</top><width>346</width><height>194</height>
+								<animation effect="zoom" start="100" end="92.486" center="16,202" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="zoom" start="100" end="92.486" center="16,202" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="zoom" center="16,202" start="92.486" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
+								<animation effect="zoom" center="16,202" start="100" end="92.486" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+								<include content="Home_CardFace">
+									<param name="id" value="$PARAM[id]"/>
+									<param name="dim" value="Home_Dim_$PARAM[id]"/>
+									<param name="focused" value="true"/>
+								</include>
+							</control>
+							<control type="group">
+								<left>16</left><top>202</top>
+								<control type="label"><top>10</top><width>346</width><height>26</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Home_CardTitle]</label><visible>!$EXP[Home_IsMoreItem]</visible></control>
+								<control type="label"><top>38</top><width>346</width><height>20</height><font>num_14</font><textcolor>text_secondary</textcolor><label>$VAR[Home_CardCode]</label></control>
+							</control>
+						</control>
+					</focusedlayout>
+		</definition>
 	</include>
 	<expression name="Home_Open_x1">Control.HasFocus(9301) + !String.IsEqual(Window(Home).Property(mj.r.x1.kind),folders) + Integer.IsGreater(Container(9301).NumItems,0)</expression>
 	<expression name="Home_Open_x2">Control.HasFocus(9302) + !String.IsEqual(Window(Home).Property(mj.r.x2.kind),folders) + Integer.IsGreater(Container(9302).NumItems,0)</expression>
@@ -1828,6 +1878,14 @@
 		<value condition="String.IsEqual(Container(9430).ListItem.MPAA,Rated NC-17)">NC-17</value>
 		<value>$INFO[Container(9430).ListItem.MPAA]</value>
 	</variable>
+	<variable name="Home_SpotPlot3_movies">
+		<value condition="!String.IsEmpty(Container(9430).ListItem.Property(plot3))">$INFO[Container(9430).ListItem.Property(plot3)]</value>
+		<value>$INFO[Container(9430).ListItem.Plot]</value>
+	</variable>
+	<variable name="Home_SpotPlot2_movies">
+		<value condition="!String.IsEmpty(Container(9430).ListItem.Property(plot2))">$INFO[Container(9430).ListItem.Property(plot2)]</value>
+		<value>$INFO[Container(9430).ListItem.Plot]</value>
+	</variable>
 	<include name="Home_Rotate8_movies"><autoscroll time="8000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + String.IsEqual(Window(Home).Property(majan.section),movies) + !Control.HasFocus(9440) + !Control.HasFocus(9441) + !Control.HasFocus(9442) + !Control.HasFocus(9430) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
 	<include name="Home_Rotate15_movies"><autoscroll time="15000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + String.IsEqual(Window(Home).Property(majan.section),movies) + !Control.HasFocus(9440) + !Control.HasFocus(9441) + !Control.HasFocus(9442) + !Control.HasFocus(9430) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
 	<include name="Home_Rotate30_movies"><autoscroll time="30000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + String.IsEqual(Window(Home).Property(majan.section),movies) + !Control.HasFocus(9440) + !Control.HasFocus(9441) + !Control.HasFocus(9442) + !Control.HasFocus(9430) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
@@ -1929,24 +1987,8 @@
 				<height max="108">auto</height>
 				<font>body_25</font>
 				<textcolor>text_body</textcolor>
-				<label>$INFO[Container(9430).ListItem.Plot]</label>
+				<label>$VAR[Home_SpotPlot3_movies]</label>
 				<visible>!String.IsEmpty(Container(9430).ListItem.Plot) + !$EXP[Home_SpotTitle100Two_movies]</visible>
-			</control>
-			<control type="group">
-				<left>8</left>
-				<top>-14</top>
-				<width>spot_text_w</width>
-				<height>0</height>
-				<visible>Control.IsVisible(9435) + Integer.IsGreater(Container(9437).NumPages,1)</visible>
-				<control type="label">
-					<left>spot_text_w</left>
-					<top>-36</top>
-					<width>40</width>
-					<height>36</height>
-					<font>body_25</font>
-					<textcolor>text_body</textcolor>
-					<label>…</label>
-				</control>
 			</control>
 			<control type="textbox" id="9436">
 				<left>8</left>
@@ -1954,24 +1996,8 @@
 				<height max="72">auto</height>
 				<font>body_25</font>
 				<textcolor>text_body</textcolor>
-				<label>$INFO[Container(9430).ListItem.Plot]</label>
+				<label>$VAR[Home_SpotPlot2_movies]</label>
 				<visible>!String.IsEmpty(Container(9430).ListItem.Plot) + $EXP[Home_SpotTitle100Two_movies]</visible>
-			</control>
-			<control type="group">
-				<left>8</left>
-				<top>-14</top>
-				<width>spot_text_w</width>
-				<height>0</height>
-				<visible>Control.IsVisible(9436) + Integer.IsGreater(Container(9438).NumPages,1)</visible>
-				<control type="label">
-					<left>spot_text_w</left>
-					<top>-36</top>
-					<width>40</width>
-					<height>36</height>
-					<font>body_25</font>
-					<textcolor>text_body</textcolor>
-					<label>…</label>
-				</control>
 			</control>
 			<control type="textbox">
 				<left>8</left>
@@ -2029,7 +2055,7 @@
 						<param name="width" value="button_w_details"/>
 						<param name="label" value="$LOCALIZE[31105]"/>
 						<param name="onclick" value="SetFocus(9430)"/>
-						<param name="onclick2" value="Action(Info)"/>
+						<param name="onclick2" value="Action(Select)"/>
 						<param name="focus_also" value="Control.HasFocus(9430)"/>
 						<param name="onup" value="9000"/>
 						<param name="ondown" value="9411"/>
@@ -2170,6 +2196,35 @@
 				</control>
 			</control>
 			<control type="group">
+				<visible>!Skin.HasSetting(majan.hidelogo) + !$EXP[Home_SpotlightNoWideArt_movies] + !String.IsEmpty(Container(9430).ListItem.Art(clearlogo))</visible>
+				<include>Anim_FadeVisible</include>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="masks/landscape_round8_large.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>!$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<left>24</left>
+					<bottom>24</bottom>
+					<width>336</width>
+					<height>135</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true">$INFO[Container(9430).ListItem.Art(clearlogo)]</texture>
+				</control>
+			</control>
+			<control type="group">
 				<visible>$EXP[Home_SpotlightNoWideArt_movies]</visible>
 				<control type="image">
 					<left>0</left>
@@ -2257,6 +2312,10 @@
 			<ondown>9411</ondown>
 			<onback>9000</onback>
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9430,home)</onfocus>
+			<onclick condition="!$EXP[Film_Is] + !$EXP[Show_IsShow]">Action(Info)</onclick>
+			<onclick condition="$EXP[Film_Is] | $EXP[Show_IsShow]">SetProperty(mj.home.back,9441,home)</onclick>
+			<include>Film_Open</include>
+			<include>Show_Open</include>
 			<itemlayout width="1" height="1"/>
 			<focusedlayout width="1" height="1"/>
 			<content target="videos" limit="20" sortby="playlist" browse="never">$VAR[Home_Path_mspot]</content>
@@ -2949,6 +3008,14 @@
 		<value condition="String.IsEqual(Container(9530).ListItem.MPAA,Rated NC-17)">NC-17</value>
 		<value>$INFO[Container(9530).ListItem.MPAA]</value>
 	</variable>
+	<variable name="Home_SpotPlot3_tv">
+		<value condition="!String.IsEmpty(Container(9530).ListItem.Property(plot3))">$INFO[Container(9530).ListItem.Property(plot3)]</value>
+		<value>$INFO[Container(9530).ListItem.Plot]</value>
+	</variable>
+	<variable name="Home_SpotPlot2_tv">
+		<value condition="!String.IsEmpty(Container(9530).ListItem.Property(plot2))">$INFO[Container(9530).ListItem.Property(plot2)]</value>
+		<value>$INFO[Container(9530).ListItem.Plot]</value>
+	</variable>
 	<include name="Home_Rotate8_tv"><autoscroll time="8000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + String.IsEqual(Window(Home).Property(majan.section),tv) + !Control.HasFocus(9540) + !Control.HasFocus(9541) + !Control.HasFocus(9542) + !Control.HasFocus(9530) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
 	<include name="Home_Rotate15_tv"><autoscroll time="15000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + String.IsEqual(Window(Home).Property(majan.section),tv) + !Control.HasFocus(9540) + !Control.HasFocus(9541) + !Control.HasFocus(9542) + !Control.HasFocus(9530) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
 	<include name="Home_Rotate30_tv"><autoscroll time="30000">!String.IsEqual(Skin.String(majan.spotlightrotate),off) + String.IsEqual(Window(Home).Property(majan.section),tv) + !Control.HasFocus(9540) + !Control.HasFocus(9541) + !Control.HasFocus(9542) + !Control.HasFocus(9530) + !System.HasActiveModalDialog + !System.ScreenSaverActive + !Window.IsVisible(1151)</autoscroll></include>
@@ -3050,24 +3117,8 @@
 				<height max="108">auto</height>
 				<font>body_25</font>
 				<textcolor>text_body</textcolor>
-				<label>$INFO[Container(9530).ListItem.Plot]</label>
+				<label>$VAR[Home_SpotPlot3_tv]</label>
 				<visible>!String.IsEmpty(Container(9530).ListItem.Plot) + !$EXP[Home_SpotTitle100Two_tv]</visible>
-			</control>
-			<control type="group">
-				<left>8</left>
-				<top>-14</top>
-				<width>spot_text_w</width>
-				<height>0</height>
-				<visible>Control.IsVisible(9535) + Integer.IsGreater(Container(9537).NumPages,1)</visible>
-				<control type="label">
-					<left>spot_text_w</left>
-					<top>-36</top>
-					<width>40</width>
-					<height>36</height>
-					<font>body_25</font>
-					<textcolor>text_body</textcolor>
-					<label>…</label>
-				</control>
 			</control>
 			<control type="textbox" id="9536">
 				<left>8</left>
@@ -3075,24 +3126,8 @@
 				<height max="72">auto</height>
 				<font>body_25</font>
 				<textcolor>text_body</textcolor>
-				<label>$INFO[Container(9530).ListItem.Plot]</label>
+				<label>$VAR[Home_SpotPlot2_tv]</label>
 				<visible>!String.IsEmpty(Container(9530).ListItem.Plot) + $EXP[Home_SpotTitle100Two_tv]</visible>
-			</control>
-			<control type="group">
-				<left>8</left>
-				<top>-14</top>
-				<width>spot_text_w</width>
-				<height>0</height>
-				<visible>Control.IsVisible(9536) + Integer.IsGreater(Container(9538).NumPages,1)</visible>
-				<control type="label">
-					<left>spot_text_w</left>
-					<top>-36</top>
-					<width>40</width>
-					<height>36</height>
-					<font>body_25</font>
-					<textcolor>text_body</textcolor>
-					<label>…</label>
-				</control>
 			</control>
 			<control type="textbox">
 				<left>8</left>
@@ -3150,7 +3185,7 @@
 						<param name="width" value="button_w_details"/>
 						<param name="label" value="$LOCALIZE[31105]"/>
 						<param name="onclick" value="SetFocus(9530)"/>
-						<param name="onclick2" value="Action(Info)"/>
+						<param name="onclick2" value="Action(Select)"/>
 						<param name="focus_also" value="Control.HasFocus(9530)"/>
 						<param name="onup" value="9000"/>
 						<param name="ondown" value="9511"/>
@@ -3291,6 +3326,35 @@
 				</control>
 			</control>
 			<control type="group">
+				<visible>!Skin.HasSetting(majan.hidelogo) + !$EXP[Home_SpotlightNoWideArt_tv] + !String.IsEmpty(Container(9530).ListItem.Art(clearlogo))</visible>
+				<include>Anim_FadeVisible</include>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="masks/landscape_round8_large.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>!$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<left>24</left>
+					<bottom>24</bottom>
+					<width>336</width>
+					<height>135</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true">$INFO[Container(9530).ListItem.Art(clearlogo)]</texture>
+				</control>
+			</control>
+			<control type="group">
 				<visible>$EXP[Home_SpotlightNoWideArt_tv]</visible>
 				<control type="image">
 					<left>0</left>
@@ -3378,7 +3442,9 @@
 			<ondown>9511</ondown>
 			<onback>9000</onback>
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9530,home)</onfocus>
-			<onclick condition="$EXP[Show_IsShow]">SetProperty(mj.home.back,9540,home)</onclick>
+			<onclick condition="!$EXP[Film_Is] + !$EXP[Show_IsShow]">Action(Info)</onclick>
+			<onclick condition="$EXP[Film_Is] | $EXP[Show_IsShow]">SetProperty(mj.home.back,9541,home)</onclick>
+			<include>Film_Open</include>
 			<include>Show_Open</include>
 			<itemlayout width="1" height="1"/>
 			<focusedlayout width="1" height="1"/>

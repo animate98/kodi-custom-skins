@@ -21,6 +21,7 @@ import re
 import struct
 from urllib.parse import parse_qsl, quote, urlencode
 
+import xbmc
 import xbmcgui
 
 import daylight
@@ -242,8 +243,36 @@ def done(row):
         return
     if get(f"next.{sec}") == row:               # begin() failed: not the same row again and again
         put(f"next.{sec}", "")
+    if get("again.row") and not get("next.home"):
+        put("next.home", get("again.row"))
+        put("again.row", "")
     if get("busy") in (row, ""):
         put("busy", "")
+
+
+ROWS_AT = {"x": 9300, "m": 9410, "t": 9510, "f": 9610}      # tools/make_mj_rows.py: a row's list is that plus its number
+
+
+def marked(control, typ, tmdb):
+    """a title in that list was marked (the skin's long press): the list again, Continue watching too"""
+    now = datetime.datetime.now().strftime("%H%M%S")
+    cid = int(control) if control.isdigit() else 0
+    if cid in (9310, 9320):                     # the show page: from the top, back to the same place (as after playing something)
+        for a, b in (("s", "Container(9310).CurrentItem"), ("season", "Container(9320).ListItem.Season"), ("e", "Container(9320).CurrentItem")):
+            HOME.setProperty(f"sd.series.back.{a}", xbmc.getInfoLabel(b))
+        HOME.setProperty("sd.series.focus", str(cid))
+        HOME.setProperty("sd.series.stamp", f"{tmdb}.{now}")
+        put("played", "1")
+        return
+    row = "cont" if cid == 9120 else next((f"{k}{cid - at}" for k, at in ROWS_AT.items() if 0 < cid - at <= dict(SLOTS.values())[k]), "")
+    if not row:                                 # a page's list; Home's Continue watching when Home opens next
+        put(f"again.{cid}", now)
+        put("again.9300", now) if typ in ("movie", "episode") and cid == 9322 else None
+        put("played", "1")
+        return
+    if row != "cont" and typ != "tvshow":
+        put("again.row", "cont")                # (after this one: done)
+    put(f"next.{section(row)}", row)
 
 
 def finish(row, items):
@@ -288,6 +317,14 @@ def whole_list(li, row, url, title="", kicker=""):
                       "gridsub": "" if sub.lower() in title.lower() else sub})
     if in_folder:
         li.setProperties({f"grid{k}": get(f"folder.{k}") for k in ("logo", "logow", "xplogo")})
+
+
+def person_list(li, person, name, tv):
+    """See all of someone's films or shows"""
+    base = {"person": person}
+    if tv:
+        base["media"] = "tvshows"
+    li.setProperties({"grid": ME + "mode=mj_page&" + urlencode(base), "gridtitle": name, "gridkicker": "", "gridsub": "TV shows" if tv else "Movies"})
 
 
 def cut(key, page, fetch):
@@ -381,6 +418,9 @@ def because_watched(params, build):
     return items
 
 
+LOGO = "https://image.tmdb.org/t/p/"
+LOGO_BOX = (672, 270)           # twice the skin's 336 x 135: sharp in 4K
+LOGO_DIR = "special://profile/addon_data/plugin.video.ppgrid/titles/"
 TITLE_FONT = "special://home/addons/skin.majan.custom/fonts/MajanDisplay-ExtraBold.ttf"
 TITLE_SIZE, TITLE_WIDTH = 64, 704 * 0.98        # the skin's display_64 and spot_text_w (a little to spare)
 widths = {}                     # character -> its width at that size
@@ -444,6 +484,81 @@ def short_titles(items):
             li.setProperty("shorttitle", two_lines(li.getVideoInfoTag().getTitle() or li.getLabel()))
         except Exception:                       # (another font, or none: the skin shows the whole title)
             return
+
+
+def find_logo(kind, tmdb, lang):
+    """TMDb's drawing of a title's name, as on its poster: in your language, else English, else one without a language"""
+    from indexers.tmdb_api import get_tmdb
+    data = get_tmdb(f"/3/{kind}/{tmdb}/images?include_image_language={lang},en,null")
+    if not isinstance(data, dict):
+        raise RuntimeError("no answer")                                # (so that it isn't kept)
+    logos = [x for x in data.get("logos") or [] if x.get("file_path")]
+    order = [lang, "en", None]
+    logos.sort(key=lambda x: order.index(x.get("iso_639_1")) if x.get("iso_639_1") in order else 3)       # (best voted first within one)
+    return {"path": logos[0]["file_path"] if logos else ""}
+
+
+def fit_logo(path):
+    """a logo without the empty space around it (it would sit too far from the edges) and as large as it is shown: small, so that it
+    changes together with the picture. Made once, in LOGO_DIR. No Pillow (Android, Windows ...): TMDb's own"""
+    import io
+    import os
+    import urllib.request
+    import xbmcvfs
+    path = re.sub(r"\.svg$", ".png", path)
+    name = path.strip("/")
+    mine = xbmcvfs.translatePath(LOGO_DIR + name)
+    if os.path.exists(mine):
+        os.utime(mine)                                                  # (still in use: tidy_logos)
+        return LOGO_DIR + name
+    try:
+        from PIL import Image
+        with urllib.request.urlopen(f"{LOGO}original{path}", timeout=8) as answer:
+            img = Image.open(io.BytesIO(answer.read())).convert("RGBA")
+        img = img.crop(img.getchannel("A").point(lambda a: 255 if a > 128 else 0).getbbox())     # (None, all of it, when it is empty)
+        img.thumbnail(LOGO_BOX, Image.LANCZOS)
+        os.makedirs(os.path.dirname(mine), exist_ok=True)
+        img.save(mine + ".new", "PNG")
+        os.replace(mine + ".new", mine)
+        return LOGO_DIR + name
+    except Exception:
+        return f"{LOGO}w500{path}"
+
+
+def tidy_logos(days=30):
+    """throw away the ones not shown for a month"""
+    import os
+    import time
+    import xbmcvfs
+    folder = xbmcvfs.translatePath(LOGO_DIR)
+    try:
+        for name in os.listdir(folder):
+            if time.time() - os.path.getmtime(folder + name) > days * 86400:
+                os.remove(folder + name)
+    except OSError:
+        pass
+
+
+def title_logos(items, tv):
+    """the spotlights' titles in their own lettering (art clearlogo), for the bottom corner of the picture; which one is kept for a week"""
+    from concurrent.futures import ThreadPoolExecutor
+    from caches.main_cache import cache_object
+    from modules import settings
+    kind, lang = "tv" if tv else "movie", settings.get_language().split("-")[0]
+
+    def one(item):
+        li = item[1]
+        try:
+            tmdb = li.getUniqueID("tmdb") or li.getVideoInfoTag().getUniqueID("tmdb")
+            path = cache_object(find_logo, f"mj_logo_{kind}_{tmdb}_{lang}", [kind, tmdb, lang], expiration=168)["path"]
+            if path:
+                li.setArt({"clearlogo": fit_logo(path)})
+        except Exception:
+            pass                                                        # (the title is beside the picture anyway)
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(one, items))
+    tidy_logos()
 
 
 def tidy_episodes(items):

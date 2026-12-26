@@ -211,6 +211,7 @@ def show_props(tmdb):
 
 def mark(params):
     if params.get("tag"):
+        HOME.clearProperty("mj.pbusy")          # (before the next one starts)
         HOME.setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", params.get("tmdb_id", "1")))
 
 

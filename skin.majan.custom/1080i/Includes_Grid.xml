@@ -3,6 +3,46 @@
 <includes>
 	<!-- OK on something that stands for a whole list (majan.py, whole_list): its pages -->
 	<include name="Grid_Open">
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + ![Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)]">ClearProperty(mj.nav,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1163,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.f.tmdb)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.f.title)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.p,$ESCINFO[Window(Home).Property(mj.f.poster)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.a,$ESCINFO[Window(Home).Property(mj.f.type)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.b,$ESCINFO[Window(Home).Property(mj.f.s)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.p,$ESCINFO[Window(Home).Property(mj.show.poster)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.a,$ESCINFO[Window(Home).Property(sd.series.nseasons)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.b,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.p,$ESCINFO[Window(Home).Property(mj.p.photo)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.a,$ESCINFO[Window(Home).Property(mj.p.credit)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.b,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.p,$ESCINFO[Window(Home).Property(mj.g.stamp)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.a,$ESCINFO[Window(Home).Property(mj.g.kicker)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.b,$ESCINFO[Window(Home).Property(mj.g.sub)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(grid))">SetProperty(mj.g.base,$ESCINFO[ListItem.Property(grid)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(grid))">SetProperty(mj.g.title,$ESCINFO[ListItem.Property(gridtitle)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(grid))">SetProperty(mj.g.kicker,$ESCINFO[ListItem.Property(gridkicker)],home)</onclick>
@@ -27,12 +67,14 @@
 		<onclick condition="!String.IsEmpty(ListItem.Property(grid))">SetProperty(mj.g.cur,1,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(grid))">SetProperty(mj.g.p.1,1,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(grid))">SetProperty(mj.g.fresh,1,home)</onclick>
-		<onclick condition="!String.IsEmpty(ListItem.Property(grid))">ActivateWindow(1160)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + ![Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)]">ActivateWindow(1160)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(grid)) + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)]">ReplaceWindow(1160)</onclick>
 	</include>
 	<!-- params: p = where the properties are (mj.folder, mj.g), index, title, sub; logo_index, logo_title, logo_sub: what stays
 	     beside a logo -->
 	<include name="Grid_TopBar">
 		<param name="index"></param>
+		<param name="index_on">true</param>
 		<param name="title"></param>
 		<param name="sub"></param>
 		<param name="logo_index"></param>
@@ -45,6 +87,7 @@
 				<visible>String.IsEmpty(Window(Home).Property($PARAM[p].logo)) + String.IsEmpty(Window(Home).Property($PARAM[p].xplogo))</visible>
 				<include content="Majan_PageHeader">
 					<param name="index" value="$PARAM[index]"/>
+					<param name="index_on" value="$PARAM[index_on]"/>
 					<param name="title" value="$PARAM[title]"/>
 					<param name="sub" value="$PARAM[sub]"/>
 				</include>
@@ -80,15 +123,15 @@
 		</definition>
 	</include>
 	<variable name="Grid_Path0">
-		<value condition="!String.IsEmpty(Window(Home).Property(mj.g.base)) + !String.IsEmpty(Window(Home).Property(mj.g.p.0))">$INFO[Window(Home).Property(mj.g.base)]&amp;k=0&amp;p=$INFO[Window(Home).Property(mj.g.p.0)]&amp;at=$INFO[Window(Home).Property(mj.g.stamp)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(mj.g.base)) + !String.IsEmpty(Window(Home).Property(mj.g.p.0))">$INFO[Window(Home).Property(mj.g.base)]&amp;k=0&amp;p=$INFO[Window(Home).Property(mj.g.p.0)]&amp;at=$INFO[Window(Home).Property(mj.g.stamp)]&amp;r=$INFO[Window(Home).Property(mj.again.9781)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Grid_Path1">
-		<value condition="!String.IsEmpty(Window(Home).Property(mj.g.base)) + !String.IsEmpty(Window(Home).Property(mj.g.p.1))">$INFO[Window(Home).Property(mj.g.base)]&amp;k=1&amp;p=$INFO[Window(Home).Property(mj.g.p.1)]&amp;at=$INFO[Window(Home).Property(mj.g.stamp)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(mj.g.base)) + !String.IsEmpty(Window(Home).Property(mj.g.p.1))">$INFO[Window(Home).Property(mj.g.base)]&amp;k=1&amp;p=$INFO[Window(Home).Property(mj.g.p.1)]&amp;at=$INFO[Window(Home).Property(mj.g.stamp)]&amp;r=$INFO[Window(Home).Property(mj.again.9782)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Grid_Path2">
-		<value condition="!String.IsEmpty(Window(Home).Property(mj.g.base)) + !String.IsEmpty(Window(Home).Property(mj.g.p.2))">$INFO[Window(Home).Property(mj.g.base)]&amp;k=2&amp;p=$INFO[Window(Home).Property(mj.g.p.2)]&amp;at=$INFO[Window(Home).Property(mj.g.stamp)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(mj.g.base)) + !String.IsEmpty(Window(Home).Property(mj.g.p.2))">$INFO[Window(Home).Property(mj.g.base)]&amp;k=2&amp;p=$INFO[Window(Home).Property(mj.g.p.2)]&amp;at=$INFO[Window(Home).Property(mj.g.stamp)]&amp;r=$INFO[Window(Home).Property(mj.again.9783)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Grid_PageLine">

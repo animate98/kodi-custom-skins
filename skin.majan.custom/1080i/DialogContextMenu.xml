@@ -10,6 +10,9 @@
 <window>
 	<defaultcontrol>996</defaultcontrol>
 	<include>Anim_DialogOpenClose</include>
+	<!-- custom: on one of POV's titles, a short menu of our own first (tools/make_mj_pages.py); its More… opens this one -->
+	<include>Menu_Instead</include>
+	<onunload>ClearProperty(mj.m.full,home)</onunload>
 	<!-- Options reach v2 (docs/OPTIONS_REACH_V2_BRIEF.md): Kodi's item menu is left alone. Button 990 is the first
 	     child of grouplist 996, so Kodi appends its own buttons after it and keeps focus on its first one (Resume /
 	     Play): OK still plays, and Up reaches "View, sort, filter...". It shows only in an item menu of the

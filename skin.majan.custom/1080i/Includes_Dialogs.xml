@@ -371,6 +371,7 @@
 		<param name="list_id">9000</param>
 		<!-- 1.0.9: the library dialogs pass num_22 (labels of at least 20 px); the defaults are unchanged -->
 		<param name="index_font">mono_14</param>
+		<param name="index">$INFO[ListItem.Property(index)]</param>
 		<param name="hint_font">mono_13</param>
 		<param name="hint_w">320</param>
 		<definition>

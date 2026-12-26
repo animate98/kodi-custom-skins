@@ -178,6 +178,12 @@
 		<param name="right1_if">false</param>
 		<param name="right2">noop</param>
 		<param name="right2_if">false</param>
+		<param name="right3">noop</param>
+		<param name="right3_if">false</param>
+		<param name="right4">noop</param>
+		<param name="right4_if">false</param>
+		<param name="back">Dialog.Close(movieinformation)</param>
+		<param name="back_if">true</param>
 		<param name="down">50</param>
 		<param name="down_if">Integer.IsGreater(Container(50).NumItems,0)</param>
 		<definition>
@@ -187,6 +193,9 @@
 			<onleft condition="$PARAM[left4_if]">$PARAM[left4]</onleft>
 			<onright condition="$PARAM[right1_if]">$PARAM[right1]</onright>
 			<onright condition="$PARAM[right2_if]">$PARAM[right2]</onright>
+			<onright condition="$PARAM[right3_if]">$PARAM[right3]</onright>
+			<onright condition="$PARAM[right4_if]">$PARAM[right4]</onright>
+			<onback condition="$PARAM[back_if]">$PARAM[back]</onback>
 			<onup condition="Control.IsVisible(9001)">9001</onup>
 			<ondown condition="$PARAM[down_if]">$PARAM[down]</ondown>
 		</definition>
@@ -220,6 +229,12 @@
 		<param name="right1_if">false</param>
 		<param name="right2">noop</param>
 		<param name="right2_if">false</param>
+		<param name="right3">noop</param>
+		<param name="right3_if">false</param>
+		<param name="right4">noop</param>
+		<param name="right4_if">false</param>
+		<param name="back">Dialog.Close(movieinformation)</param>
+		<param name="back_if">true</param>
 		<param name="down">50</param>
 		<param name="down_if">Integer.IsGreater(Container(50).NumItems,0)</param>
 		<definition>
@@ -263,6 +278,12 @@
 						<param name="right1_if" value="$PARAM[right1_if]"/>
 						<param name="right2" value="$PARAM[right2]"/>
 						<param name="right2_if" value="$PARAM[right2_if]"/>
+						<param name="right3" value="$PARAM[right3]"/>
+						<param name="right3_if" value="$PARAM[right3_if]"/>
+						<param name="right4" value="$PARAM[right4]"/>
+						<param name="right4_if" value="$PARAM[right4_if]"/>
+						<param name="back" value="$PARAM[back]"/>
+						<param name="back_if" value="$PARAM[back_if]"/>
 						<param name="down" value="$PARAM[down]"/>
 						<param name="down_if" value="$PARAM[down_if]"/>
 					</include>
@@ -312,6 +333,12 @@
 		<param name="right1_if">false</param>
 		<param name="right2">noop</param>
 		<param name="right2_if">false</param>
+		<param name="right3">noop</param>
+		<param name="right3_if">false</param>
+		<param name="right4">noop</param>
+		<param name="right4_if">false</param>
+		<param name="back">Dialog.Close(movieinformation)</param>
+		<param name="back_if">true</param>
 		<param name="down">50</param>
 		<param name="down_if">Integer.IsGreater(Container(50).NumItems,0)</param>
 		<definition>
@@ -354,6 +381,12 @@
 						<param name="right1_if" value="$PARAM[right1_if]"/>
 						<param name="right2" value="$PARAM[right2]"/>
 						<param name="right2_if" value="$PARAM[right2_if]"/>
+						<param name="right3" value="$PARAM[right3]"/>
+						<param name="right3_if" value="$PARAM[right3_if]"/>
+						<param name="right4" value="$PARAM[right4]"/>
+						<param name="right4_if" value="$PARAM[right4_if]"/>
+						<param name="back" value="$PARAM[back]"/>
+						<param name="back_if" value="$PARAM[back_if]"/>
 						<param name="down" value="$PARAM[down]"/>
 						<param name="down_if" value="$PARAM[down_if]"/>
 					</include>

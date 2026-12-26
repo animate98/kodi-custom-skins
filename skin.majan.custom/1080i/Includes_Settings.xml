@@ -772,13 +772,13 @@
 		<value>$LOCALIZE[31508]</value>
 	</variable>
 	<variable name="Dlg_SkinPreviewCaption">
-		<value condition="Control.HasFocus(9510)">$LOCALIZE[31509]  ·  $VAR[AccentName]</value>
+		<value condition="Control.HasFocus(9510)">$VAR[AccentName]</value>
 		<value condition="Control.HasFocus(9511) + Skin.HasSetting(majan.roundedcorners)">$LOCALIZE[31510]</value>
 		<value condition="Control.HasFocus(9511)">$LOCALIZE[31511]</value>
-		<value condition="Control.HasFocus(9512)">$LOCALIZE[31509]  ·  $VAR[LabelFocusOutline]</value>
-		<value condition="Control.HasFocus(9513)">$LOCALIZE[31509]  ·  $VAR[Dlg_ArtLabel]</value>
-		<value condition="Control.HasFocus(9515)">$LOCALIZE[31509]  ·  $VAR[LabelWatchedMarkers]</value>
-		<value>$LOCALIZE[31509]  ·  $VAR[Dlg_ArtLabel]</value>
+		<value condition="Control.HasFocus(9512)">$VAR[LabelFocusOutline]</value>
+		<value condition="Control.HasFocus(9513)">$VAR[Dlg_ArtLabel]</value>
+		<value condition="Control.HasFocus(9515)">$VAR[LabelWatchedMarkers]</value>
+		<value>$VAR[Dlg_ArtLabel]</value>
 	</variable>
 	<variable name="Wall_PreviewSize">
 		<value condition="$EXP[Wall_Small]">$LOCALIZE[31491]</value>
@@ -786,10 +786,10 @@
 		<value>$LOCALIZE[31071]</value>
 	</variable>
 	<variable name="Wall_PreviewCaption">
-		<value condition="$EXP[Wall_Gap] + $EXP[Wall_Border]">$LOCALIZE[31509] · $VAR[Wall_PreviewSize] · $LOCALIZE[31512]</value>
-		<value condition="$EXP[Wall_Gap]">$LOCALIZE[31509] · $VAR[Wall_PreviewSize] · $LOCALIZE[31513]</value>
-		<value condition="$EXP[Wall_Border]">$LOCALIZE[31509] · $VAR[Wall_PreviewSize] · $LOCALIZE[31514]</value>
-		<value>$LOCALIZE[31509] · $VAR[Wall_PreviewSize] · $LOCALIZE[31515]</value>
+		<value condition="$EXP[Wall_Gap] + $EXP[Wall_Border]">$VAR[Wall_PreviewSize] · $LOCALIZE[31512]</value>
+		<value condition="$EXP[Wall_Gap]">$VAR[Wall_PreviewSize] · $LOCALIZE[31513]</value>
+		<value condition="$EXP[Wall_Border]">$VAR[Wall_PreviewSize] · $LOCALIZE[31514]</value>
+		<value>$VAR[Wall_PreviewSize] · $LOCALIZE[31515]</value>
 	</variable>
 	<variable name="Dlg_SkinHelp">
 		<value condition="Control.HasFocus(9553)">$LOCALIZE[31516][CR][CR]$LOCALIZE[31517]</value>
@@ -817,9 +817,16 @@
 		<value condition="Control.HasFocus(9520)">$LOCALIZE[31537]</value>
 		<value condition="Control.HasFocus(9522)">$LOCALIZE[31538]</value>
 		<value condition="Control.HasFocus(9521)">$LOCALIZE[31539]</value>
+		<value condition="Control.HasFocus(9523)">$LOCALIZE[31125]</value>
 		<value condition="Control.HasFocus(9530)">$LOCALIZE[31540]</value>
 		<value condition="Control.HasFocus(9531)">$LOCALIZE[31541]</value>
+		<value condition="Control.HasFocus(9517)">$LOCALIZE[31118]</value>
+		<value condition="Control.HasFocus(9532)">$LOCALIZE[31121]</value>
 		<value>$LOCALIZE[31542]</value>
+	</variable>
+	<variable name="Dlg_ItemNumber">
+		<value condition="Integer.IsLess(ListItem.CurrentItem,10)">0$INFO[ListItem.CurrentItem]</value>
+		<value>$INFO[ListItem.CurrentItem]</value>
 	</variable>
 	<variable name="Dlg_XperienceState">
 		<value condition="!String.IsEmpty(Window(Home).Property(sd.hub.xp))">$LOCALIZE[31478]</value>

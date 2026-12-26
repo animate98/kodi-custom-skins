@@ -20,6 +20,11 @@
 -->
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
+	<!-- custom: a film, episode or series of POV's has a page of its own (tools/make_mj_pages.py, make_mj_show.py), however it is
+	     opened: a spotlight's Details, the remote's info key, a context menu -->
+	<onload condition="$EXP[Film_Is] | $EXP[Show_IsShow]">Dialog.Close(movieinformation,true)</onload>
+	<include>Film_InPlace</include>
+	<include>Show_InPlace</include>
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.Blur.SourceImage,Art(fanart)|Art(tvshow.fanart)|Art(poster)|Art(tvshow.poster)|Art(thumb),Home)</onload>
 	<!-- custom: POV titles start on their own Play (Kodi's 8 / 9 are hidden for them) -->
 	<onload condition="$EXP[VidInfo_IsPov]">SetFocus(9014)</onload>

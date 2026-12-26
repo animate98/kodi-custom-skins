@@ -91,6 +91,9 @@ def add_items(handle, item_list):
                 "pos": str(pos),   # its place in the line (Home keeps each line's place: sd.hpos.<line>)
             })
             listitem.setArt({"icon": listitem.getArt("gridposter") or poster})
+    if str(PARAMS.get("mode")).startswith("mj_") or PARAMS.get("mode") == "sd_episodes":
+        import fit
+        fit.clips(item_list)
     if PARAMS.get("mode") == "mj_row":              # Majan Custom's rows: the first titles, then See all
         import majan
         if PARAMS.get("row") == majan.LAST_EPISODES:
@@ -248,7 +251,7 @@ def surprise(count=20, out_only=False, further=0):
     else:
         fn = random.choice([tmdb_api.tmdb_movies_trending, tmdb_api.tmdb_movies_popular])
     data = fn((random.randint(1, 5) - 1 + further) % 5 + 1) or {}
-    ids = [r["id"] for r in data.get("results", []) if r.get("poster_path")]
+    ids = [r["id"] for r in data.get("results", []) if r.get("poster_path") and (r.get("backdrop_path") or not out_only)]
     random.shuffle(ids)
     if out_only:
         out = {r["id"] for r in data.get("results", []) if is_out(r.get("first_air_date" if is_tv() else "release_date"))}
@@ -382,7 +385,11 @@ def sd_series(handle, params):
     except Exception as e:
         xbmc.log(f"Grid helper: series page ({e})", xbmc.LOGWARNING)
         props = {"sd.tmdb": str(tmdb)}
-    build_ids(handle, [tmdb], lambda li: li.setProperties(props))
+    def more(li):
+        import links
+        li.setProperties(props)
+        links.plots([(None, li, True)])
+    build_ids(handle, [tmdb], more)
     end(handle)
     series.mark(params)
 
@@ -500,6 +507,7 @@ def pov_items(ids):
 def mj_row(handle, params):
     """one of Majan Custom's rows (majan.py): on Home, in the Movies and TV Shows tabs, on a folder's page"""
     import daylight
+    import fit
     import majan
     row = params.get("row", "spot")
     content = "movies"
@@ -510,22 +518,30 @@ def mj_row(handle, params):
         if row in majan.HEROES:
             if row == "tspot":
                 PARAMS["media"], content = "tvshows", "tvshows"
-            def fit(ids):
+            def fresh(ids):
                 return [i for i in pov_items(ids) if not i[1].getVideoInfoTag().getPlayCount() and i[1].getArt("fanart")]
 
             if row == "spot":
-                items = fit(majan.spotlight())[:majan.SPOTLIGHT]
+                items = fresh(majan.spotlight())[:majan.SPOTLIGHT]
             else:
                 ids = surprise(out_only=True)
-                items = fit(ids)
+                items = fresh(ids)
                 if len(items) < majan.SURPRISE:         # some aren't out yet, or were watched: the rest from the next page
-                    items += fit([i for i in surprise(out_only=True, further=1) if i not in ids])
+                    items += fresh([i for i in surprise(out_only=True, further=1) if i not in ids])
                 items = items[:majan.SURPRISE]
             majan.short_titles(items)
+            majan.title_logos(items, row == "tspot")
+            for i in items:                              # who directs and leads: one name once, then the next actor
+                tag = i[1].getVideoInfoTag()
+                cast = tag.getActors()
+                if len(cast) > 1 and cast[0].getName() in tag.getDirectors():
+                    tag.setCast(cast[1:])
             add_items(handle, items)
         elif row == "cont":
             content = "videos"
-            xbmcplugin.addDirectoryItems(handle, majan.finish(row, daylight.watching()))
+            items = daylight.watching()
+            fit.clips(items)
+            xbmcplugin.addDirectoryItems(handle, majan.finish(row, items))
         elif "line" in how:
             content = "videos"
             xbmcplugin.addDirectoryItems(handle, majan.folder_items(int(how["line"])))
@@ -571,7 +587,12 @@ def mj_page(handle, params):
     try:
         run, how = params.get("run"), None
         q = {k: v for k, v in params.items() if k not in ("mode", "run", "media", "p", "k", "at")}
-        if not run:
+        if params.get("person"):                # a person's films or shows (links.py)
+            import links
+            ids = links.person_ids(params["person"], is_tv())
+            total, more = len(ids), len(ids) > page * majan.PAGE
+            add_items(handle, pov_items(ids[(page - 1) * majan.PAGE:page * majan.PAGE]))
+        elif not run:
             how, ids = hub.ids_for(params.get("t", "movie"), params.get("c", ""), page)
             if how and how[0] == "pov":
                 run, q = how[1], {"action": how[2]}
@@ -664,7 +685,141 @@ def mj_list(handle, params):
     end(handle)
 
 
-SD_ROUTES = {"dl_row": dl_row, "mj_row": mj_row, "mj_list": mj_list, "mj_page": mj_page, "sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
+def mj_title(handle, params):
+    """the film or episode of Majan's film page (tools/make_mj_pages.py): POV's own item, as it is now"""
+    import links
+    import series
+    try:
+        if params.get("type") == "episode":
+            from menus.seasons import Episodes
+            season, tmdb = params.get("season") or "1", params["tmdb_id"]
+            items = series.pov_items(Episodes({"mode": "build_episode_list", "tmdb_id": tmdb, "season": season}),
+                                     {"tmdb_id": tmdb, "season": int(season)})
+            items = [i for i in items if str(i[1].getVideoInfoTag().getEpisode()) == str(params.get("episode"))]
+            data = links.details(tmdb, True)
+            for _u, li, _f in items:
+                li.setArt({"poster": f"{links.IMG}w500{data['poster_path']}"} if data.get("poster_path") else {})
+                li.setProperties({"seasons": str(data.get("number_of_seasons") or ""), "show": data.get("name") or ""})
+        else:
+            items = pov_items([params["tmdb_id"]])
+        links.plots(items)
+        add_items(handle, items)
+    except Exception as e:
+        xbmc.log(f"Grid helper: film page ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    xbmcplugin.setContent(handle, "episodes" if params.get("type") == "episode" else "movies")
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    series.mark(params)
+
+
+def mj_show(handle, params):
+    """one show (media=tvshows), POV's item"""
+    import series
+    try:
+        add_items(handle, pov_items([params["tmdb_id"]]))
+    except Exception as e:
+        xbmc.log(f"Grid helper: a show ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    end(handle)
+    series.mark(params)
+
+
+def mj_mark(_handle, params):
+    """what=watched|unwatched|clear on a film, episode, season or show, through POV: its own copy, and MDBList or Trakt. Then the
+    list it was in again (from= its control in the skin), and nothing else: POV would have every list on screen load at once"""
+    import majan
+    from caches import watched_cache
+    for name in ("widget_refresh", "container_refresh"):
+        setattr(kodi_utils, name, lambda *a, **k: None)
+    what, typ = params.get("what"), params.get("type")
+    if typ in ("season", "tvshow") and what != "clear":         # many episodes at once: only after a yes (No has the focus)
+        import xbmcgui
+        whole = "this whole season" if typ == "season" else "this whole show"
+        if not xbmcgui.Dialog().yesno(params.get("title", "").strip('"') or f"Mark as {what}", f"Mark {whole} as {what}?", nolabel="No", yeslabel="Mark all"):
+            return
+    try:
+        if what == "clear":
+            watched_cache.erase_bookmark(typ, params["tmdb_id"], params.get("season", "") if typ == "episode" else "", params.get("episode", "") if typ == "episode" else "", "false")
+        else:
+            getattr(watched_cache, f"mark_{typ}")(dict({k: v for k, v in params.items() if k not in ("mode", "what", "type", "from")}, action=f"mark_as_{what}", refresh="false"))
+        majan.marked(params.get("from", ""), typ, params["tmdb_id"])
+    except Exception as e:
+        xbmc.log(f"Grid helper: marking a title ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+
+
+def mj_people(handle, params):
+    """the people of a film or show, or the ones Search finds (query=)"""
+    import links
+    import series
+    items = []
+    try:
+        if "tmdb_id" in params:
+            items = links.crew_and_cast(params["tmdb_id"], is_tv(), params.get("title") or "")
+        elif params.get("query"):
+            items = links.people(params["query"].strip())
+    except Exception as e:
+        xbmc.log(f"Grid helper: people ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    xbmcplugin.addDirectoryItems(handle, items)
+    xbmcplugin.setContent(handle, "actors")
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    if params.get("tag"):
+        links.put(f"n.{params['tag']}", str(len(items)))
+    series.mark(params)
+
+
+def mj_related(handle, params):
+    """a film's series (what=series) or more like it (what=like)"""
+    import links
+    import series
+    items, tag = [], params.get("tag", "")
+    try:
+        if params.get("what") == "series":
+            name, ids = links.series_ids(params["tmdb_id"])
+            links.put("f.series", name)
+            links.put("f.seriesseen", links.seen_line(ids, False))
+        else:
+            same = [] if is_tv() else links.series_ids(params["tmdb_id"])[1]
+            ids = links.like_ids(params["tmdb_id"], is_tv(), same)
+        items = links.numbered(pov_items(ids)) if ids else []
+        for _u, li, _f in items:
+            if (li.getUniqueID("tmdb") or li.getVideoInfoTag().getUniqueID("tmdb")) == str(params["tmdb_id"]):
+                li.setProperty("here", "1")
+        add_items(handle, items)
+    except Exception as e:
+        xbmc.log(f"Grid helper: related titles ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    end(handle)
+    links.put(f"n.{tag}", str(len(items)))
+    series.mark(params)
+
+
+def mj_person(handle, params):
+    """a person's films (or shows: media=tvshows): the 20 best known, then See all; with the films, their facts too"""
+    import links
+    import majan
+    import series
+    items, tag = [], params.get("tag", "")
+    try:
+        data = links.info(params["person"])
+        if not is_tv():
+            links.person_facts(data)
+        ids = links.titles(data, is_tv())
+        links.put(f"p.count.{tag}", str(len(ids)))
+        links.put(f"p.seen.{tag}", links.seen_line(ids, is_tv()))
+        items = links.numbered(pov_items(ids[:links.ROW])) if ids else []
+        if len(ids) > links.ROW:
+            import xbmcgui
+            li = xbmcgui.ListItem("See all")
+            li.setProperties({"terminus": "yes", "i": str(len(items))})
+            majan.person_list(li, params["person"], data.get("name") or "", is_tv())
+            items.append((majan.ME + "mode=noop", li, False))
+        add_items(handle, items)
+    except Exception as e:
+        xbmc.log(f"Grid helper: person page ({type(e).__name__}: {e})", xbmc.LOGWARNING)
+    end(handle)
+    links.put(f"n.{tag}", str(len(items)))
+    series.mark(params)
+
+
+SD_ROUTES = {"dl_row": dl_row, "mj_row": mj_row, "mj_list": mj_list, "mj_page": mj_page, "mj_title": mj_title, "mj_show": mj_show, "mj_mark": mj_mark, "mj_people": mj_people, "mj_related": mj_related,
+             "mj_person": mj_person, "sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
              "sd_hub": sd_hub, "sd_xp_check": sd_xp_check, "sd_go": sd_go,
              "sd_continue": sd_continue, "sd_search": sd_search,
              "sd_series": sd_series, "sd_seasons": sd_seasons, "sd_episodes": sd_episodes}
@@ -688,6 +843,9 @@ if params.get("query"):   # Six Degrees Custom's search passes its URL-encoded q
     params["query"] = params["query"].strip().strip('"')
 route = ROUTES.get(params.get("mode"))
 if params.get("mode") in SD_ROUTES:
+    if params.get("tag"):       # a list of a page (Majan's make_mj_pages.py): another page waits for it
+        import xbmcgui
+        xbmcgui.Window(10000).setProperty("mj.pbusy", "1")
     SD_ROUTES[params["mode"]](int(sys.argv[1]), params)
 elif route:
     module = __import__(route[0], fromlist=[route[1]])

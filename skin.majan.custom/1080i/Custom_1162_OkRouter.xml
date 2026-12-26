@@ -10,7 +10,8 @@
 -->
 <window type="dialog" id="1162">
 	<onload>Dialog.Close(1162,true)</onload>
-	<onload condition="$EXP[OkRouter_Info] + !$EXP[Show_IsShow]">Action(Info)</onload>
+	<onload condition="$EXP[OkRouter_Info] + !$EXP[Show_IsShow] + !$EXP[Film_Is]">Action(Info)</onload>
+	<include>Film_OpenOnload</include>
 	<include>Show_OpenOnload</include>
 	<onload condition="!$EXP[OkRouter_Info] + !$EXP[OkRouter_Show]">Action(Select)</onload>
 	<controls/>

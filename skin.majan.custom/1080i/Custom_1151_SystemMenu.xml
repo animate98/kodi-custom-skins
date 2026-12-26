@@ -2,8 +2,8 @@
 <!--
 	Majan System menu (custom dialog 1151, M4, Builder E) - Home's gear (SPEC 4 / Decision 2), the
 	escape hatch. Drops down under the top-bar rule next to the gear (x 865): Skin settings,
-	Settings, File manager, System info, Add-ons, Update library, Clean library (1.0.9: task panel 1157),
-	Live TV, Pictures, Favourites, Files, then Power: Exit / Reboot / Power off / Power menu.
+	Settings, File manager, System info, Add-ons,
+	Live TV, Favourites, Files, then Power: Exit / Reboot / Power off / Power menu.
 	Numbered Index list (Dlg_IndexListLayout). Back closes. No Kodi-owned ids.
 -->
 <window type="dialog" id="1151">
@@ -123,111 +123,76 @@
 					<param name="width" value="576"/>
 					<param name="height" value="68"/>
 					<param name="list_id" value="100"/>
+					<param name="index" value="$VAR[Dlg_ItemNumber]"/>
 				</include>
 				<content>
 					<item>
 						<label>$LOCALIZE[31021]</label>
 						<label2>$LOCALIZE[31024]</label2>
-						<property name="index">[UPPERCASE]01[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(skinsettings)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[5]</label>
 						<label2>Kodi</label2>
-						<property name="index">[UPPERCASE]02[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(settings)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[10003]</label>
-						<property name="index">[UPPERCASE]03[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(filemanager)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[138]</label>
-						<property name="index">[UPPERCASE]04[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(systeminfo)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[24001]</label>
-						<property name="index">[UPPERCASE]05[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(addonbrowser)</onclick>
-					</item>
-					<!-- 1.0.9: the library jobs; the task panel (1157) asks which library, and Clean asks first -->
-					<item>
-						<label>$LOCALIZE[31200]</label>
-						<label2>$LOCALIZE[31201]</label2>
-						<onclick>SetProperty(majan.libtask,update,home)</onclick>
-						<onclick>SetProperty(majan.libtarget,choose,home)</onclick>
-						<onclick>Dialog.Close(1151,true)</onclick>
-						<onclick>ActivateWindow(1157)</onclick>
-					</item>
-					<item>
-						<label>$LOCALIZE[31202]</label>
-						<label2>$LOCALIZE[31201]</label2>
-						<onclick>SetProperty(majan.libtask,clean,home)</onclick>
-						<onclick>SetProperty(majan.libtarget,choose,home)</onclick>
-						<onclick>Dialog.Close(1151,true)</onclick>
-						<onclick>ActivateWindow(1157)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[31203]</label>
 						<label2>$LOCALIZE[31204]</label2>
-						<property name="index">[UPPERCASE]06[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(TVChannels)</onclick>
 						<visible>System.HasPVRAddon</visible>
 					</item>
 					<item>
-						<label>$LOCALIZE[1]</label>
-						<label2>$LOCALIZE[31204]</label2>
-						<property name="index">[UPPERCASE]07[/UPPERCASE]</property>
-						<onclick>Dialog.Close(1151,true)</onclick>
-						<onclick>ActivateWindow(Pictures)</onclick>
-					</item>
-					<item>
 						<label>$LOCALIZE[10134]</label>
 						<label2>$LOCALIZE[31204]</label2>
-						<property name="index">[UPPERCASE]08[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(FavouritesBrowser)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[744]</label>
 						<label2>$LOCALIZE[31204]</label2>
-						<property name="index">[UPPERCASE]09[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(Videos,sources://video/,return)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[13012]</label>
 						<label2>$LOCALIZE[31022]</label2>
-						<property name="index">[UPPERCASE]10[/UPPERCASE]</property>
 						<onclick>Quit()</onclick>
 						<visible>System.ShowExitButton</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[13013]</label>
 						<label2>$LOCALIZE[31022]</label2>
-						<property name="index">[UPPERCASE]11[/UPPERCASE]</property>
 						<onclick>Reset()</onclick>
 						<visible>System.CanReboot</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[13016]</label>
 						<label2>$LOCALIZE[31022]</label2>
-						<property name="index">[UPPERCASE]12[/UPPERCASE]</property>
 						<onclick>Powerdown()</onclick>
 						<visible>System.CanPowerDown</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[31022]</label>
 						<label2>$LOCALIZE[31205]</label2>
-						<property name="index">[UPPERCASE]13[/UPPERCASE]</property>
 						<onclick>Dialog.Close(1151,true)</onclick>
 						<onclick>ActivateWindow(shutdownmenu)</onclick>
 					</item>

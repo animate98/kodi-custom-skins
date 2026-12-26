@@ -34,17 +34,6 @@
 		<font><name>card_21_bold</name><filename>HankenGrotesk-Bold.ttf</filename><size>21</size></font>
 		<font><name>card_21_medium</name><filename>HankenGrotesk-Medium.ttf</filename><size>21</size></font>
 		<font><name>card_21</name><filename>HankenGrotesk-Regular.ttf</filename><size>21</size></font>
-		<font><name>small_19_bold</name><filename>HankenGrotesk-Bold.ttf</filename><size>19</size></font>
-		<font><name>small_19</name><filename>HankenGrotesk-Regular.ttf</filename><size>19</size><linespacing>1.15</linespacing></font>
-		<font><name>small_16</name><filename>HankenGrotesk-Regular.ttf</filename><size>16</size></font>
-		<font><name>mono_17</name><filename>MajanMono-Regular.ttf</filename><size>17</size><style>uppercase</style></font>
-		<font><name>mono_15</name><filename>MajanMono-Regular.ttf</filename><size>15</size><style>uppercase</style></font>
-		<font><name>mono_15_x2</name><filename>MajanMono-Regular.ttf</filename><size>30</size><style>uppercase</style></font>
-		<font><name>mono_14</name><filename>MajanMono-Regular.ttf</filename><size>14</size><style>uppercase</style></font>
-		<font><name>mono_13</name><filename>MajanMono-Regular.ttf</filename><size>13</size><style>uppercase</style></font>
-		<font><name>num_16</name><filename>JetBrainsMono-Regular.ttf</filename><size>16</size></font>
-		<font><name>num_14</name><filename>JetBrainsMono-Regular.ttf</filename><size>14</size></font>
-		<font><name>tab_13</name><filename>JetBrainsMono-Medium.ttf</filename><size>13</size></font>
 		<font><name>font10</name><filename>HankenGrotesk-Regular.ttf</filename><size>21</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
 		<font><name>font12</name><filename>HankenGrotesk-Regular.ttf</filename><size>23</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
 		<font><name>font14</name><filename>HankenGrotesk-Regular.ttf</filename><size>28</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
@@ -59,6 +48,9 @@
 		<font><name>font25_title</name><filename>HankenGrotesk-Bold.ttf</filename><size>25</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
 		<font><name>Mono26</name><filename>JetBrainsMono-Regular.ttf</filename><size>26</size></font>
 		<font><name>num_22</name><filename>JetBrainsMono-Regular.ttf</filename><size>22</size></font>
+		<!-- the small ones: Skin settings > Text size (Includes_Fonts.xml) -->
+		<include condition="!Skin.HasSetting(majan.largetext)">Fonts_Small</include>
+		<include condition="Skin.HasSetting(majan.largetext)">Fonts_Large</include>
 	</fontset>
 	<!-- Fallback set: same names, Kodi's bundled arial.ttf (wider script coverage). -->
 	<fontset id="Arial" idloc="31901">

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The small fonts of the Default set, at the size Skin settings > Text size asks for (Font.xml takes one of the two; the skin reloads). -->
+<includes>
+	<include name="Fonts_Small">
+		<font><name>small_19_bold</name><filename>HankenGrotesk-Bold.ttf</filename><size>19</size></font>
+		<font><name>small_19</name><filename>HankenGrotesk-Regular.ttf</filename><size>19</size><linespacing>1.15</linespacing></font>
+		<font><name>small_16</name><filename>HankenGrotesk-Regular.ttf</filename><size>16</size></font>
+		<font><name>mono_17</name><filename>MajanMono-Regular.ttf</filename><size>17</size><style>uppercase</style></font>
+		<font><name>mono_15</name><filename>MajanMono-Regular.ttf</filename><size>15</size><style>uppercase</style></font>
+		<font><name>mono_15_x2</name><filename>MajanMono-Regular.ttf</filename><size>30</size><style>uppercase</style></font>
+		<font><name>mono_14</name><filename>MajanMono-Regular.ttf</filename><size>14</size><style>uppercase</style></font>
+		<font><name>mono_13</name><filename>MajanMono-Regular.ttf</filename><size>13</size><style>uppercase</style></font>
+		<font><name>num_16</name><filename>JetBrainsMono-Regular.ttf</filename><size>16</size></font>
+		<font><name>num_14</name><filename>JetBrainsMono-Regular.ttf</filename><size>14</size></font>
+		<font><name>tab_13</name><filename>JetBrainsMono-Medium.ttf</filename><size>13</size></font>
+	</include>
+	<include name="Fonts_Large">
+		<font><name>small_19_bold</name><filename>HankenGrotesk-Bold.ttf</filename><size>21</size></font>
+		<font><name>small_19</name><filename>HankenGrotesk-Regular.ttf</filename><size>21</size><linespacing>1.15</linespacing></font>
+		<font><name>small_16</name><filename>HankenGrotesk-Regular.ttf</filename><size>19</size></font>
+		<font><name>mono_17</name><filename>MajanMono-Regular.ttf</filename><size>20</size><style>uppercase</style></font>
+		<font><name>mono_15</name><filename>MajanMono-Regular.ttf</filename><size>19</size><style>uppercase</style></font>
+		<font><name>mono_15_x2</name><filename>MajanMono-Regular.ttf</filename><size>38</size><style>uppercase</style></font>
+		<font><name>mono_14</name><filename>MajanMono-Regular.ttf</filename><size>18</size><style>uppercase</style></font>
+		<font><name>mono_13</name><filename>MajanMono-Regular.ttf</filename><size>18</size><style>uppercase</style></font>
+		<font><name>num_16</name><filename>JetBrainsMono-Regular.ttf</filename><size>19</size></font>
+		<font><name>num_14</name><filename>JetBrainsMono-Regular.ttf</filename><size>18</size></font>
+		<font><name>tab_13</name><filename>JetBrainsMono-Medium.ttf</filename><size>15</size></font>
+	</include>
+</includes>

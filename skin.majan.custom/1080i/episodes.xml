@@ -6,7 +6,8 @@
 	<controls>
 		<control type="group">
 			<left>944</left><top>736</top><width>880</width><height>264</height>
-			<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="0,24" end="0,0" time="200" tween="cubic" easing="out"/></animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="0,24" end="0,0" time="200" tween="cubic" easing="out"/></animation>
+			<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)" reversible="false"><effect type="fade" start="0" end="100" time="80"/></animation>
 			<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
 			<control type="image"><left>0</left><top>0</top><width>880</width><height>264</height><texture colordiffuse="hairline_strong">common/white.png</texture></control>
 			<control type="image"><left>1</left><top>1</top><width>878</width><height>262</height><texture colordiffuse="bg">common/white.png</texture></control>

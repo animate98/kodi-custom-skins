@@ -18,8 +18,12 @@ Run from the repo root, then tools/make_mj_4k.py:
 """
 import re
 import struct
+import sys
 import zlib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_mj_pages import HERE, again, push  # noqa: E402
 
 SKIN = Path(__file__).resolve().parent.parent / "skin.majan.custom"
 XML = SKIN / "1080i"
@@ -92,8 +96,10 @@ def panel(k):
 {aside(cur(nxt), -MOVE)}{aside(cur(prv), MOVE)}			<animation effect="fade" start="100" end="0" time="0" condition="![{ready(k)}]">Conditional</animation>
 			<onup>noop</onup>
 			<ondown>noop</ondown>
+			<include>Nav_Back</include>
 {nav}			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,{me},home)</onfocus>
-			<onclick condition="!$EXP[Show_IsShow]">Action(Info)</onclick>
+			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is]">Action(Info)</onclick>
+			<include>Film_Open</include>
 			<include>Show_Open</include>
 			<itemlayout width="{PITCH}" height="{ROW_H}">
 {item(False)}			</itemlayout>
@@ -158,6 +164,7 @@ def window():
 			<label></label>
 			<texturefocus />
 			<texturenofocus />
+			<include>Nav_Back</include>
 		</control>
 {info}{"".join(panel(k) for k in range(3))}{arrow(True, either(f"{cur(k)} + !String.IsEmpty({P(f'prev.{k}')}) + {ready(k)}" for k in range(3)))}{arrow(False, either(f"{cur(k)} + !String.IsEmpty({P(f'next.{k}')}) + {ready(k)}" for k in range(3)))}{note("$LOCALIZE[31952]", f"!{shown} + !{empty}")}{note("Nothing in this list right now", empty)}		<control type="group">
 			<top>{FOOT}</top>
@@ -172,6 +179,7 @@ def window():
 			<param name="logo_sub" value="$INFO[{P('sub')}]"/>
 			<param name="logo_sub_on" value="true"/>
 			<param name="index" value="$INFO[{P('kicker')}]"/>
+			<param name="index_on" value="!String.IsEmpty({P('kicker')})"/>
 			<param name="title" value="$INFO[{P('title')}]"/>
 			<param name="sub" value="$INFO[{P('sub')}]"/>
 		</include>
@@ -196,6 +204,7 @@ def topbar():
 	     beside a logo -->
 	<include name="Grid_TopBar">
 		<param name="index"></param>
+		<param name="index_on">true</param>
 		<param name="title"></param>
 		<param name="sub"></param>
 		<param name="logo_index"></param>
@@ -208,6 +217,7 @@ def topbar():
 				<visible>String.IsEmpty({prop('logo')}) + String.IsEmpty({prop('xplogo')})</visible>
 				<include content="Majan_PageHeader">
 					<param name="index" value="$PARAM[index]"/>
+					<param name="index_on" value="$PARAM[index_on]"/>
 					<param name="title" value="$PARAM[title]"/>
 					<param name="sub" value="$PARAM[sub]"/>
 				</include>
@@ -234,7 +244,7 @@ def topbar():
 
 def includes():
     paths = "".join(f'''	<variable name="Grid_Path{k}">
-		<value condition="!String.IsEmpty({P('base')}) + !String.IsEmpty({P(f'p.{k}')})">$INFO[{P('base')}]&amp;k={k}&amp;p=$INFO[{P(f'p.{k}')}]&amp;at=$INFO[{P('stamp')}]</value>
+		<value condition="!String.IsEmpty({P('base')}) + !String.IsEmpty({P(f'p.{k}')})">$INFO[{P('base')}]&amp;k={k}&amp;p=$INFO[{P(f'p.{k}')}]&amp;at=$INFO[{P('stamp')}]{again(PANELS[k])}</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
 ''' for k in range(3))
@@ -245,8 +255,10 @@ def includes():
     acts = ([f"SetProperty(mj.g.{n},$ESCINFO[ListItem.Property({q})],home)" for n, q in (("base", "grid"), ("title", "gridtitle"), ("kicker", "gridkicker"), ("sub", "gridsub"), ("logo", "gridlogo"), ("logow", "gridlogow"), ("xplogo", "gridxplogo"))]
             + [f"ClearProperty(mj.g.{n},home)" for n in clear]
             + ["SetProperty(mj.g.stamp,$INFO[System.Time(hh:mm:ss)],home)", "SetProperty(mj.g.cur,1,home)", "SetProperty(mj.g.p.1,1,home)",
-               "SetProperty(mj.g.fresh,1,home)", f"ActivateWindow({WIN})"])
-    clicks = "".join(f'\t\t<onclick condition="!String.IsEmpty(ListItem.Property(grid))">{a}</onclick>\n' for a in acts)
+               "SetProperty(mj.g.fresh,1,home)"])
+    # (from a film's, show's or person's page: that is noted down to come back to, and this takes its place)
+    acts = push() + [(None, a) for a in acts] + [(f"![{HERE}]", f"ActivateWindow({WIN})"), (f"[{HERE}]", f"ReplaceWindow({WIN})")]
+    clicks = "".join(f'\t\t<onclick condition="!String.IsEmpty(ListItem.Property(grid)){f" + {c}" if c else ""}">{a}</onclick>\n' for c, a in acts)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 {NOTE}
 <includes>

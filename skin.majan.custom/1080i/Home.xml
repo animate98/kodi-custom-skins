@@ -23,6 +23,15 @@
 	     blanked and reloaded on every Back from a library window. -->
 	<defaultcontrol always="true">9006</defaultcontrol>
 	<onload condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !$EXP[Home_RefocusValid]">SetFocus(9001)</onload>
+	<!-- Search left by way of a title's page: forget the search here as Search does when it is left for Home. Its notes hand over from one
+	     list to the next; kept past a skin reload (which empties the lists) all three started at once, which crashes Kodi 22 RC -->
+	<onload>ClearProperty(mj.q,home)</onload>
+	<onload>ClearProperty(mj.qn,home)</onload>
+	<onload>ClearProperty(mj.s,home)</onload>
+	<onload>ClearProperty(mj.q.sent,home)</onload>
+	<onload>ClearProperty(mj.q.tv,home)</onload>
+	<onload>ClearProperty(mj.q.who,home)</onload>
+	<onload>ClearProperty(mj.q.at,home)</onload>
 	<menucontrol>9000</menucontrol>
 	<backgroundcolor>bg</backgroundcolor>
 	<!-- re-focus the section that was active when Home was left -->
@@ -49,6 +58,8 @@
 	<!-- back from a folder or a See all: to the row it was opened from -->
 	<onload condition="$EXP[Home_BackToRow]">SetFocus($INFO[Window(Home).Property(mj.home.back)])</onload>
 	<onload>ClearProperty(mj.home.back,home)</onload>
+	<!-- the first start: the welcome, once Home stands (Custom_1167_Welcome.xml) -->
+	<onload condition="!Skin.HasSetting(majan.welcomed)">AlarmClock(mj_welcome,ActivateWindow(1167),00:01,silent)</onload>
 	<!-- new stamp each time Home opens: the Next up plugin path changes, so it refreshes after playback -->
 	<onload>SetProperty(majan.reload,$INFO[System.Time(hh:mm:ss)],home)</onload>
 	<!-- Artwork background (setting 4) via TMDb Helper's blur service (6.17.9 source, monitor/imgmon.py):
