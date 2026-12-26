@@ -176,9 +176,8 @@ def grow_row(cid, w, h, body, labels, path, nav, clicks, top=52, extra="", left=
 
 
 def frame(cid):
-    """the focus frame: only ever on one card, also while the last one shrinks"""
-    fade = "".join(f'<animation type="{kind}" reversible="false"><effect type="fade" start="{a}" end="{b}" time="80"/></animation>' for kind, a, b in (("Focus", 0, 100), ("Unfocus", 100, 0)))
-    return f"								<control type=\"group\">{fade}\n" + include("Majan_FocusFrameAlways", 9, visible=f"Control.HasFocus({cid})") + "								</control>\n"
+    """the focus frame: only ever on one card, also while the last one shrinks (Majan_FrameLetsGo)"""
+    return include("Majan_FocusFrameAlways", 8, visible=f"Control.HasFocus({cid})")
 
 
 def lines(first, second):

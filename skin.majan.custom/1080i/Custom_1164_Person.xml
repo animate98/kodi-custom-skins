@@ -248,11 +248,9 @@
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
 									<include>Home_SeeAllTile</include>
 								</control>
-								<control type="group"><animation type="Focus" reversible="false"><effect type="fade" start="0" end="100" time="80"/></animation><animation type="Unfocus" reversible="false"><effect type="fade" start="100" end="0" time="80"/></animation>
-									<include content="Majan_FocusFrameAlways">
-										<param name="visible" value="Control.HasFocus(9331)"/>
-									</include>
-								</control>
+								<include content="Majan_FocusFrameAlways">
+									<param name="visible" value="Control.HasFocus(9331)"/>
+								</include>
 							</control>
 							<control type="group">
 								<left>16</left><top>296</top>
@@ -343,11 +341,9 @@
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
 									<include>Home_SeeAllTile</include>
 								</control>
-								<control type="group"><animation type="Focus" reversible="false"><effect type="fade" start="0" end="100" time="80"/></animation><animation type="Unfocus" reversible="false"><effect type="fade" start="100" end="0" time="80"/></animation>
-									<include content="Majan_FocusFrameAlways">
-										<param name="visible" value="Control.HasFocus(9332)"/>
-									</include>
-								</control>
+								<include content="Majan_FocusFrameAlways">
+									<param name="visible" value="Control.HasFocus(9332)"/>
+								</include>
 							</control>
 							<control type="group">
 								<left>16</left><top>296</top>

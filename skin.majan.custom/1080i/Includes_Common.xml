@@ -153,6 +153,11 @@
 	<!-- ===================================================== focus frames -->
 	<!-- Put inside a group sized to the item; the frame grows 7px on each side (DESIGN 7.2).
 	     param visible: condition (e.g. Control.HasFocus(9110)); omit inside focusedlayouts. -->
+	<include name="Majan_FrameLetsGo">
+		<!-- in a list, Kodi draws the card that loses the focus in its focusedlayout until its animations are over (it shrinks):
+		     its frame goes at once, so that only one card has it at any time -->
+		<animation effect="fade" start="100" end="0" time="0" reversible="false">Unfocus</animation>
+	</include>
 	<include name="Majan_FocusFrame">
 		<param name="visible">true</param>
 		<definition>
@@ -162,6 +167,7 @@
 				<right>focus_out</right>
 				<bottom>focus_out</bottom>
 				<visible>$PARAM[visible]</visible>
+				<include>Majan_FrameLetsGo</include>
 				<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrame_c]</texture></control>
 				<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrame_c]</texture></control>
 				<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrame_c]</texture></control>
@@ -179,6 +185,7 @@
 				<right>focus_out</right>
 				<bottom>focus_out</bottom>
 				<visible>[$PARAM[visible]] + $EXP[FocusOutlineOff] + $EXP[ReduceMotion]</visible>
+				<include>Majan_FrameLetsGo</include>
 				<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
 				<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
 				<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
@@ -200,6 +207,7 @@
 				<right>focus_out</right>
 				<bottom>focus_out</bottom>
 				<visible>$PARAM[visible]</visible>
+				<include>Majan_FrameLetsGo</include>
 				<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
 				<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
 				<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>

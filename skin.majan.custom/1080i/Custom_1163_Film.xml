@@ -345,11 +345,9 @@
 									<param name="title" value=""/>
 								</include>
 								<control type="label"><width>188</width><height>282</height><align>center</align><aligny>center</aligny><font>display_64</font><textcolor>text_tertiary</textcolor><label>$INFO[ListItem.Property(initial)]</label><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control>
-								<control type="group"><animation type="Focus" reversible="false"><effect type="fade" start="0" end="100" time="80"/></animation><animation type="Unfocus" reversible="false"><effect type="fade" start="100" end="0" time="80"/></animation>
-									<include content="Majan_FocusFrameAlways">
-										<param name="visible" value="Control.HasFocus(9321)"/>
-									</include>
-								</control>
+								<include content="Majan_FocusFrameAlways">
+									<param name="visible" value="Control.HasFocus(9321)"/>
+								</include>
 							</control>
 							<control type="group">
 								<left>16</left><top>296</top>
@@ -442,11 +440,9 @@
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
 									<include>Home_SeeAllTile</include>
 								</control>
-								<control type="group"><animation type="Focus" reversible="false"><effect type="fade" start="0" end="100" time="80"/></animation><animation type="Unfocus" reversible="false"><effect type="fade" start="100" end="0" time="80"/></animation>
-									<include content="Majan_FocusFrameAlways">
-										<param name="visible" value="Control.HasFocus(9322)"/>
-									</include>
-								</control>
+								<include content="Majan_FocusFrameAlways">
+									<param name="visible" value="Control.HasFocus(9322)"/>
+								</include>
 							</control>
 							<control type="group">
 								<left>16</left><top>296</top>
@@ -538,11 +534,9 @@
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
 									<include>Home_SeeAllTile</include>
 								</control>
-								<control type="group"><animation type="Focus" reversible="false"><effect type="fade" start="0" end="100" time="80"/></animation><animation type="Unfocus" reversible="false"><effect type="fade" start="100" end="0" time="80"/></animation>
-									<include content="Majan_FocusFrameAlways">
-										<param name="visible" value="Control.HasFocus(9323)"/>
-									</include>
-								</control>
+								<include content="Majan_FocusFrameAlways">
+									<param name="visible" value="Control.HasFocus(9323)"/>
+								</include>
 							</control>
 							<control type="group">
 								<left>16</left><top>296</top>
