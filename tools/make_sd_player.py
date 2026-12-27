@@ -10,6 +10,9 @@ returns to the controls, on the button it was opened from.
 
 Run from the repo root:  python3 tools/make_sd_player.py   (then tools/make_sd_4k.py)
 """
+from __future__ import annotations
+
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,12 +22,18 @@ BEGIN, END = "<!-- BEGIN make_sd_player.py -->", "<!-- END make_sd_player.py -->
 H = "Window(Home).Property"
 
 
-def C(n):
+def C(n: str) -> str:
     return f"$VAR[C_{n}]"
 
 
 # (id, icon, name, the choice, action, shown)
-OPEN = lambda cmd: [f"SetProperty(sd.osd.cmd,{cmd},home)"]      # the controls stay open behind the panel: Back returns to them
+
+
+# the controls stay open behind the panel: Back returns to them
+def OPEN(cmd: str) -> list[str]:
+    return [f"SetProperty(sd.osd.cmd,{cmd},home)"]
+
+
 BUTTONS = [
     (70060, "episodes", "Episodes", "", OPEN("episodes"), f"!String.IsEmpty({H}(sd.osd.episodes))"),
     (70061, "sources", "Sources", f"$INFO[{H}(sd.osd.sources)]", OPEN("sources"), f"!String.IsEmpty({H}(sd.osd.sources))"),
@@ -46,13 +55,13 @@ NAMES = {70060: "Episodes", 70061: "Sources", 70046: "Subtitles", 70049: "Audio"
 ICON_X, TEXT_X, PAD_R = 18, 56, 24     # the icon's left, the words' left, room after the words (all in the circle's units)
 
 
-def name_width(name):
+def name_width(name: str) -> int:
     from PIL import ImageFont
     font = ImageFont.truetype(str(SKIN / "fonts/SixDegreesText-ExtraBold.ttf"), 24)
     return int(font.getlength(name) + 0.999) + 2
 
 
-def row():
+def row() -> str:
     out = []
     for n, (cid, icon, _name, _value, acts, vis) in enumerate(BUTTONS):
         left = BUTTONS[n - 1][0] if n else 70044
@@ -62,8 +71,11 @@ def row():
         tw = name_width(name)
         pw = TEXT_X + tw + PAD_R          # the pill in focus
         on, off = f"Control.HasFocus({cid})", f"!Control.HasFocus({cid})"
-        pic = lambda ink, cond: (f'<control type="image"><left>{ICON_X}</left><top>18</top><width>28</width><height>28</height>'
+
+        def pic(ink: str, cond: str) -> str:
+            return (f'<control type="image"><left>{ICON_X}</left><top>18</top><width>28</width><height>28</height>'
                                  f'<texture colordiffuse="{C(ink)}">icons/osd_{icon}.png</texture><visible>{cond}</visible></control>')
+
         out.append(
             f'<control type="group"><left>9</left><top>9</top><width>64</width><height>64</height><visible>{vis}</visible>'
             f'<control type="button" id="{cid}"><left>0</left><top>0</top><width>64</width><height>64</height><label></label>'
@@ -95,17 +107,17 @@ LIST_Y, LIST_H = 108, 820
 IW = PW - 48
 
 
-def now(on):
+def now(on: bool) -> str:
     ink = "on_ink" if on else "ink"
     return f'<textcolor>{C(ink)}</textcolor>'
 
 
-def focus_card(h):
+def focus_card(h: int) -> str:
     return (f'<control type="image"><left>0</left><top>4</top><width>{IW}</width><height>{h - 8}</height>'
             f'<texture border="12" colordiffuse="{C("ink")}">sd/rr12.png</texture></control>')
 
 
-def dot(on, x, y):
+def dot(on: bool, x: int, y: int) -> str:
     """the one playing: a station dot"""
     return (f'<control type="image"><left>{x}</left><top>{y}</top><width>22</width><height>22</height>'
             f'<texture colordiffuse="{C("card") if on else C("l_lead")}">sd/disc_22.png</texture>'
@@ -115,7 +127,7 @@ def dot(on, x, y):
 EH = 117
 
 
-def episode(on):
+def episode(on: bool) -> str:
     ink, ink2 = (C("on_ink"), C("on_ink")) if on else (C("ink"), C("ink2"))
     mask = "sd/tile_fill_160x90_2x.png"
     return (
@@ -131,7 +143,7 @@ def episode(on):
 SH = 102
 
 
-def source(on):
+def source(on: bool) -> str:
     ink, ink2 = (C("on_ink"), C("on_ink")) if on else (C("ink"), C("ink2"))
     return (
         (focus_card(SH) if on else "")
@@ -146,14 +158,14 @@ OPEN_ANIM = ('<animation type="WindowOpen" reversible="false"><effect type="fade
              '<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="140"/></animation>')
 
 
-def card():
+def card() -> str:
     """the panels' card: the stats page's ground, 90%"""
     return (f'<control type="image"><left>0</left><top>0</top><width>{PW}</width><height>{PH}</height>'
             f'<animation effect="fade" start="90" end="90" time="0" condition="true">Conditional</animation>'
             f'<texture border="20" colordiffuse="{C("ground")}">sd/rr20.png</texture></control>')
 
 
-def head(title, count=""):
+def head(title: str, count: str = "") -> str:
     more = (f'<control type="label"><top>3</top><width>auto</width><height>52</height><aligny>center</aligny><font>semi_26</font>'
             f'<textcolor>{C("ink2")}</textcolor><label>{count}</label></control>') if count else ""
     return (f'<control type="grouplist"><left>38</left><top>30</top><width>580</width><height>52</height><orientation>horizontal</orientation>'
@@ -164,7 +176,7 @@ def head(title, count=""):
 RH = 76     # a row of Subtitles / Audio / Video
 
 
-def settings_panel():
+def settings_panel() -> str:
     """Kodi's Subtitles / Audio / Video dialogs in the same card (DialogSettings.xml; ids: heading 2, rows 5, their
     templates 7-15, scrollbar 60; no Close button: Back, as in the other panels)"""
     look = (f'<width>{IW}</width><height>{RH}</height><font>semi_24</font><textcolor>{C("ink2")}</textcolor>'
@@ -205,7 +217,7 @@ def settings_panel():
 '''
 
 
-def panel(item, h):
+def panel(item: Callable, h: int) -> str:
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/make_sd_player.py - edit that script, not this file. Opened by plugin.video.ppgrid/sd_player.py -->
 <window>
@@ -230,7 +242,8 @@ def panel(item, h):
 '''
 
 
-INCLUDES = lambda: '''<?xml version="1.0" encoding="UTF-8"?>
+def INCLUDES() -> str:
+    return '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/make_sd_player.py - edit that script, not this file. -->
 <includes>
 	<variable name="Player_Now">
@@ -245,26 +258,26 @@ INCLUDES = lambda: '''<?xml version="1.0" encoding="UTF-8"?>
 
 
 # ---- icons: 112 px for 28 units (2x what the 4K screen shows), drawn at 8x ---------------------------------------
-def icons():
+def icons() -> None:
     from PIL import Image, ImageDraw
     N, K = 112, 8
     S = N * K
     u = S / 28
 
-    def new():
+    def new() -> tuple[Image.Image, ImageDraw.ImageDraw]:
         im = Image.new("L", (S, S), 0)
         return im, ImageDraw.Draw(im)
 
-    def save(im, name):
+    def save(im: Image.Image, name: str) -> None:
         a = im.resize((N, N), Image.LANCZOS)
         out = Image.new("RGBA", (N, N), (255, 255, 255, 0))
         out.putalpha(a)
         out.save(SKIN / f"media/icons/osd_{name}.png")
 
-    def rr(d, x0, y0, x1, y1, r, fill=255):
+    def rr(d: ImageDraw.ImageDraw, x0: float, y0: float, x1: float, y1: float, r: float, fill: int = 255) -> None:
         d.rounded_rectangle([x0 * u, y0 * u, x1 * u, y1 * u], r * u, fill=fill)
 
-    def line(d, pts, w, fill=255):
+    def line(d: ImageDraw.ImageDraw, pts: list[tuple[float, float]], w: float, fill: int = 255) -> None:
         d.line([(x * u, y * u) for x, y in pts], fill=fill, width=round(w * u), joint="curve")
         for x, y in (pts[0], pts[-1]):
             d.ellipse([(x - w / 2) * u, (y - w / 2) * u, (x + w / 2) * u, (y + w / 2) * u], fill=fill)

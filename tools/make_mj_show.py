@@ -16,6 +16,8 @@ properties sd.series.* / sd.loaded.*; the timers work as Six Degrees' do.
 Run from the repo root, then tools/make_mj_4k.py:
     python3 tools/make_mj_show.py && python3 tools/make_mj_4k.py
 """
+from __future__ import annotations
+
 import re
 from pathlib import Path
 import sys
@@ -36,11 +38,11 @@ DETAILS = [("STATUS", "d.status"), ("ON THE AIR", "d.years"), ("EPISODES", "d.ep
            ("NETWORK", "d.network"), ("CREATED BY", "d.creator"), ("COUNTRY", "d.country"), ("LANGUAGE", "d.language")]
 
 
-def P(name):
+def P(name: str) -> str:
     return f"{S}.Property({name})"
 
 
-def play(poster, facts, path):
+def play(poster: str, facts: str, path: str) -> list[str]:
     return ["ClearProperty(sd.pov.back,home)",
             "SetProperty(mj.cover.title,$ESCVAR[Show_Title],home)", f"SetProperty(mj.cover.poster,{poster},home)",
             f"SetProperty(mj.cover.facts,{facts},home)", "SetProperty(mj.cover,1,home)", "SetProperty(sd.series.away,1,home)",
@@ -52,7 +54,7 @@ def play(poster, facts, path):
             f"RunPlugin({path})"]
 
 
-def buttons():
+def buttons() -> str:
     acts = play(f"$ESCINFO[{P('next.poster')}]", f"$ESCINFO[{P('next.label')}]", f"$ESCINFO[{P('next.path')}]")
     nav = dict(down="$VAR[Show_Down]", down_if="true", back=g.BACK_CID, back_if=f"!String.IsEmpty({g.NAV})")
     trailer = f"$EXP[ShowTrailerButton] + !String.IsEmpty({S}.Trailer)"
@@ -73,11 +75,11 @@ def buttons():
             f'<textcolor>text_secondary</textcolor><label>$INFO[{P("next.title")}]$INFO[{P("next.sub")},  ·  ,]</label></control>\n')
 
 
-def seasons(nav, back):
+def seasons(nav: str, back: str) -> str:
     return g.poster_row(9310, "$VAR[Show_PathSeasons]", nav, back, "\t\t\t\t\t<onclick>SetFocus(9320)</onclick>\n", g.lines("$INFO[ListItem.Label]", "$VAR[Show_SeasonLine]"))
 
 
-def episodes(nav, back):
+def episodes(nav: str, back: str) -> str:
     acts = play("$ESCVAR[Show_Poster]", "$VAR[Show_EpFacts]", "$ESCINFO[ListItem.FileNameAndPath]")
     click = "".join(f'\t\t\t\t\t<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://) + !$EXP[PartyPick]">{a}</onclick>\n' for a in acts)
     # opened from Watch Party's search: the room's episode
@@ -103,7 +105,7 @@ def episodes(nav, back):
 '''
 
 
-def about(nav, back):
+def about(nav: str, back: str) -> str:
     rows = "".join(include("VidView_DefRow", 5, label=label, value=f"$INFO[{P(key)}]", visible=f"!String.IsEmpty({P(key)})") for label, key in DETAILS)
     return f'''				<control type="button" id="9340">
 					<description>the details take the focus so that you can come down to them</description>
@@ -116,7 +118,7 @@ def about(nav, back):
 '''
 
 
-def window():
+def window() -> tuple[str, str]:
     fresh = f"String.IsEmpty({HP}(sd.series.away))"
     rows = [g.Row(9310, "Seasons", "$VAR[Show_CountSeasons]", g.ROW_H, seasons, "$EXP[Show_Multi]", "$EXP[Show_Multi]", shape=None),      # (the season in focus is the one shown)
             g.Row(9320, "$VAR[Show_EpisodesTitle]", "$VAR[Show_CountEpisodes]", 520, episodes, None, "true", shape="card", opens=True),
@@ -161,11 +163,14 @@ def window():
     return page, variables
 
 
-def includes(variables):
+def includes(variables: str) -> str:
     # watching from the page: no loads while away (Kodi refetches every list when the page comes back from full screen, all
     # at once); mj_show_back reloads them in order with a new stamp
     here = f"[String.IsEmpty({HP}(sd.series.away)) | String.IsEmpty({HP}(sd.series.played))]"
-    loaded = lambda tag: f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP}) + {here}"
+
+    def loaded(tag: str) -> str:
+        return f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP}) + {here}"
+
     base = f"plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[{TMDB}]&amp;stamp=$INFO[{STAMP}]"
     nxt = f"next=$INFO[{P('next.season')}]"
     other = f'		<value condition="!String.IsEqual({S}.UniqueID(tmdb),{TMDB})">{g.EMPTY}</value>\n'
@@ -239,12 +244,16 @@ def includes(variables):
 '''
 
 
-def timers():
-    placed = lambda k: f"String.IsEqual({HP}(sd.series.placed.{k}),{STAMP})"
-    loaded = lambda tag: f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP})"
+def timers() -> str:
+    def placed(k: str) -> str:
+        return f"String.IsEqual({HP}(sd.series.placed.{k}),{STAMP})"
+
+    def loaded(tag: str) -> str:
+        return f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP})"
+
     focus = f"{HP}(sd.series.focus)"
 
-    def timer(name, about, start, acts, stop):
+    def timer(name: str, about: str, start: str, acts: list[tuple[str, str]], stop: str) -> str:
         acts = "".join(f"\t\t<onstart{f' condition={chr(34)}{c}{chr(34)}' if c else ''}>{a}</onstart>\n" for c, a in acts)
         return f'\t<timer>\n\t\t<name>{name}</name>\n\t\t<description>{about}</description>\n\t\t<start reset="true">{start}</start>\n{acts}\t\t<stop>{stop}</stop>\n\t</timer>\n'
     multi = (f"[[{LOADED} + Integer.IsGreater({P('seasons')},1)] | [!{LOADED} + Integer.IsGreater({HP}(sd.series.nseasons),1)]]")
@@ -269,7 +278,7 @@ def timers():
                  ("", "ClearProperty(sd.series.played,home)"), ("", "ClearProperty(sd.series.away,home)")], f"String.IsEmpty({HP}(sd.series.away))"))
 
 
-def main():
+def main() -> None:
     page, variables = window()
     (XML / "Includes_Show.xml").write_text(includes(variables))
     (XML / "Custom_1159_Show.xml").write_text(page)

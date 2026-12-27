@@ -19,6 +19,9 @@ POV does not tell the skin how many pages a list has: "Page N" only; Right goes 
 
 Run from the repo root:  python3 tools/make_pp_grid.py
 """
+from __future__ import annotations
+
+from collections.abc import Iterator
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "skin.passepartout.custom/1080i/Custom_1158_PovGrid.xml"
@@ -39,30 +42,30 @@ PAGE = "Window(Home).Property(pp.grid.page)"
 BASE = "Window(Home).Property(pp.grid.base)"
 
 
-def page_is(n):
+def page_is(n: int) -> str:
     return f"String.IsEqual({PAGE},{n})"
 
 
-def any_page(ns):
+def any_page(ns: Iterator) -> str:
     ns = list(ns)
     return "[" + " | ".join(page_is(n) for n in ns) + "]" if ns else "false"
 
 
-def pid(k):
+def pid(k: int) -> int:
     return PANELS[k]
 
 
-def loaded(k):
+def loaded(k: int) -> str:
     return f"Integer.IsGreater(Container({pid(k)}).NumItems,0)"
 
 
-def row_end(me, r):
+def row_end(me: int, r: int) -> str:
     ci = f"Container({me}).CurrentItem"
     return (f"[Integer.IsEqual({ci},{r * COLS + COLS}) | [Integer.IsEqual({ci},Container({me}).NumItems) + "
             f"Integer.IsGreater({ci},{r * COLS}) + !Integer.IsGreater({ci},{r * COLS + COLS})]]")
 
 
-def full(k):
+def full(k: int) -> str:
     # "there may be a next page": 15 or more of 20 (POV drops a title it can't build, so a full page can show 18-19)
     return f"Integer.IsGreater(Container({pid(k)}).NumItems,{PER_PAGE - 6})"
 
@@ -70,14 +73,14 @@ def full(k):
 PAGES = range(1, MAX_PAGES + 1)
 
 
-def role(k, r):
+def role(k: int, r: int) -> str:
     """Pages n for which panel k holds page n + r (r = -1 previous, 0 current, +1 next)."""
     # page 0 counts as a (blank) previous page: on page 1 the spare panel still parks at the left, faded. Without
     # a place it would sit in the middle, and coming back from page 2 it slid page 3's prints in behind page 1.
     return any_page(n for n in PAGES if (n + r) % 3 == k and 0 <= n + r <= MAX_PAGES)
 
 
-def path_var(k):
+def path_var(k: int) -> str:
     vals = []
     for n in PAGES:
         cur = n % 3
@@ -97,7 +100,7 @@ def path_var(k):
     return f'\t<variable name="PovGrid_Path{k}">\n' + "\n".join(vals) + "\n\t</variable>"
 
 
-def panel(k):
+def panel(k: int) -> str:
     me, nxt_k, prv_k = pid(k), (k + 1) % 3, (k - 1) % 3
     # Right past the last column: the next page (already loaded), focus on the same row's first print
     right = [f'<onright condition="{page_is(n)} + {full(k)} + {loaded(nxt_k)}">SetProperty(pp.grid.page,{n + 1},home)</onright>'
@@ -168,7 +171,7 @@ def panel(k):
 \t\t</control>"""
 
 
-def main():
+def main() -> None:
     cur_role = {k: role(k, 0) for k in range(3)}
     focus_cur = "\n".join(f'\t<onload condition="{cur_role[k]}">SetFocus({pid(k)})</onload>' for k in range(3))
     header_down = "\n".join(f'\t\t\t<ondown condition="{cur_role[k]}">{pid(k)}</ondown>' for k in range(3))

@@ -6,8 +6,8 @@
 	list scrolltime ~200 ms. Entering = cubic out, leaving = cubic in. No loop animations, no
 	Conditional animations inside item layouts, cheap effects only (fade / slide / small zoom).
 
-	Reduce motion: Skin.HasSetting(majan.reducemotion). Every include carries a pair of animations per
-	trigger with mutually exclusive animation-level conditions (effect-level conditions are NOT used:
+	Reduce motion: Skin.HasSetting(majan.reducemotion). Every include for controls carries a pair of animations per
+	trigger with mutually exclusive animation-level conditions; those for windows pick theirs with When (effect-level conditions are NOT used:
 	Kodi does not honour them). Reduce motion = short fades only, no zoom/slide; focus = instant.
 
 	Timing tokens (ms):  micro 120-160 | small 180-200 | window 200 open / 140 close | bg 350
@@ -19,38 +19,49 @@
 	<!-- WINDOWS                                                                               -->
 	<!-- ===================================================================================== -->
 
+	<!-- A window's own animations never ask for a skin setting themselves: an include picks them (When). Kodi keeps the conditions of
+	     these, and only these, when the skin is loaded again (an update, ReloadSkin), though its settings get new numbers then:
+	     every such question in that window would be answered with another setting. -->
 	<!-- Full-screen windows (Home, library, settings). Place as a direct child of <window>. -->
 	<include name="Anim_WindowOpenClose">
-		<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/>
-			<effect type="zoom" start="98" end="100" center="auto" time="200" tween="cubic" easing="out"/>
-		</animation>
-		<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="80"/>
-		</animation>
-		<animation type="WindowClose" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/>
-		</animation>
-		<animation type="WindowClose" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="60"/>
-		</animation>
+		<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/>
+				<effect type="zoom" start="98" end="100" center="auto" time="200" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/>
+			</animation>
+		</include>
+		<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="80"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="60"/>
+			</animation>
+		</include>
 	</include>
 
 	<!-- Centred modal dialogs: fade + 2% zoom in, fade out. Direct child of <window>. -->
 	<include name="Anim_DialogOpenClose">
-		<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/>
-			<effect type="zoom" start="98" end="100" center="auto" time="180" tween="cubic" easing="out"/>
-		</animation>
-		<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="80"/>
-		</animation>
-		<animation type="WindowClose" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/>
-		</animation>
-		<animation type="WindowClose" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="60"/>
-		</animation>
+		<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/>
+				<effect type="zoom" start="98" end="100" center="auto" time="180" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/>
+			</animation>
+		</include>
+		<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="80"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="60"/>
+			</animation>
+		</include>
 	</include>
 
 	<!-- Right-hand panels as a WINDOW (context/side menus, info side sheets).
@@ -58,37 +69,45 @@
 	<include name="Anim_SidePanel">
 		<param name="offset" default="80"/>
 		<definition>
-			<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion)">
-				<effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/>
-				<effect type="slide" start="$PARAM[offset],0" end="0,0" time="200" tween="cubic" easing="out"/>
-			</animation>
-			<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)">
-				<effect type="fade" start="0" end="100" time="80"/>
-			</animation>
-			<animation type="WindowClose" condition="!Skin.HasSetting(majan.reducemotion)">
-				<effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/>
-				<effect type="slide" start="0,0" end="$PARAM[offset],0" time="140" tween="cubic" easing="in"/>
-			</animation>
-			<animation type="WindowClose" condition="Skin.HasSetting(majan.reducemotion)">
-				<effect type="fade" start="100" end="0" time="60"/>
-			</animation>
+			<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+				<animation type="WindowOpen">
+					<effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/>
+					<effect type="slide" start="$PARAM[offset],0" end="0,0" time="200" tween="cubic" easing="out"/>
+				</animation>
+				<animation type="WindowClose">
+					<effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/>
+					<effect type="slide" start="0,0" end="$PARAM[offset],0" time="140" tween="cubic" easing="in"/>
+				</animation>
+			</include>
+			<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+				<animation type="WindowOpen">
+					<effect type="fade" start="0" end="100" time="80"/>
+				</animation>
+				<animation type="WindowClose">
+					<effect type="fade" start="100" end="0" time="60"/>
+				</animation>
+			</include>
 		</definition>
 	</include>
 
 	<!-- Toasts (notification, busy, progress, volume, seek bar): fade only - shown over playback. -->
 	<include name="Anim_Toast">
-		<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="160" tween="cubic" easing="out"/>
-		</animation>
-		<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="80"/>
-		</animation>
-		<animation type="WindowClose" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/>
-		</animation>
-		<animation type="WindowClose" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="60"/>
-		</animation>
+		<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="160" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/>
+			</animation>
+		</include>
+		<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="80"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="60"/>
+			</animation>
+		</include>
 	</include>
 
 	<!-- ===================================================================================== -->
@@ -98,20 +117,24 @@
 	<!-- Video/music OSD as a WINDOW: fade + 40 px rise from the bottom. Direct child of <window>
 	     or on the bottom OSD group. -->
 	<include name="Anim_OSDSlideUp">
-		<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/>
-			<effect type="slide" start="0,40" end="0,0" time="180" tween="cubic" easing="out"/>
-		</animation>
-		<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="0" end="100" time="80"/>
-		</animation>
-		<animation type="WindowClose" condition="!Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/>
-			<effect type="slide" start="0,0" end="0,40" time="140" tween="cubic" easing="in"/>
-		</animation>
-		<animation type="WindowClose" condition="Skin.HasSetting(majan.reducemotion)">
-			<effect type="fade" start="100" end="0" time="60"/>
-		</animation>
+		<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/>
+				<effect type="slide" start="0,40" end="0,0" time="180" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/>
+				<effect type="slide" start="0,0" end="0,40" time="140" tween="cubic" easing="in"/>
+			</animation>
+		</include>
+		<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="80"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="60"/>
+			</animation>
+		</include>
 	</include>
 
 	<!-- Top strip (offset/info strip, OSD top bar): drops 24 px from the top + fade.

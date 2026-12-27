@@ -31,6 +31,8 @@ The query stays while Search is open (and on return from a title); leaving for H
 Ids: 9300 keys, 9310 Space (9311) / Delete (9312), 9095 the encoder, 9105 the sort row (9106-9109),
 9101 Movies, 9102 Series.  Run from the repo root:  python3 tools/make_sd_search.py  (then tools/make_sd_4k.py)
 """
+from __future__ import annotations
+
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i"
@@ -70,25 +72,25 @@ ENC = "Window(Home).Property(SixDegrees.Search.Encoded)"
 SORT_PROP = "Window(Home).Property(sd.search.sort)"
 
 
-def C(name):
+def C(name: str) -> str:
     return f"$VAR[C_{name}]"
 
 
-def has(cid):
+def has(cid: int) -> str:
     return f"Integer.IsGreater(Container({cid}).NumItems,0)"
 
 
-def down_from_sort():
+def down_from_sort() -> str:
     return (f'<ondown condition="{has(9101)}">9101</ondown>'
             f'<ondown condition="!{has(9101)} + {has(9102)}">9102</ondown>')
 
 
-def right_to_results():
+def right_to_results() -> str:
     return (f'<onright condition="{has(9101)}">9101</onright>'
             f'<onright condition="!{has(9101)} + {has(9102)}">9102</onright>')
 
 
-def item(cid, on):
+def item(cid: int, on: bool) -> str:
     cx, cy = PW // 2, TOP_PAD + PH // 2
     zoom = (f'<animation type="Focus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="100" end="108" center="{cx},{cy}" time="200" tween="cubic" easing="out"/></animation>'
             f'<animation type="Unfocus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="108" end="100" center="{cx},{cy}" time="160" tween="cubic" easing="out"/></animation>') if on else ""
@@ -106,7 +108,7 @@ def item(cid, on):
 \t\t\t\t<control type="label"><left>{GAP // 2}</left><top>{TOP_PAD + PH + 46}</top><width>{PW}</width><height>22</height><font>semi_18</font><textcolor>{ink2}</textcolor><label>$INFO[ListItem.Year]</label></control>'''
 
 
-def row(cid, name, media, y):
+def row(cid: int, name: str, media: str, y: int) -> str:
     ly = y + LIST_DY
     nav = ("<onup>9105</onup>" if cid == 9101 else
            f'<onup condition="{has(9101)}">9101</onup><onup condition="!{has(9101)}">9105</onup>')
@@ -150,7 +152,7 @@ def row(cid, name, media, y):
 \t\t</control>'''
 
 
-def sort_row():
+def sort_row() -> str:
     buttons = []
     for n, (val, label, _by, _order) in enumerate(SORTS):
         buttons.append(f'''\t\t\t<control type="button" id="{SORT0 + n}">
@@ -174,19 +176,19 @@ def sort_row():
 \t\t</control>'''
 
 
-def prop(name, value, quote=True):
+def prop(name: str, value: str, quote: bool = True) -> str:
     v = f'"{value}"' if quote else value
     return f"SetProperty({name},{v},home)"
 
 
-def push(add):
+def push(add: str) -> list[tuple[None, str]]:
     """A key's actions: keep the query under its new length, count it, add the character(s) `add`."""
     return [(None, prop(f"sd.qh$INFO[{QN}]x", f"$INFO[{QUERY}]")),
             (None, prop("sd.qn", f"$INFO[{QN}]x", quote=False)),
             (None, prop("sd.q", f"$INFO[{QUERY}]{add}"))]
 
 
-def onclicks(actions, indent):
+def onclicks(actions: list[tuple[str | None, str]], indent: str) -> str:
     out = []
     for cond, act in actions:
         c = f' condition="{cond}"' if cond else ""
@@ -194,7 +196,7 @@ def onclicks(actions, indent):
     return "\n".join(out)
 
 
-def key_layout(focused):
+def key_layout(focused: bool) -> str:
     on = f"Control.HasFocus(9300)" if focused else "false"
     fill = (f'\t\t\t\t<control type="image"><left>0</left><top>0</top><width>{KEY}</width><height>{KEY}</height><texture border="12" colordiffuse="{C("ink")}">sd/rr12.png</texture><visible>{on}</visible></control>\n') if focused else ""
     ink = f"$VAR[Search_KeyInk]" if focused else C("ink")
@@ -203,7 +205,7 @@ def key_layout(focused):
             f'\t\t\t\t<control type="label"><left>0</left><top>0</top><width>{KEY}</width><height>{KEY}</height><font>semi_28</font><textcolor>{ink}</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>')
 
 
-def keyboard():
+def keyboard() -> str:
     # letters carry their character; digits a name (a label or property of "0".."9" reads as a string id)
     keys = [f'\t\t\t\t<item><label>{c}</label><property name="ch">{c}</property></item>' for c in "abcdefghijklmnopqrstuvwxyz"]
     keys += [f'\t\t\t\t<item><label>[UPPERCASE]{d}[/UPPERCASE]</label><property name="digit">d{d}</property></item>' for d in range(10)]
@@ -218,7 +220,9 @@ def keyboard():
         cur = f"String.IsEqual({QN},{'x' * n})"
         back.append((cur, prop("sd.q", f"$INFO[Window(Home).Property(sd.qh{'x' * n})]")))
         back.append((cur, prop("sd.qn", "x" * (n - 1), quote=False) if n > 1 else "ClearProperty(sd.qn,home)"))
-    fn = lambda cid, label, extra, clicks: f'''\t\t\t<control type="button" id="{cid}">
+
+    def fn(cid: int, label: str, extra: str, clicks: list[tuple[str | None, str]]) -> str:
+        return f'''\t\t\t<control type="button" id="{cid}">
 \t\t\t\t<width>{FN_W}</width><height>{FN_H}</height>
 \t\t\t\t<font>semi_24</font><textcolor>{C("ink")}</textcolor><focusedcolor>{C("on_ink")}</focusedcolor>
 \t\t\t\t<align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx><pulseonselect>false</pulseonselect>
@@ -227,6 +231,7 @@ def keyboard():
 \t\t\t\t<label>{label}</label>{extra}
 {onclicks(clicks, chr(9) * 4)}
 \t\t\t</control>'''
+
     return f'''\t\t<!-- the keyboard: 36 keys, then Space / Delete -->
 \t\t<control type="panel" id="9300">
 \t\t\t<left>{KB_X}</left><top>{KB_Y}</top><width>{KB_W + KEY_GAP}</width><height>{KB_H}</height>
@@ -255,7 +260,7 @@ def keyboard():
 \t\t</control>'''
 
 
-def window():
+def window() -> str:
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/make_sd_search.py - edit that script, not this file. Search: the query and a keyboard on
      the left, Movies and Series on the right, each title with its year (see the script). -->
@@ -297,7 +302,7 @@ def window():
 '''
 
 
-def includes():
+def includes() -> str:
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<!-- GENERATED by tools/make_sd_search.py - edit that script, not this file. -->',
            '<includes>',

@@ -9,6 +9,8 @@ animation as before, and an empty or missing line doesn't hold the next one back
 
 Run from the repo root:  python3 tools/make_sd_map_order.py   (then tools/make_sd_4k.py)
 """
+from __future__ import annotations
+
 import re
 from pathlib import Path
 
@@ -17,11 +19,11 @@ ORDER = ["up", "right", "down", "left"]
 MARK = "<!-- order: tools/make_sd_map_order.py -->"
 
 
-def done(k):
+def done(k: str) -> str:
     return f"String.IsEqual(Window(Home).Property(sd.loaded.{k}),Window(Home).Property(sixdegrees.c.tmdb))"
 
 
-def main():
+def main() -> None:
     s = MAP.read_text()
     if MARK in s:
         print("the map's lines are already in order")

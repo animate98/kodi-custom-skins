@@ -27,6 +27,8 @@ in order: what's watched, what's next. Back from only the copies list, nothing r
 
 Run from the repo root:  python3 tools/make_sd_series.py  (then tools/make_sd_4k.py)
 """
+from __future__ import annotations
+
 from pathlib import Path
 
 SKIN = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom"
@@ -71,20 +73,20 @@ BROWSE_OFF = -(PEEK_Y - 120)
 CAST_OFF, CAST_OFF_1 = -(CAST_Y - 120), -(CAST_Y - SINGLE_UP - 120)
 
 
-def C(name):
+def C(name: str) -> str:
     return f"$VAR[C_{name}]"
 
 
-def P(name):
+def P(name: str) -> str:
     return f"{S}.Property({name})"
 
 
-def slide(cond, y):
+def slide(cond: str, y: int) -> str:
     return (f'<animation effect="slide" start="0,0" end="0,{y}" time="380" tween="cubic" easing="out" '
             f'condition="{cond}" reversible="true">Conditional</animation>')
 
 
-def play_actions(title, poster, facts, path):
+def play_actions(title: str, poster: str, facts: str, path: str) -> str:
     acts = [f"SetProperty(sd.cw.title,{title},home)",
             f"SetProperty(sd.cw.poster,{poster},home)",
             f"SetProperty(sd.cw.facts,{facts},home)",
@@ -104,7 +106,7 @@ def play_actions(title, poster, facts, path):
 
 
 # ---- background ---------------------------------------------------------------------------------------------------
-def background():
+def background() -> str:
     return f'''		<!-- the show's colour, its backdrop washed into it from the left and the bottom; past the hero, a veil -->
 		<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="$VAR[Series_Tint]">common/white.png</texture></control>
 		<control type="image">
@@ -122,7 +124,7 @@ def background():
 
 
 # ---- hero ---------------------------------------------------------------------------------------------------------
-def hero():
+def hero() -> str:
     play = play_actions(f"$ESCINFO[{S}.Label]", f"$ESCINFO[{P('next.poster')}]",
                         f"$ESCINFO[{P('next.label')}]$ESCINFO[{P('next.title')},  ·  ,]", f"$ESCINFO[{P('next.path')}]")
     down = (f'<ondown condition="{MULTI}">9310</ondown><ondown condition="!{MULTI}">9320</ondown>')
@@ -174,7 +176,7 @@ def hero():
 
 
 # ---- seasons ------------------------------------------------------------------------------------------------------
-def season_item(on):
+def season_item(on: bool) -> str:
     frame = (f'<control type="image"><left>-8</left><top>6</top><width>{SP_W + 16}</width><height>{SP_H + 16}</height>'
              f'<texture colordiffuse="{C("ink")}">sd/tile_o4_{SP_W + 16}x{SP_H + 16}_2x.png</texture><visible>Control.HasFocus(9310)</visible></control>') if on else ""
     mark = (f'<control type="image"><left>0</left><top>{14 + SP_H + 76}</top><width>{SP_W}</width><height>4</height>'
@@ -187,7 +189,7 @@ def season_item(on):
 					<control type="label"><left>0</left><top>{14 + SP_H + 44}</top><width>{SP_W + 20}</width><height>26</height><font>semi_18</font><textcolor>{C("ink2")}</textcolor><label>$VAR[Series_SeasonSub]</label></control>{mark}'''
 
 
-def seasons():
+def seasons() -> str:
     return f'''			<!-- seasons (more than one) -->
 			<control type="group">
 				<visible>{MULTI}</visible>
@@ -226,7 +228,7 @@ def seasons():
 
 
 # ---- episodes -----------------------------------------------------------------------------------------------------
-def episode_item(on):
+def episode_item(on: bool) -> str:
     mask = f"sd/tile_fill_{ST_W}x{ST_H}_2x.png"
     frame = (f'\n\t\t\t\t\t<control type="image"><left>-8</left><top>8</top><width>{ST_W + 16}</width><height>{ST_H + 16}</height>'
              f'<texture colordiffuse="{C("ink")}">sd/tile_o4_{ST_W + 16}x{ST_H + 16}_2x.png</texture><visible>Control.HasFocus(9320)</visible></control>') if on else ""
@@ -246,7 +248,7 @@ def episode_item(on):
 					<control type="textbox"><left>0</left><top>{16 + ST_H + 88}</top><width>{ST_W}</width><height>56</height><font>reg_21</font><textcolor>{C("ink2")}</textcolor><label>$INFO[ListItem.Plot]</label><autoscroll>false</autoscroll></control>'''
 
 
-def episodes():
+def episodes() -> str:
     play = play_actions(f"$ESCINFO[{S}.Label]", "$ESCINFO[ListItem.Art(poster)]",
                         "S$INFO[ListItem.Season] E$INFO[ListItem.Episode]$ESCINFO[ListItem.Label,  ·  ,]",
                         "$ESCINFO[ListItem.FileNameAndPath]")
@@ -291,7 +293,7 @@ DETAILS = [("Status", "d.status"), ("On the air", "d.years"), ("Episodes", "d.ep
            ("Network", "d.network"), ("Created by", "d.creator"), ("Country", "d.country"), ("Language", "d.language")]
 
 
-def cast_item(on):
+def cast_item(on: bool) -> str:
     ring = (f'<control type="image"><left>-6</left><top>10</top><width>{FACE + 12}</width><height>{FACE + 12}</height>'
             f'<texture colordiffuse="{C("ink")}">sd/ring_cast.png</texture><visible>Control.HasFocus(9330)</visible></control>') if on else ""
     return f'''					<control type="image"><left>0</left><top>16</top><width>{FACE}</width><height>{FACE}</height><texture diffuse="sd/mask_face.png" colordiffuse="{C("wash")}">common/white.png</texture></control>
@@ -300,7 +302,7 @@ def cast_item(on):
 					<control type="label"><left>-10</left><top>{16 + FACE + 46}</top><width>{FACE + 20}</width><height>28</height><align>center</align><font>reg_20</font><textcolor>{C("ink2")}</textcolor><label>$INFO[ListItem.Label2]</label></control>'''
 
 
-def cast():
+def cast() -> str:
     items = []
     for n in range(CAST_MAX):
         items.append(f'''					<item>
@@ -354,7 +356,7 @@ def cast():
 			</control>'''
 
 
-def window():
+def window() -> str:
     browse = "[Control.HasFocus(9310) | Control.HasFocus(9320)]"
     deep = "[Control.HasFocus(9330) | Control.HasFocus(9340)]"
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -392,11 +394,14 @@ def window():
 
 
 # ---- includes: data, paths, words ---------------------------------------------------------------------------------
-def includes():
+def includes() -> str:
     # watching from the page: no loads while away (Kodi refetches every list when the page comes back from full
     # screen, all at once); sd_series_back reloads in order with a new stamp
     home = f"[String.IsEmpty({HP}(sd.series.away)) | String.IsEmpty({HP}(sd.series.played))]"
-    loaded = lambda tag: f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP}) + " + home
+
+    def loaded(tag: str) -> str:
+        return f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP}) + " + home
+
     placed_s = f"String.IsEqual({HP}(sd.series.placed.s),{STAMP})"
     nxt = f"next=$INFO[{P('next.season')}]"
     base = "plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[" + TMDB + "]&amp;stamp=$INFO[" + STAMP + "]"
@@ -484,9 +489,13 @@ def includes():
 '''
 
 
-def timers():
-    placed = lambda k: f"String.IsEqual({HP}(sd.series.placed.{k}),{STAMP})"
-    loaded = lambda tag: f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP})"
+def timers() -> str:
+    def placed(k: str) -> str:
+        return f"String.IsEqual({HP}(sd.series.placed.{k}),{STAMP})"
+
+    def loaded(tag: str) -> str:
+        return f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP})"
+
     return f'''{BEGIN}\t<!-- the series page (tools/make_sd_series.py): start at the season and episode to watch, once per load; reload
 \t     in order once you're back from POV (sd.series.away: 1 = played from here, 2 = POV took over) -->
 \t<timer>
@@ -529,7 +538,7 @@ def timers():
 {END}'''
 
 
-def media():
+def media() -> None:
     """the page's own textures, drawn at 2-4x their use (tools/make_sd_4k.py leaves them: HIRES)"""
     try:
         from PIL import Image, ImageDraw
@@ -538,7 +547,7 @@ def media():
         return
     sd = SKIN / "media" / "sd"
 
-    def ease(t):
+    def ease(t: float) -> float:
         return t * t * (3 - 2 * t)
     w = 1024
     h = Image.new("RGBA", (w, 4), (255, 255, 255, 0))

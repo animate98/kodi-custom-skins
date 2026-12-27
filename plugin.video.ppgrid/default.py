@@ -5,6 +5,8 @@ list asked for right then failed - with Home's lines loading one after another, 
 for POV, and when a run fails because POV went away under it, wait again and run it once more from the start. A run
 that fails for good still marks its list as done (sd.loaded.<tag>), so the lines after it load.
 """
+from __future__ import annotations
+
 import os
 import sys
 from importlib.machinery import SourceFileLoader
@@ -21,11 +23,11 @@ HERE = xbmcvfs.translatePath("special://home/addons/plugin.video.ppgrid/")
 WAIT = 20   # seconds
 
 
-def pov_ready():
+def pov_ready() -> bool:
     return xbmc.getCondVisibility(f"System.AddonIsEnabled({POV})")
 
 
-def wait_for_pov():
+def wait_for_pov() -> bool:
     monitor, waited = xbmc.Monitor(), 0.0
     while not pov_ready() and waited < WAIT:
         if monitor.waitForAbort(0.25):
@@ -34,12 +36,12 @@ def wait_for_pov():
     return pov_ready()
 
 
-def about_pov(e):
+def about_pov(error: Exception) -> bool:
     """did it fail because POV was missing (or half there) for a moment?"""
-    return not pov_ready() or POV in str(e) or isinstance(e, (ImportError, FileNotFoundError))
+    return not pov_ready() or POV in str(error) or isinstance(error, (ImportError, FileNotFoundError))
 
 
-def forget_pov():
+def forget_pov() -> None:
     """POV's modules loaded so far, and grid.py's own patches, go: the next run starts clean"""
     root = xbmcvfs.translatePath(f"special://home/addons/{POV}/")
     for name, mod in list(sys.modules.items()):
@@ -47,7 +49,7 @@ def forget_pov():
             sys.modules.pop(name, None)
 
 
-def add_libraries():
+def add_libraries() -> None:
     """POV's libraries (script.module.*): Kodi lists them for this run only if POV was there when it started"""
     home = xbmcvfs.translatePath("special://home/addons/")
     for name in sorted(os.listdir(home)):
@@ -56,7 +58,7 @@ def add_libraries():
             sys.path.append(lib)
 
 
-def main():
+def main() -> None:
     addon, path = getattr(xbmcaddon, "_sd_real", xbmcaddon.Addon), os.path.join(HERE, "grid.py")   # (grid.py patches it)
     code = SourceFileLoader("grid", path).get_code("grid")      # (compiled once, kept in __pycache__)
     for attempt in (1, 2, 3):
@@ -67,7 +69,7 @@ def main():
             return
         except Exception as e:
             if attempt == 3 or not about_pov(e):
-                fail(e)
+                fail()
                 raise
             xbmc.log(f"Grid helper: POV wasn't there ({e}), trying again", xbmc.LOGWARNING)
             forget_pov()
@@ -75,7 +77,8 @@ def main():
             xbmc.sleep(1000)
 
 
-def fail(_e):
+def fail() -> None:
+    """the skin goes on without this list: it counts as loaded, and as empty"""
     params = dict(parse_qsl(sys.argv[2][1:])) if len(sys.argv) > 2 else {}
     if params.get("tag"):
         stamp = params.get("stamp") or params.get("exclude") or params.get("tmdb_id") or "1"
@@ -85,8 +88,8 @@ def fail(_e):
         xbmcgui.Window(10000).clearProperty("mj.day")
     try:
         xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)
-    except Exception:
-        pass
+    except (IndexError, ValueError) as e:       # (called without a list to fill)
+        xbmc.log(f"Grid helper: no list to end ({e})", xbmc.LOGDEBUG)
 
 
 if "mode=mj_pick" in sys.argv[2]:       # Majan's "Pick one for me": nothing of POV's

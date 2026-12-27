@@ -29,8 +29,12 @@ that (Custom_1165_Back.xml, a window without a picture); with none noted, Back i
 Run from the repo root, before make_mj_show.py, then tools/make_mj_4k.py:
     python3 tools/make_mj_pages.py && python3 tools/make_mj_show.py && python3 tools/make_mj_4k.py
 """
+from __future__ import annotations
+
 import re
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 from xml.sax.saxutils import escape
 
 XML = Path(__file__).resolve().parent.parent / "skin.majan.custom" / "1080i"
@@ -53,28 +57,28 @@ NAV = f"{HP}(mj.nav)"
 DEEPEST = 12                                    # pages the way back remembers
 
 
-def f(name):
+def f(name: str) -> str:
     return f"{HP}(mj.f.{name})"
 
 
-def p(name):
+def p(name: str) -> str:
     return f"{HP}(mj.p.{name})"
 
 
-def attr(text):
+def attr(text: int | str) -> str:
     return escape(str(text), {'"': "&quot;"})
 
 
-def include(name, indent, **params):
+def include(name: str, indent: int, **params: int | str) -> str:
     t = "\t" * indent
     return f'{t}<include content="{name}">\n' + "".join(f'{t}\t<param name="{k}" value="{attr(v)}"/>\n' for k, v in params.items()) + f"{t}</include>\n"
 
 
-def variable(name, *values):
+def variable(name: str, *values: tuple[str | None, int | str]) -> str:
     return f'\t<variable name="{name}">\n' + "".join(f"\t\t<value{f' condition={chr(34)}{c}{chr(34)}' if c else ''}>{v}</value>\n" for c, v in values) + "\t</variable>\n"
 
 
-def has(cid):
+def has(cid: int) -> str:
     return f"Integer.IsGreater(Container({cid}).NumItems,0)"
 
 
@@ -89,19 +93,22 @@ PAIRS = [("poster", "card"), ("hub", "hubcard"), ("hub", "poster"), ("hubcard", 
 LIBRARY = {"strip": 9310, "wall": 502}    # (there Container is the view, whatever has the focus)
 
 
-def in_line(a, b):
+def in_line(a: str, b: str) -> list[int]:
     """for each place in a row of shape a, the one in line with it in a row of shape b"""
     (ax, aw, ap, an), (bx, bw, bp, bn) = SHAPES[a], SHAPES[b]
-    shared = lambda i, j: min(ax + i * ap + aw, bx + j * bp + bw) - max(ax + i * ap, bx + j * bp)
+
+    def shared(i: int, j: int) -> int:
+        return min(ax + i * ap + aw, bx + j * bp + bw) - max(ax + i * ap, bx + j * bp)
+
     return [max(range(bn), key=lambda j: (shared(i, j), -j)) for i in range(an)]
 
 
-def place(a=None, b=None):
+def place(a: str | None = None, b: str | None = None) -> str:
     """the place to go to from the row in focus, of shape a, in one of shape b; from a button: the first"""
     return "$VAR[Row_Place]" if a == b or not (a and b) else f"$VAR[Row_Place_{a}_{b}]"
 
 
-def places():
+def places() -> str:
     """the variables place() names (in Includes_Rows.xml)"""
     # (Container.Position(n): the list in focus is at n. As a label, without an id, it only works in the library)
     out = variable("Row_Place", *((f"Container.Position({i})", i) for i in range(1, max(n for *_x, n in SHAPES.values()))), (None, 0))
@@ -111,21 +118,21 @@ def places():
     return out
 
 
-def flies(prop, on):
+def flies(prop: str, on: str) -> dict[str, str]:
     """the poster travels from and to its row on Home (make_mj_moments.py): this page is that title's, and its poster in its place"""
     mine = f"!String.IsEmpty({HP}(mj.fly)) + String.IsEqual({HP}(mj.fly.tmdb),{HP}({prop}))"
     opening, closing = f"{mine} + String.IsEmpty({HP}(mj.fly.there))", f"{mine} + Window.Next(home) + ![{on}]"
     return {"mine": mine, "open": opening, "close": closing, "away": f"[{opening}] | [{closing}]"}
 
 
-def fly_window(prop, on):
+def fly_window(prop: str, on: str) -> str:
     f = flies(prop, on)
     # (a page's onloads run when its animations have their first state: from there the poster comes)
     return f"	<onload>SetProperty(mj.fly.there,1,home)</onload>\n" + include("Moments_Window", 1, open=f["open"], close=f["close"])
 
 
 # ---- motion -----------------------------------------------------------------------------------------------------------
-def moves(cond, effects, time=FOLD, indent=3):
+def moves(cond: str, effects: list[tuple[int | str, ...]], time: int = FOLD, indent: int = 3) -> str:
     """effects while cond holds; at once with Reduce motion"""
     out = ""
     for t, m in ((time, "!"), (0, "")):
@@ -138,7 +145,7 @@ def moves(cond, effects, time=FOLD, indent=3):
     return out
 
 
-def fold(rows_on, box, slim):
+def fold(rows_on: str, box: tuple[int, int, int, int], slim: tuple[int, int, int, int]) -> str:
     """a picture's way from its place in the hero to the slim header"""
     a, b = (",".join(map(str, r)) for r in (box, slim))
     return moves(rows_on, [("zoom", f'start="{a}" end="{b}"')])
@@ -148,7 +155,9 @@ def fold(rows_on, box, slim):
 INWARD = 80
 
 
-def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=False, when="", over="", lit="$EXP[Dim_Page]"):
+def grow_cells(cid: int | str, w: int, h: int, body: Callable, labels: Callable, height: int, gap: int = 24,
+               y: int = ITEM_Y, big: tuple[int, int] | None = None, up: bool = False, when: str = "", over: str = "",
+               lit: str = "$EXP[Dim_Page]") -> str:
     """the two layouts of such a list. body(focused, w, h) draws the card, labels(width) the lines below it. up: the card grows upward
     and its lines stay (no room below). over: what keeps its size and its distance to the top right corner (tags): a group as large as
     the small card, moving with that corner. lit: "Dim the others", when the cards are darker (Dim_Page: any row of a show's, film's or person's page has the focus; Expressions.xml).
@@ -171,19 +180,22 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=F
     top, foot = (y - taller, y + h) if up else (y, y + bh)
     centre = f"{ITEM_X},{y + h if up else y}"
 
-    def by_focus(effect, cond=rest):            # the row has no focus: effect holds; it comes: undone
+    def by_focus(effect: str, cond: str = rest) -> str:            # the row has no focus: effect holds; it comes: undone
         return "".join(f'\t\t\t\t\t\t\t\t<include content="When" condition="{m}{REDUCE}"><animation {effect} time="{t}" tween="cubic" easing="out" reversible="true" condition="{cond}">Conditional</animation></include>\n' for t, m in ((MOVE, "!"), (0, "")))
 
-    def by_move(kind, a, b, cond=moved):        # from card to card
+    def by_move(kind: str, a: str, b: int | str, cond: str = moved) -> str:        # from card to card
         return "".join(f'\t\t\t\t\t\t\t\t<animation {kind} start="{x}" end="{y}" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="{cond} + {calm}">{on}</animation>\n'
                        for on, x, y in (("Focus", a, b), ("Unfocus", b, a)))
 
     beside, turn = (f'\t\t\t\t\t\t\t\t<include content="Dim_{k}"><param name="id" value="{cid}"/><param name="when" value="{lit}"/></include>\n' for k in ("Beside", "Turn"))      # "Dim the others"
-    aside = lambda on, way, sign, when="": f'\t\t\t\t\t\t\t<animation effect="slide" start="{sign}{more},0" end="0,0" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="Container({cid}).{way}{when} + {calm}">{on}</animation>\n'
+
+    def aside(on: str, way: str, sign: str, when: str = "") -> str:
+        return f'\t\t\t\t\t\t\t<animation effect="slide" start="{sign}{more},0" end="0,0" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="Container({cid}).{way}{when} + {calm}">{on}</animation>\n'
+
     below = "" if up else by_focus(f'effect="slide" start="0,0" end="0,-{taller}"') + by_move('effect="slide"', f"0,-{taller}", "0,0")
     corner = f'effect="slide" start="0,0" end="-{more},{y - top}"'
 
-    def tags(x, at, wide, tall, move="", around=""):
+    def tags(x: int, at: int, wide: int, tall: int, move: str = "", around: str = "") -> str:
         return over and ((f'\t\t\t\t\t\t\t<control type="group">\n{around}' if around else "") + f'\t\t\t\t\t\t\t<control type="group">\n\t\t\t\t\t\t\t\t<left>{x}</left><top>{at}</top><width>{wide}</width><height>{tall}</height>\n'
                          f'{move}{over}\t\t\t\t\t\t\t</control>\n' + ('\t\t\t\t\t\t\t</control>\n' if around else ""))
     # Kodi cuts a card at the list's edge before it slides or shrinks it, so the cut would show at the right edge of the screen. The
@@ -222,7 +234,7 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=F
 '''
 
 
-def one_copy(cid, on, w, h, big=None):
+def one_copy(cid: int | str, on: bool, w: int, h: int, big: tuple[int, int] | None = None) -> dict[str, Any]:
     """for Home_Art in a card that grows: small, it draws the picture of its large self (Kodi prepares one per size, and the card in
     focus had none for its first frame)"""
     if on:                                          # its corners at its full size, and the others' while the row has no focus
@@ -237,13 +249,14 @@ def one_copy(cid, on, w, h, big=None):
 ROW_W = 1916
 
 
-def had_focus(cid):
+def had_focus(cid: int) -> str:
     """after a row's list: Control.IsVisible(1<cid>) is true from the frame after the one in which the row gets the focus (Kodi goes
     through a page's controls in order)"""
     return f'				<control type="label" id="1{cid}"><left>offscreen</left><width>1</width><height>1</height><label></label><visible>Control.HasFocus({cid})</visible></control>\n'
 
 
-def grow_row(cid, w, h, body, labels, path, nav, clicks, top=54, extra="", left=96, target="videos", over=""):
+def grow_row(cid: int, w: int, h: int, body: Callable, labels: Callable, path: str, nav: str, clicks: str,
+             top: int = 54, extra: str = "", left: int = 96, target: str = "videos", over: str = "") -> str:
     tall = GROWN[w, h][1] + ITEM_Y + 74
     return f'''				<control type="list" id="{cid}">
 					<left>0</left>
@@ -262,12 +275,12 @@ def grow_row(cid, w, h, body, labels, path, nav, clicks, top=54, extra="", left=
 {had_focus(cid)}'''
 
 
-def frame(cid, w, h):
+def frame(cid: int, w: int, h: int) -> str:
     """the focus frame: fades as the card grows and shrinks (Majan_FocusFades)"""
     return include("Majan_FocusFrameAlways", 8, size="Pic", mask=f"px/pic_{w}x{h}.png", visible=f"Control.HasFocus({cid})")
 
 
-def lines(first, second):
+def lines(first: str, second: str) -> Callable:
     """what stands below a card: two lines"""
     return lambda w: (f'								<control type="label"><left>0</left><top>12</top><width>{w}</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>{first}</label></control>\n'
                       f'								<control type="label"><left>0</left><top>40</top><width>{w}</width><height>26</height><font>card_21</font><textcolor>text_secondary</textcolor><label>{second}</label></control>\n')
@@ -278,16 +291,16 @@ PW, PH = 168, 252
 MARKS = "\t" * 8 + "<include>Majan_CornerMarks</include>\n"
 
 
-def people_row(cid, path, nav, back):
-    def body(on, w, h):
+def people_row(cid: int, path: str, nav: str, back: str) -> str:
+    def body(on: bool, w: int, h: int) -> str:
         return (include("Home_Art", 8, art="$INFO[ListItem.Art(thumb)]", title="", **one_copy(cid, on, w, h))
                 + f'								<control type="label"><width>{w}</width><height>{h}</height><align>center</align><aligny>center</aligny><font>display_64</font><textcolor>text_tertiary</textcolor><label>$INFO[ListItem.Property(initial)]</label><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control>\n'
                 + (frame(cid, w, h) if on else ""))
     return grow_row(cid, PW, PH, body, NAMES, path, nav + back, "\t\t\t\t\t<include>Person_Open</include>\n")
 
 
-def poster_row(cid, path, nav, back, clicks=None, labels=None):
-    def body(on, w, h):
+def poster_row(cid: int, path: str, nav: str, back: str, clicks: str | None = None, labels: Callable | None = None) -> str:
+    def body(on: bool, w: int, h: int) -> str:
         return (f'								<control type="group">\n									<visible>String.IsEmpty(ListItem.Property(terminus))</visible>\n'
                 + include("Home_Art", 9, art="$VAR[Home_PosterArt]", **one_copy(cid, on, w, h)) + '									<include>Majan_ProgressMark</include>\n								</control>\n'
                 '								<control type="group">\n									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>\n									<include content="Home_SeeAllTile"><param name="size" value="' + f"{w}x{h}" + '"/></include>\n								</control>\n'
@@ -297,9 +310,9 @@ def poster_row(cid, path, nav, back, clicks=None, labels=None):
     return grow_row(cid, PW, PH, body, labels or lines("$VAR[Pages_Line1]", "$VAR[Pages_Line2]"), path, nav + back, clicks, extra=wash, over=MARKS)
 
 
-def card_row(cid, path, nav, clicks):
+def card_row(cid: int, path: str, nav: str, clicks: str) -> str:
     """episodes: landscape cards"""
-    def body(on, w, h):
+    def body(on: bool, w: int, h: int) -> str:
         bar = "\t" * 8
         return (include("Home_Art", 8, art="$VAR[Home_CardArt]", title="$VAR[Home_CardTitle]", **one_copy(cid, on, w, h))
                 + f"{bar}<include>Majan_ProgressMark</include>\n" + (frame(cid, w, h) if on else ""))
@@ -310,33 +323,37 @@ def card_row(cid, path, nav, clicks):
 class Row:
     """there: the condition for it to be on the page (None: always); can: for it to take the focus (None: it has items);
     shape: of SHAPES (None: it keeps the card it is at); opens: the page puts it at a card, which the buttons above lead to"""
-    def __init__(self, cid, title, right, height, draw, there=None, can=None, shape="poster", opens=False):
+    def __init__(self, cid: int, title: str, right: str, height: int, draw: Callable, there: str | None = None,
+                 can: str | None = None, shape: str | None = "poster", opens: bool = False) -> None:
         self.cid, self.title, self.right, self.height, self.draw, self.there = cid, title, right, height, draw, there
         self.shape, self.opens = shape, opens
         self.can = can or has(cid)
 
     @property
-    def focus(self):
+    def focus(self) -> str:
         return f"Control.HasFocus({self.cid})"
 
 
-def rule(title, right):
+def rule(title: str, right: str) -> str:
     return ('				<include content="Majan_Rule"><param name="top" value="0"/><param name="color" value="$VAR[ColorRuleStrong]"/></include>\n'
             f'				<control type="label"><left>page_margin</left><top>14</top><width>1200</width><height>32</height><font>section_24</font><textcolor>text_primary</textcolor><label>{title}</label></control>\n'
             f'				<control type="label"><left>page_margin</left><top>16</top><width>page_width</width><height>28</height><align>right</align><font>card_21</font><textcolor>text_secondary</textcolor><label>{right}</label></control>\n')
 
 
-def on_rows(rows):
+def on_rows(rows: list[Row]) -> str:
     return " | ".join(r.focus for r in rows)
 
 
-def first(rows, start=None):
+def first(rows: list[Row], start: Row | None = None) -> list[tuple[str, str]]:
     """SetFocus of the first row that has something in it, from a row (start) or the buttons (to put in a variable)"""
-    keeps = lambda r: not r.shape or (r.opens and not start)
+
+    def keeps(r: Row) -> bool:
+        return not r.shape or (r.opens and not start)
+
     return [(r.can, f"SetFocus({r.cid})" if keeps(r) else f"SetFocus({r.cid},{place(start and start.shape, r.shape)})") for r in rows]
 
 
-def page_rows(rows, name, top=ROWS_TOP):
+def page_rows(rows: list[Row], name: str, top: int = ROWS_TOP) -> tuple[str, str]:
     """-> the rows, the variables their Up and Down go by. An absent row's place is taken by those below it; the rows above the
     one in focus fade away as they pass under the header"""
     out, variables = "", ""
@@ -363,13 +380,16 @@ def page_rows(rows, name, top=ROWS_TOP):
 LINE = 38                                       # body_26, one line
 
 
-def measure(text, title, most, width="vidview_col_w"):
+def measure(text: str, title: str, most: int, width: str = "vidview_col_w") -> str:
     """text boxes out of sight that say how long the title and the text are (HasNext: longer than this one)"""
-    box = lambda cid, font, h, label: (f'		<control type="textbox" id="{cid}"><left>offscreen</left><top>0</top><width>{width}</width><height>{h}</height><font>{font}</font><label>{label}</label></control>\n')
+
+    def box(cid: int, font: str, h: int, label: str) -> str:
+        return (f'		<control type="textbox" id="{cid}"><left>offscreen</left><top>0</top><width>{width}</width><height>{h}</height><font>{font}</font><label>{label}</label></control>\n')
+
     return box(9051, "display_92", 112, title) + "".join(box(9060 + n, "body_26", LINE * n, text) for n in range(1, most))
 
 
-def plot(text, most, most_two):
+def plot(text: tuple[str, str, str], most: int, most_two: int) -> str:
     """the text, as high as it is: what comes after it follows it. text: (the whole of it, as it fits below a title of one line, of
     two: fit.py cuts it at a word, a text box would stop in the middle of a sentence). OK on it (9001) opens the whole of it"""
     whole, one, two = text
@@ -381,14 +401,17 @@ def plot(text, most, most_two):
             fits = f"[{fits} | Container(9051).HasNext]"
         elif n > most_two:
             fits = f"{fits} + !Container(9051).HasNext"
-        box = lambda label, when: f'					<control type="textbox"><width>vidview_col_w</width><height>{LINE * n}</height><font>body_26</font><textcolor>text_body</textcolor><label>{label}</label>{when}</control>\n'
+
+        def box(label: str, when: str) -> str:
+            return f'					<control type="textbox"><width>vidview_col_w</width><height>{LINE * n}</height><font>body_26</font><textcolor>text_body</textcolor><label>{label}</label>{when}</control>\n'
+
         out += (f'				<control type="group">\n					<left>16</left><width>vidview_col_w</width><height>{LINE * n}</height>\n					<visible>{longer}{fits} + !String.IsEmpty({whole})</visible>\n'
                 + (box(one, "<visible>!Container(9051).HasNext</visible>") + box(two, "<visible>Container(9051).HasNext</visible>") if n >= most_two else box(one, ""))
                 + include("Majan_FocusFrameAlways", 5, size="Small", visible="Control.HasFocus(9001)") + "				</control>\n")
     return out
 
 
-def cells(items):
+def cells(items: list[tuple[str, str, str]]) -> str:
     """facts: (label, value, when)"""
     out = "".join(include("VidView_FactCell", 6, label=a, value=b, visible=c) for a, b, c in items)
     rules = "".join(f'					<include content="Majan_Rule"><param name="top" value="{y}"/><param name="left" value="0"/><param name="width" value="vidview_col_w"/><param name="color" value="$VAR[ColorRuleStrong]"/></include>\n' for y in (0, 95))
@@ -396,15 +419,18 @@ def cells(items):
             f'					<control type="grouplist">\n						<width>vidview_col_w</width><height>vidview_fact_h</height><orientation>horizontal</orientation><itemgap>0</itemgap>\n{out}					</control>\n				</control>\n')
 
 
-def credits(items):
+def credits(items: list[tuple[str, str]]) -> str:
     rows = "".join(include("VidView_DefRow", 6, label=a, value=f"$INFO[{b}]", visible=f"!String.IsEmpty({b})") for a, b in items)
     return (f'				<control type="group">\n					<left>16</left><width>vidview_col_w</width><height>164</height>\n					<control type="grouplist"><top>12</top><width>vidview_col_w</width><height>152</height>'
             f'<orientation>vertical</orientation><itemgap>8</itemgap>\n{rows}					</control>\n				</control>\n')
 
 
-def text_column(left, kicker, title, facts, text, credits="", most=6, most_two=5):
-    line = lambda font, high, when: (f'				<control type="textbox"><left>16</left><width>vidview_col_w</width><height max="{high}">auto</height><font>{font}</font><textcolor>text_primary</textcolor>'
+def text_column(left: int, kicker: str, title: str, facts: list[tuple[str, str, str]], text: tuple[str, str, str],
+                credits: str = "", most: int = 6, most_two: int = 5) -> str:
+    def line(font: str, high: int, when: str) -> str:
+        return (f'				<control type="textbox"><left>16</left><width>vidview_col_w</width><height max="{high}">auto</height><font>{font}</font><textcolor>text_primary</textcolor>'
                                      f'<label>{title}</label><visible>{when}Container(9051).HasNext</visible></control>\n')
+
     return f'''			<control type="grouplist">
 				<left>{left - 16}</left>
 				<top>content_top</top>
@@ -430,7 +456,8 @@ def text_column(left, kicker, title, facts, text, credits="", most=6, most_two=5
 FOLDED = "<!-- its pictures -->\n"
 
 
-def picture(box, slim, art, title, rows_on, name="poster", fly=None):
+def picture(box: tuple[int, int, int, int], slim: tuple[int, int, int, int], art: tuple[str, str], title: str,
+            rows_on: str, name: str = "poster", fly: dict[str, str] | None = None) -> str:
     """fly: for a poster that travels here from its row on Home (flies)"""
     x, y, w, h = box
     if fly:
@@ -452,7 +479,7 @@ def picture(box, slim, art, title, rows_on, name="poster", fly=None):
 '''
 
 
-def slim_header(title, line, rows_on, left=None):
+def slim_header(title: str, line: str, rows_on: str, left: int | None = None) -> str:
     x = SLIM[0] + SLIM[2] + 24 if left is None else left
     return f'''			<control type="group">
 				<left>{x}</left><top>{SLIM[1]}</top>
@@ -463,7 +490,7 @@ def slim_header(title, line, rows_on, left=None):
 '''
 
 
-def full_text(kicker, title, text):
+def full_text(kicker: str, title: str, text: str) -> str:
     return f'''		<!-- the whole text, while its scroll bar has the focus: Up and Down scroll, Back closes it -->
 		<control type="group" id="9200">
 			<visible allowhiddenfocus="true">ControlGroup(9200).HasFocus()</visible>
@@ -484,12 +511,12 @@ def full_text(kicker, title, text):
 '''
 
 
-def buttons(items, down, left=673):
+def buttons(items: list[tuple[Any, ...]], down: str, left: int = 673) -> str:
     """[(id, include, width, label, when it is there or None, [actions or (condition, action)], extra params)]: a row whose Left
     and Right skip the ones that aren't there"""
     out = ""
     for n, (cid, kind, width, label, when, acts, extra) in enumerate(items):
-        def way(others, side):
+        def way(others: list[tuple[Any, ...]], side: str) -> dict[str, Any]:
             made, skipped = {}, ""
             for k, o in enumerate(others[:4], 1):
                 made[f"{side}{k}"] = o[0]
@@ -524,7 +551,7 @@ START = {FILM: [f"SetProperty(mj.f.stamp,$INFO[{f('tmdb')}].{NOW},home)"] + [f"C
                + [f"ClearProperty({t},home)" for t in ("sd.series.away", "sd.series.nextkey.s", "sd.series.nextkey.e", "mj.n.sc", "mj.n.sl")]}
 
 
-def push():
+def push() -> list[tuple[str, str]]:
     """note down the page that is being left"""
     room = f"!String.IsEqual({NAV},{'x' * DEEPEST})"
     at = f"mj.h$INFO[{NAV}]x"
@@ -542,24 +569,24 @@ def push():
 LISTS = {FILM: (9321, 9322, 9323), PERSON: (9331, 9332), SHOW: (9341, 9342), GRID: ()}
 
 
-def to_start(win):
+def to_start(win: int) -> list[str]:
     """another title in the same window: its rows from their first card (Kodi keeps the place)"""
     return [f"Control.Move({c},-99)" for c in LISTS[win]]
 
 
-def go(win):
+def go(win: int) -> list[tuple[str | None, str]]:
     return [(None, "ClearProperty(mj.to.f,home)"), (None, a_fresh(win)), (f"![{HERE}]", f"ActivateWindow({win})"), (f"[{HERE}] + !Window.IsActive({win})", f"ReplaceWindow({win})"),
             (f"Window.IsActive({win})", "SetFocus(9201)")] + [(f"Window.IsActive({win})", a) for a in to_start(win)]
 
 
-def nav_button():
+def nav_button() -> str:
     """on each page: Back moves the focus here, and that opens the page before. (An action as the onback would not count as handled: Kodi
     would go back as well, to Home, unseen, and Home would forget the row it was left from)"""
     return (f'		<control type="button" id="{BACK_CID}"><left>offscreen</left><top>offscreen</top><width>1</width><height>1</height><label></label><texturefocus /><texturenofocus />'
             f'<onfocus>ActivateWindow({BACK})</onfocus></control>\n')
 
 
-def leave(cid=9201):
+def leave(cid: int = 9201) -> str:
     """as a page closes by that button: the focus back to the page's first one. Kodi opens a page on the control it was left on, and the
     next visit would go straight back. And the page that Back returns to may show its rows (mj.go) only now: until here this one fades,
     and its own rows would go"""
@@ -568,17 +595,17 @@ def leave(cid=9201):
             f'	<onunload condition="{to}">ClearProperty(mj.to.k,home)</onunload>\n')
 
 
-def forget(*tags):
+def forget(*tags: str) -> str:
     """as a page closes: its marks, unless it leads on to another page, which Back returns from"""
     on = " | ".join(f"Window.Next({w})" for w in (FILM, SHOW, PERSON, GRID))
     return "".join(f'	<onunload condition="![{on}]">ClearProperty({x},home)</onunload>\n' for x in ("mj.go", *(f"sd.loaded.{t}" for t in tags)))
 
 
-def a_fresh(win):
+def a_fresh(win: int) -> str:
     return f"SetProperty(mj.fresh,{win},home)"
 
 
-def opening(name, when, sets, win, tag="onclick"):
+def opening(name: str, when: str, sets: list[str], win: int, tag: str = "onclick") -> str:
     """an include for a list's onclicks (or a window's onloads): note this page, then open that one"""
     acts = push() + [(None, s) for s in sets + START[win]] + go(win)
     return f'	<include name="{name}">\n' + "".join(f'		<{tag} condition="{when}{f" + {c}" if c else ""}">{a}</{tag}>\n' for c, a in acts) + "	</include>\n"
@@ -594,17 +621,23 @@ PERSON_SETS = ["SetProperty(mj.p.id,$INFO[ListItem.Property(person)],home)", "Se
                "SetProperty(mj.p.photo,$ESCINFO[ListItem.Art(thumb)],home)", "SetProperty(mj.p.credit,$ESCINFO[ListItem.Property(credit)],home)"]
 
 
-def back_window():
+def back_window() -> str:
     """(Kodi checks every condition of a window's onloads before it runs the first one: these all see the page being left)"""
     acts = [(None, f"Dialog.Close({BACK},true)")]
 
-    def same(at, win):
+    def same(at: str, win: int) -> str:
         """the page is still there as it was left: no other title has been in its window since"""
         return f"String.IsEqual({HP}({at}.k),{HP}({STAMPS[win]}))"
-    kept = lambda n: "[" + " | ".join(f"[String.IsEqual({HP}(mj.h{'x' * n}.w),{w}) + {same(f'mj.h' + 'x' * n, w)}]" for w in STAMPS) + "]"
+
+    def kept(n: int) -> str:
+        return "[" + " | ".join(f"[String.IsEqual({HP}(mj.h{'x' * n}.w),{w}) + {same(f'mj.h' + 'x' * n, w)}]" for w in STAMPS) + "]"
+
     for n in range(1, DEEPEST + 1):
         now, at = f"String.IsEqual({NAV},{'x' * n})", f"mj.h{'x' * n}"
-        to = lambda w: f"{now} + String.IsEqual({HP}({at}.w),{w})"
+
+        def to(w: int) -> str:
+            return f"{now} + String.IsEqual({HP}({at}.w),{w})"
+
         for win, fields in FIELDS.items():
             when = to(win)
             if win == GRID:                     # the list is still there as you left it, unless another one has been opened since
@@ -634,21 +667,21 @@ EPISODE = f"String.IsEqual({f('type')},episode)"
 STAMP = f("stamp")
 
 
-def after(tag, stamp):
+def after(tag: str, stamp: str) -> str:
     return f"String.IsEqual({HP}(sd.loaded.{tag}),{stamp}) + !String.IsEmpty({stamp})"
 
 
-def again(cid):
+def again(cid: int) -> str:
     """(changes when something in that list has been marked: then it is asked for again)"""
     return f"&amp;r=$INFO[{HP}(mj.again.{cid})]"
 
 
-def may_load(stamp):
+def may_load(stamp: str) -> str:
     """a page's first list: once nothing else of ours is loading (the timer mj_page_go)"""
     return f"!String.IsEmpty({stamp}) + String.IsEqual({HP}(mj.go),{stamp})"
 
 
-def film():
+def film() -> tuple[str, str]:
     base = f"{HELPER}?tmdb_id=$INFO[{f('tmdb')}]&amp;stamp=$INFO[{STAMP}]"
     rows = [Row(9321, "Cast and crew", "", ROW_H, lambda nav, back: people_row(9321, "$VAR[Film_PathPeople]", nav, back), f"!String.IsEqual({HP}(mj.n.fc),0)"),
             Row(9322, f"$INFO[{f('series')},, films]", f"$INFO[{f('seriesseen')}]", ROW_H, lambda nav, back: poster_row(9322, "$VAR[Film_PathSeries]", nav, back), f"Integer.IsGreater({HP}(mj.n.fs),0)"),
@@ -698,7 +731,10 @@ def film():
 	</controls>
 </window>
 '''
-    chain = lambda tag: f"{after(tag, STAMP)}"
+
+    def chain(tag: str) -> str:
+        return f"{after(tag, STAMP)}"
+
     show_path = f"{HELPER}?media=tvshows&amp;mode=mj_show&amp;tmdb_id=$INFO[{f('tmdb')}]&amp;stamp=$INFO[{STAMP}]&amp;tag=fw"
     out = variables
     out += variable("Film_PathTitle", (may_load(STAMP), f"{base}&amp;mode=mj_title&amp;type=$INFO[{f('type')}]&amp;season=$INFO[{f('s')}]&amp;episode=$INFO[{f('e')}]&amp;tag=ft{again(9300)}"), (None, EMPTY))
@@ -722,16 +758,19 @@ def film():
     return page, out
 
 
-def hidden(cid, path, about):
+def hidden(cid: int, path: str, about: str) -> str:
     return (f'		<control type="list" id="{cid}">\n			<description>{about}</description>\n			<left>0</left><top>0</top><width>1</width><height>1</height>\n'
             f'			<itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/>\n			<content target="videos" sortby="playlist" browse="never">{path}</content>\n		</control>\n')
 
 
 # ---- the person page ------------------------------------------------------------------------------------------------------------
-def person():
+def person() -> tuple[str, str]:
     stamp = p("stamp")
     base = f"{HELPER}?person=$INFO[{p('id')}]&amp;stamp=$INFO[{stamp}]&amp;mode=mj_person"
-    count = lambda tag: f"$INFO[{p('count.' + tag)}]"
+
+    def count(tag: str) -> str:
+        return f"$INFO[{p('count.' + tag)}]"
+
     rows = [Row(9331, f"$LOCALIZE[342]   [COLOR text_secondary]{count('pm')}[/COLOR]", f"$INFO[{p('seen.pm')}]", ROW_H, lambda nav, back: poster_row(9331, "$VAR[Person_PathFilms]", nav, back), f"!String.IsEqual({HP}(mj.n.pm),0)"),
             Row(9332, f"$LOCALIZE[20343]   [COLOR text_secondary]{count('pt')}[/COLOR]", f"$INFO[{p('seen.pt')}]", ROW_H, lambda nav, back: poster_row(9332, "$VAR[Person_PathShows]", nav, back), f"!String.IsEqual({HP}(mj.n.pt),0)")]
     on = on_rows(rows)
@@ -781,14 +820,14 @@ def person():
 
 
 # ---- the menu of a long press --------------------------------------------------------------------------------------------------
-def m(name):
+def m(name: str) -> str:
     return f"{HP}(mj.m.{name})"
 
 
 MENU_FROM = f"String.IsEmpty({HP}(mj.m.full)) + !$EXP[PartyPick] + [Window.IsActive(home) | Window.IsActive(1150) | Window.IsActive(1158) | " + " | ".join(f"Window.IsActive({w})" for w in (SHOW, GRID, FILM, PERSON)) + "]"
 
 
-def menu_onload():
+def menu_onload() -> str:
     """in Kodi's context menu, as it opens on our pages. It makes way first: only then is ListItem the title again (its own
     conditions can't see it, so what depends on the title is in variables). Not a title: Kodi's menu again, once this one is over"""
     keep = [("type", "$INFO[ListItem.DBType]"), ("tmdb", "$VAR[Menu_Tmdb]"), ("title", "$ESCVAR[Menu_Title]"), ("show", "$ESCVAR[Menu_Show]"),
@@ -802,12 +841,17 @@ def menu_onload():
 SEASON_OR_EP = "String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)"
 
 
-def menu_window():
-    typ = lambda *t: "[" + " | ".join(f"String.IsEqual({m('type')},{x})" for x in t) + "]"
+def menu_window() -> str:
+    def typ(*t: str) -> str:
+        return "[" + " | ".join(f"String.IsEqual({m('type')},{x})" for x in t) + "]"
+
     in_show = f"Window.IsActive({SHOW})"
     plays = typ("movie", "episode")
     close = f"Dialog.Close({MENU},true)"
-    mark = lambda what: f"RunPlugin({HELPER}?mode=mj_mark&amp;what={what}&amp;type=$INFO[{m('type')}]&amp;tmdb_id=$INFO[{m('tmdb')}]&amp;season=$INFO[{m('s')}]&amp;episode=$INFO[{m('e')}]&amp;title=$ESCVAR[Menu_ShowOrTitle]&amp;year=$INFO[{m('year')}]&amp;from=$INFO[{m('from')}])"
+
+    def mark(what: str) -> str:
+        return f"RunPlugin({HELPER}?mode=mj_mark&amp;what={what}&amp;type=$INFO[{m('type')}]&amp;tmdb_id=$INFO[{m('tmdb')}]&amp;season=$INFO[{m('s')}]&amp;episode=$INFO[{m('e')}]&amp;title=$ESCVAR[Menu_ShowOrTitle]&amp;year=$INFO[{m('year')}]&amp;from=$INFO[{m('from')}])"
+
     play = "plugin://plugin.video.pov/?mode=play_media&amp;mediatype="
     party = [f"SetProperty(watchparty.new.{a},$INFO[{m(b)}],home)" for a, b in (("type", "type"), ("imdb", "imdb"), ("tmdb", "tmdb"), ("season", "s"), ("episode", "e"))] + ["SetProperty(watchparty.new.title,$ESCVAR[Menu_ShowOrTitle],home)", "NotifyAll(script.watchparty,create)"]
     rows = [("$VAR[Menu_Play]", plays, [(None, close), (f"{in_show}", "Action(Select)")]
@@ -821,9 +865,12 @@ def menu_window():
             ("Trailer", f"!String.IsEmpty({m('trailer')}) + !{typ('season', 'episode')}", [(None, close), (None, f"$VAR[Menu_Trailer]")]),
             ("Watch party", f"{plays} + !String.IsEmpty({HP}(watchparty.ready))", [(None, close)] + [(None, a) for a in party]),
             ("More…", "true", [(None, close), (None, "SetProperty(mj.m.full,1,home)"), (None, "Action(ContextMenu)")])]
-    side = lambda h: (f'<control type="image"><width>560</width><height>{h}</height><texture colordiffuse="bg">common/white.png</texture></control>'
+
+    def side(h: int) -> str:
+        return (f'<control type="image"><width>560</width><height>{h}</height><texture colordiffuse="bg">common/white.png</texture></control>'
                       f'<control type="image"><width>1</width><height>{h}</height><texture colordiffuse="hairline_strong">common/white.png</texture></control>'
                       f'<control type="image"><left>559</left><width>1</width><height>{h}</height><texture colordiffuse="hairline_strong">common/white.png</texture></control>')
+
     out = panel = ""
     for n, (label, when, acts) in enumerate(rows, 1):
         clicks = "".join(f'\t\t\t\t<onclick condition="{c or "true"}">{a}</onclick>\n' for c, a in acts)
@@ -835,12 +882,15 @@ def menu_window():
 				<label>{label}</label><visible>{when}</visible>
 {clicks}			</control>
 '''
-    column = lambda cid, x, y, w, body: f'''		<control type="grouplist" id="{cid}">
+
+    def column(cid: int, x: int, y: int, w: int, body: str) -> str:
+        return f'''		<control type="grouplist" id="{cid}">
 			<left>{x}</left><top>{y}</top><width>{w}</width><height>900</height>
 			<orientation>vertical</orientation><align>center</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 			<onup>{cid}</onup><ondown>{cid}</ondown>
 {body}		</control>
 '''
+
     head = f'''			<control type="group">
 				<width>560</width><height>132</height>
 				{side(132)}
@@ -879,7 +929,7 @@ def menu_window():
 '''
 
 
-def menu_variables():
+def menu_variables() -> str:
     in_show = f"Window.IsActive({SHOW}) + [{SEASON_OR_EP}]"
     ours = f"String.IsEmpty(ListItem.Property(terminus)) + [$EXP[Film_Is] | $EXP[Show_IsShow] | [String.IsEqual(ListItem.DBType,season) + Window.IsActive({SHOW})]]"
     keep = variable("Menu_Go", (ours, f"ActivateWindow({MENU})"), (None, "AlarmClock(mjmenu,Action(ContextMenu),00:00,silent)"))
@@ -888,7 +938,10 @@ def menu_variables():
     keep += variable("Menu_Title", ("String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Title)", "$INFO[ListItem.Title]"), (None, "$INFO[ListItem.Label]"))
     keep += variable("Menu_Show", (in_show, f"$INFO[{HP}(sd.series.title)]"), (None, "$INFO[ListItem.TVShowTitle]"))
     keep += variable("Menu_Seen", ("Integer.IsGreater(ListItem.PlayCount,0) | [Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + String.IsEqual(ListItem.Property(UnWatchedEpisodes),0)]", "1"), (None, ""))
-    t = lambda x: f"String.IsEqual({m('type')},{x})"
+
+    def t(x: str) -> str:
+        return f"String.IsEqual({m('type')},{x})"
+
     seen = f"!String.IsEmpty({m('seen')})"
     out = keep + variable("Menu_Play", (f"Integer.IsGreater({m('pct')},0)", "$LOCALIZE[31403]"), (None, "$LOCALIZE[31590]"))
     out += variable("Menu_Mark", (f"{t('tvshow')} + {seen}", "Mark the whole show as unwatched"), (t("tvshow"), "Mark the whole show as watched"),
@@ -900,7 +953,7 @@ def menu_variables():
     return out
 
 
-def includes(film_vars, person_vars):
+def includes(film_vars: str, person_vars: str) -> str:
     pov = "String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEmpty(ListItem.Property(open))"
     out = f'''	<!-- a film or an episode of POV's: it has a page here (Custom_1163_Film.xml). Everything else keeps Kodi's info page -->
 	<expression name="Film_Is">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + {pov} + [!String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb))]</expression>
@@ -926,7 +979,7 @@ def includes(film_vars, person_vars):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<includes>\n{out}{menu_variables()}{menu_onload()}{film_vars}{person_vars}</includes>\n'
 
 
-def timers():
+def timers() -> str:
     lists = sum(LISTS.values(), ())
     ready = " | ".join(f"[String.IsEqual({HP}(mj.to.f),{c}) + {has(c)} + !Container({c}).IsUpdating]" for c in lists)
     stamps = {FILM: STAMP, PERSON: p("stamp"), SHOW: f"{HP}(sd.series.stamp)"}
@@ -949,7 +1002,7 @@ def timers():
 '''
 
 
-def main():
+def main() -> None:
     film_page, film_vars = film()
     person_page, person_vars = person()
     (XML / f"Custom_{FILM}_Film.xml").write_text(film_page)

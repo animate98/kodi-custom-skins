@@ -10,6 +10,8 @@ Install on the box (they are drawn when Skin setting pp.logobadges is on; withou
   python3 tools/make_badges.py
   rsync -a local/badges/ root@<box>:/storage/.kodi/userdata/addon_data/skin.passepartout.custom/badges/
 """
+from __future__ import annotations
+
 import subprocess
 import tempfile
 import urllib.request
@@ -33,14 +35,14 @@ FILES = {
 }
 
 
-def size_of(svg):
+def size_of(svg: str) -> tuple[float, float]:
     import re
     w = re.search(r'<svg[^>]*\bwidth="([\d.]+)', svg)
     h = re.search(r'<svg[^>]*\bheight="([\d.]+)', svg)
     return float(w.group(1)), float(h.group(1))
 
 
-def main():
+def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for name, src in FILES.items():

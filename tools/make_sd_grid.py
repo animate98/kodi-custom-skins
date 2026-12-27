@@ -9,12 +9,15 @@ colour in the header. OK on a poster opens the station page (Play / board the ma
 
 Run from the repo root:  python3 tools/make_sd_grid.py
 """
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "plugin.video.ppgrid"))
 import make_pp_grid as G  # noqa: E402  (paging: role(), path_var(), page_is(), loaded(), full(), PANELS ...)
-import make_sd_hub as H  # noqa: E402  (TABS_MAX: the tab row's buttons)
+from hub_build import TABS_MAX  # noqa: E402  (the tab row's buttons)
 
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i"
 HELPER = "plugin://plugin.video.ppgrid/?mode=build_movie_list&amp;action="
@@ -40,16 +43,16 @@ LIFT = 30
 FOLDER = "!String.IsEmpty(Window(Home).Property(sd.grid.folder))"   # opened from a Home collection's folder (tools/make_sd_hub.py): tabs
 
 
-def tab_selected(n):
+def tab_selected(n: int) -> str:
     return f"String.IsEqual(Window(Home).Property(sd.grid.tp{n}),Window(Home).Property(pp.grid.base))"
 
 
-def tab_row(options_down):
+def tab_row(options_down: str) -> str:
     """a Home folder's catalogs as tabs at their own width: one button per tab, filled from the folder's tile when it
     opens (tools/make_sd_hub.py, open_folder: sd.grid.t<n> label, tp<n> catalog, tx<n> only from Xperience). The
     current tab in full ink, underlined in the folder's colour; the focused one underlined in ink"""
     buttons = []
-    for n in range(H.TABS_MAX):
+    for n in range(TABS_MAX):
         downs = options_down.replace("\t\t\t<ondown", "\t\t\t\t<ondown")
         buttons.append(f"""\t\t\t<control type="button" id="{TAB0 + n}">
 \t\t\t\t<width>auto</width><height>48</height><textoffsetx>0</textoffsetx>
@@ -74,9 +77,9 @@ def tab_row(options_down):
 \t\t</control>"""
 
 
-def tab_vars():
+def tab_vars() -> str:
     out = []
-    for n in range(H.TABS_MAX):
+    for n in range(TABS_MAX):
         out.append(f"""\t<variable name="Grid_TabInk{n}">
 \t\t<value condition="{tab_selected(n)}">{C('ink')}</value>
 \t\t<value>{C('ink2')}</value>
@@ -88,7 +91,7 @@ def tab_vars():
     return "\n".join(out)
 
 
-def C(name):
+def C(name: str) -> str:
     return f"$VAR[C_{name}]"
 
 
@@ -100,7 +103,7 @@ CELL_H = PH + 40
 TOP = 300
 
 
-def poster(art, focused=False):
+def poster(art: str, focused: bool = False) -> str:
     """the poster on its wash; unfocused, the title shows until it loads. The focused copy is a second image that
     loads anew the first time a poster is focused: no title under it (it flashed), and loaded at once from the
     texture the unfocused poster already has (no background load, no fade)"""
@@ -114,7 +117,7 @@ def poster(art, focused=False):
 
 
 
-def panel(k):
+def panel(k: int) -> str:
     me, nxt_k, prv_k = G.pid(k), (k + 1) % 3, (k - 1) % 3
     P, COLS = G.PAGES, G.COLS
     right = [f'<onright condition="{G.page_is(n)} + {G.full(k)} + {G.loaded(nxt_k)}">SetProperty(pp.grid.page,{n + 1},home)</onright>'
@@ -129,7 +132,7 @@ def panel(k):
              f'SetFocus({G.pid(prv_k)},{r * COLS + COLS - 1},absolute)</onleft>' for r in range(G.ROWS)]
     nav = "".join(f"\t\t\t{t}\n" for t in right + ["<onright>noop</onright>"] + left + ["<onleft>noop</onleft>"])
     tab_ups = "".join(f'\t\t\t<onup condition="{FOLDER} + {tab_selected(n)}">SetFocus({TAB0 + n})</onup>\n'
-                      for n in range(H.TABS_MAX))
+                      for n in range(TABS_MAX))
     px = (CELL_W - PW) // 2
     cx, cy = px + PW // 2, 20 + PH // 2
     return f"""\t\t<!-- panel {k}: pages n with n % 3 == {k} -->
@@ -172,7 +175,7 @@ def panel(k):
 \t\t</control>"""
 
 
-def grid():
+def grid() -> str:
     cur_role = {k: G.role(k, 0) for k in range(3)}
     focus_cur = "\n".join(f'\t<onload condition="{cur_role[k]}">SetFocus({G.pid(k)})</onload>' for k in range(3))
     options_down = "\n".join(f'\t\t\t<ondown condition="{cur_role[k]}">{G.pid(k)}</ondown>' for k in range(3))
@@ -300,7 +303,7 @@ def grid():
 """
 
 
-def index():
+def index() -> str:
     items = []
     for n, (name, action) in enumerate(LISTS):
         col = LINE_COLOURS[n % len(LINE_COLOURS)]
@@ -315,7 +318,7 @@ def index():
 \t\t\t\t</item>""")
     row_h = 76
 
-    def row(on):
+    def row(on: bool) -> str:
         txt = C("on_ink") if on else C("ink")
         card = (f'<control type="image"><left>56</left><top>6</top><width>1044</width><height>{row_h - 12}</height>'
                 f'<texture border="32" colordiffuse="{C("ink")}">sd/pill_64.png</texture></control>') if on else ""
@@ -354,7 +357,7 @@ def index():
 """
 
 
-def main():
+def main() -> None:
     (OUT / "Custom_1158_PovGrid.xml").write_text(grid())
     (OUT / "Custom_1159_PovIndex.xml").write_text(index())
     (OUT / "Includes_PovGrid.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>

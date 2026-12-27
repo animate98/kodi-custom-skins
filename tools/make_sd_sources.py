@@ -19,6 +19,8 @@ Colours are $VAR[C_<name>] (night mode, tools/night_colors.py).
 
 Run from the repo root:  python3 tools/make_sd_sources.py
 """
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape as X
@@ -30,7 +32,7 @@ OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i"
 LOGOS = "special://profile/addon_data/skin.sixdegrees.custom/badges/"
 
 
-def C(name):
+def C(name: str) -> str:
     return f"$VAR[C_{name}]"
 
 
@@ -47,7 +49,7 @@ BADGE_H = 30
 GAP = 10
 
 
-def variables():
+def variables() -> str:
     out = []
     for name, _w, options in BADGES:
         f = [f'\t\t<value condition="{c}">{LOGOS}{file}.png</value>' for _t, file, c in options]
@@ -56,12 +58,12 @@ def variables():
     return "\n".join(out)
 
 
-def text_width(text):
+def text_width(text: str) -> int:
     """caps_20: about 14.6 px a character (9 a space) + 28 padding"""
     return round(sum(9 if ch == " " else 14.6 for ch in text) + 28)
 
 
-def badge_strip(left, top, on):
+def badge_strip(left: int, top: int, on: bool) -> str:
     """Text badges: fixed columns (a grouplist or button in a list layout is evaluated against the selected item,
     not each row, so nothing can flow), each column as wide as its longest badge, each badge an outlined pill
     sized to its own text and shown when it is its column's first match. Logo badges (sd.logobadges): the
@@ -85,7 +87,7 @@ def badge_strip(left, top, on):
     return "\n".join(parts) + "\n" + logo_strip(left, top, on)
 
 
-def logo_strip(left, top, on):
+def logo_strip(left: int, top: int, on: bool) -> str:
     x, parts = left, []
     for name, w, _opts in BADGES:
         w = round(w * SCALE)
@@ -104,7 +106,7 @@ def logo_strip(left, top, on):
 FULL = "!String.IsEmpty(ListItem.Property(tikiskins.perform_full_search))"
 
 
-def row(on, lid=2000):
+def row(on: bool, lid: int = 2000) -> str:
     ink = C("on_ink") if on else C("ink")
     body = C("on_ink") if on else C("body")
     soft = C("on_ink") if on else C("ink2")
@@ -136,7 +138,7 @@ def row(on, lid=2000):
 \t\t\t\t\t</control>"""
 
 
-def results_list(lid, style):
+def results_list(lid: int, style: str) -> str:
     return f"""\t\t<control type="fixedlist" id="{lid}">
 \t\t\t<left>{COL}</left><top>{LIST_TOP}</top><width>{COL_W}</width><height>{ROW_H * ROWS}</height>
 \t\t\t<orientation>vertical</orientation>
@@ -153,7 +155,7 @@ def results_list(lid, style):
 \t\t</control>"""
 
 
-def ring(poster, title):
+def ring(poster: str, title: str) -> str:
     """(No fade-in: these windows open one after another over the same poster, and a fade dimmed it each time.)
     The station page's poster in its ring (St_Poster), same place and size: 5 px ring, 6 px gap, radii 17 / 12 / 6."""
     return f"""\t\t<control type="image"><left>-8</left><top>112</top><width>502</width><height>667</height><texture border="100" colordiffuse="{C('shadow')}">sd/shadow_big.png</texture></control>
@@ -164,19 +166,19 @@ def ring(poster, title):
 \t\t<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture background="true" diffuse="sd/mask_330x495.png">{poster}</texture></control>"""
 
 
-def title(label, probe_id):
+def title(label: str, probe_id: int) -> str:
     """The station page's title (St_Text): disp_84, or disp_60 when it needs two lines (measured by a textbox)."""
     return f"""\t\t<control type="textbox" id="{probe_id}"><left>480</left><top>200</top><width>1376</width><height>96</height><font>disp_84</font><textcolor>clear</textcolor><label>{label}</label></control>
 \t\t<control type="label"><left>476</left><top>196</top><width>1380</width><height>104</height><font>disp_84</font><textcolor>{C('ink')}</textcolor><align>left</align><aligny>center</aligny><label>{label}</label><visible>!Integer.IsGreater(Container({probe_id}).NumPages,1)</visible></control>
 \t\t<control type="label"><left>478</left><top>210</top><width>1380</width><height>80</height><font>disp_60</font><textcolor>{C('ink')}</textcolor><align>left</align><aligny>center</aligny><label>{label}</label><visible>Integer.IsGreater(Container({probe_id}).NumPages,1)</visible></control>"""
 
 
-def caption(text):
+def caption(text: str) -> str:
     return (f'\t\t<control type="label"><left>480</left><top>168</top><width>1376</width><height>30</height><font>caps_21</font>'
             f'<textcolor>{C("ink2")}</textcolor><align>left</align><aligny>top</aligny><label>{text}</label></control>')
 
 
-def facts(text, ep=None, rest_on_ep=True):
+def facts(text: str, ep: str | None = None, rest_on_ep: bool = True) -> str:
     """the line under the title; for an episode (ep: the properties' prefix, e.g. "Window.Property(tikiskins.sd", set
     by plugin.video.ppgrid/sd_pov_hooks.py) it starts with the episode - "S6 E5  ·  Jaipur Aviv" - and the rest follows
     in grey (rest_on_ep) or goes"""
@@ -184,8 +186,11 @@ def facts(text, ep=None, rest_on_ep=True):
              f'<textcolor>{C("ink")}</textcolor><label>{text}</label>{"" if not ep else f"<visible>String.IsEmpty({ep}.episode))</visible>"}</control>')
     if not ep:
         return plain
-    lab = lambda t, col, vis: (f'<control type="label"><width>auto</width><height>40</height><font>semi_26</font><textcolor>{C(col)}</textcolor>'
+
+    def lab(t: str, col: str, vis: str) -> str:
+        return (f'<control type="label"><width>auto</width><height>40</height><font>semi_26</font><textcolor>{C(col)}</textcolor>'
                                f'<label>{t}</label><visible>{vis}</visible></control>')
+
     on = f"!String.IsEmpty({ep}.episode))"
     rest = (lab("  ·  ", "ink2", on) + lab(text, "ink2", on)) if rest_on_ep else ""
     return (plain + f'\n\t\t<control type="grouplist"><left>480</left><top>308</top><width>1376</width><height>40</height>'
@@ -193,7 +198,7 @@ def facts(text, ep=None, rest_on_ep=True):
             + lab(f"$INFO[{ep}.episode)]$INFO[{ep}.epname),  ·  ,]", "ink", on) + rest + '</control>')
 
 
-def loading_view():
+def loading_view() -> str:
     """"Looking for copies..." and the line it travels along (the bar POV drives sits on top of the track)."""
     return f"""\t\t\t<control type="group">
 \t\t\t\t<control type="label"><left>{COL}</left><top>392</top><width>{COL_W}</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>{C('ink2')}</textcolor><label>Looking for sources…</label></control>
@@ -205,7 +210,8 @@ CLOCK = (f'\t\t<control type="label"><left>1500</left><top>64</top><width>356</w
          f'<textcolor>{C("ink")}</textcolor><align>right</align><label>$INFO[System.Time]</label></control>')
 
 
-def page(cap, title_label, facts_label, poster, probe, ep=None, rest_on_ep=True):
+def page(cap: str, title_label: str, facts_label: str, poster: str, probe: int, ep: str | None = None,
+         rest_on_ep: bool = True) -> str:
     """the page's own picture (background and clock outside the moving group: see main)"""
     return f"""{ring(poster, title_label)}
 {caption(cap)}
@@ -222,7 +228,7 @@ MORPH = ("[String.IsEqual(Window(Home).Property(pp.play),1) | String.IsEqual(Win
          " + String.IsEmpty(Window(Home).Property(sd.pov.back))")
 
 
-def morph_includes():
+def morph_includes() -> str:
     return f"""\t<expression name="PovMorph">{MORPH}</expression>
 \t<include name="PovMorph_Hide">
 \t\t<animation effect="fade" start="100" end="0" time="200" condition="$EXP[PovMorph]" reversible="true">Conditional</animation>
@@ -239,7 +245,7 @@ def morph_includes():
 \t</include>"""
 
 
-def cover_include():
+def cover_include() -> str:
     """Home's cover while POV plays something chosen on Home (Continue Watching): POV closes a window a moment
     before it opens the next, and without the station page underneath Home showed through for a few frames. The
     cover is POV's loading screen as it looks on its own (UP higher), from sd.cw.* (set by the tile); it stays until
@@ -264,7 +270,7 @@ def cover_include():
 \t</include>"""
 
 
-def main():
+def main() -> None:
     W = "Window.Property"
     results = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/make_sd_sources.py - edit that script, not this file.
@@ -305,7 +311,7 @@ def main():
 """
     P = "Window.Property(tikiskins.source_progress"
 
-    def pill(bid, label, x):
+    def pill(bid: int, label: str, x: int) -> str:
         return f"""\t\t\t<control type="button" id="{bid}">
 \t\t\t\t<left>{x}</left><top>0</top><width>300</width><height>64</height>
 \t\t\t\t<font>semi_22</font><textcolor>{C('ink')}</textcolor><focusedcolor>{C('on_ink')}</focusedcolor><align>center</align><aligny>center</aligny>

@@ -17,6 +17,8 @@ the decoder's input: 60 bars, each a full-height image squashed to its level (0-
 
 Run from the repo root:  python3 tools/make_sd_stats.py
 """
+from __future__ import annotations
+
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/DialogPlayerProcessInfo.xml"
@@ -30,17 +32,17 @@ COL_W, KEY_W, ROW_H = 560, 150, 36
 TOP = 384
 
 
-def p(k):
+def p(k: str) -> str:
     return P.format(k)
 
 
-def info(k, pre="", post=""):
+def info(k: str, pre: str = "", post: str = "") -> str:
     return f"$INFO[{p(k)},{pre},{post}]" if (pre or post) else f"$INFO[{p(k)}]"
 
 
-def row(key, value, visible="true", colour="$VAR[C_ink]", warn=None):
+def row(key: str, value: str, visible: str = "true", colour: str = "$VAR[C_ink]", warn: str | None = None) -> str:
     """a key and its value; warn: a condition that shows the value in the warning colour instead"""
-    def val(col, vis=""):
+    def val(col: str, vis: str = "") -> str:
         return (f'<control type="label"><left>{KEY_W}</left><top>0</top><width>{COL_W - KEY_W}</width><height>{ROW_H}</height>'
                 f'<aligny>center</aligny><font>semi_18</font><textcolor>{col}</textcolor><label>{value}</label>{vis}</control>')
     values = (val(colour) if not warn else
@@ -52,7 +54,7 @@ def row(key, value, visible="true", colour="$VAR[C_ink]", warn=None):
 				</control>'''
 
 
-def head(title, colour, gap=True):
+def head(title: str, colour: str, gap: bool = True) -> str:
     top = 14 if gap else 0
     return f'''				<control type="group"><width>{COL_W}</width><height>{40 + top}</height>
 					<control type="image"><left>0</left><top>{top + 12}</top><width>16</width><height>16</height><texture colordiffuse="$VAR[C_card]">sd/disc_14.png</texture></control>
@@ -61,7 +63,7 @@ def head(title, colour, gap=True):
 				</control>'''
 
 
-def column(x, parts):
+def column(x: int, parts: list[str]) -> str:
     return f'''		<control type="grouplist">
 			<left>{x}</left><top>{TOP}</top><width>{COL_W}</width><height>{1000 - TOP}</height>
 			<orientation>vertical</orientation><itemgap>0</itemgap><usecontrolcoords>false</usecontrolcoords>
@@ -69,7 +71,7 @@ def column(x, parts):
 		</control>'''
 
 
-def bars():
+def bars() -> str:
     out = []
     for i in range(BARS):
         x = GRAPH_X + i * PITCH + (PITCH - BAR_W) // 2
@@ -83,7 +85,7 @@ def bars():
     return "\n".join(out)
 
 
-def build():
+def build() -> str:
     video = [head("Video", "l_lead", gap=False),
              row("Resolution", info("size") + "$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videodar),  ·  ,:1]", "Player.HasVideo"),
              row("Frame rate", "$INFO[Player.Process(videofps),, fps]$INFO[Player.Process(deintmethod),  ·  deinterlace ,]", "Player.HasVideo"),

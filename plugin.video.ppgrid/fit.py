@@ -1,6 +1,12 @@
-"""Text as wide as the skins' body font (Hanken Grotesk Regular) draws it: Kodi can only cut a text box off in the middle of a sentence,
-so what doesn't fit is cut here, at a word, with an ellipsis."""
+"""Text as wide as the skins' body font (Hanken Grotesk Regular) draws it: Kodi can only cut a text box off in the
+middle of a sentence, so what doesn't fit is cut here, at a word, with an ellipsis."""
+from __future__ import annotations
+
 import unicodedata
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from shared import Item          # (shared needs Kodi; the generators use this file without it)
 
 # thousandths of the size: the characters that wide (from the font)
 WIDE = {
@@ -75,7 +81,7 @@ WIDTH = {c: w for w, chars in WIDE.items() for c in chars}
 SPARE = 0.985                   # (kerning)
 
 
-def width(text, size):
+def width(text: str, size: int) -> float:
     total = 0
     for c in text:
         w = WIDTH.get(c)
@@ -85,7 +91,7 @@ def width(text, size):
     return total * size / 1000
 
 
-def clip(text, box, lines, size):
+def clip(text: str, box: int, lines: int, size: int) -> str:
     """text as it fits in a box of so many lines; "" for none"""
     text = (text or "").replace("\r", "").replace("\xa0", " ").strip()
     room, out = box * SPARE, []
@@ -118,9 +124,9 @@ def clip(text, box, lines, size):
 CLIPS = {"plot3": (704, 3, 25), "plot2": (704, 2, 25), "plotline": (1240, 2, 23), "plotline3": (1240, 3, 23)}
 
 
-def clips(items):
-    for _url, li, _folder in items:
+def clips(items: list[Item]) -> None:
+    for _path, li, _folder in items:
         tag = li.getVideoInfoTag()
         text = tag.getPlot()
         if text:
-            li.setProperties({k: clip(text, *box) for k, box in CLIPS.items()})
+            li.setProperties({name: clip(text, *box) for name, box in CLIPS.items()})

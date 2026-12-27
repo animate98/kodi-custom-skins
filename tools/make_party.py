@@ -14,12 +14,15 @@ Properties: Window.Property(wp.*) and the lists' own, set by resources/lib/watch
 Also draws the icon (two people) for the player's button, the home menu and the add-on. Standard library only.
     python3 tools/make_party.py && python3 tools/make_mj_4k.py
 """
-import struct
+from __future__ import annotations
+
 import sys
-import zlib
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from png import encode  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 ADDON, SKIN = ROOT / "script.watchparty", ROOT / "skin.majan.custom"
 T = "$ADDON[script.watchparty {}]".format
@@ -28,15 +31,15 @@ HEAD = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
-def P(name, pre="", post=""):
+def P(name: str, pre: str = "", post: str = "") -> str:
     return f"$INFO[Window.Property(wp.{name}),{pre},{post}]" if pre or post else f"$INFO[Window.Property(wp.{name})]"
 
 
-def has(name):
+def has(name: str) -> str:
     return f"!String.IsEmpty(Window.Property(wp.{name}))"
 
 
-def L(name):
+def L(name: str) -> str:
     return f"$INFO[ListItem.Property({name})]"
 
 
@@ -50,21 +53,21 @@ class Majan:
          "rule": "hairline_strong", "hair": "hairline", "raised": "bg_raised", "bg": "bg", "veil": "dim_video", "edge": "border_button"}
     slide = '<include content="Anim_SidePanel"><param name="offset" value="80"/></include>'
 
-    def page(self, head):
+    def page(self, head: str) -> str:
         return (f'<include>Majan_Background</include><include content="Majan_TopBar"><param name="index_on" value="false"/>'
                 f'<param name="title" value="{head}"/></include>')
 
-    def button(self, bid, text, x, y, w, nav, visible="true"):
+    def button(self, bid: int, text: str, x: int, y: int, w: int, nav: dict[str, Any], visible: str = "true") -> str:
         n = "".join(f'<param name="on{k}" value="{v}"/>' for k, v in nav.items())
         return (f'<include content="Majan_ButtonSecondary"><param name="id" value="{bid}"/><param name="left" value="{x}"/><param name="top" value="{y}"/>'
                 f'<param name="width" value="{w}"/><param name="label" value="{text}"/><param name="visible" value="{visible}"/>{n}</include>')
 
-    def focus(self, x, y, w, h, visible="true"):
+    def focus(self, x: int, y: int, w: int, h: int, visible: str = "true") -> str:
         size, mask = ("Pic", f'<param name="mask" value="px/pic_{w}x{h}.png"/>') if h > 200 else ("Small", "")      # a poster, or a row
         return (f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
                 f'<include content="Majan_FocusFrameAlways">{mask}<param name="size" value="{size}"/><param name="visible" value="{visible}"/></include></control>')
 
-    def art(self, x, y, w, h, src):
+    def art(self, x: int, y: int, w: int, h: int, src: str) -> str:
         return (f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
                 f'<include content="Majan_Artwork"><param name="mask_round" value="px/pic_{w}x{h}.png"/><param name="art" value="{src}"/><param name="title" value=""/></include></control>')
 
@@ -80,18 +83,18 @@ class Plain(Majan):
     slide = ('<animation type="WindowOpen"><effect type="fade" start="0" end="100" time="200"/><effect type="slide" start="80,0" end="0,0" time="200" tween="cubic" easing="out"/></animation>'
              '<animation type="WindowClose"><effect type="fade" start="100" end="0" time="140"/></animation>')
 
-    def page(self, head):
+    def page(self, head: str) -> str:
         return (self.box(0, 0, 1920, 1080, "bg")
                 + f'<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><aspectratio>scale</aspectratio><fadetime>300</fadetime>'
                   f'<texture background="true" colordiffuse="26FFFFFF">{P("fanart")}</texture></control>'
                 + self.text(96, 48, 1200, 40, "head", "text", head) + self.box(96, 112, 1728, 1, "rule"))
 
-    def edges(self, colour, w=2):
+    def edges(self, colour: str, w: int = 2) -> str:
         return "".join(f'<control type="image"><{a}>0</{a}><{b}>0</{b}><{k}>0</{k}><{e}>{w}</{e}><texture colordiffuse="{self.c[colour]}">{self.white}</texture></control>'
                        for a, b, k, e in (("left", "right", "top", "height"), ("left", "right", "bottom", "height"),
                                           ("top", "bottom", "left", "width"), ("top", "bottom", "right", "width")))
 
-    def button(self, bid, text, x, y, w, nav, visible="true"):
+    def button(self, bid: int, text: str, x: int, y: int, w: int, nav: dict[str, Any], visible: str = "true") -> str:
         n = "".join(f"<on{k}>{v}</on{k}>" for k, v in nav.items())
         on = f"Control.HasFocus({bid})"
         return (f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>58</height><visible>{visible}</visible>'
@@ -99,25 +102,25 @@ class Plain(Majan):
                 f'<control type="button" id="{bid}"><width>{w}</width><height>58</height><label>{text}</label><font>{self.fonts["button"]}</font><align>center</align><aligny>center</aligny>'
                 f'<textcolor>{self.c["text"]}</textcolor><focusedcolor>{self.c["bg"]}</focusedcolor><texturefocus colordiffuse="{self.c["accent"]}">{self.white}</texturefocus><texturenofocus/>{n}</control></control>')
 
-    def focus(self, x, y, w, h, visible="true"):
+    def focus(self, x: int, y: int, w: int, h: int, visible: str = "true") -> str:
         return f'<control type="group"><left>{x - 5}</left><top>{y - 5}</top><width>{w + 10}</width><height>{h + 10}</height><visible>{visible}</visible>{self.edges("accent")}</control>'
 
-    def art(self, x, y, w, h, src):
+    def art(self, x: int, y: int, w: int, h: int, src: str) -> str:
         return (self.box(x, y, w, h, "raised") + f'<control type="image"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
                 f'<aspectratio>scale</aspectratio><texture background="true">{src}</texture></control>')
 
 
-def box(self, x, y, w, h, colour, extra=""):
+def box(self, x: int, y: int, w: int, h: int, colour: str, extra: str = "") -> str:
     return (f'<control type="image"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
             f'<texture colordiffuse="{self.c[colour]}">{self.white}</texture>{extra}</control>')
 
 
-def text(self, x, y, w, h, font, colour, label, align="left", extra=""):
+def text(self, x: int, y: int, w: int, h: int, font: str, colour: str, label: str, align: str = "left", extra: str = "") -> str:
     return (f'<control type="label"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height><align>{align}</align><aligny>center</aligny>'
             f'<font>{self.fonts[font]}</font><textcolor>{self.c[colour]}</textcolor><label>{label}</label>{extra}</control>')
 
 
-def para(self, x, y, w, h, label, colour="body"):
+def para(self, x: int, y: int, w: int, h: int, label: str, colour: str = "body") -> str:
     return (f'<control type="textbox"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height><font>{self.fonts["body"]}</font>'
             f'<textcolor>{self.c[colour]}</textcolor><label>{label}</label></control>')
 
@@ -125,21 +128,22 @@ def para(self, x, y, w, h, label, colour="body"):
 Majan.box, Majan.text, Majan.para = box, text, para
 
 
-def group(x, y, w, h, inside, visible="", tail=""):
+def group(x: int, y: int, w: int, h: int, inside: str, visible: str = "", tail: str = "") -> str:
     v = f"<visible>{visible}</visible>" if visible else ""
     return f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>{v}{tail}\n' + inside + "</control>"
 
 
-def window(t, name, default, parts, more=""):
+def window(t: Majan | Plain, name: str, default: int, parts: list[str], more: str = "") -> str:
     return HEAD.format(t.note) + (f'<window>\n<defaultcontrol always="true">{default}</defaultcontrol>\n{more}<controls>\n' + "\n".join(parts) + "\n</controls>\n</window>\n")
 
 
-def below(to, cid):
+def below(to: int, cid: int) -> tuple[str, str]:
     """from one list to what is straight above or below in another of the same pitch (if it has anything): when, what"""
     return f"Integer.IsGreater(Container({to}).NumItems,0)", f"SetFocus({to},$INFO[Container({cid}).Position])"
 
 
-def container(cid, kind, x, y, w, h, orient, iw, ih, item, nav, extra=""):
+def container(cid: int, kind: str, x: int, y: int, w: int, h: int, orient: str, iw: int, ih: int, item: Callable,
+              nav: dict[str, Any], extra: str = "") -> str:
     n = "".join(f'<on{k} condition="{v[0]}">{v[1]}</on{k}>' if isinstance(v, tuple) else f"<on{k}>{v}</on{k}>" for k, v in nav.items())
     return (f'<control type="{kind}" id="{cid}"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height><orientation>{orient}</orientation>'
             f'<scrolltime tween="cubic" easing="out">200</scrolltime>{n}{extra}\n<itemlayout width="{iw}" height="{ih}">{item(False)}</itemlayout>\n'
@@ -149,7 +153,7 @@ def container(cid, kind, x, y, w, h, orient, iw, ih, item, nav, extra=""):
 G = 14                                  # room around a list for the focus frame
 
 
-def code(t, x, y, w, font="code", gap=12):
+def code(t: Majan | Plain, x: int, y: int, w: int, font: str = "code", gap: int = 12) -> str:
     """six letters, each on its own line"""
     out = []
     for i in range(6):
@@ -158,22 +162,22 @@ def code(t, x, y, w, font="code", gap=12):
     return "".join(out)
 
 
-def qr(t, x, y, size):
+def qr(t: Majan | Plain, x: int, y: int, size: int) -> str:
     return (group(x, y, size, size, t.box(0, 0, size, size, "raised")
             + f'<control type="image"><width>{size}</width><height>{size}</height><texture>{P("qr")}</texture></control>', has("qr")))
 
 
-def face(t, x, y, size):
+def face(t: Majan | Plain, x: int, y: int, size: int) -> str:
     return (t.box(x, y, size, size, "raised") + t.text(x, y, size, size, "head", "dim", L("initial"), "center")
             + f'<control type="image"><left>{x}</left><top>{y}</top><width>{size}</width><height>{size}</height><aspectratio>scale</aspectratio>'
               f'<texture background="true">$INFO[ListItem.Art(thumb)]</texture></control>')
 
 
-def member(t, w, h, size):
+def member(t: Majan | Plain, w: int, h: int, size: int) -> Callable:
     host = "String.IsEqual(ListItem.Property(host),1)"
     me = "String.IsEqual(ListItem.Property(me),1)"
 
-    def item(on):
+    def item(on: bool) -> str:
         tx, tw = G + size + 16, w - 2 * G - size - 20
         role = "".join(t.text(tx, 2 + h // 2, tw, 26, "sub", c, who + ("$INFO[ListItem.Label2,  ·  ]" if who else "$INFO[ListItem.Label2]"), extra=f"<visible>{v}</visible>")
                        for c, who, v in (("accent", T(32034), f"{host} + ![{me}]"), ("accent", f"{T(32037)}, {T(32034)}", f"{host} + {me}"),
@@ -183,10 +187,10 @@ def member(t, w, h, size):
     return item
 
 
-def home(t):
+def home(t: Majan | Plain) -> str:
     y, w = 336, 828
 
-    def room(on):
+    def room(on: bool) -> str:
         return (t.art(G, G, 180, 270, "$INFO[ListItem.Art(poster)]") + (t.focus(G, G, 180, 270, "Control.HasFocus(200)") if on else "")
                 + "".join(t.text(G, 298, 186, 30, "card", "text", "$INFO[ListItem.Label]", extra=f"<scroll>{scroll}</scroll><visible>{v}Control.HasFocus(200)</visible>")
                           for scroll, v in ((("true", ""), ("false", "!")) if on else (("false", "true | "),)))
@@ -204,7 +208,7 @@ def home(t):
     return window(t, "home", 100, [t.page(T(32000))] + blocks, t.search)
 
 
-def signin(t):
+def signin(t: Majan | Plain) -> str:
     x = 96
     return window(t, "signin", 100, [
         t.page(T(32000)), t.text(x, 196, 1000, 76, "title", "text", T(32018)), t.para(x, 296, 900, 80, T(32019)),
@@ -216,10 +220,10 @@ def signin(t):
         qr(t, 1264, 196, 560)])
 
 
-def action(t, w, h):
+def action(t: Majan | Plain, w: int, h: int) -> Callable:
     value = "!String.IsEmpty(ListItem.Property(value))"
 
-    def item(on):
+    def item(on: bool) -> str:
         iw = w - 2 * G
         return (t.box(G, G, iw, h - 2 * G, "raised") + t.text(G + 20, h // 2 - 32, iw - 40, 34, "name", "text", "$INFO[ListItem.Label]")
                 + t.text(G + 20, h // 2 + 4, iw - 40, 26, "sub", "dim", "$INFO[ListItem.Label2]")
@@ -228,7 +232,7 @@ def action(t, w, h):
     return item
 
 
-def room(t):
+def room(t: Majan | Plain) -> str:
     x, w = 680, 1144
     aw, mw = 293, 293
     inside = has("qr")
@@ -249,7 +253,7 @@ def room(t):
         container(310, "panel", x - G, 824, 4 * mw + 4, 176, "vertical", mw, 88, member(t, mw, 88, 56), {"up": below(300, 310), "down": "noop", "left": "noop", "right": "noop"})])
 
 
-def player(t):
+def player(t: Majan | Plain) -> str:
     x, w = 72, 576
     aw = w + 2 * G
     fade = ('<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>'
@@ -270,9 +274,9 @@ def player(t):
         ]), tail=t.slide)])
 
 
-def action2(t, w, h):
+def action2(t: Majan | Plain, w: int, h: int) -> Callable:
     """the panel's rows: less room between"""
-    def item(on):
+    def item(on: bool) -> str:
         iw = w - 2 * G
         return (t.box(G, 6, iw, h - 12, "raised") + t.text(G + 20, h // 2 - 33, iw - 40, 34, "name", "text", "$INFO[ListItem.Label]")
                 + t.text(G + 20, h // 2 + 3, iw - 40, 26, "sub", "dim", "$INFO[ListItem.Label2]")
@@ -282,9 +286,9 @@ def action2(t, w, h):
 
 
 # ---- pictures ----------------------------------------------------------------------------------------------------
-def people(x, y):
+def people(x: float, y: float) -> bool:
     """two people side by side, in a 28-unit square: is this point ink?"""
-    def one(cx, cy, r, wide, top, foot):
+    def one(cx: float, cy: int, r: float, wide: float, top: float, foot: float) -> bool:
         if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
             return True
         return top <= y <= foot and ((x - cx) / wide) ** 2 + ((y - foot) / (foot - top)) ** 2 <= 1
@@ -293,21 +297,25 @@ def people(x, y):
     return front or (one(19.6, 10, 3.8, 7, 15.6, 24) and not clear)
 
 
-def png(path, size, colour, back=None, scale=1.0):
-    ss, k = 4, 28 / size
-    rows = b""
-    for py in range(size):
-        row = bytearray(b"\0")
-        for px in range(size):
-            n = sum(people(14 + ((px + (i + .5) / ss) * k - 14) / scale, 14 + ((py + (j + .5) / ss) * k - 14) / scale) for i in range(ss) for j in range(ss)) / ss ** 2
-            row += bytes(round(b + (c - b) * n) for b, c in zip(back, colour)) + b"\xff" if back else bytes(colour) + bytes([round(255 * n)])
-        rows += bytes(row)
-    chunk = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+def draw_people(path: Path, size: int, colour: tuple[int, int, int], back: tuple[int, int, int] | None = None,
+                scale: float = 1.0) -> None:
+    """the add-on's two people; back: the ground's colour (none: transparent)"""
+    steps, unit = 4, 28 / size          # steps x steps samples a pixel
+
+    def place(at: int, step: int) -> float:
+        return 14 + ((at + (step + .5) / steps) * unit - 14) / scale
+
+    def pixel(x: int, y: int) -> bytes:
+        covered = sum(people(place(x, i), place(y, j)) for i in range(steps) for j in range(steps)) / steps ** 2
+        if back:
+            return bytes(round(b + (c - b) * covered) for b, c in zip(back, colour)) + b"\xff"
+        return bytes(colour) + bytes([round(255 * covered)])
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+    path.write_bytes(encode(size, [b"".join(pixel(x, y) for x in range(size)) for y in range(size)]))
 
 
-def main():
+def main() -> None:
     for t, out in ((Plain(), ADDON / "resources/skins/Default/1080i"), (Majan(), SKIN / "1080i")):
         out.mkdir(parents=True, exist_ok=True)
         for name, make in (("home", home), ("signin", signin), ("room", room), ("player", player)):
@@ -315,8 +323,8 @@ def main():
     media = ADDON / "resources/skins/Default/media"
     media.mkdir(parents=True, exist_ok=True)
     (media / "white.png").write_bytes((SKIN / "media/common/white.png").read_bytes())
-    png(SKIN / "media/icons/osd_party.png", 112, (255, 255, 255))
-    png(ADDON / "icon.png", 512, (242, 242, 242), (18, 19, 23), 0.62)
+    draw_people(SKIN / "media/icons/osd_party.png", 112, (255, 255, 255))
+    draw_people(ADDON / "icon.png", 512, (242, 242, 242), (18, 19, 23), 0.62)
     print("wrote wp_home, wp_signin, wp_room, wp_player (plain and Majan's), osd_party.png, icon.png")
 
 

@@ -6,6 +6,8 @@ before it, as a hairline ("Doomsda|y"). Here every simple glyph gets one more co
 its right: its picture grows by a few empty pixels and nothing drawn changes. Runs once (skips a font it has done).
 Standard library only. Run from the repo root:  python3 tools/make_mj_font.py
 """
+from __future__ import annotations
+
 import struct
 from pathlib import Path
 
@@ -13,86 +15,110 @@ FONT = Path(__file__).resolve().parent.parent / "skin.majan.custom/fonts/MajanDi
 MARGIN = 16      # per 1000 of the em
 
 
-def main():
-    data = FONT.read_bytes()
-    n = struct.unpack(">H", data[4:6])[0]
+def read(data: bytes) -> dict[bytes, bytearray]:
+    """the font's tables by name"""
     tables = {}
-    for i in range(n):
-        tag, _c, off, length = struct.unpack(">4sLLL", data[12 + 16 * i:28 + 16 * i])
-        tables[tag] = bytearray(data[off:off + length])
+    for i in range(struct.unpack(">H", data[4:6])[0]):
+        tag, _sum, offset, length = struct.unpack(">4sLLL", data[12 + 16 * i:28 + 16 * i])
+        tables[tag] = bytearray(data[offset:offset + length])
+    return tables
+
+
+def checksum(data: bytearray) -> int:
+    return sum(struct.unpack(f">{(len(data) + 3) // 4}L", bytes(data) + bytes(-len(data) % 4))) & 0xffffffff
+
+
+def written(tables: dict[bytes, bytearray]) -> bytearray:
+    """the font file with these tables"""
+    count = len(tables)
+    power = count.bit_length() - 1
+    directory = struct.pack(">LHHHH", 0x10000, count, 16 << power, power, count * 16 - (16 << power))
+    body, start, head_at = bytearray(), 12 + 16 * count, 0
+    for tag in sorted(tables):
+        table = tables[tag]
+        if tag == b"head":
+            head_at = start + len(body)
+        directory += struct.pack(">4sLLL", tag, checksum(table), start + len(body), len(table))
+        body += table + bytes(-len(table) % 4)
+    font = bytearray(directory + body)
+    font[head_at + 8:head_at + 12] = struct.pack(">L", (0xB1B0AFBA - checksum(font)) & 0xffffffff)
+    return font
+
+
+def points(glyph: bytes, contours: int) -> tuple[tuple[int, ...], list[int], list[int], list[int]]:
+    """a simple glyph's (last point of each contour, flags, x of each point, y of each point)"""
+    ends = struct.unpack(f">{contours}H", glyph[10:10 + 2 * contours])
+    at = 10 + 2 * contours
+    at += 2 + struct.unpack(">H", glyph[at:at + 2])[0]              # hints point at glyph points by number: dropped
+    flags = []
+    while len(flags) <= ends[-1]:
+        flag = glyph[at]
+        at += 1
+        repeated = flag & 8
+        flags += [flag] * (glyph[at] + 1 if repeated else 1)
+        at += bool(repeated)
+    axes = []
+    for short, same in ((2, 16), (4, 32)):
+        value, places = 0, []
+        for flag in flags:
+            if flag & short:
+                value += glyph[at] if flag & same else -glyph[at]
+                at += 1
+            elif not flag & same:
+                value += struct.unpack(">h", glyph[at:at + 2])[0]
+                at += 2
+            places.append(value)
+        axes.append(places)
+    return ends, flags, *axes
+
+
+def widened(glyph: bytes, contours: int, margin: int) -> bytes:
+    """the glyph with one more contour: three points on one spot, margin to its right"""
+    def steps(places: list[int]) -> bytes:
+        return b"".join(struct.pack(">h", b - a) for a, b in zip([0] + places, places))
+
+    x0, y0, x1, y1 = struct.unpack(">4h", glyph[2:10])
+    ends, flags, xs, ys = points(glyph, contours)
+    on_curve = [flag & 1 | flag & 64 for flag in flags] + [1] * 3
+    xs, ys = xs + [x1 + margin] * 3, ys + [min(max(0, y0), y1)] * 3
+    return (struct.pack(">h4h", contours + 1, x0, y0, x1 + margin, y1) + struct.pack(f">{contours + 1}H", *ends, ends[-1] + 3)
+            + b"\0\0" + bytes(on_curve) + steps(xs) + steps(ys))
+
+
+def main() -> None:
+    tables = read(FONT.read_bytes())
     if b"mjMG" in tables:
         return print("already done")
-    head, maxp, glyf, loca = (tables[t] for t in (b"head", b"maxp", b"glyf", b"loca"))
-    upm, long = struct.unpack(">H", head[18:20])[0], struct.unpack(">h", head[50:52])[0]
+    head, maxp, glyf, loca = (tables[tag] for tag in (b"head", b"maxp", b"glyf", b"loca"))
+    em, long_offsets = struct.unpack(">H", head[18:20])[0], struct.unpack(">h", head[50:52])[0]
     count = struct.unpack(">H", maxp[4:6])[0]
-    offs = struct.unpack(f">{count + 1}L", loca) if long else [2 * v for v in struct.unpack(f">{count + 1}H", loca)]
-    margin, out, new_offs, done = round(MARGIN * upm / 1000), bytearray(), [], 0
-    composite = []
-    for g in range(count):
-        new_offs.append(len(out))
-        d = bytes(glyf[offs[g]:offs[g + 1]])
-        contours = struct.unpack(">h", d[:2])[0] if d else 0
+    offsets = struct.unpack(f">{count + 1}L", loca) if long_offsets else [2 * v for v in struct.unpack(f">{count + 1}H", loca)]
+    margin, out, new_offsets, done, composites = round(MARGIN * em / 1000), bytearray(), [], 0, []
+    for n in range(count):
+        new_offsets.append(len(out))
+        glyph = bytes(glyf[offsets[n]:offsets[n + 1]])
+        contours = struct.unpack(">h", glyph[:2])[0] if glyph else 0
         if contours > 0:
-            x0, y0, x1, y1 = struct.unpack(">4h", d[2:10])
-            ends = struct.unpack(f">{contours}H", d[10:10 + 2 * contours])
-            p = 10 + 2 * contours
-            p += 2 + struct.unpack(">H", d[p:p + 2])[0]            # hints point at glyph points by number: dropped
-            pts, flags = ends[-1] + 1, []
-            while len(flags) < pts:
-                f = d[p]
-                p += 1
-                flags += [f] * (d[p] + 1 if f & 8 else 1)
-                p += bool(f & 8)
-            coords = []
-            for short, same in ((2, 16), (4, 32)):
-                v, line = 0, []
-                for f in flags:
-                    if f & short:
-                        v += d[p] if f & same else -d[p]
-                        p += 1
-                    elif not f & same:
-                        v += struct.unpack(">h", d[p:p + 2])[0]
-                        p += 2
-                    line.append(v)
-                coords.append(line)
-            y = min(max(0, y0), y1)
-            xs, ys = coords[0] + [x1 + margin] * 3, coords[1] + [y] * 3
-            on = [f & 1 | f & 64 for f in flags] + [1] * 3
-            delta = lambda c: b"".join(struct.pack(">h", b - a) for a, b in zip([0] + c, c))
-            d = (struct.pack(">h4h", contours + 1, x0, y0, x1 + margin, y1) + struct.pack(f">{contours + 1}H", *ends, pts + 2)
-                 + b"\0\0" + bytes(on) + delta(xs) + delta(ys))
+            glyph = widened(glyph, contours, margin)
             done += 1
         elif contours < 0:
-            composite.append(g)
-        out += d + bytes(-len(d) % 4)
-    new_offs.append(len(out))
+            composites.append(n)
+        out += glyph + bytes(-len(glyph) % 4)
+    new_offsets.append(len(out))
     # composites are built from the letters above: same margin
-    for g in composite:
-        o = new_offs[g] + 6
-        out[o:o + 2] = struct.pack(">h", struct.unpack(">h", out[o:o + 2])[0] + margin)
-    tables[b"glyf"], tables[b"loca"] = out, bytearray(struct.pack(f">{count + 1}L", *new_offs))
+    for n in composites:
+        right = new_offsets[n] + 6
+        out[right:right + 2] = struct.pack(">h", struct.unpack(">h", out[right:right + 2])[0] + margin)
+    tables[b"glyf"], tables[b"loca"] = out, bytearray(struct.pack(f">{count + 1}L", *new_offsets))
     head[50:52] = struct.pack(">h", 1)
     for at, add in ((6, 3), (8, 1), (10, 24), (12, 8)):            # most points / contours, also in composites
         maxp[at:at + 2] = struct.pack(">H", struct.unpack(">H", maxp[at:at + 2])[0] + add)
-    for t in (b"fpgm", b"prep", b"cvt ", b"DSIG", b"gvar", b"hdmx", b"LTSH"):
-        tables.pop(t, None)
+    for tag in (b"fpgm", b"prep", b"cvt ", b"DSIG", b"gvar", b"hdmx", b"LTSH"):
+        tables.pop(tag, None)
     tables[b"mjMG"] = bytearray(struct.pack(">HH", 1, margin))
     head[8:12] = bytes(4)
-    n = len(tables)
-    k = n.bit_length() - 1
-    top, body, at = struct.pack(">LHHHH", 0x10000, n, 16 << k, k, n * 16 - (16 << k)), bytearray(), 12 + 16 * n
-    summed = lambda b: sum(struct.unpack(f">{(len(b) + 3) // 4}L", bytes(b) + bytes(-len(b) % 4))) & 0xffffffff
-    where = 0
-    for t in sorted(tables):
-        b = tables[t]
-        if t == b"head":
-            where = at + len(body)
-        top += struct.pack(">4sLLL", t, summed(b), at + len(body), len(b))
-        body += b + bytes(-len(b) % 4)
-    font = bytearray(top + body)
-    font[where + 8:where + 12] = struct.pack(">L", (0xB1B0AFBA - summed(font)) & 0xffffffff)
-    FONT.write_bytes(font)
-    print(f"{done} letters and {len(composite)} combined ones got a margin of {margin} units")
+    FONT.write_bytes(written(tables))
+    print(f"{done} letters and {len(composites)} combined ones got a margin of {margin} units")
 
 
 if __name__ == "__main__":

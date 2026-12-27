@@ -47,11 +47,15 @@
 	<include name="Moments_Window">
 		<param name="wait">360</param>
 		<definition>
-			<animation type="WindowOpen" condition="!Skin.HasSetting(majan.reducemotion) + ![$PARAM[open]]"><effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/><effect type="zoom" start="98" end="100" center="auto" time="200" tween="cubic" easing="out"/></animation>
-			<animation type="WindowOpen" condition="Skin.HasSetting(majan.reducemotion)"><effect type="fade" start="0" end="100" time="80"/></animation>
+			<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+				<animation type="WindowOpen" condition="![$PARAM[open]]"><effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/><effect type="zoom" start="98" end="100" center="auto" time="200" tween="cubic" easing="out"/></animation>
+				<animation type="WindowClose" condition="![$PARAM[close]]"><effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/></animation>
+			</include>
+			<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+				<animation type="WindowOpen"><effect type="fade" start="0" end="100" time="80"/></animation>
+				<animation type="WindowClose"><effect type="fade" start="100" end="0" time="60"/></animation>
+			</include>
 			<animation type="WindowClose" condition="$PARAM[close]"><effect type="fade" start="100" end="100" time="$PARAM[wait]"/></animation>
-			<animation type="WindowClose" condition="!Skin.HasSetting(majan.reducemotion) + ![$PARAM[close]]"><effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/></animation>
-			<animation type="WindowClose" condition="Skin.HasSetting(majan.reducemotion)"><effect type="fade" start="100" end="0" time="60"/></animation>
 		</definition>
 	</include>
 	<!-- last on Home: the curtain, and the poster where it stands in the row, until the page has it. Not over a title you moved on to.

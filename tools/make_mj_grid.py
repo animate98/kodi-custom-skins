@@ -16,14 +16,16 @@ One call at a time: page 1, then page 2, then one with each turn (Kodi 22 RC cra
 Run from the repo root, then tools/make_mj_4k.py:
     python3 tools/make_mj_grid.py && python3 tools/make_mj_4k.py
 """
+from __future__ import annotations
+
 import re
-import struct
 import sys
-import zlib
+from collections.abc import Iterator
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_mj_pages import HERE, again, leave, nav_button, push  # noqa: E402
+from png import encode, white  # noqa: E402
 
 SKIN = Path(__file__).resolve().parent.parent / "skin.majan.custom"
 XML = SKIN / "1080i"
@@ -39,25 +41,25 @@ LOGO_W = range(60, 241, 20)                     # majan.py, logo()
 MOVE = 160                                      # how far a page travels as it leaves or arrives
 
 
-def P(name):
+def P(name: str) -> str:
     return f"Window(Home).Property(mj.g.{name})"
 
 
-def cur(k):
+def cur(k: int) -> str:
     return f"String.IsEqual({P('cur')},{k})"
 
 
-def ready(k):
+def ready(k: int) -> str:
     """panel k has the page it is to have"""
     return (f"!String.IsEmpty({P(f'at.{k}')}) + String.IsEqual({P(f'at.{k}')},{P(f'p.{k}')}) + "
             f"Integer.IsGreater(Container({PANELS[k]}).NumItems,0) + !Container({PANELS[k]}).IsUpdating")
 
 
-def either(parts):
+def either(parts: Iterator) -> str:
     return "[" + " | ".join(f"[{p}]" for p in parts) + "]"
 
 
-def panel(k):
+def panel(k: int) -> str:
     me, nxt, prv = PANELS[k], (k + 1) % 3, (k + 2) % 3
     at = f"Container({me}).CurrentItem"
     low = f"Integer.IsGreater({at},{COLS})"                                 # in the second row
@@ -76,11 +78,13 @@ def panel(k):
              for n in range(COLS + 1, 2 * COLS)],
            ("onleft", f"{back} + !{low}", f"SetFocus({PANELS[prv]},{COLS - 1},absolute)")]
     nav = "".join(f'\t\t\t<{t} condition="{c}">{a}</{t}>\n' for t, c, a in nav)
-    item = lambda on: (f'\t\t\t\t<include content="Home_PosterItem">\n\t\t\t\t\t<param name="id" value="{me}"/>\n\t\t\t\t\t<param name="w" value="{PW}"/>\n'
+
+    def item(on: bool) -> str:
+        return (f'\t\t\t\t<include content="Home_PosterItem">\n\t\t\t\t\t<param name="id" value="{me}"/>\n\t\t\t\t\t<param name="w" value="{PW}"/>\n'
                        f'\t\t\t\t\t<param name="h" value="{PH}"/>\n\t\t\t\t\t<param name="dim" value="Show_Dim"/>\n'
                        + ('\t\t\t\t\t<param name="focused" value="true"/>\n' if on else "") + "\t\t\t\t</include>\n")
 
-    def aside(cond, x):
+    def aside(cond: str, x: int) -> str:
         effects = "".join(f'<effect type="{a}" {b} time="{{0}}" tween="cubic" easing="out"/>' for a, b in (("slide", f'start="0,0" end="{x},0"'), ("fade", 'start="100" end="0"')))
         return "".join(f'\t\t\t<animation type="Conditional" condition="{cond} + {m}Skin.HasSetting(majan.reducemotion)" reversible="true">{effects.format(t)}</animation>\n'
                        for m, t in (("!", 240), ("", 0)))
@@ -111,7 +115,7 @@ def panel(k):
 '''
 
 
-def arrow(left, there):
+def arrow(left: bool, there: str) -> str:
     return f'''		<control type="image">
 			<left>{24 if left else 1920 - 24 - 48}</left>
 			<top>{TOP + (ROW_H + PH) // 2 - 24}</top>
@@ -124,7 +128,7 @@ def arrow(left, there):
 '''
 
 
-def window():
+def window() -> str:
     fresh = f"!String.IsEmpty({P('fresh')})"
     shown = either(f"{cur(k)} + {ready(k)}" for k in range(3))
     empty = either(f"{cur(k)} + !String.IsEmpty({P(f'at.{k}')}) + String.IsEqual({P(f'at.{k}')},{P(f'p.{k}')}) + "
@@ -136,8 +140,11 @@ def window():
 			<param name="visible" value="{cur(k)} + {ready(k)}"/>
 		</include>
 ''' for k in range(3))
-    note = lambda text, when: (f'		<control type="label"><left>page_margin</left><top>{TOP}</top><width>page_width</width><height>28</height><font>mono_17</font>'
+
+    def note(text: str, when: str) -> str:
+        return (f'		<control type="label"><left>page_margin</left><top>{TOP}</top><width>page_width</width><height>28</height><font>mono_17</font>'
                                f'<textcolor>text_secondary</textcolor><label>{text}</label><visible>{when}</visible></control>\n')
+
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 {NOTE}
 <!-- A whole list, 20 titles to a page (see the script). -->
@@ -189,17 +196,26 @@ def window():
 '''
 
 
-def topbar():
+def topbar() -> str:
     """the top bar of a folder's page and of a whole list. A streaming service has its logo there: on its own page in place of its
     name, on one of its lists in place of the small words before the list's name"""
-    prop = lambda k: f"Window(Home).Property($PARAM[p].{k})"
+
+    def prop(k: str) -> str:
+        return f"Window(Home).Property($PARAM[p].{k})"
+
     has, xp = f"!String.IsEmpty({prop('logo')})", f"String.IsEmpty({prop('logo')}) + !String.IsEmpty({prop('xplogo')})"
-    image = lambda w, texture, when: (f'\t\t\t\t\t<control type="image"><width>{w}</width><height>topbar_item_h</height>'
+
+    def image(w: int, texture: str, when: str) -> str:
+        return (f'\t\t\t\t\t<control type="image"><width>{w}</width><height>topbar_item_h</height>'
                                       f'<aspectratio align="left" aligny="center">keep</aspectratio>{texture}<visible>{when}</visible></control>\n')
+
     logos = "".join(image(w, f"<texture>$INFO[{prop('logo')}]</texture>", f"{has} + String.IsEqual({prop('logow')},{w})") for w in LOGO_W)
     logos += image(140, f'<texture background="true" colordiffuse="text_primary">$INFO[{prop("xplogo")}]</texture>', xp)
-    small = lambda name, colour: (f'\t\t\t\t\t<control type="label"><top>14</top><width max="400">auto</width><height>30</height><font>mono_14</font><textcolor>{colour}</textcolor>'
+
+    def small(name: str, colour: str) -> str:
+        return (f'\t\t\t\t\t<control type="label"><top>14</top><width max="400">auto</width><height>30</height><font>mono_14</font><textcolor>{colour}</textcolor>'
                                   f'<label>[UPPERCASE]$PARAM[{name}][/UPPERCASE]</label><visible>$PARAM[{name}_on]</visible></control>\n')
+
     return f'''	<!-- params: p = where the properties are (mj.folder, mj.g), index, title, sub; logo_index, logo_title, logo_sub: what stays
 	     beside a logo -->
 	<include name="Grid_TopBar">
@@ -242,7 +258,7 @@ def topbar():
 '''
 
 
-def includes():
+def includes() -> str:
     paths = "".join(f'''	<variable name="Grid_Path{k}">
 		<value condition="!String.IsEmpty({P('base')}) + !String.IsEmpty({P(f'p.{k}')})">$INFO[{P('base')}]&amp;k={k}&amp;p=$INFO[{P(f'p.{k}')}]&amp;at=$INFO[{P('stamp')}]{again(PANELS[k])}</value>
 		<value>special://skin/extras/empty/</value>
@@ -271,7 +287,7 @@ def includes():
 '''
 
 
-def timers():
+def timers() -> str:
     acts = "".join(f'\t\t<onstart condition="{cur(k)}">SetFocus({PANELS[k]},0,absolute)</onstart>\n' for k in range(3))
     return f'''	<timer>
 		<name>mj_grid_focus</name>
@@ -282,25 +298,23 @@ def timers():
 '''
 
 
-def arrow_png(size=96, stroke=3.0):
+def arrow_png(size: int = 96, stroke: float = 3.0) -> bytes:
     """a chevron, 2x its place on the page: two strokes with round ends, white"""
     a, b, c = (36.0, 24.0), (60.0, 48.0), (36.0, 72.0)
 
-    def far(x, y, p, q):
+    def far(x: float, y: float, p: tuple[float, float], q: tuple[float, float]) -> float:
         dx, dy = q[0] - p[0], q[1] - p[1]
         t = max(0.0, min(1.0, ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy)))
         return ((x - p[0] - t * dx) ** 2 + (y - p[1] - t * dy) ** 2) ** 0.5
-    rows = b""
-    for y in range(size):
-        rows += b"\0"
-        for x in range(size):
-            d = min(far(x + .5, y + .5, a, b), far(x + .5, y + .5, b, c))
-            rows += bytes((255, 255, 255, round(255 * max(0.0, min(1.0, stroke - d + .5)))))
-    chunk = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+
+    def alpha(x: int, y: int) -> int:
+        distance = min(far(x + .5, y + .5, a, b), far(x + .5, y + .5, b, c))
+        return round(255 * max(0.0, min(1.0, stroke - distance + .5)))
+
+    return encode(size, [white(bytes(alpha(x, y) for x in range(size))) for y in range(size)])
 
 
-def main():
+def main() -> None:
     (SKIN / "media" / "icons" / "page_next.png").write_bytes(arrow_png())
     (XML / "Includes_Grid.xml").write_text(includes())
     (XML / "Custom_1160_Grid.xml").write_text(window())

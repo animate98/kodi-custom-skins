@@ -10,36 +10,51 @@ its copies. Sources: OK on a copy prepares it while this one keeps playing, then
 same player; POV's loop is held meanwhile (state["swap"]), so it doesn't take the change for a stop. A copy that can't
 be prepared leaves this one playing; one that doesn't start gives way to the old one again.
 """
+from __future__ import annotations
+
+import glob
+import hashlib
+import os
+import re
+import shutil
+import sqlite3
 import threading
 import time
+import urllib.parse
+import urllib.request
+from collections.abc import Callable
+from contextlib import closing
+from typing import Any
 
 import xbmc
 import xbmcgui
+import xbmcvfs
 
 HOME = xbmcgui.Window(10000)
 START_WAIT = 30      # seconds a new copy has to start playing
 
 
-def log(msg, level=xbmc.LOGINFO):
+def log(msg: str, level: int = xbmc.LOGINFO) -> None:
     xbmc.log(f"Six Degrees Custom: player: {msg}", level)
 
 
-def clear():
-    for p in ("sd.osd.cmd", "sd.osd.panel", "sd.osd.episodes", "sd.osd.sources"):
-        HOME.clearProperty(p)
+def clear() -> None:
+    for name in ("sd.osd.cmd", "sd.osd.panel", "sd.osd.episodes", "sd.osd.sources"):
+        HOME.clearProperty(name)
     chapters()
 
 
 class Watch(threading.Thread):
     """waits for the OSD's buttons while one playback runs"""
-    def __init__(self, player, state, link, filename):
-        threading.Thread.__init__(self, daemon=True)
+    def __init__(self, player: Any, state: dict[str, Any], link: str, filename: str) -> None:
+        super().__init__(daemon=True)
         self.player, self.state, self.link, self.done = player, state, link, False
         self.results = [r for r in state.get("results") or [] if isinstance(r, dict)]
         self.current = playing_item(self.results, state.get("resolved"), filename)
         self.named = (None, "")
+        self.pictures = None            # Chapters & bookmarks' pictures being made
 
-    def name_release(self):
+    def name_release(self) -> None:
         """the stats page's release name (a debrid link plays as an opaque id): pp.nowfile, for the title in pp.nowfor"""
         name, title = (self.current or {}).get("name") or "", xbmc.getInfoLabel("VideoPlayer.Title")
         if name and title and self.named != (name, title):      # an episode's title can change once it plays
@@ -47,88 +62,100 @@ class Watch(threading.Thread):
             HOME.setProperty("pp.nowfor", title)
             self.named = (name, title)
 
-    def run(self):
+    def show_buttons(self) -> None:
+        chapters()
+        if getattr(self.player, "mediatype", "") == "episode":
+            HOME.setProperty("sd.osd.episodes", "1")
+        copies = len(self.copies())
+        if copies > 1:
+            HOME.setProperty("sd.osd.sources", str(copies))
+
+    def make_pictures(self) -> None:
+        """Chapters & bookmarks opened: its pictures, once per opening"""
+        if xbmc.getCondVisibility("Window.IsVisible(videobookmarks)"):
+            if self.pictures is None:
+                self.pictures = ChapterPictures(self)
+                self.pictures.start()
+        elif self.pictures is not None and not self.pictures.is_alive():
+            self.pictures = None
+
+    def obey(self, command: str) -> None:
+        """one of the OSD's buttons was pressed"""
+        HOME.clearProperty("sd.osd.cmd")
+        try:
+            {"episodes": self.episodes, "sources": self.sources}[command]()
+        except Exception as e:                          # (POV's own code runs in there: the film must go on)
+            log(f"{command} failed ({e})", xbmc.LOGWARNING)
+            self.state["swap"] = False
+        finally:
+            HOME.clearProperty("sd.osd.cmd")            # pressed again while it opened
+            HOME.clearProperty("sd.osd.panel")
+
+    def run(self) -> None:
         clear()
-        monitor, shown, pictures = xbmc.Monitor(), False, None
+        monitor, shown = xbmc.Monitor(), False
         try:
             while not self.done and not monitor.abortRequested():
                 if not shown and getattr(self.player, "playback_event", None) is True:
                     shown = True
-                    chapters()
-                    if getattr(self.player, "mediatype", "") == "episode":
-                        HOME.setProperty("sd.osd.episodes", "1")
-                    if len(self.copies()) > 1:
-                        HOME.setProperty("sd.osd.sources", str(len(self.copies())))
+                    self.show_buttons()
                 if shown:
                     self.name_release()
-                # Chapters & bookmarks opened: its pictures, once per opening
-                if xbmc.getCondVisibility("Window.IsVisible(videobookmarks)"):
-                    if pictures is None:
-                        pictures = ChapterPictures(self)
-                        pictures.start()
-                elif pictures is not None and not pictures.is_alive():
-                    pictures = None
-                cmd = HOME.getProperty("sd.osd.cmd")
-                if cmd:
-                    HOME.clearProperty("sd.osd.cmd")
-                    try:
-                        {"episodes": self.episodes, "sources": self.sources}[cmd]()
-                    except Exception as e:
-                        log(f"{cmd} failed ({e})", xbmc.LOGWARNING)
-                        self.state["swap"] = False
-                    finally:
-                        HOME.clearProperty("sd.osd.cmd")        # pressed again while it opened
-                        HOME.clearProperty("sd.osd.panel")
+                self.make_pictures()
+                command = HOME.getProperty("sd.osd.cmd")
+                if command:
+                    self.obey(command)
                 monitor.waitForAbort(0.15)
         finally:
             clear()
 
     # --- episodes ---------------------------------------------------------------------------------------------
-    def episodes(self):
+    def season_episodes(self, meta: dict[str, Any], season: int) -> list[dict[str, Any]]:
         from indexers.metadata import season_episodes_meta, tvshow_meta
         from modules import settings
         from modules.utils import get_datetime
-        meta, user = self.player.meta, settings.metadata_user_info()
-        season, episode = int(meta["season"]), int(meta["episode"])
+        user = settings.metadata_user_info()
         try:        # POV 6.12.04 and later: one record; before that the id type and id
             show = tvshow_meta({"id": meta["tmdb_id"]}, user, get_datetime())
         except TypeError:
             show = tvshow_meta("tmdb_id", meta["tmdb_id"], user, get_datetime())
-        show = show or meta
-        eps = season_episodes_meta(season, show, user) or []
+        today = get_datetime().isoformat()[:10]
+        return [e for e in season_episodes_meta(season, show or meta, user) or []
+                if "" < str(e.get("premiered") or "")[:10] <= today]
+
+    def episodes(self) -> None:
+        meta = self.player.meta
+        season, playing = int(meta["season"]), int(meta["episode"])
+        aired = self.season_episodes(meta, season)
         watched = watched_set(meta["tmdb_id"], season)
-        today, items, at = get_datetime().isoformat()[:10], [], 0
-        for e in eps:
-            aired = str(e.get("premiered") or "")[:10]
-            if not aired or aired > today:
-                continue
-            n = int(e.get("episode") or 0)
-            li = xbmcgui.ListItem(e.get("title") or "", offscreen=True)
-            li.setArt({"thumb": e.get("thumb") or ""})
-            mins = int(e.get("duration") or 0) // 60
-            li.setProperties({"facts": f"E{n}" + (f"  ·  {mins} min" if mins else ""), "episode": str(n),
-                              "now": "1" if n == episode else "", "watched": "1" if n in watched and n != episode else ""})
-            if n == episode:
+        items, at = [], 0
+        for episode in aired:
+            number, minutes = int(episode.get("episode") or 0), int(episode.get("duration") or 0) // 60
+            if number == playing:
                 at = len(items)
+            li = xbmcgui.ListItem(episode.get("title") or "", offscreen=True)
+            li.setArt({"thumb": episode.get("thumb") or ""})
+            li.setProperties({"facts": f"E{number}" + (f"  ·  {minutes} min" if minutes else ""), "episode": str(number),
+                              "now": "1" if number == playing else "",
+                              "watched": "1" if number in watched and number != playing else ""})
             items.append(li)
         if not items:
             return
         panel = open_panel("sd_episodes.xml", items, at, {"sd.title": f"Season {season}", "sd.count": str(len(items))})
         show_panel(panel)
-        pick = panel.picked
+        picked = panel.picked
         del panel
-        if pick is None or self.done:
+        if picked is None or self.done:
             return
-        n = int(items[pick].getProperty("episode"))
-        if n == episode:
-            return
-        self.play_episode(meta, season, n, items[pick])
+        number = int(items[picked].getProperty("episode"))
+        if number != playing:
+            self.play_episode(meta, season, number, items[picked])
 
-    def play_episode(self, meta, season, n, item):
+    def play_episode(self, meta: dict[str, Any], season: int, number: int, item: xbmcgui.ListItem) -> None:
         from modules.sources import Sources
         xbmc.executebuiltin("Dialog.Close(videoosd,true)")
         params = {"mode": "play_media", "mediatype": "episode", "tmdb_id": meta["tmdb_id"], "season": str(season),
-                  "episode": str(n)}
+                  "episode": str(number)}
         # the picked one, and nothing POV had lined up after this one
         self.state.update(nextep_play=True, picked=params)
         Sources.nextep_params.clear()
@@ -136,35 +163,35 @@ class Watch(threading.Thread):
         # the skin's hand-off cover while this one closes and the copies are looked for
         HOME.setProperty("sd.cw.title", meta.get("title") or "")
         HOME.setProperty("sd.cw.poster", meta.get("poster") or "")
-        HOME.setProperty("sd.cw.facts", f"S{season} E{n}  ·  {item.getLabel()}")
+        HOME.setProperty("sd.cw.facts", f"S{season} E{number}  ·  {item.getLabel()}")
         HOME.clearProperty("sd.pov.back")
         HOME.setProperty("sd.playcover", "1")
         self.player.stop()
 
     # --- sources ----------------------------------------------------------------------------------------------
-    def copies(self):
+    def copies(self) -> list[dict[str, Any]]:
         return [r for r in self.results if "Uncached" not in (r.get("cache_provider") or "")]
 
-    def sources(self):
-        items, at = [], 0
-        copies = self.copies()
-        for r in copies:
-            name = (r.get("display_name") or r.get("name") or "").replace(".", " ").strip()
-            li = xbmcgui.ListItem(name, offscreen=True)
-            where = r.get("debrid") or (r.get("source") if r.get("scrape_provider") != "external" else "") or ""
-            extra = strip_tags(r.get("extraInfo") or "").strip(" |").replace(" | ", "  ·  ")
-            li.setProperties({"quality": str(r.get("quality") or "SD"),
-                              "facts": "  ·  ".join(x for x in (r.get("size_label") or "", str(where), extra) if x),
-                              "now": "1" if r is self.current else ""})
-            if r is self.current:
-                at = len(items)
-            items.append(li)
-        if not items:
-            return
+    def copy_item(self, copy: dict[str, Any]) -> xbmcgui.ListItem:
+        name = (copy.get("display_name") or copy.get("name") or "").replace(".", " ").strip()
+        li = xbmcgui.ListItem(name, offscreen=True)
+        where = copy.get("debrid") or (copy.get("source") if copy.get("scrape_provider") != "external" else "") or ""
+        extra = strip_tags(copy.get("extraInfo") or "").strip(" |").replace(" | ", "  ·  ")
+        li.setProperties({"quality": str(copy.get("quality") or "SD"),
+                          "facts": "  ·  ".join(x for x in (copy.get("size_label") or "", str(where), extra) if x),
+                          "now": "1" if copy is self.current else ""})
+        return li
 
-        def choose(panel, pick):
+    def sources(self) -> None:
+        copies = self.copies()
+        if not copies:
+            return
+        items = [self.copy_item(copy) for copy in copies]
+        at = next((n for n, copy in enumerate(copies) if copy is self.current), 0)
+
+        def choose(panel: Panel, picked: int) -> bool:
             """prepare the copy with the panel up; True closes it"""
-            item = copies[pick]
+            item = copies[picked]
             if item is self.current:
                 return True
             panel.say("Preparing this source…")
@@ -186,7 +213,7 @@ class Watch(threading.Thread):
         if link and not closing and not self.done:
             self.swap(link, item)
 
-    def resolve(self, item):
+    def resolve(self, item: dict[str, Any]) -> str | None:
         if "unrestricted_link" in item:
             return item["unrestricted_link"]
         from modules.debrid import Source
@@ -196,68 +223,70 @@ class Watch(threading.Thread):
             log(f"copy not resolved ({e})", xbmc.LOGWARNING)
             return None
 
-    def swap(self, link, item):
-        p, st = self.player, self.state
+    def swap(self, link: str, item: dict[str, Any]) -> None:
+        player, state = self.player, self.state
         try:
-            at = p.getTime()
-        except Exception:
+            at = player.getTime()
+        except RuntimeError as e:               # (it ended meanwhile)
+            log(f"copy not switched ({e})")
             return
         old = self.link
         xbmc.executebuiltin("Dialog.Close(videoosd,true)")
-        st["swap"] = True
+        state["swap"] = True
         try:
             if self.begin(link, at):
                 self.link, self.current = link, item
                 chapters()
-                p.meta["url"] = link
-                p.subs_searched = False     # subtitles for the new copy
+                player.meta["url"] = link
+                player.subs_searched = False     # subtitles for the new copy
                 log(f"switched copy at {int(at)} s")
-            elif st.get("swap_user_stop"):
-                log("stopped while switching copy")
             else:
                 log("the new copy didn't start, back to the old one", xbmc.LOGWARNING)
                 xbmcgui.Dialog().notification("Source failed", "Back to the one you were watching",
                                               xbmcgui.NOTIFICATION_INFO, 4000)
                 self.begin(old, at)
         finally:
-            st["swap"] = False
+            state["swap"] = False
 
-    def begin(self, link, at):
+    def begin(self, link: str, at: float) -> bool:
         """play link from second at in this player; True once it plays"""
-        p, st = self.player, self.state
-        st.update(av=False, swap_error=False)
-        li = p.make_listitem()
+        player, state = self.player, self.state
+        state.update(av=False, swap_error=False)
+        li = player.make_listitem()
         li.setContentLookup(False)
-        li.setLabel(p.title)
+        li.setLabel(player.title)
         try:
             from indexers.metadata import art_infodict
             from modules.settings import metadata_user_info
-            li.setArt(art_infodict(p.meta, p.art_provider, metadata_user_info()))
-        except Exception:
-            pass
+            li.setArt(art_infodict(player.meta, player.art_provider, metadata_user_info()))
+        except Exception as e:                  # (POV's own code: the film plays without its pictures)
+            log(f"no pictures for the new copy ({e})", xbmc.LOGDEBUG)
         li.setPath(link)
         li.setProperty("StartOffset", str(max(0, at - 1)))
-        p.play(link, li)
-        monitor = xbmc.Monitor()
-        idle = 0
+        player.play(link, li)
+        if not self.started():
+            return False
+        try:     # in case the offset wasn't taken
+            if abs(player.getTime() - at) > 8:
+                player.seekTime(max(0, at - 1))
+        except RuntimeError as e:
+            log(f"the new copy's place not checked ({e})")
+        return True
+
+    def started(self) -> bool:
+        """does the new copy play? Waits for it (START_WAIT), or until Kodi gave up on it"""
+        state, monitor, idle = self.state, xbmc.Monitor(), 0
         for n in range(START_WAIT * 5):
-            if st["av"]:
-                break
-            if st["swap_error"] or monitor.waitForAbort(0.2):
+            if state["av"]:
+                return True
+            if state["swap_error"] or monitor.waitForAbort(0.2):
                 return False
             # nothing playing and nothing opening for 2 s: Kodi gave up on it
             busy = xbmc.getCondVisibility("Player.HasMedia | Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)")
             idle = 0 if busy else idle + 1
             if n > 10 and idle > 10:
                 return False
-        if not st["av"]:
-            return False
-        try:     # in case the offset wasn't taken
-            if abs(p.getTime() - at) > 8:
-                p.seekTime(max(0, at - 1))
-        except Exception:
-            pass
-        return True
+        return state["av"]
 
 
 CHAPTERS_MAX = 99            # the skin knows this many (Includes_OSD.xml: OSD_BookmarkThumb)
@@ -266,17 +295,17 @@ PICTURE_WAIT = 40            # seconds one picture may take before it's given up
 KEEP = 600                   # chapter pictures kept on disk, the oldest go (each about 60 KB)
 
 
-def kodi_encode(s):
+def kodi_encode(address: str) -> str:
     """the address as Kodi writes it in an image:// path (CURL::Encode): letters, digits and -_.!() as they are,
     everything else %xx in lower case. The same string is the picture's key in Kodi's texture cache."""
     out = []
-    for ch in s.encode("utf-8"):
-        c = chr(ch)
-        out.append(c if c.isascii() and (c.isalnum() or c in "-_.!()") else "%%%02x" % ch)
+    for byte in address.encode("utf-8"):
+        c = chr(byte)
+        out.append(c if c.isascii() and (c.isalnum() or c in "-_.!()") else f"%{byte:02x}")
     return "".join(out)
 
 
-def chapter_base():
+def chapter_base() -> str:
     """image://video@<the copy as dav / davs>/ or "" (a local file: Kodi's own pictures work; a link with headers:
     dav can't send them). Kodi makes a chapter's picture with its own decoder, but not from a web address
     (CDVDFileInfo::CanExtract turns http / https away as internet streams); as dav / davs, Kodi's web file system, the
@@ -288,21 +317,35 @@ def chapter_base():
     return "image://video@" + kodi_encode(("davs" if scheme.lower() == "https" else "dav") + "://" + rest) + "/"
 
 
-def chapters():
+def chapters() -> None:
     """a new copy plays: no pictures yet (Window(Home) sd.chap.<n>, set as each one is made)"""
     for n in range(1, CHAPTERS_MAX + 1):
         HOME.clearProperty(f"sd.chap.{n}")
 
 
-def free_mb():
+def free_mb() -> int:
     try:
         with open("/proc/meminfo") as f:
             for line in f:
                 if line.startswith("MemAvailable:"):
                     return int(line.split()[1]) // 1024
-    except OSError:
-        pass
+    except FileNotFoundError:
+        log("free memory isn't known", xbmc.LOGDEBUG)
     return 10 ** 6       # not Linux: no way to tell, don't hold it back
+
+
+def kodis_picture(url: str) -> str:
+    """the name of Kodi's own copy of a picture, from its texture database; "" when it has none"""
+    databases = sorted(glob.glob(xbmcvfs.translatePath("special://database/Textures*.db")))
+    if not databases:
+        return ""
+    try:
+        with closing(sqlite3.connect(f"file:{databases[-1]}?mode=ro", uri=True, timeout=2)) as db:
+            row = db.execute("select cachedurl from texture where url=?", (url,)).fetchone()
+    except sqlite3.Error as e:
+        log(f"Kodi's pictures not looked up ({e})", xbmc.LOGDEBUG)
+        return ""
+    return row[0] or "" if row else ""
 
 
 class ChapterPictures(threading.Thread):
@@ -310,109 +353,96 @@ class ChapterPictures(threading.Thread):
     outwards, each shown as soon as it's made (sd.chap.<n>) and kept by Kodi, so the view opens with them next time.
     Kodi makes one when an image asks for it: a 1-pixel image on the video window asks, one at a time. The skin shows
     only finished ones - several asked for at once (the panel's every tile) ran the box out of memory."""
-    def __init__(self, watch):
-        threading.Thread.__init__(self, daemon=True)
+    def __init__(self, watch: Watch) -> None:
+        super().__init__(daemon=True)
         self.watch = watch
 
-    def open(self):
+    def open(self) -> bool:
         return xbmc.getCondVisibility("Window.IsVisible(videobookmarks)") and not self.watch.done
 
-    def kept(self, n):
+    def kept(self, n: int) -> str:
         """our own copy of chapter n's picture for this release: Kodi keys its copy by the link, and a debrid link is
         new every time the film is played"""
-        import hashlib
-        import xbmcvfs
-        w = self.watch
-        release = (w.current or {}).get("name") or ""
-        tmdb = (getattr(w.player, "meta", None) or {}).get("tmdb_id", "")
+        release = (self.watch.current or {}).get("name") or ""
+        tmdb = (getattr(self.watch.player, "meta", None) or {}).get("tmdb_id", "")
         if not release:
             return ""
         key = hashlib.sha1(f"{tmdb}|{release}".encode("utf-8")).hexdigest()[:16]
         return xbmcvfs.translatePath(f"special://profile/addon_data/plugin.video.ppgrid/chapters/{key}_{n}.jpg")
 
-    def keep(self, url, n):
+    def keep(self, url: str, n: int) -> str:
         """Kodi's picture, copied to our own (kept()); the oldest go past KEEP pictures"""
-        import os
-        import shutil
-        import sqlite3
-        import xbmcvfs
         dest = self.kept(n)
-        if not dest:
+        cached = kodis_picture(url) if dest else ""
+        if not cached:
             return url
         try:
-            db = sorted(__import__("glob").glob(xbmcvfs.translatePath("special://database/Textures*.db")))[-1]
-            con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=2)
-            try:
-                cached = con.execute("select cachedurl from texture where url=?", (url,)).fetchone()[0]
-            finally:
-                con.close()
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            shutil.copyfile(xbmcvfs.translatePath("special://thumbnails/" + cached), dest)
             folder = os.path.dirname(dest)
-            files = sorted((os.path.join(folder, f) for f in os.listdir(folder)), key=os.path.getmtime)
-            for old in files[:-KEEP]:
+            os.makedirs(folder, exist_ok=True)
+            shutil.copyfile(xbmcvfs.translatePath("special://thumbnails/" + cached), dest)
+            for old in sorted((os.path.join(folder, f) for f in os.listdir(folder)), key=os.path.getmtime)[:-KEEP]:
                 os.remove(old)
-            return dest
-        except Exception as e:
+        except OSError as e:
             log(f"chapter picture not kept ({e})", xbmc.LOGDEBUG)
             return url
+        return dest
 
-    def made(self, url):
-        import sqlite3
-        import xbmcvfs
+    def made_before(self, url: str, n: int) -> str:
+        """the picture of chapter n from an earlier time: this release's, or this link's; "" when there is none"""
+        mine = self.kept(n)
+        if mine and os.path.exists(mine):
+            return mine
+        return self.keep(url, n) if kodis_picture(url) else ""
+
+    def memory_free(self, monitor: xbmc.Monitor) -> bool:
+        """is there enough of it for one more picture? Waits up to 20 s for it"""
+        waited = 0
+        while free_mb() < MEMORY_FLOOR_MB and self.open() and waited < 20:
+            monitor.waitForAbort(1)
+            waited += 1
+        return free_mb() >= MEMORY_FLOOR_MB
+
+    def make(self, url: str, monitor: xbmc.Monitor) -> bool | None:
+        """Kodi makes the picture, as an image on the video window asks for it. True when it did, False when it didn't in
+        PICTURE_WAIT, None when the film ended meanwhile"""
+        window, asking = xbmcgui.Window(12005), xbmcgui.ControlImage(-10, -10, 1, 1, url)
+        started = time.time()
         try:
-            db = sorted(__import__("glob").glob(xbmcvfs.translatePath("special://database/Textures*.db")))[-1]
-            con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=2)
+            window.addControl(asking)
+            while time.time() - started < PICTURE_WAIT and not kodis_picture(url):
+                if monitor.waitForAbort(0.5) or self.watch.done:
+                    return None
+        finally:
             try:
-                row = con.execute("select cachedurl from texture where url=?", (url,)).fetchone()
-            finally:
-                con.close()
-            return bool(row and row[0])
-        except Exception:
-            return False
+                window.removeControl(asking)
+            except RuntimeError as e:           # (the window went first)
+                log(f"the asking image was gone ({e})", xbmc.LOGDEBUG)
+        return bool(kodis_picture(url))
 
-    def run(self):
+    def run(self) -> None:
         base = chapter_base()
         count = min(int(xbmc.getInfoLabel("Player.ChapterCount") or 0), CHAPTERS_MAX)
         if not base or count < 2:
             return
         now = int(xbmc.getInfoLabel("Player.Chapter") or 1)
-        order = sorted(range(1, count + 1), key=lambda n: (n < now, abs(n - now)))
         monitor, fails, made = xbmc.Monitor(), 0, 0
-        for n in order:
+        for n in sorted(range(1, count + 1), key=lambda n: (n < now, abs(n - now))):
             if not self.open() or fails >= 3:
                 break
-            url = f"{base}?chapter={n}"
             if HOME.getProperty(f"sd.chap.{n}"):
                 continue
-            mine = self.kept(n)
-            if mine and __import__("os").path.exists(mine):     # made before, this release
-                HOME.setProperty(f"sd.chap.{n}", mine)
+            url = f"{base}?chapter={n}"
+            picture = self.made_before(url, n)
+            if picture:
+                HOME.setProperty(f"sd.chap.{n}", picture)
                 continue
-            if self.made(url):          # made before, this link
-                HOME.setProperty(f"sd.chap.{n}", self.keep(url, n))
-                continue
-            waited = 0
-            while free_mb() < MEMORY_FLOOR_MB and self.open() and waited < 20:
-                monitor.waitForAbort(1)
-                waited += 1
-            if free_mb() < MEMORY_FLOOR_MB:
+            if not self.memory_free(monitor):
                 log(f"chapter pictures paused: {free_mb()} MB free")
                 break
-            win = xbmcgui.Window(12005)
-            ask = xbmcgui.ControlImage(-10, -10, 1, 1, url)
-            started = time.time()
-            try:
-                win.addControl(ask)
-                while time.time() - started < PICTURE_WAIT and not self.made(url):
-                    if monitor.waitForAbort(0.5) or self.watch.done:
-                        return
-            finally:
-                try:
-                    win.removeControl(ask)
-                except Exception:
-                    pass
-            if self.made(url):
+            done = self.make(url, monitor)
+            if done is None:
+                return
+            if done:
                 HOME.setProperty(f"sd.chap.{n}", self.keep(url, n))
                 made, fails = made + 1, 0
             else:
@@ -422,16 +452,13 @@ class ChapterPictures(threading.Thread):
             log(f"chapter pictures: {made} made")
 
 
-def answers(link):
+def answers(link: str) -> bool:
     """does the link's server send something? Kodi freezes while it opens one that doesn't, so this is asked first,
     with the old copy still playing"""
-    import urllib.parse
-    import urllib.request
-    url, _, opts = str(link).partition("|")
+    url, _, options = str(link).partition("|")
     if not url.startswith("http"):
         return True
-    headers = {"User-Agent": "Kodi", "Range": "bytes=0-1023"}
-    headers.update({k: v for k, v in urllib.parse.parse_qsl(opts)})
+    headers = {"User-Agent": "Kodi", "Range": "bytes=0-1023", **dict(urllib.parse.parse_qsl(options))}
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=8) as r:
             if (r.headers.get("Content-Type") or "").startswith("text/html"):
@@ -442,7 +469,7 @@ def answers(link):
         return False
 
 
-def playing_item(results, resolved, filename):
+def playing_item(results: list[dict[str, Any]], resolved: dict[str, Any] | None, filename: str) -> dict[str, Any] | None:
     same = [r for r in results if r.get("name") == filename]
     for r in same:
         if r is resolved:
@@ -450,12 +477,11 @@ def playing_item(results, resolved, filename):
     return same[0] if same else None
 
 
-def strip_tags(s):
-    import re
-    return re.sub(r"\[/?(?:B|I|COLOR)[^\]]*\]", "", s)
+def strip_tags(text: str) -> str:
+    return re.sub(r"\[/?(?:B|I|COLOR)[^\]]*\]", "", text)
 
 
-def watched_set(tmdb_id, season):
+def watched_set(tmdb_id: int | str, season: int) -> set[int]:
     """the season's watched episodes, as POV has them"""
     try:
         from caches import watched_cache as ws
@@ -467,16 +493,17 @@ def watched_set(tmdb_id, season):
         return set()
 
 
-def open_panel(xml, items, at, props, choose=None):
+def open_panel(xml: str, items: list[xbmcgui.ListItem], at: int, props: dict[str, str],
+               choose: Callable[[Panel, int], bool] | None = None) -> Panel:
     from windows import location
     panel = Panel(xml, location)
     panel.setup(items, at, choose)
-    for k, v in props.items():
-        panel.setProperty(k, v)
+    for name, value in props.items():
+        panel.setProperty(name, value)
     return panel
 
 
-def show_panel(panel):
+def show_panel(panel: Panel) -> None:
     """the panel over the player's controls, which hide but stay open (sd.osd.panel): Back lands on its button again"""
     HOME.setProperty("sd.osd.panel", "1")
     try:
@@ -488,42 +515,44 @@ def show_panel(panel):
 class Panel(xbmcgui.WindowXMLDialog):
     """a list at the right of the picture; OK picks, Back closes"""
     CLOSE = (xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_STOP, xbmcgui.ACTION_PARENT_DIR)
+    LIST = 2000
 
-    def setup(self, items, at, choose):
+    def setup(self, items: list[xbmcgui.ListItem], at: int, choose: Callable[[Panel, int], bool] | None) -> None:
         self.items, self.at, self.choose = items, at, choose
         self.picked = self.link = self.item = None
         self.closing = self.busy = False
 
-    def onInit(self):
-        lst = self.getControl(2000)
-        lst.reset()
-        lst.addItems(self.items)
-        lst.selectItem(self.at)
-        self.setFocusId(2000)
+    def onInit(self) -> None:
+        rows = self.getControl(self.LIST)
+        rows.reset()
+        rows.addItems(self.items)
+        rows.selectItem(self.at)
+        self.setFocusId(self.LIST)
 
-    def say(self, text):
+    def say(self, text: str) -> None:
         self.setProperty("sd.status", text)
 
-    def onAction(self, action):
+    def onAction(self, action: xbmcgui.Action) -> None:
         if action.getId() in self.CLOSE:
             self.closing = True
             self.close()
             if action.getId() == xbmcgui.ACTION_STOP:
                 xbmc.executebuiltin("PlayerControl(Stop)")
 
-    def onClick(self, control):
-        if control != 2000 or self.busy:
+    def onClick(self, control: int) -> None:
+        if control != self.LIST or self.busy:
             return
-        pick = self.getControl(2000).getSelectedPosition()
+        picked = self.getControl(self.LIST).getSelectedPosition()
         if self.choose is None:
-            self.picked = pick
-            return self.close()
+            self.picked = picked
+            self.close()
+            return
         self.busy = True
 
-        def work():
+        def work() -> None:
             done = True
             try:
-                done = self.choose(self, pick)
+                done = self.choose(self, picked)
             finally:
                 self.busy = False
             if done:

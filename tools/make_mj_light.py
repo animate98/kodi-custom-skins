@@ -18,9 +18,12 @@ small one, in % of that).
 
 Run from the repo root, before tools/make_mj_4k.py. Standard library only.
 """
+from __future__ import annotations
+
 import math
 import re
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -45,7 +48,7 @@ CALM = "!Skin.HasSetting(majan.reducemotion)"
 STYLES = {"square": (0, 0), "round": (8, 0), "smooth": (20, mc.SOFT)}      # radius and ease of a picture's corner
 
 
-def edge(r, s):
+def edge(r: int, s: float) -> Callable:
     """-> f(x, y): how far a point lies inside the top left corner of such a card (outside: below 0) and how much its edge faces up, 0..1.
     Measured to the line itself, not to points on it: those would show as ripples along the rim"""
     curve = mc.outline(r, s)[::8] + [(0, (1 + s) * r)] if r else [(0, 0)]
@@ -57,7 +60,7 @@ def edge(r, s):
         if long:
             parts.append((ax, ay, dx / long, dy / long, long))
 
-    def f(x, y):
+    def f(x: float, y: float) -> tuple[float, float]:
         best = None
         for ax, ay, dx, dy, long in parts:
             along = min(long, max(0, (x - ax) * dx + (y - ay) * dy))
@@ -71,12 +74,12 @@ def edge(r, s):
     return f
 
 
-def sheen(y):
+def sheen(y: float) -> float:
     """y: how far down the card, 0..1"""
     return SHEEN * max(0.0, 1 - y / SHEEN_END) ** SHEEN_FALL
 
 
-def light(dist, up):
+def light(dist: float, up: float) -> float:
     """the strength of rim and glow, 0..1. dist in px of the skin; drawn at two pixels each"""
     if dist <= -.25:
         return 0
@@ -85,7 +88,7 @@ def light(dist, up):
     return (1 - (1 - rim) * (1 - glow)) * min(1, dist * 2 + .5)
 
 
-def shade(dist, up, below):
+def shade(dist: float, up: float, below: bool) -> float:
     """outside the card only. below: a lower corner or side"""
     out = -dist
     if out <= -.25 or out >= SHADE_PX:
@@ -94,11 +97,18 @@ def shade(dist, up, below):
     return SHADE * way * (1 - max(out, 0) / SHADE_PX) ** 2 * min(1, out * 2 + .5)
 
 
-def draw():
+def draw() -> None:
     MEDIA.mkdir(parents=True, exist_ok=True)
-    byte = lambda v: min(255, max(0, round(v * 255)))
-    rows = lambda w, h, f: [bytes(byte(f(x, y)) for x in range(w)) for y in range(h)]
-    at = lambda k: (k + .5) / 2
+
+    def byte(v: float) -> int:
+        return min(255, max(0, round(v * 255)))
+
+    def rows(w: int, h: int, f: Callable) -> list[bytes]:
+        return [bytes(byte(f(x, y)) for x in range(w)) for y in range(h)]
+
+    def at(k: int) -> float:
+        return (k + .5) / 2
+
     n, m, tall = B * 2, (B + OUT) * 2, 512
     for name, (r, s) in STYLES.items():
         near = edge(r, s)
@@ -118,11 +128,18 @@ def draw():
 
 
 # ---- XML
-def pieces(kind, b, colour, indent):
+def pieces(kind: str, b: int, colour: str, indent: str) -> str:
     """kind: "" the light, "shade_" the shadow"""
-    t = lambda name, flip="": f'<texture colordiffuse="{colour}"{flip}>{name}</texture>'
-    img = lambda tags, tex: f'{indent}<control type="image">{tags}{tex}</control>\n'
-    px = lambda **k: "".join(f"<{a}>{v}</{a}>" for a, v in k.items())
+
+    def t(name: str, flip: str = "") -> str:
+        return f'<texture colordiffuse="{colour}"{flip}>{name}</texture>'
+
+    def img(tags: str, tex: str) -> str:
+        return f'{indent}<control type="image">{tags}{tex}</control>\n'
+
+    def px(**k: int) -> str:
+        return "".join(f"<{a}>{v}</{a}>" for a, v in k.items())
+
     fx, fy = ' flipx="true"', ' flipy="true"'
     out = ""
     for y, part, fl in (("top", "top", ""), ("bottom", "foot", fy)):
@@ -134,17 +151,24 @@ def pieces(kind, b, colour, indent):
     return out
 
 
-def sheens():
+def sheens() -> str:
     """over the whole card, in its shape. square: a picture that is square in every corner style"""
-    img = lambda mask: (f'\t\t\t<control type="image">\n\t\t\t\t<left>0</left>\n\t\t\t\t<top>0</top>\n\t\t\t\t<right>0</right>\n\t\t\t\t<bottom>0</bottom>\n'
+
+    def img(mask: str) -> str:
+        return (f'\t\t\t<control type="image">\n\t\t\t\t<left>0</left>\n\t\t\t\t<top>0</top>\n\t\t\t\t<right>0</right>\n\t\t\t\t<bottom>0</bottom>\n'
                         f'\t\t\t\t<texture{mask} colordiffuse="white">light/sheen.png</texture>\n\t\t\t</control>\n')
-    when = lambda cond, body: f'\t\t\t<include content="When" condition="{cond}">\n{body}\t\t\t</include>\n'
-    inc = lambda name, body: f'\t<include name="{name}">\n\t\t<definition>\n{body}\t\t</definition>\n\t</include>\n'
+
+    def when(cond: str, body: str) -> str:
+        return f'\t\t\t<include content="When" condition="{cond}">\n{body}\t\t\t</include>\n'
+
+    def inc(name: str, body: str) -> str:
+        return f'\t<include name="{name}">\n\t\t<definition>\n{body}\t\t</definition>\n\t</include>\n'
+
     return (inc("Majan_FocusSheen_", when("!$EXP[IsRounded]", img("")) + when("$EXP[IsRounded] + !$EXP[IsSmooth]", img(' diffuse="$PARAM[mask]"')) + when("$EXP[IsSmooth]", img(' diffuse="smooth/$PARAM[mask]"')))
             + inc("Majan_FocusSheen_square_", img("")))
 
 
-def variables():
+def variables() -> str:
     out = ""
     for part in ("top", "foot", "shade_top", "shade_foot"):
         out += (f'\t<variable name="Light_{part}">\n\t\t<value condition="$EXP[IsSmooth]">light/smooth_{part}.png</value>\n'
@@ -153,7 +177,7 @@ def variables():
     return out
 
 
-def sizes(texts):
+def sizes(texts: dict[str, str]) -> str:
     """the sizes Home_PosterItem is used with, the hub rows' included"""
     const = dict(re.findall(r'<constant name="(\w+)">(-?[\d.]+)</constant>', "".join(texts.values())))
     pairs = {("home_poster_s_w", "home_poster_s_h")}
@@ -178,24 +202,24 @@ def sizes(texts):
     return out
 
 
-def either(line, time):
+def either(line: Callable, time: int) -> str:
     """line(time), and with Reduce motion the same at once: only the one in use is built (When, Includes_Common.xml)"""
     return "".join(f'\t\t\t<include content="When" condition="{c}">\n{line(t)}\t\t\t</include>\n' for t, c in ((time, CALM), (0, CALM[1:])))
 
 
-def moves(*each):
+def moves(*each: tuple[int | str, ...]) -> str:
     """animations: (kind, effect, start, end, time, condition, more)"""
     return either(lambda t: "".join(f'\t\t\t\t<animation effect="{effect}" start="{a}" end="{b}" time="{t and time}" tween="cubic" easing="out" {more} condition="{cond}">{kind}</animation>\n'
                                     for kind, effect, a, b, time, cond, more in each), 1)
 
 
-def fades(time, kinds):
+def fades(time: int, kinds: tuple[str, ...]) -> str:
     """in with the focus, out without it; with Reduce motion at once"""
     way = {"Focus": (0, 100), "Visible": (0, 100), "Unfocus": (100, 0), "Hidden": (100, 0)}
     return either(lambda t: "".join(f'\t\t\t\t<animation effect="fade" start="{way[k][0]}" end="{way[k][1]}" time="{t}" tween="cubic" easing="out" reversible="false">{k}</animation>\n' for k in kinds), time)
 
 
-def includes(texts):
+def includes(texts: dict[str, str]) -> str:
     inside = "Control.HasFocus($PARAM[id])"
     dim = "$EXP[IsDim] + [$PARAM[when]]"
     moved = "[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]"      # from card to card (a row that gets the focus: Conditional)
@@ -348,7 +372,7 @@ def includes(texts):
 '''
 
 
-def main():
+def main() -> None:
     draw()
     texts = {f.name: f.read_text() for f in sorted(XML.glob("*.xml")) if f.name != "Includes_Light.xml"}
     (XML / "Includes_Light.xml").write_text(includes(texts))

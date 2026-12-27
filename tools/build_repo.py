@@ -17,6 +17,8 @@ of them (the addon.xml files in git keep x.y.0; only these built zips carry real
 
 Usage: BUILD_NUMBER=42 python3 tools/build_repo.py
 """
+from __future__ import annotations
+
 import hashlib
 import os
 import re
@@ -35,7 +37,7 @@ KEEP = 5
 VERSION_RE = re.compile(r'(<addon\b[^>]*\bversion=")([^"]+)(")')
 
 
-def addon_xml(addon, build):
+def addon_xml(addon: str, build: str) -> tuple[str, str]:
     text = (ROOT / addon / "addon.xml").read_text(encoding="utf-8")
     if build:
         base = VERSION_RE.search(text).group(2).split(".")
@@ -43,7 +45,7 @@ def addon_xml(addon, build):
     return text, VERSION_RE.search(text).group(2)
 
 
-def zip_addon(addon, text, version):
+def zip_addon(addon: str, text: str, version: str) -> Path:
     out = DIST / addon / f"{addon}-{version}.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -58,7 +60,7 @@ def zip_addon(addon, text, version):
     return out
 
 
-def keep_older(addon, version):
+def keep_older(addon: str, version: str) -> list[str]:
     """the versions published before this one, taken from the site as it is now"""
     base, build = version.rsplit(".", 1)
     kept = []
@@ -76,7 +78,7 @@ def keep_older(addon, version):
     return kept
 
 
-def main():
+def main() -> None:
     build = os.environ.get("BUILD_NUMBER", "")
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir()

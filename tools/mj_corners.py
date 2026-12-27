@@ -8,6 +8,8 @@ Frames and outlines of any size are eight pieces ("c" a corner, "h" and "v" a si
 has a size: Pic (around pictures), Ctl (buttons, boxes), Small (rows, swatches, a line of text). The tables are here; make_mj_4k.py
 writes the variables and draws the pictures.
 """
+from __future__ import annotations
+
 import math
 
 # variable: (piece, [(condition, texture)]). Kodi takes the first that holds
@@ -15,13 +17,13 @@ OFF, MEDIUM, LIGHT = "$EXP[FocusOutlineOff]", "$EXP[FocusOutlineMedium]", "$EXP[
 SIZES = {"Pic": 44, "Ctl": 32, "Small": 22}
 
 
-def _frame(piece):
+def _frame(piece: int) -> list[tuple[str | None, str]]:
     return [(f"{MEDIUM} + $EXP[IsSmooth]", f"smooth/px/outline_3_round_p{piece}"), (f"{MEDIUM} + $EXP[IsRounded]", f"px/outline_3_round_p{piece}"),
             (MEDIUM, f"px/outline_3_p{piece}"), ("$EXP[IsSmooth]", f"smooth/px/outline_2_round_p{piece}"),
             ("$EXP[IsRounded]", f"px/outline_2_round_p{piece}"), (None, f"px/outline_2_p{piece}")]
 
 
-def _three(round_, square, piece):
+def _three(round_: str, square: str, piece: int) -> list[tuple[str | None, str]]:
     return [("$EXP[IsSmooth]", f"smooth/px/{round_}_p{piece}"), ("$EXP[IsRounded]", f"px/{round_}_p{piece}"), (None, f"px/{square}_p{piece}")]
 
 
@@ -43,14 +45,14 @@ AROUND = {44: (20, SOFT), 32: (16, EASE), 22: (8, EASE)}
 SIZED = {"rect_round8": 16, "rect_outline_1_round8": 16, "rect_outline_1_pic": 20, "rect_round4": 12, "rect_outline_1_round4": 12, "outline_2_round": 18, "outline_3_round": 19}
 
 
-def picture(w, h):
+def picture(w: int, h: int) -> int:
     """the radius of a picture (px/pic_<w>x<h>.png): 20 is what the frame around pictures fits; the large ones never have a frame"""
     side = min(w, h)
     return 8 if side <= 40 else 12 if side < 100 else 28 if side >= 400 and (w, h) != (768, 432) else 20
 
 
 # ---- the curve
-def outline(r, s):
+def outline(r: float, s: float) -> list[tuple[float, float]]:
     """the top left corner of a shape, from its top to its left side: points and the way inwards. s: how much of the radius more the
     curve takes on either side (0: a circle's quarter)"""
     p, rad = (1 + s) * r, math.pi / 180
@@ -76,7 +78,7 @@ def outline(r, s):
     return half + middle + [(y, x) for x, y in reversed(half)]
 
 
-def inset(points, by):
+def inset(points: list[tuple[float, float]], by: int) -> list[tuple[float, float]]:
     out = []
     for i, (x, y) in enumerate(points):
         (ax, ay), (bx, by_) = points[max(i - 1, 0)], points[min(i + 1, len(points) - 1)]
@@ -86,7 +88,7 @@ def inset(points, by):
     return out
 
 
-def corner(n, points, by=0):
+def corner(n: int, points: list[tuple[float, float]], by: int = 0) -> list[list[float]]:
     """n x n: how much of each pixel lies inside, 0..1"""
     fine = 16
     pts = sorted(((y, x) for x, y in points))
@@ -112,7 +114,7 @@ def corner(n, points, by=0):
     return rows
 
 
-def rrect(w, h, r, s, stroke=None):
+def rrect(w: int, h: int, r: int, s: float, stroke: int | None = None) -> list[bytes]:
     """alpha rows, pixels: like make_dl_4k's rrect, with the eased corner"""
     r = min(r, w / 2, h / 2)
     s = max(0, min(s, min(w, h) / 2 / r - 1))
@@ -123,23 +125,27 @@ def rrect(w, h, r, s, stroke=None):
         inner = corner(n, inset(pts, stroke), stroke)
         cover = [[max(a - b, 0) for a, b in zip(p, q)] for p, q in zip(cover, inner)]
     left = [bytes(min(255, round(v * 255)) for v in line) for line in cover]
-    side = lambda k: b"\xff" if stroke is None or k < stroke else b"\0"
+
+    def side(k: int) -> bytes:
+        return b"\xff" if stroke is None or k < stroke else b"\0"
+
     rows = [q + side(k) * (w - 2 * n) + q[::-1] for k, q in enumerate(left)]
     plain = b"\xff" * w if stroke is None else b"\xff" * stroke + bytes(w - 2 * stroke) + b"\xff" * stroke
     return rows + [plain] * (h - 2 * n) + rows[::-1]
 
 
-def ring(n, r, s, gap, stroke, margin):
+def ring(n: int, r: int, s: float, gap: int, stroke: int, margin: int) -> list[bytes]:
     """the top left n x n of a frame `gap` outside a shape (radius r): both its edges run parallel to the shape's curve"""
     pts = outline(r, s)
 
-    def edge(out, at):                              # `out` outside the shape; its straight sides at `at`
+    # `out` outside the shape; its straight sides at `at`
+    def edge(out: int, at: int) -> list[list[float]]:
         return corner(n, [(x + at + out, y + at + out) for x, y in inset(pts, -out)], at)
     outer, inner = edge(gap + stroke, margin), edge(gap, margin + stroke)
     return [bytes(min(255, round(max(a - b, 0) * 255)) for a, b in zip(p, q)) for p, q in zip(outer, inner)]
 
 
-def variables():
+def variables() -> str:
     """the frames' textures: _c, _h and _v of each"""
     out = ""
     for name, (_piece, values) in PIECES.items():

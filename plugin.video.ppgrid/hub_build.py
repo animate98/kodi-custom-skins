@@ -6,7 +6,11 @@ A line is {"title", "colour"} with either
                "titleLogoUrl", "coverEmoji"}]     tiles; a personal folder's words and art come from Window(Home)
   "row": [type, catalogId]                        titles: Window(Home) sd.row.<line>.<n>.* (hub_live.py), then See all
 """
+from __future__ import annotations
+
 import re
+from collections.abc import Callable
+from typing import Any
 from html import escape
 
 from hub_rules import folder_service, native, streaming_service
@@ -21,11 +25,11 @@ ITEM_W, PAD = TILE_W + GAP, GAP // 2
 HERO = (1096, 590, 760, 428)        # left, top, width, height (16:9)
 
 
-def x(s):
+def x(s: str) -> str:
     return escape(s or "", quote=True)
 
 
-def tab_labels(folder, names):
+def tab_labels(folder: dict[str, Any], names: dict[str, str]) -> list[list[str]]:
     """each catalog's tab name: its generic name without the folder's (Netflix Top 10 -> Top 10); Movies / Series when
     nothing is left; a type when two tabs would read the same"""
     title = folder["title"]
@@ -50,23 +54,23 @@ def tab_labels(folder, names):
     return out
 
 
-def cat_path(typ, cat):
+def cat_path(typ: str, cat: str) -> str:
     return f"plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t={typ}&amp;c={cat}"
 
 
 # ---- the skin ------------------------------------------------------------------------------------------------------
-def is_line(n):
+def is_line(n: int) -> str:
     return f"String.IsEqual({LINE},{n})"
 
 
-def variables(cols):
+def variables(cols: list[dict[str, Any]]) -> list[str]:
     last = len(cols) - 1
     out = [f'\t<expression name="Hub_LineFirst">{is_line(0)} | [{is_line(1)} + {CW_EMPTY}]</expression>',
            f'\t<expression name="Hub_LineLast">{is_line(last)}</expression>',
            f'\t<expression name="Hub_Next1Last">{is_line(last - 1)}</expression>',
            f'\t<expression name="Hub_Next2Last">{is_line(last - 2)}</expression>']
 
-    def var(name, pick):
+    def var(name: str, pick: Callable) -> None:
         out.append(f'\t<variable name="{name}">')
         for n in range(len(cols)):
             v = pick(n)
@@ -88,7 +92,7 @@ def variables(cols):
     return out
 
 
-def tile(on):
+def tile(on: bool) -> str:
     m = "sd/tile_fill_352x198_2x.png"
     frame = (f'\n\t\t\t\t\t<control type="image"><left>{PAD - 8}</left><top>{16}</top><width>{TILE_W + 16}</width><height>{TILE_H + 16}</height>'
              f'<texture colordiffuse="$VAR[C_ink]">sd/tile_o4_368x214_2x.png</texture><visible>$EXP[Hub_InList]</visible></control>') if on else ""
@@ -112,7 +116,7 @@ def tile(on):
 \t\t\t\t</control>'''
 
 
-def item(c, f):
+def item(c: dict[str, Any], f: dict[str, Any]) -> str:
     k = f["key"]
     tabs = "  ·  ".join(x(lab) for _t, _c, lab in f["tabs"]) if not f["personal"] else \
         "".join(f"$INFO[Window(Home).Property(sd.hub.{k}.tab{n}),{'' if n == 0 else '  ·  '},]" for n in range(len(f["tabs"])))
@@ -120,7 +124,7 @@ def item(c, f):
     if f["personal"]:
         label = f"$INFO[Window(Home).Property(sd.hub.{k}.label)]"
         icon = f"$INFO[Window(Home).Property(sd.hub.{k}.art)]"
-        kind = "Because you watched" if typ0 == "movie" else "Because you watched"
+        kind = "Because you watched"
         vis = f"\n\t\t\t\t\t<visible>!String.IsEmpty(Window(Home).Property(sd.hub.{k}.label))</visible>"
         hero = icon
     else:
@@ -152,25 +156,27 @@ def item(c, f):
 ROW = 20    # a row's titles on Home
 
 
-def title_item(line, n, colour):
-    H = f"Window(Home).Property(sd.row.{line}.{n}."
-    props = {"go": f"$INFO[{H}go)]", "hero": f"$INFO[{H}art)]", "logo": f"$INFO[{H}logo)]", "tabs": f"$INFO[{H}facts)]",
-             "kindline": f"$INFO[{H}year)]", "personal": "1", "colour": f"$VAR[C_{colour}]"}
+def title_item(line: int, n: int, colour: str) -> str:
+    title = f"Window(Home).Property(sd.row.{line}.{n}."
+    props = {"go": f"$INFO[{title}go)]", "hero": f"$INFO[{title}art)]", "logo": f"$INFO[{title}logo)]", "tabs": f"$INFO[{title}facts)]",
+             "kindline": f"$INFO[{title}year)]", "personal": "1", "colour": f"$VAR[C_{colour}]"}
     p = "".join(f'<property name="{a}">{v}</property>' for a, v in props.items())
-    return (f'\t\t\t\t<item><label>$INFO[{H}label)]</label><icon>$INFO[{H}art)]</icon>{p}'
-            f'<visible>!String.IsEmpty({H}label))</visible></item>')
+    return (f'\t\t\t\t<item><label>$INFO[{title}label)]</label><icon>$INFO[{title}art)]</icon>{p}'
+            f'<visible>!String.IsEmpty({title}label))</visible></item>')
 
 
-def row_items(c, line):
+def row_items(c: dict[str, Any], line: int) -> list[str]:
     """a row of titles; See all is always there, so the line can take
     the focus before its titles have come"""
     typ, cat = c["row"]
     see = {"title": "See all", "key": f"r{line}", "personal": False, "tabs": [[typ, cat, c["title"]]]}
     tile = item(c, see)
     none = f"String.IsEmpty(Window(Home).Property(sd.row.{line}.0.label))"
-    cut = lambda cond: tile[:tile.rindex("</item>")] + f"<visible>{cond}</visible>\n\t\t\t\t</item>"
+
+    def see_all(condition: str) -> str:
+        return tile[:tile.rindex("</item>")] + f"<visible>{condition}</visible>\n\t\t\t\t</item>"
     # first while there are no titles, last once there are: a single one at the end kept the focus when they came
-    return [cut(none)] + [title_item(line, n, c["colour"]) for n in range(ROW)] + [cut("!" + none)]
+    return [see_all(none), *(title_item(line, n, c["colour"]) for n in range(ROW)), see_all("!" + none)]
 
 
 # the grid's tab row has this many buttons (tools/make_sd_grid.py); a folder's tabs ride on its tile as t<n> (label),
@@ -181,7 +187,7 @@ CONTINUE = {"title": "Continue Watching", "colour": "l_dir", "continue": True}
 CW_EMPTY = "Integer.IsEqual(Container(9940).NumItems,0)"
 
 
-def continue_tile(on):
+def continue_tile(on: bool) -> str:
     """Continue Watching: the backdrop (an episode's still), how much is left or "Next Up", the episode, and a bar for
     how far in (none on a Next Up: it starts from the beginning)"""
     m = "sd/tile_fill_352x198_2x.png"
@@ -211,7 +217,7 @@ def continue_tile(on):
 \t\t\t\t</control>'''
 
 
-def open_folder():
+def open_folder() -> str:
     acts = ["SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)",
             "SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)",
             "SetProperty(pp.grid.title,$INFO[ListItem.Label],home)",
@@ -230,7 +236,7 @@ def open_folder():
             + "\n".join(f'\t\t\t\t<onclick condition="{go}">{a}</onclick>' for a in acts))
 
 
-def play():
+def play() -> str:
     """OK on a Continue Watching tile: POV plays it (and resumes from Trakt), through the skin's play hand-off"""
     acts = ["SetProperty(sd.cw.title,$ESCINFO[ListItem.Label],home)",
             "SetProperty(sd.cw.poster,$ESCINFO[ListItem.Property(poster)],home)",
@@ -242,7 +248,7 @@ def play():
     return "\n".join(f"\t\t\t<onclick>{a}</onclick>" for a in acts)
 
 
-def lists(cols):
+def lists(cols: list[dict[str, Any]]) -> str:
     last = len(cols) - 1
     out = []
     for n, c in enumerate(cols):
@@ -285,7 +291,7 @@ def lists(cols):
     return "\n".join(out)
 
 
-def spine():
+def spine() -> str:
     segs = [(150, TITLE_Y, "!$EXP[Hub_LineFirst]"), (TITLE_Y, NEXT_Y[0], "!$EXP[Hub_LineLast]"),
             (NEXT_Y[0], NEXT_Y[1], "!$EXP[Hub_LineLast] + !$EXP[Hub_Next1Last]"),
             (NEXT_Y[1], 1080, "!$EXP[Hub_LineLast] + !$EXP[Hub_Next1Last] + !$EXP[Hub_Next2Last]")]
@@ -293,7 +299,7 @@ def spine():
                      for a, b, c in segs)
 
 
-def next_line(j):
+def next_line(j: int) -> str:
     y = NEXT_Y[j - 1]
     vis = "!$EXP[Hub_LineLast]" + (" + !$EXP[Hub_Next1Last]" if j == 2 else "")
     fade = '<animation effect="fade" start="100" end="55" time="0" condition="true">Conditional</animation>' if j == 2 else ""
@@ -306,7 +312,7 @@ def next_line(j):
 \t\t\t</control>'''
 
 
-def home_page(cols):
+def home_page(cols: list[dict[str, Any]]) -> str:
     in_list = " | ".join(f"Control.HasFocus({LIST0 + n})" for n in range(len(cols)))
     redirect = "\n".join(
         [f'\t\t\t<onfocus condition="{is_line(0)} + {CW_EMPTY}">SetProperty(sd.hline.hub,1,home)</onfocus>',
@@ -360,7 +366,7 @@ def home_page(cols):
 \t</include>'''
 
 
-def build(cols):
+def build(cols: list[dict[str, Any]]) -> str:
     most = max(len(f["tabs"]) for c in cols for f in c.get("folders", []))
     assert most <= TABS_MAX, f"a folder has {most} tabs; raise TABS_MAX (and the grid's row follows)"
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -374,7 +380,7 @@ def build(cols):
 
 
 
-def fixed(text, fixes):
+def fixed(text: str, fixes: dict[str, dict[str, str]]) -> str:
     """what tools/make_sd_4k.py does to this file (resources/hub_fix.json: line -> line; "f": inside a focusedlayout)"""
     out, focused = [], False
     for line in text.split("\n"):

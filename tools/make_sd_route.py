@@ -23,6 +23,9 @@ an action list's conditions before running it, so each key's actions are written
 
 Run from the repo root:  python3 tools/make_sd_route.py
 """
+from __future__ import annotations
+
+from collections.abc import Callable
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_Route.xml"
@@ -36,15 +39,15 @@ CUR_MAX_RIGHT = 1420           # Options starts at 1452
 COLS = {"dir": "l_dir", "lead": "l_lead", "co": "l_co", "yg": "l_yg"}
 
 
-def P(k, f):
+def P(k: str, f: str) -> str:
     return f"Window(Home).Property(sixdegrees.{k}.{f})"
 
 
-def ex(k):
+def ex(k: int) -> str:
     return f"!String.IsEmpty({P(f'r{k}', 'tmdb')})"
 
 
-def mcond(m):
+def mcond(m: int) -> str:
     if m == 3:
         return ex(3)
     if m == 0:
@@ -57,14 +60,14 @@ SEL = "Window(Home).Property(sd.rsel)"
 WIN = "Window(Home).Property(sd.rwin)"
 
 
-def weff(w):
+def weff(w: int) -> str:
     """the window's newest station is r<w> (at rest: always the newest, r1)"""
     if w == 1:
         return f"[String.IsEqual({WIN},1) | String.IsEmpty({WIN}) | !{BAR}]"
     return f"[String.IsEqual({WIN},{w}) + {BAR}]"
 
 
-def slot_is(i, k):
+def slot_is(i: int, k: int) -> str:
     """slot i shows r<k>: slot 1 is the oldest shown, r<w+m-1>"""
     parts = []
     for m in (1, 2, 3):
@@ -77,7 +80,7 @@ def slot_is(i, k):
     return " | ".join(parts) if parts else "false"
 
 
-def col_values(prop_of, exp_of):
+def col_values(prop_of: Callable, exp_of: Callable) -> str:
     out = []
     for k in range(1, 9):
         for key, c in COLS.items():
@@ -86,7 +89,7 @@ def col_values(prop_of, exp_of):
     return "\n".join(out)
 
 
-def jump(n):
+def jump(n: int) -> list[str]:
     a = [f"SetProperty(sixdegrees.c.{f},$ESCINFO[{P(f'r{n}', f)}],home)" for f in F]
     for j in range(1, 9):
         for f in F:
@@ -97,7 +100,7 @@ def jump(n):
     return a
 
 
-def includes():
+def includes() -> tuple[list[str], list[str]]:
     exps, varz = [], []
     for i in (1, 2, 3):
         for k in range(1, 9):
@@ -118,27 +121,27 @@ def includes():
     return exps, varz
 
 
-def line(x1, x2, col, vis):
+def line(x1: int, x2: int, col: str, vis: str) -> str:
     return (f'\t\t<control type="image"><left>{x1}</left><top>{LY - 4}</top><width>{x2 - x1}</width><height>8</height>'
             f'<texture colordiffuse="{col}">common/white.png</texture><visible>{vis}</visible></control>')
 
 
-def dot(x, col, vis):
+def dot(x: int, col: str, vis: str) -> str:
     return (f'\t\t<control type="group"><visible>{vis}</visible>'
             f'<control type="image"><left>{x - 16}</left><top>{LY - 16}</top><width>32</width><height>32</height><texture colordiffuse="$VAR[C_card]">sd/disc_26.png</texture></control>'
             f'<control type="image"><left>{x - 16}</left><top>{LY - 16}</top><width>32</width><height>32</height><texture colordiffuse="{col}">sd/ring_26_7.png</texture></control></control>')
 
 
-def above(x, label, vis):
+def above(x: int, label: str, vis: str) -> str:
     return (f'\t\t<control type="label"><left>{x - 120}</left><top>{LY - 46}</top><width>240</width><height>26</height>'
             f'<align>center</align><aligny>center</aligny><font>semi_18</font><textcolor>$VAR[C_ink2]</textcolor>'
             f'<label>{label}</label><visible>{vis}</visible></control>')
 
 
-def chip(left, width, align, label, col, vis, outline=None):
+def chip(left: int, width: int, align: str, label: str, col: str, vis: str, outline: str | None = None) -> str:
     """the pill: fill + name, then the ring and the white centre at its left end (three identical auto-width
     buttons, so they line up)"""
-    def layer(tex, text_col):
+    def layer(tex: str, text_col: str) -> str:
         return (f'\t\t\t<control type="grouplist"><left>{left}</left><top>{LY - 18}</top><width>{width}</width><height>36</height>'
                 f'<orientation>horizontal</orientation><align>{align}</align><usecontrolcoords>true</usecontrolcoords>'
                 f'<control type="button"><width max="{width}">auto</width><height>36</height><font>semi_20</font>'
@@ -160,17 +163,17 @@ def chip(left, width, align, label, col, vis, outline=None):
             f'{layer(fill, "$VAR[C_ink]")}\n{layer(ring, "clear")}\n{layer(cen, "clear")}{lined}\n\t\t</control>')
 
 
-def dashes(x, vis):
+def dashes(x: int, vis: str) -> str:
     sq = "".join(f'<control type="image"><left>{x + 1 + 11 * n}</left><top>{LY - 4}</top><width>8</width><height>8</height><texture colordiffuse="$VAR[C_ink3]">common/white.png</texture></control>' for n in range(3))
     return (f'\t\t<control type="group"><visible>{vis}</visible><control type="image"><left>{x - 2}</left><top>{LY - 7}</top><width>36</width><height>14</height>'
             f'<texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>{sq}</control>')
 
 
-def cur_left(m):
+def cur_left(m: int) -> int:
     return START[1] + 80 if m == 0 else D[m] + GAP_CUR
 
 
-def bar():
+def bar() -> str:
     out = ['\t<include name="Map_Route">',
            '\t\t<control type="label"><left>1500</left><top>64</top><width>356</width><height>48</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><label>$INFO[System.Time]</label></control>']
     cur_sel = f"Control.HasFocus(7300) + String.IsEqual({SEL},0)"
@@ -217,7 +220,7 @@ def bar():
     return "\n".join(out)
 
 
-def buttons():
+def buttons() -> str:
     acts = []
     # Left (older): select k+1, scrolling the window when it passes the oldest shown
     for k in range(1, 9):
@@ -272,7 +275,7 @@ def buttons():
 \t\t</control>'''
 
 
-def main():
+def main() -> None:
     exps, varz = includes()
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- GENERATED by tools/make_sd_route.py - edit that script, not this file.\n'
            '     The map\'s route bar (see the script\'s docstring). -->\n<includes>\n'

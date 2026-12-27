@@ -27,7 +27,13 @@ Home's own page, the user's collections, is tools/make_sd_hub.py's.
 
 Run from the repo root:  python3 tools/make_sd_home.py
 """
+from __future__ import annotations
+
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
+
+HomeLine = tuple[Any, ...]      # one of KINDS
 
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_HomeLines.xml"
 HELPER = "plugin://plugin.video.ppgrid/?home=1&amp;"
@@ -69,27 +75,27 @@ ITEM_W, PAD = POSTER_W + GAP, GAP // 2   # PAD: the poster's inset in its item
 EMPTY = "We're still working on this route."
 
 
-def prop(k):
+def prop(k: HomeLine) -> str:
     return f"Window(Home).Property({k[2]})"
 
 
-def is_line(k, n):
+def is_line(k: HomeLine, n: int) -> str:
     return f"[{k[4]} + String.IsEqual({prop(k)},{k[3] + n})]"
 
 
-def any_line(pick):
+def any_line(pick: Callable) -> str:
     """the active line is pick(len(lines)) from its end / start, either tab"""
     return " | ".join(is_line(k, pick(len(k[1]))) for k in KINDS if 0 <= pick(len(k[1])) < len(k[1]))
 
 
-def lid(k, n):
+def lid(k: HomeLine, n: int) -> int:
     """line n's list"""
     return (9500 if k[0] == "movies" else 9540) + n
 
 
 ALL_LINES = [(k, n) for k in KINDS for n in range(len(k[1]))]
 LOADED = " | ".join(f"[{is_line(k, n)} + !String.IsEmpty(Window(Home).Property(sd.loaded.hl{k[3] + n}))]" for k, n in ALL_LINES)
-def loaded(k, n):
+def loaded(k: HomeLine, n: int) -> str:
     return f"!String.IsEmpty(Window(Home).Property(sd.loaded.hl{k[3] + n}))" if 0 <= n < len(k[1]) else "true"
 
 
@@ -98,7 +104,7 @@ HAS_ITEMS = " | ".join(f"[{is_line(k, n)} + Integer.IsGreater(Container({lid(k, 
 IN_LINE = "[Integer.IsGreater(System.CurrentControlID,9499) + Integer.IsLess(System.CurrentControlID,9580)]"
 
 
-def board(only=None):
+def board(only: tuple[str, int] | None = None) -> str:
     """OK on a film / series: board the map there; on See all, that line's grid (only: this line's, for its own list)"""
     t = "String.IsEmpty(ListItem.Property(terminus))"
     acts = [f"ClearProperty(sixdegrees.r{r}.{f},home)" for r in range(1, 9)
@@ -133,7 +139,7 @@ def board(only=None):
     return "\n\t\t\t\t".join(out)
 
 
-def updown():
+def updown() -> str:
     """9108's Up / Down: the line changes; sd_hline_enter (Timers.xml) moves in once it has titles"""
     out = []
     for k in KINDS:
@@ -148,7 +154,7 @@ def updown():
     return "\n\t\t\t\t".join(out)
 
 
-def line_updown(k, n):
+def line_updown(k: HomeLine, n: int) -> str:
     """a line's list: Up / Down set the line and go in by 9108 (straight on to that line's list when it has titles)"""
     last, v = len(k[1]) - 1, k[3] + n
     out = [f"<onup>{k[5]}</onup>"] if n == 0 else [f"<onup>SetProperty({k[2]},{v - 1},home)</onup>", "<onup>SetFocus(9108)</onup>"]
@@ -156,7 +162,7 @@ def line_updown(k, n):
     return "\n\t\t\t\t".join(out)
 
 
-def item(on, me=9110):
+def item(on: bool, me: int = 9110) -> str:
     zoom = (f'\n\t\t\t\t\t<animation type="Focus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="100" end="112" center="{PAD + POSTER_W // 2},{24 + POSTER_H // 2}" time="240" tween="sine" easing="inout"/></animation>'
             f'\n\t\t\t\t\t<animation type="Unfocus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="112" end="100" center="{PAD + POSTER_W // 2},{24 + POSTER_H // 2}" time="240" tween="sine" easing="inout"/></animation>') if on else ""
     frame = (f'\n\t\t\t\t\t<control type="image"><left>{PAD - 8}</left><top>16</top><width>{POSTER_W + 16}</width><height>{POSTER_H + 16}</height><texture colordiffuse="$VAR[C_ink]">sd/frame_{POSTER_W + 16}x{POSTER_H + 16}_2x.png</texture><visible>Control.HasFocus({me})</visible></control>') if on else ""
@@ -172,7 +178,7 @@ def item(on, me=9110):
 \t\t\t\t</control>'''
 
 
-def variables():
+def variables() -> list[str]:
     out = ['\t<expression name="Home_Is_home">String.IsEqual(' + SECTION + ',home)</expression>',
            '\t<expression name="Home_Is_series">String.IsEqual(' + SECTION + ',tvshows)</expression>',
            f'\t<expression name="Home_LineLoaded">{LOADED}</expression>',
@@ -197,7 +203,7 @@ def variables():
                     f'{HELPER}{q}{"&amp;seeall=1" if seeall else ""}&amp;tag=hl{v}&amp;stamp=1</value>',
                     '\t</variable>']
 
-    def var(name, pick):
+    def var(name: str, pick: Callable) -> None:
         out.append(f'\t<variable name="{name}">')
         for k in KINDS:
             for n in range(len(k[1])):
@@ -213,7 +219,7 @@ def variables():
     return out
 
 
-def spine():
+def spine() -> str:
     """the spine: above the active station (not on the first line), down to each next station shown, and on past
     the second (unless that one is the last)"""
     segs = [(150, TITLE_Y, "!$EXP[Home_LineFirst]"),
@@ -224,7 +230,7 @@ def spine():
                      for a, b, c in segs)
 
 
-def next_line(j):
+def next_line(j: int) -> str:
     y = NEXT_Y[j - 1]
     vis = "!$EXP[Home_LineLast]" + (" + !$EXP[Home_Next1Last]" if j == 2 else "")
     fade = '<animation effect="fade" start="100" end="55" time="0" condition="true">Conditional</animation>' if j == 2 else ""
@@ -238,7 +244,7 @@ def next_line(j):
 \t\t\t</control>'''
 
 
-def line_list(k, n):
+def line_list(k: HomeLine, n: int) -> str:
     me, v = lid(k, n), k[3] + n
     return f'''\t\t\t<control type="list" id="{me}">
 \t\t\t\t<left>{SPINE_X + 20}</left><top>{LIST_TOP}</top><width>{1920 - SPINE_X - 20}</width><height>{POSTER_H + 60}</height>
@@ -259,7 +265,7 @@ def line_list(k, n):
 \t\t\t</control>'''
 
 
-def lines_include():
+def lines_include() -> str:
     empty = "$EXP[Home_LineLoaded] + !$EXP[Home_LineHasItems]"
     enter = "\n\t\t\t\t".join(f'<onfocus condition="{is_line(k, n)} + Integer.IsGreater(Container({lid(k, n)}).NumItems,0)">SetFocus({lid(k, n)})</onfocus>'
                                 for k, n in ALL_LINES)
@@ -313,7 +319,7 @@ TABS = [(9008, "Home", "home", 72), (9001, "Movies", "movies", 85), (9002, "Seri
 TAB_GAP, TAB_Y = 12, 62
 
 
-def tabs_include():
+def tabs_include() -> str:
     total = sum(w + 32 for *_r, w in TABS) + TAB_GAP * (len(TABS) - 1)
     x = 960 - total // 2
     down = "<ondown>9108</ondown>"
@@ -352,7 +358,7 @@ MM = [  # (list, colour, direction, line left, line right, line centre y, curve 
 ]
 
 
-def minimap():
+def minimap() -> str:
     out = ['\t<include name="Home_MiniMap">',
            '\t\t<control type="group">',
            '\t\t\t<description>mini map</description>',
@@ -388,7 +394,7 @@ def minimap():
     return "\n".join(out)
 
 
-def build():
+def build() -> str:
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<!-- GENERATED by tools/make_sd_home.py - edit that script, not this file. Home\'s lines, tabs, Home page and mini map (see the script). -->',
            '<includes>']
@@ -401,7 +407,7 @@ TIMERS = OUT.parent / "Timers.xml"
 BEGIN, END = "\t<!-- BEGIN make_sd_home.py -->\n", "\t<!-- END make_sd_home.py -->\n"
 
 
-def timers():
+def timers() -> str:
     """the way in waits on a loading line: once it has titles, the focus goes in ($EXP doesn't work in timers)"""
     enter = "\n".join(f'\t\t<onstart condition="{is_line(k, n)} + Integer.IsGreater(Container({lid(k, n)}).NumItems,0)">SetFocus({lid(k, n)})</onstart>'
                       for k, n in ALL_LINES)

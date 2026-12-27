@@ -13,6 +13,8 @@ then the current row, then the row below, then the row above. A loaded row stays
 
 Run from the repo root:  python3 tools/make_pp_film_rows.py
 """
+from __future__ import annotations
+
 from pathlib import Path
 from xml.sax.saxutils import escape as X
 
@@ -43,24 +45,24 @@ PROP = "Window(Home).Property(pp.row)"
 N = len(ROWS)
 
 
-def rid(i):
+def rid(i: int) -> int:
     return ID0 + i
 
 
-def url(i):
+def url(i: int) -> str:
     return POV + ROWS[i][1]
 
 
-def grid_url(i):
+def grid_url(i: int) -> str:
     """View all: the same list from the grid helper (small posters, 20 a page)."""
     return "plugin://plugin.video.ppgrid/?mode=build_movie_list&action=" + ROWS[i][1]
 
 
-def loaded(i):
+def loaded(i: int) -> str:
     return f"Integer.IsGreater(Container({rid(i)}).NumItems,0)"
 
 
-def done(i):
+def done(i: int) -> str:
     """Row i finished loading (with or without items). Rows that cannot be empty: has items."""
     if i < 0 or i >= N:
         return "true"
@@ -69,11 +71,11 @@ def done(i):
     return loaded(i)
 
 
-def cur_is(i):
+def cur_is(i: int) -> str:
     return f"String.IsEqual({PROP},{i})"
 
 
-def load_cond(i):
+def load_cond(i: int) -> str:
     """When row i may fetch (and is therefore visible)."""
     parts = [loaded(i), cur_is(i),
              f"[{cur_is(i - 1)} + {done(i - 1)}]" if i > 0 else None,            # the row below the current one
@@ -86,7 +88,7 @@ def load_cond(i):
     return f"$EXP[Home_Films] + $EXP[Home_ExhibitionReady] + [{cond}]"
 
 
-def nav_down(i):
+def nav_down(i: int) -> list[str]:
     """Down from row i: the next row with prints (an empty may-be-empty row is skipped)."""
     out = []
     for j in range(i + 1, N):
@@ -99,7 +101,7 @@ def nav_down(i):
     return out or ["<ondown>noop</ondown>"]
 
 
-def nav_up(i):
+def nav_up(i: int) -> list[str]:
     if i == 0:
         return [f"<onup>{EXHIBITION}</onup>"]
     j = i - 1
@@ -123,7 +125,7 @@ PRINT_LARGE = """\t\t\t\t\t<control type="group">
 \t\t\t\t\t</control>"""
 
 
-def view_all_card(left, top, w, h, font, focused):
+def view_all_card(left: int, top: int, w: int, h: int, font: str, focused: bool) -> str:
     lift = ('\n\t\t\t\t\t\t<include content="VidView_GrowIn"><param name="cx" value="204"/><param name="cy" value="370"/></include>'
             '\n\t\t\t\t\t\t<include content="PP_Lift"><param name="anim" value="VidView_LiftIn"/></include>') if focused else ""
     return f"""\t\t\t\t\t<control type="group">
@@ -138,7 +140,7 @@ def view_all_card(left, top, w, h, font, focused):
 \t\t\t\t\t</control>"""
 
 
-def row(i):
+def row(i: int) -> str:
     title = ROWS[i][0]
     tags = nav_up(i) + nav_down(i)
     return f"""\t\t<!-- {i}: {X(title)} -->
@@ -199,7 +201,7 @@ def row(i):
 \t\t</control>"""
 
 
-def names():
+def names() -> str:
     """The current list's name."""
     return ('\t<variable name="PovRows_Cur">\n'
             + "".join(f'\t\t<value condition="{cur_is(i)}">{X(ROWS[i][0])}</value>\n' for i in range(N)) + "\t</variable>")
@@ -211,7 +213,7 @@ FADED = 28                                   # opacity of the names above / belo
 SMALL = 67                                   # neighbours at 2/3 size (cap 20 vs 30)
 
 
-def wheel():
+def wheel() -> str:
     """The list names top right as a wheel: every name is a label that animates between slots (centre: large and
     dark; one step above / below: smaller and faded; further: gone) whenever the current list changes, with the
     rows' ease so names and rows travel together."""
@@ -219,7 +221,7 @@ def wheel():
     rx = WHEEL_X + WHEEL_W
     t = 'time="420" tween="sine" easing="inout"'
 
-    def anim(cond, dy, alpha):
+    def anim(cond: str, dy: int, alpha: int) -> str:
         # Kodi applies the shrink after the slide, around the centre line, which pulls a name back towards
         # the centre by the same factor: slide further so it lands dy away
         dy = round(dy * 100 / SMALL)
@@ -263,7 +265,7 @@ def wheel():
     return "\n".join(out)
 
 
-def main():
+def main() -> None:
     in_rows = " | ".join(f"Control.HasFocus({rid(i)})" for i in range(N))
     # Down from the exhibition: back to the row you left, else the first row with prints
     ex_down = [f'\t\t<ondown condition="$EXP[Home_Films] + {cur_is(i)} + {loaded(i)}">{rid(i)}</ondown>' for i in range(N)]

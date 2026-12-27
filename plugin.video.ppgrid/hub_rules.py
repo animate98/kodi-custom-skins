@@ -1,9 +1,12 @@
 """Six Degrees Custom's Home collections: which catalogs map onto TMDb / Trakt (no Kodi imports: the skin's
 generator, tools/make_sd_hub.py, uses it too). native(type, catalogId) -> how to build it here, or None for the
 user's Xperience add-on."""
+from __future__ import annotations
+
 import re
 import time
 
+Source = tuple[str, ...]        # how a list is built here (native())
 
 # ---- native: TMDb / Trakt through POV ----------------------------------------------------------------------------
 # streaming services: TMDb watch providers (US) and, for "originals", the network
@@ -18,7 +21,7 @@ NETWORK = {"netflix": 213, "prime": 1024, "disney": 2739, "hbo": 3186, "apple": 
 LOGO_NETWORK = {**NETWORK, "crunchyroll": 1112, "mgm": 6219, "discovery": 4353}
 
 
-def streaming_service(tabs):
+def streaming_service(tabs: list[list[str]]) -> str:
     """'netflix' for a folder whose catalogs ([type, catalogId, label], ...) are a streaming service's
     (streaming_netflix_movies, ...); '' otherwise"""
     for tab in tabs:
@@ -28,10 +31,12 @@ def streaming_service(tabs):
     return ""
 
 
-def folder_service(tabs):
+def folder_service(tabs: list[list[str]]) -> str:
     """the streaming service, when TMDb has its logo (LOGO_NETWORK); '' otherwise"""
-    svc = streaming_service(tabs)
-    return svc if svc in LOGO_NETWORK else ""
+    service = streaming_service(tabs)
+    return service if service in LOGO_NETWORK else ""
+
+
 COMPANY = {"a24": 41077, "pixar": 3, "ghibli": 10342, "lucasfilm": 1, "warner": 174,
            "blumhouse": 3172, "universal": 33, "sony": 34, "paramount": 4, "marvel": 420}
 MOVIE_GENRE = {"action": 28, "comedy": 35, "drama": 18, "scifi": 878, "horror": 27, "crime": 80, "fantasy": 14,
@@ -60,62 +65,82 @@ ENDPOINT = {"now_playing_movies": "movie/now_playing?region=US&page=%s", "upcomi
             "on_the_air_series": "tv/on_the_air?page=%s"}
 
 
-def today():
+def today() -> str:
     return time.strftime("%Y-%m-%d")
 
 
-def discover(kind, filters, variant):
-    """a discover query (page = %s) for movie / tv: plain = popular, latest = newest released, toprated = best voted"""
-    date = "primary_release_date" if kind == "movie" else "first_air_date"
+def released(kind: str) -> str:
+    """TMDb's name for the day a film / a series came out"""
+    return "primary_release_date" if kind == "movie" else "first_air_date"
+
+
+def discover(kind: str, filters: str, variant: str | None) -> Source:
+    """TMDb's discover (page = %s) for movie / tv: plain = popular, latest = newest released, toprated = best voted"""
+    date = released(kind)
     if variant == "latest":
         order = f"sort_by={date}.desc&{date}.lte={today()}&vote_count.gte=10"
     elif variant == "toprated":
         order = f"sort_by=vote_average.desc&vote_count.gte={800 if kind == 'movie' else 200}"
     else:
         order = "sort_by=popularity.desc"
-    return f"discover/{kind}?{filters}&{order}&include_adult=false&page=%s"
+    return "tmdb", f"discover/{kind}?{filters}&{order}&include_adult=false&page=%s"
 
 
-def native(typ, cat):
+def streaming(m: re.Match[str], kind: str) -> Source | None:
+    service, variant, newest_of, _type = m.groups()
+    if newest_of:
+        service, variant = newest_of, "latest"
+    if variant == "originals":
+        return discover("tv", f"with_networks={NETWORK[service]}", "") if service in NETWORK and kind == "tv" else None
+    if service not in PROVIDER:
+        return None
+    return discover(kind, f"with_watch_providers={PROVIDER[service]}&watch_region=US", variant)
+
+
+def studio(m: re.Match[str], kind: str) -> Source | None:
+    if m.group(1) not in COMPANY or kind != "movie":
+        return None
+    return discover(kind, f"with_companies={COMPANY[m.group(1)]}", m.group(2))
+
+
+def decade(m: re.Match[str], kind: str) -> Source:
+    first, date = int(m.group(1)), released(kind)
+    until = f"{date}.lte={first + 9}-12-31"
+    return discover(kind, until if m.group(2) else f"{date}.gte={first}-01-01&{until}", m.group(3))
+
+
+def genre(m: re.Match[str], kind: str) -> Source | None:
+    name, variant = m.group(1), m.group(2) if m.group(2) != "popular" else ""
+    if name in LANGUAGE and (name == "anime" or kind == "movie"):
+        return discover(kind, LANGUAGE[name], variant)
+    table = MOVIE_GENRE if kind == "movie" else TV_GENRE
+    return discover(kind, f"with_genres={table[name]}", variant) if name in table else None
+
+
+def director(m: re.Match[str], _kind: str) -> Source | None:
+    return ("director", DIRECTOR[m.group(1)]) if m.group(1) in DIRECTOR else None
+
+
+def collection(m: re.Match[str], _kind: str) -> Source | None:
+    return ("collection", COLLECTION[m.group(1)]) if m.group(1) in COLLECTION else None
+
+
+RULES = ((r"(?:streaming_(\w+?)(?:_(latest|toprated|originals))?|snoak_latest_(\w+?))_(movies|series)", streaming),
+         (r"studio_(\w+?)(?:_(latest|toprated))?_(movies|series)", studio),
+         (r"decade_(\d{4})s(_and_before)?(?:_(toprated))?_(movies|series)", decade),
+         (r"genre_(\w+?)(?:_(latest|toprated|popular))?_(movies|series)", genre),
+         (r"director_(\w+)_movies", director),
+         (r"collection_(\w+)", collection))
+
+
+def native(typ: str, cat: str) -> Source | None:
     """("pov", mode, action) | ("tmdb", query) | ("director", id) | ("collection", name) | None (Xperience)"""
-    kind = "movie" if typ == "movie" else "tv"
     if cat in POV_LIST:
-        return ("pov",) + POV_LIST[cat]
+        return ("pov", *POV_LIST[cat])
     if cat in ENDPOINT:
-        return ("tmdb", ENDPOINT[cat])
-    m = re.fullmatch(r"(?:streaming_(\w+?)(?:_(latest|toprated|originals))?|snoak_latest_(\w+?))_(movies|series)", cat)
-    if m:
-        svc = m.group(1) or m.group(3)
-        variant = "latest" if m.group(3) else m.group(2)
-        if variant == "originals":
-            return ("tmdb", discover("tv", f"with_networks={NETWORK[svc]}", "")) if svc in NETWORK and kind == "tv" else None
-        if svc in PROVIDER:
-            return ("tmdb", discover(kind, f"with_watch_providers={PROVIDER[svc]}&watch_region=US", variant))
-        return None
-    m = re.fullmatch(r"studio_(\w+?)(?:_(latest|toprated))?_(movies|series)", cat)
-    if m and m.group(1) in COMPANY and kind == "movie":
-        return ("tmdb", discover(kind, f"with_companies={COMPANY[m.group(1)]}", m.group(2)))
-    m = re.fullmatch(r"decade_(\d{4})s(_and_before)?(?:_(toprated))?_(movies|series)", cat)
-    if m:
-        y = int(m.group(1))
-        date = "primary_release_date" if kind == "movie" else "first_air_date"
-        rng = (f"{date}.lte={y + 9}-12-31" if m.group(2) else f"{date}.gte={y}-01-01&{date}.lte={y + 9}-12-31")
-        return ("tmdb", discover(kind, rng, m.group(3)))
-    m = re.fullmatch(r"genre_(\w+?)(?:_(latest|toprated|popular))?_(movies|series)", cat)
-    if m:
-        g, variant = m.group(1), m.group(2) if m.group(2) != "popular" else ""
-        if g in LANGUAGE and (g == "anime" or kind == "movie"):
-            return ("tmdb", discover(kind, LANGUAGE[g], variant))
-        table = MOVIE_GENRE if kind == "movie" else TV_GENRE
-        if g in table:
-            return ("tmdb", discover(kind, f"with_genres={table[g]}", variant))
-        return None
-    m = re.fullmatch(r"director_(\w+)_movies", cat)
-    if m and m.group(1) in DIRECTOR:
-        return ("director", DIRECTOR[m.group(1)])
-    m = re.fullmatch(r"collection_(\w+)", cat)
-    if m and m.group(1) in COLLECTION:
-        return ("collection", COLLECTION[m.group(1)])
+        return "tmdb", ENDPOINT[cat]
+    for pattern, rule in RULES:
+        m = re.fullmatch(pattern, cat)
+        if m:
+            return rule(m, "movie" if typ == "movie" else "tv")
     return None
-
-

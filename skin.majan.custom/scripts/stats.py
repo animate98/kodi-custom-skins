@@ -11,9 +11,12 @@
 #   the network (wlan0 / eth0 byte counters, iw link): download rate, signal, link rate, band
 #   the system: CPU load and clock, SoC / GPU temperature, Kodi's memory, free memory
 # Amlogic sysfs (CoreELEC); anything missing is left empty and the page hides that part.
+from __future__ import annotations
+
 import re
 import subprocess
 import time
+from typing import NamedTuple
 from urllib.parse import urlparse
 
 import xbmc
@@ -21,268 +24,313 @@ import xbmcgui
 
 HOME = xbmcgui.Window(10000)
 HDMI = "/sys/class/amhdmitx/amhdmitx0/"
+CPU_CLOCK = "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq"
+SOC, GPU = "/sys/class/thermal/thermal_zone0/temp", "/sys/class/thermal/thermal_zone2/temp"
 BARS, LEVELS = 60, 12
+SCALES = (5, 10, 20, 30, 40, 60, 80, 100, 150, 200)     # the bar graph's height, Mb/s
+SLOW = 5                    # what hardly changes (the TV, the Wi-Fi, the file) is read every so many seconds
+HOSTS = {"tb-cdn.io": "TorBox", "tb-cdn.earth": "TorBox", "torbox.app": "TorBox", "real-debrid.com": "Real-Debrid",
+         "rdeb.io": "Real-Debrid", "alldebrid.com": "AllDebrid", "debrid.it": "AllDebrid", "premiumize.me": "Premiumize",
+         "offcloud.com": "Offcloud", "easydebrid.com": "EasyDebrid"}
+# in a release's name (dots as spaces, capitals): the source it was made from
+SOURCES = ((r"\bREMUX\b", "Remux"), (r"\bBLU ?RAY\b|\bBDRIP\b|\bBRRIP\b", "Blu-ray encode"), (r"\bWEB ?DL\b", "WEB-DL"),
+           (r"\bWEB ?RIP\b", "WEBRip"), (r"\bHDTV\b", "HDTV"))
 
 
-def read(path):
+def read(path: str) -> str:
+    """"" when this box hasn't got it: the page hides that part (not logged: it is asked for every second)"""
     try:
         with open(path) as f:
             return f.read()
-    except Exception:
+    except (OSError, UnicodeDecodeError):
         return ""
 
 
-def prop(key, value):
+def prop(key: str, value: object) -> None:
     HOME.setProperty("sd.st." + key, "" if value is None else str(value))
 
 
-def mbps(kbps):
+def joined(*parts: str) -> str:
+    return "  ·  ".join(part for part in parts if part)
+
+
+def mbps(kbps: float) -> str:
     return f"{kbps / 1000:.1f}" if kbps >= 1000 else f"{kbps / 1000:.2f}"
 
 
-def vdec():
-    """the decoder's statistics as {field: value}"""
-    out = {}
-    for line in read("/sys/class/vdec/vdec_status").splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            out[k.strip()] = v.strip()
-    return out
+def fields(path: str) -> dict[str, str]:
+    """a file of "name: value" lines as a dict"""
+    pairs = (line.split(":", 1) for line in read(path).splitlines() if ":" in line)
+    return {name.strip(): value.strip() for name, value in pairs}
 
 
-def number(s):
-    m = re.search(r"-?\d+(\.\d+)?", s or "")
+def number(text: str | None) -> float:
+    m = re.search(r"-?\d+(\.\d+)?", text or "")
     return float(m.group(0)) if m else 0.0
 
 
-def cpu_times():
-    f = read("/proc/stat").splitlines()[0].split()[1:]
-    v = [int(x) for x in f]
-    return sum(v), v[3] + v[4]
+def whole(text: str | None) -> int:
+    return int(number(text))
 
 
-def net_bytes():
+def cpu_times() -> tuple[int, int]:
+    """(all of it, idle)"""
+    times = [int(x) for x in read("/proc/stat").splitlines()[0].split()[1:]]
+    return sum(times), times[3] + times[4]
+
+
+def net_bytes() -> tuple[int, str]:
+    """(received, by which of them): the busier of Wi-Fi and cable"""
     best = (0, "")
     for line in read("/proc/net/dev").splitlines()[2:]:
         name, data = line.split(":", 1)
-        rx = int(data.split()[0])
-        if name.strip() in ("wlan0", "eth0") and rx >= best[0]:
-            best = (rx, name.strip())
+        received = int(data.split()[0])
+        if name.strip() in ("wlan0", "eth0") and received >= best[0]:
+            best = (received, name.strip())
     return best
 
 
-def nice_scale(v):
-    for s in (5, 10, 20, 30, 40, 60, 80, 100, 150, 200):
-        if v <= s * 1000:
-            return s
-    return 250
+def nice_scale(kbps: float) -> int:
+    return next((scale for scale in SCALES if kbps <= scale * 1000), 250)
 
 
-def hdmi_static():
-    """the HDMI output and the TV's capabilities: these change only with the mode, so every few seconds"""
-    cfg = {}
-    for line in read(HDMI + "config").splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            cfg[k.strip().lower()] = v.strip()
-    vic = cfg.get("vic", "")
+# ---- the HDMI output and the TV: these change only with the mode ----------------------------------------------------
+def hdcp_name(text: str | None) -> str:
+    return text.replace("14", "1.4").replace("22", "2.2")
+
+
+def show_output() -> None:
+    config = {name.lower(): value for name, value in fields(HDMI + "config").items()}
+    vic = config.get("vic", "")
     mode = vic.split(" ", 1)[1] if " " in vic else read("/sys/class/display/mode").strip()
-    m = re.match(r"(\d+)x(\d+)p(\d+)hz", mode) or re.match(r"(\d+)p(\d+)hz", mode)
-    if m and len(m.groups()) == 3:
+    m = re.match(r"(\d+)x(\d+)p(\d+)hz", mode)
+    if m:
         mode = f"{m.group(1)} × {m.group(2)}  ·  {m.group(3)}p"
     prop("hdmi.mode", mode)
     prop("hdmi.vic", vic.split(" ", 1)[0] if vic else "")
-    space = cfg.get("colourspace", "").replace("YUV444", "YCbCr 4:4:4").replace("YUV422", "YCbCr 4:2:2") \
+    space = config.get("colourspace", "").replace("YUV444", "YCbCr 4:4:4").replace("YUV422", "YCbCr 4:2:2") \
         .replace("YUV420", "YCbCr 4:2:0").replace("RGB444", "RGB")
-    prop("hdmi.signal", "  ·  ".join(x for x in (space, cfg.get("colour depth", ""), cfg.get("colourimetry", "")) if x))
-    eotf = cfg.get("eotf", "")
+    prop("hdmi.signal", joined(space, config.get("colour depth", ""), config.get("colourimetry", "")))
+    eotf = config.get("eotf", "")
     prop("hdmi.eotf", {"HDR10": "HDR10 (PQ, ST 2084)", "HLG": "HLG", "SDR": "SDR (gamma)"}.get(eotf, eotf))
-    rng = cfg.get("colour range", "")
-    prop("hdmi.range", "" if rng in ("", "default") else rng)
-    hdcp = read(HDMI + "hdcp_mode").strip()
-    tv_hdcp = read(HDMI + "hdcp_ver").strip()
-    prop("hdmi.hdcp", ("off" if hdcp in ("", "off", "0") else "HDCP " + hdcp.replace("14", "1.4").replace("22", "2.2"))
-         + (f"  ·  TV supports HDCP {tv_hdcp.replace('14', '1.4').replace('22', '2.2')}" if tv_hdcp else ""))
+    colour_range = config.get("colour range", "")
+    prop("hdmi.range", "" if colour_range == "default" else colour_range)
+    hdcp, tv_hdcp = read(HDMI + "hdcp_mode").strip(), read(HDMI + "hdcp_ver").strip()
+    prop("hdmi.hdcp", ("off" if hdcp in ("", "off", "0") else "HDCP " + hdcp_name(hdcp))
+         + (f"  ·  TV supports HDCP {hdcp_name(tv_hdcp)}" if tv_hdcp else ""))
     allm = read(HDMI + "allm_mode").strip()
     prop("hdmi.allm", "on" if allm not in ("", "0") else "off")
-    # the TV (EDID)
-    cap = read(HDMI + "hdr_cap")
-    fmts = []
-    if re.search(r"SMPTE ST 2084:\s*1", cap):
-        fmts.append("HDR10")
-    if re.search(r"HDR10Plus Supported:\s*1", cap):
-        fmts.append("HDR10+")
-    if re.search(r"Hybrid Log-Gamma:\s*1", cap):
-        fmts.append("HLG")
-    dv = read(HDMI + "dv_cap")
-    has_dv = bool(dv.strip()) and not re.search(r"(don't|not) support", dv, re.I)
-    if has_dv:
-        fmts.append("Dolby Vision")
-    missing = [f for f in ("HDR10", "HDR10+", "HLG", "Dolby Vision") if f not in fmts]
-    prop("tv.hdr", "  ·  ".join(fmts) + (f"   (no {', '.join(missing)})" if missing else ""))
+
+
+def show_tv() -> None:
+    """what the TV says it can show (EDID)"""
+    hdr, dolby_vision = read(HDMI + "hdr_cap"), read(HDMI + "dv_cap")
+    has_dv = bool(dolby_vision.strip()) and not re.search(r"(don't|not) support", dolby_vision, re.I)
+    formats = {"HDR10": re.search(r"SMPTE ST 2084:\s*1", hdr), "HDR10+": re.search(r"HDR10Plus Supported:\s*1", hdr),
+               "HLG": re.search(r"Hybrid Log-Gamma:\s*1", hdr), "Dolby Vision": has_dv}
+    missing = ", ".join(name for name, there in formats.items() if not there)
+    prop("tv.hdr", joined(*(name for name, there in formats.items() if there)) + (f"   (no {missing})" if missing else ""))
     prop("tv.dv", "1" if has_dv else "")
-    m = re.search(r"Max:\s*(\d+)", cap)
+    m = re.search(r"Max:\s*(\d+)", hdr)
     if m and int(m.group(1)):
         prop("tv.nits", f"{50 * 2 ** (int(m.group(1)) / 32):.0f}")   # CTA-861.3 desired content max luminance
-    dc = [l.strip() for l in read(HDMI + "dc_cap").splitlines() if l.strip()]
-    best = max(dc, key=lambda s: (int(number(s.split(",")[-1])), s.startswith("444")), default="")
+    colours = [line.strip() for line in read(HDMI + "dc_cap").splitlines() if line.strip()]
+    best = max(colours, key=lambda s: (whole(s.split(",")[-1]), s.startswith("444")), default="")
     prop("tv.color", best.replace("444", "4:4:4").replace("422", "4:2:2").replace("420", "4:2:0")
-         .replace("rgb", "RGB").replace(",", " ").replace("bit", "-bit") if best else "")
-    modes = [l.strip().rstrip("*") for l in read(HDMI + "disp_cap").splitlines() if l.strip().startswith("2160")]
-    prop("tv.modes", "  ·  ".join(m.replace("2160p", "").replace("hz", "") for m in modes) + (" Hz at 2160p" if modes else ""))
+         .replace("rgb", "RGB").replace(",", " ").replace("bit", "-bit"))
+    modes = [line.strip().rstrip("*") for line in read(HDMI + "disp_cap").splitlines() if line.strip().startswith("2160")]
+    prop("tv.modes", "  ·  ".join(mode.replace("2160p", "").replace("hz", "") for mode in modes)
+         + (" Hz at 2160p" if modes else ""))
 
 
-def wifi():
+# ---- the Wi-Fi, and the file ----------------------------------------------------------------------------------------
+def show_wifi() -> None:
     try:
-        out = subprocess.run(["iw", "dev", "wlan0", "link"], capture_output=True, text=True, timeout=2).stdout
-    except Exception:
-        out = ""
-    sig = re.search(r"signal:\s*(-?\d+)", out)
-    rx = re.search(r"rx bitrate:\s*([\d.]+) MBit/s\s*(\d+MHz)?\s*(\S+)?", out)
-    freq = re.search(r"freq:\s*([\d.]+)", out)
-    if not sig:
+        link = subprocess.run(["iw", "dev", "wlan0", "link"], capture_output=True, text=True, timeout=2).stdout
+    except (OSError, subprocess.SubprocessError):       # (no iw here, or no answer: as without Wi-Fi)
+        link = ""
+    signal = re.search(r"signal:\s*(-?\d+)", link)
+    if not signal:
         prop("wifi", "")
         return
-    dbm = int(sig.group(1))
+    dbm = int(signal.group(1))
     quality = "excellent" if dbm >= -50 else "good" if dbm >= -60 else "fair" if dbm >= -70 else "weak"
     band = ""
-    if freq:
-        f = float(freq.group(1))
-        band = "6 GHz" if f > 5900 else "5 GHz" if f > 4900 else "2.4 GHz"
-    std = ""
-    if rx and rx.group(3):
-        std = {"HE": "Wi-Fi 6", "VHT": "Wi-Fi 5", "MCS": "Wi-Fi 4"}.get(re.sub(r"-.*", "", rx.group(3)), "")
-    parts = [f"{dbm} dBm {quality}", band, " ".join(x for x in (std, f"{float(rx.group(1)):.0f} Mb/s" if rx else "") if x)]
-    prop("wifi", "  ·  ".join(p for p in parts if p.strip()))
+    frequency = re.search(r"freq:\s*([\d.]+)", link)
+    if frequency:
+        mhz = float(frequency.group(1))
+        band = "6 GHz" if mhz > 5900 else "5 GHz" if mhz > 4900 else "2.4 GHz"
+    standard = speed = ""
+    rate = re.search(r"rx bitrate:\s*([\d.]+) MBit/s\s*(\d+MHz)?\s*(\S+)?", link)
+    if rate:
+        speed = f"{float(rate.group(1)):.0f} Mb/s"
+        coding = re.sub(r"-.*", "", rate.group(3) or "")
+        standard = {"HE": "Wi-Fi 6", "VHT": "Wi-Fi 5", "MCS": "Wi-Fi 4"}.get(coding, "")
+    prop("wifi", joined(f"{dbm} dBm {quality}", band, " ".join(x for x in (standard, speed) if x)))
 
 
-def host():
+def show_host() -> None:
     url = xbmc.getInfoLabel("Player.Filenameandpath")
-    h = urlparse(url).hostname or ""
-    names = {"tb-cdn.io": "TorBox", "tb-cdn.earth": "TorBox", "torbox.app": "TorBox", "real-debrid.com": "Real-Debrid", "rdeb.io": "Real-Debrid",
-             "alldebrid.com": "AllDebrid", "debrid.it": "AllDebrid", "premiumize.me": "Premiumize",
-             "offcloud.com": "Offcloud", "easydebrid.com": "EasyDebrid"}
-    who = next((v for k, v in names.items() if h.endswith(k)), "")
-    prop("host", (f"{who}  ·  {h}" if who else h) if h else ("local file" if url else ""))
+    host = urlparse(url).hostname or ""
+    service = next((name for end, name in HOSTS.items() if host.endswith(end)), "")
+    prop("host", joined(service, host) or ("local file" if url else ""))
 
 
-def release():
+def show_release() -> None:
     """the release name (POV's pick, else the file): its source type, and a Dolby Vision layer the TV doesn't show"""
-    name = HOME.getProperty("pp.nowfile") if HOME.getProperty("pp.nowfor") == xbmc.getInfoLabel("VideoPlayer.Title") else ""
-    name = name or xbmc.getInfoLabel("Player.Filename")
-    up = re.sub(r"[._]", " ", name).upper()
-    kind = next((k for p, k in ((r"\bREMUX\b", "Remux"), (r"\bBLU ?RAY\b|\bBDRIP\b|\bBRRIP\b", "Blu-ray encode"),
-                                 (r"\bWEB ?DL\b", "WEB-DL"), (r"\bWEB ?RIP\b", "WEBRip"), (r"\bHDTV\b", "HDTV"))
-                 if re.search(p, up)), "")
-    prop("release", kind)
+    picked = HOME.getProperty("pp.nowfor") == xbmc.getInfoLabel("VideoPlayer.Title")
+    name = (HOME.getProperty("pp.nowfile") if picked else "") or xbmc.getInfoLabel("Player.Filename")
+    name = re.sub(r"[._]", " ", name).upper()
+    prop("release", next((source for pattern, source in SOURCES if re.search(pattern, name)), ""))
     hdr = xbmc.getInfoLabel("VideoPlayer.HdrType")
-    if re.search(r"\b(DV|DOVI|DOLBY ?VISION)\b", up) and hdr != "dolbyvision":
-        tv = "the TV doesn't support it" if not HOME.getProperty("sd.st.tv.dv") else "not used"
-        prop("dvnote", f"Dolby Vision in the file ({tv}): playing its {'HDR10' if hdr == 'hdr10' else hdr.upper() or 'base'} layer")
-    else:
+    if hdr == "dolbyvision" or not re.search(r"\b(DV|DOVI|DOLBY ?VISION)\b", name):
         prop("dvnote", "")
+        return
+    why = "not used" if HOME.getProperty("sd.st.tv.dv") else "the TV doesn't support it"
+    prop("dvnote", f"Dolby Vision in the file ({why}): playing its {'HDR10' if hdr == 'hdr10' else hdr.upper() or 'base'} layer")
 
 
-def main():
+# ---- once a second --------------------------------------------------------------------------------------------------
+class Sample(NamedTuple):
+    """the counters at one moment"""
+    at: float
+    video_kb: float         # KB = 1024 bytes
+    received: int           # bytes
+    cpu_all: int
+    cpu_idle: int
+
+
+class Live:
+    """what is worked out from one second to the next"""
+    def __init__(self) -> None:
+        self.last = None                # the Sample before
+        self.first_received = None
+        self.rates = []                 # kb/s, the last minute
+        self.peak = 0.0
+
+    def show(self, decoder: dict[str, str]) -> None:
+        received, interface = net_bytes()
+        now = Sample(time.time(), number(decoder.get("total data")), received, *cpu_times())
+        if self.last and now.at > self.last.at:
+            seconds = now.at - self.last.at
+            self.show_video(decoder, now, seconds)
+            rate = (received - self.last.received) * 8 / seconds / 1e6
+            prop("net", f"{rate:.1f} Mb/s" + (f"  on {interface}" if interface else ""))
+            prop("net.total", f"{(received - self.first_received) / 1e6:,.0f} MB since this page opened")
+            cpu, idle = now.cpu_all - self.last.cpu_all, now.cpu_idle - self.last.cpu_idle
+            if cpu > 0:
+                prop("cpu", f"{100 * (cpu - idle) / cpu:.0f}%")
+        if self.first_received is None:
+            self.first_received = received
+        self.last = now
+
+    def show_video(self, decoder: dict[str, str], now: Sample, seconds: float) -> None:
+        """the live bitrate: the decoder's input over the last second"""
+        grown = now.video_kb - self.last.video_kb
+        rate = max(grown, 0) * 8 * 1.024 / seconds          # kb/s
+        if not now.video_kb:    # a decoder that doesn't count its data (H.264 on this box): the rate it reports itself
+            rate, grown = number(decoder.get("bit rate")), 0
+        paused = xbmc.getCondVisibility("Player.Paused")
+        if not paused and grown >= 0:
+            self.rates = [*self.rates, rate][-BARS:]
+            self.peak = max(self.peak, rate)
+        prop("vbr", "paused" if paused else mbps(rate))
+        prop("vbr.unit", "" if paused else "Mb/s")
+        if self.rates:
+            self.show_graph()
+
+    def show_graph(self) -> None:
+        average = sum(self.rates) / len(self.rates)
+        prop("vbr.stats", f"1-min avg {mbps(average)}  ·  peak {mbps(self.peak)}  ·  low {mbps(min(self.rates))} Mb/s")
+        scale = nice_scale(max(self.rates))
+        prop("scale", f"{scale} Mb/s")
+        for n, rate in enumerate([None] * (BARS - len(self.rates)) + self.rates):
+            prop(f"b{n}", "" if rate is None else max(1, round(rate / (scale * 1000) * LEVELS)))
+
+
+def show_decoder(decoder: dict[str, str]) -> None:
+    dropped = number(decoder.get("drop count"))
+    errors = number(decoder.get("fra err count")) + number(decoder.get("hw err count"))
+    kb = number(decoder.get("total data"))
+    prop("dec.name", decoder.get("device name", "").replace("amvdec_", ""))
+    prop("dec.frames", f"{whole(decoder.get('frame count')):,}")
+    prop("dec.drops", f"{int(dropped):,}")
+    prop("dec.errors", f"{int(errors):,}")
+    prop("dec.bad", "1" if dropped + errors else "")
+    prop("dec.frame", f"{whole(decoder.get('frame data'))} KB" if kb else "")
+    prop("dec.rate", f"{whole(decoder.get('bit rate')) / 1000:.1f} Mb/s" if decoder.get("bit rate") else "")
+    prop("dec.received", f"{kb / 1024:,.0f} MB" if kb else "")
+
+
+def show_size(decoder: dict[str, str]) -> None:
+    """the picture's size, and how it sits on the screen"""
+    width, height = whole(decoder.get("frame width")), whole(decoder.get("frame height"))
+    if not width or not height:
+        return
+    prop("size", f"{width} × {height}")
+    screen_w, screen_h = number(xbmc.getInfoLabel("System.ScreenWidth")), number(xbmc.getInfoLabel("System.ScreenHeight"))
+    if not screen_w or not screen_h:
+        return
+    across, down = screen_w / width, screen_h / height
+    bars = "letterboxed" if across < down - 0.01 else "pillarboxed" if down < across - 0.01 else "full frame"
+    zoom = min(across, down)
+    prop("fit", f"{zoom:.2f}x  ·  {bars}" if abs(zoom - 1) > 0.005 else f"1:1  ·  {bars}")
+
+
+def show_match() -> None:
+    """the film's frames against the screen's: matched when each is shown the same number of times"""
+    fps_text = xbmc.getInfoLabel("Player.Process(videofps)")
+    m = re.search(r"@\s*([\d.]+)", xbmc.getInfoLabel("System.ScreenResolution"))
+    fps, hz = number(fps_text), number(m.group(1)) if m else 0
+    if not fps or not hz:
+        return
+    times = round(hz / fps)
+    matched = abs(hz / fps - times) < 0.002
+    verdict = "not matched: expect judder"
+    if matched:
+        verdict = f"matched ({times}x)" if times > 1 else "matched"
+    prop("match", f"{m.group(1)} Hz for {fps_text} fps  ·  {verdict}")
+    prop("match.bad", "" if matched else "1")
+
+
+def show_system() -> None:
+    prop("mhz", f"{whole(read(CPU_CLOCK)) // 1000} MHz")
+    prop("temp", f"SoC {number(read(SOC)) / 1000:.0f} °C  ·  GPU {number(read(GPU)) / 1000:.0f} °C")
+    memory = fields("/proc/meminfo")
+    kodi, free, total = fields("/proc/self/status").get("VmRSS"), memory.get("MemAvailable"), memory.get("MemTotal")
+    if kodi and free and total:
+        prop("mem", f"Kodi {whole(kodi) // 1024} MB  ·  {whole(free) // 1024} of {whole(total) // 1024} MB free")
+
+
+def main() -> None:
     token = str(time.time())
     HOME.setProperty("sd.st.token", token)
-    mon = xbmc.Monitor()
-    hist = []
-    last = None          # (time, decoder total KB, net bytes, cpu total, cpu idle)
-    peak = 0.0
-    net0 = None
-    tick = 0
-    closed_since = None
+    monitor, live = xbmc.Monitor(), Live()
+    tick, closed_since = 0, None
     prop("live", "1")
-    while not mon.abortRequested():
+    while not monitor.abortRequested():
         if HOME.getProperty("sd.st.token") != token:
             return                      # a newer copy took over
-        if not xbmc.getCondVisibility("Window.IsVisible(playerprocessinfo)"):
+        if xbmc.getCondVisibility("Window.IsVisible(playerprocessinfo)"):
+            closed_since = None
+        else:
             closed_since = closed_since or time.time()
             if time.time() - closed_since > 2:
                 break
-        else:
-            closed_since = None
-        now = time.time()
-        v = vdec()
-        kb = number(v.get("total data"))
-        rx, iface = net_bytes()
-        ct, ci = cpu_times()
-        if last and now > last[0]:
-            dt = now - last[0]
-            # video: the decoder's input over the last second (KB = 1024 bytes)
-            dkb = kb - last[1]
-            live = max(dkb, 0) * 8 * 1.024 / dt          # kb/s
-            if not kb:      # a decoder that doesn't count its data (H.264 on this box): the rate it reports itself
-                live, dkb = number(v.get("bit rate")), 0
-            paused = xbmc.getCondVisibility("Player.Paused")
-            if not paused and dkb >= 0:
-                hist.append(live)
-                hist = hist[-BARS:]
-                peak = max(peak, live)
-            prop("vbr", "paused" if paused else mbps(live))
-            prop("vbr.unit", "" if paused else "Mb/s")
-            if hist:
-                avg = sum(hist) / len(hist)
-                prop("vbr.stats", f"1-min avg {mbps(avg)}  ·  peak {mbps(peak)}  ·  low {mbps(min(hist))} Mb/s")
-                scale = nice_scale(max(hist))
-                prop("scale", f"{scale} Mb/s")
-                pad = [None] * (BARS - len(hist)) + hist
-                for i, x in enumerate(pad):
-                    prop(f"b{i}", "" if x is None else max(1, round(x / (scale * 1000) * LEVELS)))
-            # network
-            drx = rx - last[2]
-            prop("net", f"{drx * 8 / dt / 1e6:.1f} Mb/s" + (f"  on {iface}" if iface else ""))
-            if net0 is not None:
-                prop("net.total", f"{(rx - net0) / 1e6:,.0f} MB since this page opened")
-            # cpu
-            dct, dci = ct - last[3], ci - last[4]
-            if dct > 0:
-                prop("cpu", f"{100 * (dct - dci) / dct:.0f}%")
-        net0 = rx if net0 is None else net0
-        last = (now, kb, rx, ct, ci)
-        # decoder
-        prop("dec.name", v.get("device name", "").replace("amvdec_", ""))
-        prop("dec.frames", f"{int(number(v.get('frame count'))):,}")
-        prop("dec.drops", f"{int(number(v.get('drop count'))):,}")
-        prop("dec.errors", f"{int(number(v.get('fra err count')) + number(v.get('hw err count'))):,}")
-        prop("dec.bad", "1" if number(v.get("drop count")) + number(v.get("fra err count")) + number(v.get("hw err count")) else "")
-        prop("dec.frame", f"{int(number(v.get('frame data')))} KB" if kb else "")
-        prop("dec.rate", f"{int(number(v.get('bit rate'))) / 1000:.1f} Mb/s" if v.get("bit rate") else "")
-        prop("dec.received", f"{kb / 1024:,.0f} MB" if kb else "")
-        w, h = int(number(v.get("frame width"))), int(number(v.get("frame height")))
-        if w and h:
-            prop("size", f"{w} × {h}")
-            sw, sh = number(xbmc.getInfoLabel("System.ScreenWidth")), number(xbmc.getInfoLabel("System.ScreenHeight"))
-            if sw and sh:
-                k = min(sw / w, sh / h)
-                bars = "letterboxed" if sw / w < sh / h - 0.01 else "pillarboxed" if sh / h < sw / w - 0.01 else "full frame"
-                prop("fit", f"{k:.2f}x  ·  {bars}" if abs(k - 1) > 0.005 else f"1:1  ·  {bars}")
-        # source frame vs display: refresh matching
-        fps_s = xbmc.getInfoLabel("Player.Process(videofps)")
-        res = xbmc.getInfoLabel("System.ScreenResolution")
-        hz_s = re.search(r"@\s*([\d.]+)", res)
-        fps, hz = number(fps_s), number(hz_s.group(1)) if hz_s else 0
-        if fps and hz:
-            ratio = hz / fps
-            ok = abs(ratio - round(ratio)) < 0.002
-            prop("match", f"{hz_s.group(1)} Hz for {fps_s} fps  ·  " + ("matched" + (f" ({round(ratio)}x)" if round(ratio) > 1 else "") if ok else "not matched: expect judder"))
-            prop("match.bad", "" if ok else "1")
-        # system
-        prop("mhz", f"{int(number(read('/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq'))) // 1000} MHz")
-        prop("temp", f"SoC {number(read('/sys/class/thermal/thermal_zone0/temp')) / 1000:.0f} °C  ·  GPU {number(read('/sys/class/thermal/thermal_zone2/temp')) / 1000:.0f} °C")
-        rss = re.search(r"VmRSS:\s*(\d+)", read("/proc/self/status"))
-        avail = re.search(r"MemAvailable:\s*(\d+)", read("/proc/meminfo"))
-        total = re.search(r"MemTotal:\s*(\d+)", read("/proc/meminfo"))
-        if rss and avail and total:
-            prop("mem", f"Kodi {int(rss.group(1)) // 1024} MB  ·  {int(avail.group(1)) // 1024} of {int(total.group(1)) // 1024} MB free")
-        if tick % 5 == 0:
-            hdmi_static()
-            wifi()
-            host()
-            release()
+        decoder = fields("/sys/class/vdec/vdec_status")
+        live.show(decoder)
+        show_decoder(decoder)
+        show_size(decoder)
+        show_match()
+        show_system()
+        if tick % SLOW == 0:
+            show_output()
+            show_tv()
+            show_wifi()
+            show_host()
+            show_release()
         tick += 1
-        mon.waitForAbort(1)
+        monitor.waitForAbort(1)
     HOME.clearProperty("sd.st.live")
 
 

@@ -12,12 +12,15 @@ library draw the loading page over themselves until the film starts (MJ_PovCover
 Run from the repo root, then tools/make_mj_4k.py (it draws the textures named here):
     python3 tools/make_mj_sources.py && python3 tools/make_mj_4k.py
 """
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape as X
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_dl_sources as dl  # noqa: E402
+from make_dl_sources import lines  # noqa: E402
 from make_pp_sources import BADGES  # noqa: E402
 
 SKIN = Path(__file__).resolve().parent.parent / "skin.majan.custom"
@@ -32,25 +35,21 @@ NAME_X, SIZE_W = 118, 210
 BADGE_H, GAP = 26, 8
 
 
-def width(text):
+def width(text: str) -> int:
     return round(dl.width(text.upper(), 14, "MajanMono-Regular.ttf")) + 18
 
 
-def label(x, y, w, h, font, colour, text, align="left", extra=""):
+def label(x: int, y: int, w: int, h: int, font: str, colour: str, text: str, align: str = "left", extra: str = "") -> str:
     return (f'<control type="label"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height><align>{align}</align>'
             f'<aligny>center</aligny><font>{font}</font><textcolor>{colour}</textcolor><label>{text}</label>{extra}</control>')
 
 
-def image(x, y, w, h, colour, tex="common/white.png", extra=""):
+def image(x: int, y: int, w: int, h: int, colour: str, tex: str = "common/white.png", extra: str = "") -> str:
     return (f'<control type="image"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
             f'<texture colordiffuse="{colour}">{tex}</texture>{extra}</control>')
 
 
-def lines(items, tabs):
-    return "\n".join("\t" * tabs + i for i in items)
-
-
-def badge_strip(left, top):
+def badge_strip(left: int, top: int) -> tuple[list[str], int]:
     """fixed columns (a list's items can't flow), each badge outlined, as wide as its text"""
     x, out = left, []
     for _name, _w, opts in BADGES:
@@ -70,7 +69,7 @@ FULL = "!String.IsEmpty(ListItem.Property(tikiskins.perform_full_search))"
 P = "ListItem.Property(tikiskins.{})".format
 
 
-def row(on):
+def row(on: bool) -> str:
     badges, right = badge_strip(NAME_X, 54)
     size_x = WR - SIZE_W - 12
     assert right <= size_x, (right, size_x)
@@ -94,7 +93,7 @@ def row(on):
     return lines(out + ["</control>"], 4)
 
 
-def results_list(lid, style):
+def results_list(lid: int, style: str) -> str:
     return f"""\t\t<control type="fixedlist" id="{lid}">
 \t\t\t<left>{COL - PAD}</left><top>{LIST_TOP}</top><width>{WR + 2 * PAD}</width><height>{ROW_H * ROWS}</height>
 \t\t\t<orientation>vertical</orientation>
@@ -118,7 +117,7 @@ S = "Window.Property(tikiskins.source_progress.{})".format
 C = "Window(Home).Property(mj.cover.{})".format
 
 
-def page(head, poster, kicker, title, sub):
+def page(head: str, poster: str, kicker: str, title: str, sub: str) -> str:
     """the info page's frame: header, poster, then kicker, title and one line under it, over a rule"""
     return f"""\t\t<include>Majan_Background</include>
 \t\t<include content="Majan_TopBar"><param name="index_on" value="false"/><param name="title" value="{head}"/></include>
@@ -133,7 +132,7 @@ def page(head, poster, kicker, title, sub):
 \t\t{image(COL, LIST_TOP - 1, WR, 1, RULE)}"""
 
 
-def results():
+def results() -> str:
     return HEAD.format("POV's source picker (Kodi uses the skin's copy over POV's)") + f"""<window>
 \t<defaultcontrol always="true">2000</defaultcontrol>
 \t<controls>
@@ -148,7 +147,7 @@ def results():
 """
 
 
-def button(bid, text, x):
+def button(bid: int, text: str, x: int) -> str:
     other = 10 if bid == 11 else 11
     return f"""\t\t\t<include content="Majan_ButtonSecondary">
 \t\t\t\t<param name="id" value="{bid}"/><param name="left" value="{x}"/><param name="width" value="280"/>
@@ -156,7 +155,7 @@ def button(bid, text, x):
 \t\t\t</include>"""
 
 
-def progress():
+def progress() -> str:
     asks = f"String.IsEqual({S('buttons')},true)"
     return HEAD.format("POV's loading screen and its questions (resume, ...)") + f"""<window>
 \t<defaultcontrol always="true">10</defaultcontrol>
@@ -187,8 +186,8 @@ def progress():
 UP = "String.IsEqual(Window.Property(tikiskins.nextep_function),{})".format
 
 
-def upnext():
-    def pill(bid, text, extra=""):
+def upnext() -> str:
+    def pill(bid: int, text: str, extra: str = "") -> str:
         return f"""\t\t\t\t<control type="button" id="{bid}">
 \t\t\t\t\t<width>192</width><height>48</height>
 \t\t\t\t\t<font>button_23_semibold</font><textcolor>text_primary</textcolor><focusedcolor>ink</focusedcolor><align>center</align><textoffsetx>0</textoffsetx>
@@ -231,10 +230,10 @@ def upnext():
 """
 
 
-def includes():
+def includes() -> str:
     intro, still = UP("skip_intro"), UP("confirm")
 
-    def var(name, *values):
+    def var(name: str, *values: tuple[str, str]) -> str:
         return f'\t<variable name="MJ_{name}">\n' + "".join(
             f'\t\t<value{f" condition={chr(34)}{c}{chr(34)}" if c else ""}>{v}</value>\n' for c, v in values) + "\t</variable>"
     T = "Window.Property(tikiskins.{})".format
@@ -259,7 +258,7 @@ def includes():
 """
 
 
-def main():
+def main() -> None:
     for name, text in (("sources_results.xml", results()), ("progress_media.xml", progress()), ("episodes.xml", upnext()),
                        ("Includes_Pov.xml", includes())):
         (OUT / name).write_text(text)

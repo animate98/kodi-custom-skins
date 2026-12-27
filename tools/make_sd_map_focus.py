@@ -14,6 +14,8 @@
 
 Run from the repo root:  python3 tools/make_sd_map_focus.py   (then tools/make_sd_4k.py)
 """
+from __future__ import annotations
+
 import re
 from pathlib import Path
 
@@ -44,7 +46,7 @@ CAPTIONS = {
 }
 
 
-def veil():
+def veil() -> str:
     out = ['\t<include name="Map_FocusVeil">\n']
     for button, rects in VEILS.items():
         out.append(f'''\t\t<control type="group">
@@ -60,13 +62,13 @@ def veil():
     return "".join(out) + "\t</include>\n"
 
 
-def caption():
+def caption() -> str:
     out = ['\t<include name="Map_FocusCaption">\n']
     for button, (box, top, places) in CAPTIONS.items():
         item = f"Container({box}).ListItem"
         hours = f"Integer.IsGreater({item}.Duration(h),0)"
         for n, (x, w, align) in enumerate(places):
-            def label(y, h, font, color, text, visible=""):
+            def label(y: int, h: int, font: str, color: str, text: str, visible: str = "") -> str:
                 return (f'\t\t\t<control type="label"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
                         f'<font>{font}</font><textcolor>$VAR[{color}]</textcolor><align>{align}</align>'
                         f'<aligny>center</aligny><label>{text}</label>{visible}</control>\n')
@@ -85,13 +87,13 @@ def caption():
     return "".join(out) + "\t</include>\n"
 
 
-def wait(button, delay, time):
+def wait(button: int, delay: int, time: int) -> str:
     """a fade that runs once, when the line gets focus (not again from film to film)"""
     return (f'\t\t\t<!-- in turn --><animation type="Conditional" condition="Control.HasFocus({button}) + !{STILL}" '
             f'reversible="false"><effect type="fade" start="0" end="100" delay="{delay}" time="{time}"/></animation>\n')
 
 
-def in_turn(s):
+def in_turn(s: str) -> str:
     s = re.sub(r"\t\t\t<!-- in turn -->[^\n]*\n", "", s)
     s, n = re.subn(r'(Control\.HasFocus\(70[1-4]\)" reversible="true"><effect type="slide" start="0,0" end="0,-?\d+" time=")'
                    r'[1-9]\d*(" tween="sine" easing="inout")', r"\g<1>%d\2" % NAME_MS, s)
@@ -109,7 +111,7 @@ def in_turn(s):
     return s
 
 
-def frames(s):
+def frames(s: str) -> str:
     # top and bottom lines: the card is only drawn while focused, so its frame is simply ink
     s = re.sub(r'(<description>(up|down) station \d</description>.*?colordiffuse="\$VAR\[)C_l_(?:dir|yg)(\]">%s)'
                % re.escape(FRAME), r"\1C_ink\3", s, flags=re.S)
@@ -128,7 +130,7 @@ def frames(s):
     return s
 
 
-def main():
+def main() -> None:
     s = MAP.read_text()
     if START in s:
         s = s[:s.index(START)] + s[s.index(END) + len(END):]

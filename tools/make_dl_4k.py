@@ -23,13 +23,15 @@ after any change; textures nothing uses any more are removed from daylight/px. S
 
 Run from the repo root:  python3 tools/make_dl_4k.py
 """
+from __future__ import annotations
+
 import math
 import re
-import struct
 import sys
 import xml.etree.ElementTree as ET
-import zlib
 from pathlib import Path
+
+from png import encode, white
 
 SKIN = Path(__file__).resolve().parent.parent / "skin.daylight.custom"
 XML, MEDIA = SKIN / "1080i", SKIN / "media"
@@ -38,7 +40,7 @@ MARK = "<!-- 4k:x2 -->"
 
 
 # ---- the shapes (1x size, corner radius, stroke or None for filled): upstream's _src/make_textures.py --------------
-def shapes():
+def shapes() -> dict[str, tuple[int, int, float, int | None]]:
     s = {"daylight/card": (128, 128, 28, None), "daylight/card20": (64, 64, 20, None), "daylight/card16": (64, 64, 16, None),
          "daylight/track_12": (24, 12, 6, None), "daylight/track_8": (16, 8, 4, None),
          "common/rect_square": (32, 32, 7, None), "common/rect_outline_1": (32, 32, 10, 2),
@@ -59,36 +61,28 @@ SHAPES = shapes()
 PARAM_SHAPES = {"daylight/pill_$PARAM[h]_ring"}
 
 
-def sharp(rel):
+def sharp(rel: str) -> bool:
     """a rounded border texture this script knows how to draw"""
     return rel.endswith(".png") and (rel[:-4] in SHAPES or rel[:-4] in PARAM_SHAPES)
 
 
 # ---- drawing (white, the shape in the alpha) ---------------------------------------------------------------------------
-def png(path, w, rows, rgb=None):
+def png(path: Path, w: int, rows: list[bytes], rgb: bool = False) -> None:
     """rows: bytes of alpha per row (white), or with rgb=True complete RGBA rows"""
-    raw = bytearray()
-    for r in rows:
-        raw.append(0)
-        if rgb:
-            raw += r
-        else:
-            line = bytearray(b"\xff" * (w * 4))
-            line[3::4] = r
-            raw += line
-    chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
-    data = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, len(rows), 8, 6, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b""))
+    data = encode(w, rows if rgb else [white(row) for row in rows])
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
 
 
-def rrect(w, h, r, stroke=None):
+def rrect(w: int, h: int, r: float, stroke: int | None = None) -> list[bytes]:
     """alpha rows of a rounded rectangle, w x h pixels, edges by coverage"""
     r = min(r, w / 2, h / 2)
     n = math.ceil(r)
-    clamp = lambda v: 0.0 if v < 0 else 1.0 if v > 1 else v
+
+    def clamp(v: float) -> float:
+        return 0.0 if v < 0 else 1.0 if v > 1 else v
+
     rows, cache = [], {}
     for y in range(h):
         k = min(y, h - 1 - y)
@@ -112,18 +106,18 @@ def rrect(w, h, r, stroke=None):
     return rows
 
 
-def square_left(rows, w):
+def square_left(rows: list[bytes], w: int) -> list[bytes]:
     return [b"\xff" * (w // 2) + r[w // 2:] for r in rows]
 
 
-def interp(x, xs, ys):
+def interp(x: float, xs: list[int], ys: list[float]) -> float:
     for a, b, p, q in zip(xs, xs[1:], ys, ys[1:]):
         if x <= b:
             return p + (q - p) * max(x - a, 0) / (b - a)
     return ys[-1]
 
 
-def circles(w, h, cx, cy, discs):
+def circles(w: int, h: int, cx: int, cy: int, discs: tuple[tuple[int, float], ...]) -> list[bytes]:
     """discs: (radius, opacity), the later over the earlier"""
     out = []
     for y in range(h):
@@ -138,7 +132,7 @@ def circles(w, h, cx, cy, discs):
     return out
 
 
-def fixed_pictures():
+def fixed_pictures() -> None:
     """4. the pictures drawn without a border, at 2x (same names)"""
     D = MEDIA / "daylight"
     for name, w, h, r in (("mask_hero", 1140, 352, 28), ("mask_hero_tall", 1140, 520, 28)):
@@ -165,7 +159,7 @@ def fixed_pictures():
     png(D / "radio_off.png", 104, rrect(104, 104, 40, 8))
 
 
-def panels():
+def panels() -> None:
     """the context menu's panel: shadow and fill in one picture per mood (upstream's baked_panels at 2x)"""
     moods = {"m": ((255, 255, 255), (31, 41, 51), .16), "a": ((255, 253, 249), (42, 32, 21), .17),
              "e": ((58, 46, 42), (18, 10, 8), .45), "n": ((21, 29, 49), (2, 4, 10), .55)}
@@ -183,7 +177,7 @@ def panels():
             grid[y + M + 20][x + M] = a / 255
     cache = {}
 
-    def blur(line):
+    def blur(line: list[float]) -> list[float]:
         key = tuple(line)
         if key not in cache:
             cache[key] = [sum(kern[i] * line[x + i - 84] for i in range(169) if 0 <= x + i - 84 < S) for x in range(S)]
@@ -205,7 +199,7 @@ def panels():
 
 
 # ---- the XML -------------------------------------------------------------------------------------------------------------
-def controls(s):
+def controls(s: str) -> list[list[int | str | None]]:
     """every <control> span (comments masked): [start, end, type, parent index]"""
     masked = re.sub(r"<!--.*?-->", lambda m: " " * len(m.group(0)), s, flags=re.S)
     out, stack = [], []
@@ -227,13 +221,13 @@ BORDER = re.compile(r'border="([^"]*)"')
 VARS_2X = {"$VAR[DL_PanelTex]", "$VAR[FocusFrameAlways]", "$VAR[ButtonOutline]"}
 
 
-def dbl(border):
+def dbl(border: str) -> str:
     return ",".join(str(int(float(x)) * 2) for x in border.split(","))
 
 
-def doubled(c):
+def doubled(c: str) -> str:
     """the control's border textures as their 2x versions"""
-    def tex(m):
+    def tex(m: re.Match[str]) -> str:
         b, rel = BORDER.search(m.group(2)), m.group(3).strip()
         if not b or not (sharp(rel) or rel in VARS_2X):
             return m.group(0)
@@ -242,13 +236,13 @@ def doubled(c):
     return TEX.sub(tex, c)
 
 
-def clear_bars(s):
+def clear_bars(s: str) -> str:
     """a progress bar is sized and placed by its background picture: a clear one must be the bar's own"""
     return re.sub(r'<texturebg colordiffuse="clear">common/white\.png</texturebg>(\s*<midtexture( border="[^"]*")[^>]*>([^<]*_2x\.png)<)',
                   r'<texturebg\2 colordiffuse="clear">\3</texturebg>\1', s)
 
 
-def nib_bars(s):
+def nib_bars(s: str) -> str:
     """sliders with daylight/nib.png get its own bar"""
     return re.sub(r'(<texturesliderbar>)osd/slider_bg(\.png</texturesliderbar>\s*<textureslidernib [^>]*>daylight/nib\.png)', r"\1daylight/nib_bg\2", s)
 
@@ -260,19 +254,22 @@ OUTER = re.compile(r"[ \t]*(?:<(%s|visible|animation|description|include|depth)\
 IN_LISTS = ("DL_WatchedMarkers", "Home_EpItem")      # includes whose progress bar sits in a list's items
 
 
-def piece(place, tex):
+def piece(place: str, tex: str) -> str:
     return f'<control type="image">{place}{tex}</control>'
 
 
-def tags(**kw):
+def tags(**kw: int) -> str:
     return "".join(f"<{k}>{v}</{k}>" for k, v in kw.items())
 
 
-def kit(r, stroke, attrs):
+def kit(r: int, stroke: int | None, attrs: str) -> list[str]:
     """a rounded rectangle, filled or outlined, as pieces of the group it fills"""
     corner = f"daylight/px/kit_{r}{f'_{stroke}' if stroke else ''}.png"
     white = f"<texture{attrs}>common/white.png</texture>"
-    tex = lambda flip: f"<texture{attrs}{flip}>{corner}</texture>"
+
+    def tex(flip: str) -> str:
+        return f"<texture{attrs}{flip}>{corner}</texture>"
+
     out = [piece(tags(**{x: 0, y: 0}, width=r, height=r), tex(f))
            for x, y, f in (("left", "top", ""), ("right", "top", ' flipx="true"'), ("left", "bottom", ' flipy="true"'),
                            ("right", "bottom", ' flipx="true" flipy="true"'))]
@@ -289,19 +286,27 @@ def kit(r, stroke, attrs):
 CLEAR = '<texturebg colordiffuse="00ffffff">common/white.png</texturebg>'
 
 
-def list_bar(body):
+def list_bar(body: str) -> list[str]:
     """a progress bar in a list's item: track and round start as pieces, the bar itself a plain rectangle"""
     bg, mid = (re.search(rf"<{t}([^>]*)>daylight/track_8\.png</{t}>", body) for t in ("texturebg", "midtexture"))
-    colour = lambda m: re.sub(r' ?border="[^"]*"', "", m.group(1))
+
+    def colour(m: re.Match[str]) -> str:
+        return re.sub(r' ?border="[^"]*"', "", m.group(1))
+
     info = re.search(r"<info>.*?</info>", body).group(0)
-    round_end = lambda m, x, flip: piece(tags(**{x: 0}, top=0, width=4, height=8), f"<texture{colour(m)}{flip}>daylight/px/cap_4.png</texture>")
-    white = lambda t, m: f"<{t}{colour(m)}>common/white.png</{t}>"
+
+    def round_end(m: re.Match[str], x: str, flip: str) -> str:
+        return piece(tags(**{x: 0}, top=0, width=4, height=8), f"<texture{colour(m)}{flip}>daylight/px/cap_4.png</texture>")
+
+    def white(t: str, m: re.Match[str]) -> str:
+        return f"<{t}{colour(m)}>common/white.png</{t}>"
+
     return [round_end(bg, "right", ' flipx="true"'), piece(tags(left=4, right=4, top=0, bottom=0), white("texture", bg)),
             round_end(mid, "left", ""),
             '<control type="progress">' + tags(left=4, right=4, top=0, height=8) + CLEAR + white("midtexture", mid) + info + "</control>"]
 
 
-def wrap_images(s, left):
+def wrap_images(s: str, left: list[str]) -> tuple[str, int]:
     """1. see above"""
     n = 0
     for a, b, typ, _p in sorted(controls(s), key=lambda c: -c[0]):
@@ -345,7 +350,7 @@ def wrap_images(s, left):
     return s, n
 
 
-def focus_ring(s):
+def focus_ring(s: str) -> str:
     """DL_FocusRing's two rings (gap: 5 px out, 5 wide; accent: 9 out, 4 wide) by radius: a group per radius in use"""
     for name, out, stroke in (("ring_gap", 5, 5), ("ring", 9, 4)):
         m = re.search(rf'([ \t]*)<control type="image">((?:(?!</control>).)*?)<texture border="\d+"([^>]*)>daylight/{name}_\$PARAM\[r\]\.png'
@@ -366,13 +371,13 @@ def focus_ring(s):
     return s
 
 
-def px(rel, w, h):
+def px(rel: str, w: int | str, h: int | str) -> str:
     return f"daylight/px/{rel[:-4].split('/')[-1]}_{w}x{h}.png"
 
 
-def sized(block, w, h):
+def sized(block: str, w: str, h: str) -> str:
     """2. the block's rounded border textures at one size"""
-    def tex(m):
+    def tex(m: re.Match[str]) -> str:
         rel = m.group(3).strip()
         if m.group(1).startswith("textureradio") or not BORDER.search(m.group(2)) or not sharp(rel):
             return m.group(0)
@@ -381,9 +386,11 @@ def sized(block, w, h):
     return TEX.sub(tex, block)
 
 
-def size_of(c):
+def size_of(c: str) -> tuple[str | None, str | None]:
     # the control's own tags (a later one wins nothing: Kodi takes the first)
-    g = lambda t: re.search(rf"<{t}>([^<]+)</{t}>", c)
+    def g(t: str) -> re.Match[str] | None:
+        return re.search(rf"<{t}>([^<]+)</{t}>", c)
+
     w, h = g("width"), g("height")
     return (w.group(1).strip() if w else None), (h.group(1).strip() if h else None)
 
@@ -392,7 +399,7 @@ BUTTONS = ("button", "togglebutton", "radiobutton", "edit", "spincontrolex", "sl
 FOCUS_ROW = '<texturefocus colordiffuse="$VAR[DL_Accent]">daylight/px/card16_{}x{}.png</texturefocus>'
 
 
-def size_buttons(s, left, name):
+def size_buttons(s: str, left: list[str], name: str) -> tuple[str, int]:
     n = 0
     for a, b, typ, _p in sorted(controls(s), key=lambda c: -c[0]):
         c = s[a:b]
@@ -427,12 +434,12 @@ def size_buttons(s, left, name):
     return s, n
 
 
-def size_includes(s, name):
+def size_includes(s: str, name: str) -> str:
     """the shared looks, by parameters w and h (their users pass them: size_buttons)"""
     if name == "Includes_Dialogs.xml" and 'content="Dlg_Tex_DialogButton_Round"' not in s:
         wh = '<param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/>'
 
-        def switch(m):
+        def switch(m: re.Match[str]) -> str:
             body = re.sub(r"<include (condition=\"[^\"]*\")>(\w+)</include>", rf'<include content="\2" \1>{wh}</include>', m.group(2))
             return f"{m.group(1)}\n\t\t<definition>{body}</definition>\n\t</include>"
         for inc in ("Dlg_Tex_DialogButton", "Dlg_Tex_RowFocus", "DL_KeyboardKey", "DL_KeyboardFunc"):
@@ -466,8 +473,8 @@ X2_INCLUDES = {"DLOSD_Flag": None, "VidInfo_Flag": None, "VidInfo_MoreButton": N
 X2_SUBNAV = {"AddonBrowser.xml", "MyPlaylist.xml"}       # (the other sub-navs are Live TV's and games')
 
 
-def x2(block, consts):
-    def tag(m):
+def x2(block: str, consts: dict[str, str]) -> str:
+    def tag(m: re.Match[str]) -> str:
         v = m.group(3).strip()
         v = consts.get(v, v)
         if not re.fullmatch(r"-?\d+(\.\d+)?", v):
@@ -487,7 +494,7 @@ PILL = """
 				<textoffsetx>18</textoffsetx>"""
 
 
-def x2_pills(texts, consts):
+def x2_pills(texts: dict[str, str], consts: dict[str, str]) -> int:
     n = 0
     for f, s in texts.items():
         if f == "Includes_VideoInfo.xml" and MARK + "<!-- more -->" not in s:
@@ -536,7 +543,7 @@ def x2_pills(texts, consts):
     return n
 
 
-def x2_fonts(texts):
+def x2_fonts(texts: dict[str, str]) -> int:
     names = {m for s in texts.values() for m in re.findall(r"<font>(\w+)_x2</font>", s)}
     s = texts["Font.xml"]
     for name in sorted(names):
@@ -551,7 +558,7 @@ def x2_fonts(texts):
 
 # ---- every texture the windows ask for, with their includes expanded -----------------------------------------------------
 class Skin:
-    def __init__(self):
+    def __init__(self) -> None:
         self.inc, self.const, self.vars, self.windows = {}, {}, {}, []
         for f in sorted(XML.glob("*.xml")):
             root = ET.parse(f).getroot()
@@ -567,8 +574,11 @@ class Skin:
                 elif e.tag == "default":
                     self.windows.append((f.name, e))
 
-    def walk(self, node, params, out, where, depth=0):
-        sub = lambda t: re.sub(r"\$PARAM\[(\w+)\]", lambda m: params.get(m.group(1), ""), t or "")
+    def walk(self, node: list[ET.Element] | ET.Element, params: dict[str, str], out: dict[str, set[str]], where: str,
+             depth: int = 0) -> None:
+        def sub(t: str | None) -> str:
+            return re.sub(r"\$PARAM\[(\w+)\]", lambda m: params.get(m.group(1), ""), t or "")
+
         for e in node:
             if e.tag == "include":
                 if (e.get("condition") or "").startswith("false"):      # Daylight's unused square look
@@ -588,7 +598,7 @@ class Skin:
                         out.setdefault(t.strip(), set()).add(where)
                 self.walk(e, params, out, where, depth)
 
-    def textures(self):
+    def textures(self) -> dict[str, set[str]]:
         out = {}
         for name, root in self.windows:
             self.walk(root, {}, out, name)
@@ -599,7 +609,7 @@ class Skin:
         return {t: w for t, w in out.items() if t.endswith(".png") and "$" not in t and "://" not in t}
 
 
-def parse_px(rel, const):
+def parse_px(rel: str, const: dict[str, str]) -> tuple[tuple[int, int, float, int | None], int, int]:
     """daylight/px/<shape>_<width>x<height>.png -> (shape, pixels wide, pixels high)"""
     name = rel[len("daylight/px/"):-4]
     for key in sorted(SHAPES, key=len, reverse=True):
@@ -615,7 +625,7 @@ def parse_px(rel, const):
     return None
 
 
-def draw(skin):
+def draw(skin: Skin) -> tuple[int, list[Path], list[tuple[str, list[str]]]]:
     used, bad, made = skin.textures(), [], set()
     for rel, where in sorted(used.items()):
         m = re.fullmatch(r"daylight/px/(?:kit_(\d+)(?:_(\d+))?|(cap_4))\.png", rel)
@@ -641,7 +651,7 @@ def draw(skin):
     return len(made), unused, bad
 
 
-def main():
+def main() -> int:
     texts = {f.name: f.read_text() for f in sorted(XML.glob("*.xml"))}
     before, left = dict(texts), []
     consts = dict(re.findall(r'<constant name="(\w+)">(-?[\d.]+)</constant>', "".join(texts.values())))

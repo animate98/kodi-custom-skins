@@ -11,6 +11,8 @@
 
 Run from the repo root:  python3 tools/make_sd_map_text.py   (then tools/make_sd_map_focus.py and tools/make_sd_4k.py)
 """
+from __future__ import annotations
+
 import re
 from pathlib import Path
 
@@ -48,14 +50,15 @@ HINT_OK = f"""	<variable name="Map_HintOK">
 """
 
 
-def label(fid, text, font="reg_24", color="C_ink2", width="auto", left=0, visible=""):
+def label(fid: int, text: str, font: str = "reg_24", color: str = "C_ink2", width: str = "auto", left: int = 0,
+          visible: str = "") -> str:
     pos = f"<left>{left}</left>" if left else ""
     vis = f"<visible>{visible}</visible>" if visible else ""
     return (f'\t\t\t<control type="label" id="{fid}">{pos}<width{width if width.startswith(" ") else ">" + width}</width><height>34</height>'
             f'<font>{font}</font><textcolor>$VAR[{color}]</textcolor><label>{text}</label>{vis}</control>\n')
 
 
-def panel():
+def panel() -> str:
     lead, rating = "!String.IsEmpty(Control.GetLabel(7712))", "$EXP[Map_NS_HasRating]"
     status = "!String.IsEmpty(Control.GetLabel(7716))"
     more = "\t\t\t<visible>Integer.IsGreater(Container(7720).NumPages,1)</visible>\n\t\t</control>\n"
@@ -95,7 +98,7 @@ def panel():
 """ + more + "\t</include>\n")
 
 
-def hint(top, key, text, visible=""):
+def hint(top: int, key: str, text: str, visible: str = "") -> str:
     """a key and what it does, laid out at 2x and shrunk (the skin's 4K pattern for text-width shapes)"""
     tex = 'border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png'
     return f"""		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="69,{top}" time="0" condition="true">Conditional</animation>
@@ -107,7 +110,7 @@ def hint(top, key, text, visible=""):
 """
 
 
-def hints():
+def hints() -> str:
     away = "\n\t\t\t<visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))</visible>"
     return ("""	<include name="Map_Hints">
 		<control type="group">
@@ -133,13 +136,13 @@ def hints():
 """)
 
 
-def block(s, tag, name, new):
+def block(s: str, tag: str, name: str, new: str) -> str:
     a = s.index(f'\t<{tag} name="{name}">')
     b = s.index(f"</{tag}>", a) + len(f"</{tag}>\n")
     return s[:a] + new + s[b:]
 
 
-def main():
+def main() -> None:
     s = MAP.read_text()
     # the panel
     s = block(s, "include", "Map_NextStop", panel())

@@ -13,8 +13,11 @@ written once a second by scripts/stats.py while the page is open).
 Run from the repo root, then tools/make_mj_4k.py:
     python3 tools/make_mj_player.py && python3 tools/make_mj_4k.py
 """
+from __future__ import annotations
+
 import shutil
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from xml.sax.saxutils import escape as X
 
@@ -32,7 +35,7 @@ LIST_Y = 209
 NOW = "String.IsEqual(ListItem.Property(now),1)"
 
 
-def frame(h):
+def frame(h: int) -> str:
     """the focused row: raised, in the accent frame (the source picker's)"""
     edges = "".join(f'<control type="image"><{a}>0</{a}><{b}>0</{b}><{c}>0</{c}><{e}>2</{e}><texture colordiffuse="{ACCENT}">common/white.png</texture></control>'
                     for a, b, c, e in (("left", "right", "top", "height"), ("left", "right", "bottom", "height"),
@@ -41,34 +44,36 @@ def frame(h):
             + f'<control type="group"><left>{PAD - 12}</left><top>2</top><width>{IN_W + 24}</width><height>{h - 3}</height>{edges}</control>')
 
 
-def facts(x, y, w):
+def facts(x: int, y: int, w: int) -> str:
     """the mono line; the one playing says so, in the accent"""
     text = "$INFO[ListItem.Property(facts)]"
     return (label(x, y, w, 22, "mono_14", ACCENT, f"Playing  ·  {text}", extra=f"<visible>{NOW}</visible>")
             + label(x, y, w, 22, "mono_14", "text_tertiary", f"{text}$VAR[Player_Watched]", extra=f"<visible>!{NOW}</visible>"))
 
 
-def name(x, y, w, on, font="menu_26_medium"):
+def name(x: int, y: int, w: int, on: bool, font: str = "menu_26_medium") -> str:
     return label(x, y, w, 34, font, "text_primary" if on else "text_body", "$INFO[ListItem.Label]",
                  extra=f'<scroll>{"true" if on else "false"}</scroll>')
 
 
-def episode(on, h):
-    pic = lambda tex, col="", extra="": (f'<control type="image"><left>{PAD}</left><top>14</top><width>160</width><height>90</height>'
+def episode(on: bool, h: int) -> str:
+    def pic(tex: str, col: str = "", extra: str = "") -> str:
+        return (f'<control type="image"><left>{PAD}</left><top>14</top><width>160</width><height>90</height>'
                                          f'<aspectratio>scale</aspectratio>{extra}<texture{col}>{tex}</texture></control>')
+
     return ((frame(h) if on else "") + image(PAD, h - 1, IN_W, 1, "hairline")
             + pic("common/white.png", ' colordiffuse="bg_raised"')
             + pic("$INFO[ListItem.Art(thumb)]", "" if on else ' background="true"')
             + name(PAD + 184, 24, IN_W - 196, on) + facts(PAD + 184, 66, IN_W - 196))
 
 
-def source(on, h):
+def source(on: bool, h: int) -> str:
     return ((frame(h) if on else "") + image(PAD, h - 1, IN_W, 1, "hairline")
             + label(PAD, 0, 88, h, "label_25_semibold", "text_primary", "$INFO[ListItem.Property(quality)]")
             + name(PAD + 92, 14, IN_W - 100, on, "credits_21_semibold") + facts(PAD + 92, 54, IN_W - 100))
 
 
-def panel(item, h, rows, hint):
+def panel(item: Callable, h: int, rows: int, hint: str) -> str:
     w = IN_W + 2 * PAD
     fade = ('<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>'
             '<animation effect="fade" start="100" end="0" time="120">WindowClose</animation>')
@@ -108,31 +113,31 @@ COLS, COL_W, ROW_H, TOP = (96, 684, 1272), 552, 36, 394
 ST = "Window(Home).Property(sd.st.{})".format
 
 
-def st(k, pre="", post=""):
+def st(k: str, pre: str = "", post: str = "") -> str:
     return f"$INFO[{ST(k)},{pre},{post}]" if pre or post else f"$INFO[{ST(k)}]"
 
 
-def has(k):
+def has(k: str) -> str:
     return f"!String.IsEmpty({ST(k)})"
 
 
-def row(key, value, visible="true", warn="false"):
+def row(key: str, value: str, visible: str = "true", warn: str = "false") -> str:
     return (f'\t\t\t<include content="OSD_InfoRow"><param name="key" value="{X(key)}"/><param name="value" value="{X(value)}"/>'
             f'<param name="visible" value="{visible}"/><param name="warn" value="{warn}"/></include>')
 
 
-def head(title, gap=True):
+def head(title: str, gap: bool = True) -> str:
     top = 18 if gap else 0
     return (f'\t\t\t<control type="group"><width>{COL_W}</width><height>{34 + top}</height>'
             + label(0, top, COL_W, 28, "mono_15", ACCENT, title) + image(0, top + 33, COL_W, 1, "hairline_art_strong") + "</control>")
 
 
-def column(x, parts):
+def column(x: int, parts: list[str]) -> str:
     return (f'\t\t<control type="grouplist">\n\t\t\t<left>{x}</left><top>{TOP}</top><width>{COL_W}</width><height>{1006 - TOP}</height>\n'
             "\t\t\t<orientation>vertical</orientation><itemgap>0</itemgap>\n" + "\n".join(parts) + "\n\t\t</control>")
 
 
-def bars():
+def bars() -> str:
     out = []
     for i in range(BARS):
         x, k = GRAPH_X + i * PITCH + (PITCH - BAR_W) // 2, ST(f"b{i}")
@@ -144,7 +149,7 @@ def bars():
     return "\n".join(out)
 
 
-def stats():
+def stats() -> str:
     process = "Player.Process({})".format
     video = [head("Video", gap=False),
              row("Resolution", st("size") + f"$INFO[{process('videoscantype')}]$INFO[{process('videodar')},  ·  ,:1]", "Player.HasVideo"),
@@ -246,7 +251,7 @@ def stats():
 """
 
 
-def shared():
+def shared() -> None:
     """the icons (tools/make_sd_player.py draws them) and the script behind the numbers: Six Degrees' own, copied"""
     for n in ("episodes", "sources", "subtitles", "video", "info", "stats"):
         shutil.copyfile(SD / f"media/icons/osd_{n}.png", SKIN / f"media/icons/osd_{n}.png")

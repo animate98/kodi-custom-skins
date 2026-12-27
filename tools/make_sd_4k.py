@@ -42,10 +42,13 @@ The skin is laid out at 1920x1080 and Kodi draws it at 3840x2160, so a texture m
 Run after the other generators (it rewrites their output's references):  python3 tools/make_sd_4k.py
 Needs Pillow and numpy.
 """
+from __future__ import annotations
+
 import io
 import math
 import re
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
 
 from PIL import Image
@@ -98,7 +101,7 @@ HIRES = {"sd/box_46x34_fill.png", "sd/box_46x34_o3.png",   # made at 2x already 
          "sd/series_fade_h.png", "sd/series_fade_v.png", "sd/ring_cast.png", "sd/mask_face.png", "sd/check_glyph.png"}
 
 
-def original(rel):
+def original(rel: str) -> Image.Image:
     """the 1080 original (as committed before the 4K redraw, so a re-run never works on a redrawn file)"""
     try:
         data = subprocess.run(["git", "show", f"{ORIGINALS}:skin.sixdegrees.custom/media/{rel}"], cwd=ROOT,
@@ -108,7 +111,7 @@ def original(rel):
         return Image.open(MEDIA / rel).convert("RGBA")
 
 
-def upscale(im, k, soft=False):
+def upscale(im: Image.Image, k: int, soft: bool = False) -> Image.Image:
     """k x the pixels: colour resampled premultiplied (no dark fringes), alpha re-sharpened at the edges"""
     import numpy as np
     w, h = im.size
@@ -133,7 +136,7 @@ def upscale(im, k, soft=False):
     return Image.fromarray(out)
 
 
-def rrect(w, h, r, stroke=None, k=2):
+def rrect(w: int, h: int, r: float, stroke: int | str | None = None, k: int = 2) -> Image.Image:
     """a rounded rectangle (or its outline, concentric) w x h skin units at k pixels per unit"""
     from PIL import ImageDraw
     W, H, R = w * k * SS, h * k * SS, r * k * SS
@@ -150,7 +153,7 @@ def rrect(w, h, r, stroke=None, k=2):
     return Image.merge("RGBA", (Image.new("L", a.size, 255),) * 3 + (a,))
 
 
-def circle(size, outer, inner, cx, cy, k):
+def circle(size: tuple[int, int], outer: int, inner: float, cx: int, cy: int, k: int) -> Image.Image:
     """a disc (inner 0) or ring: radii and centre in the original's pixels, drawn at k x"""
     from PIL import ImageDraw
     W, H = size[0] * k * SS, size[1] * k * SS
@@ -164,7 +167,7 @@ def circle(size, outer, inner, cx, cy, k):
     return Image.merge("RGBA", (Image.new("L", a.size, 255),) * 3 + (a,))
 
 
-def crossings(row):
+def crossings(row: Sequence[float]) -> list[float]:
     """sub-pixel positions where a row's alpha crosses half (pixel centres at x + 0.5)"""
     out = []
     for x in range(len(row) - 1):
@@ -174,7 +177,7 @@ def crossings(row):
     return out
 
 
-def redraw(rel, im, k):
+def redraw(rel: str, im: Image.Image, k: int) -> Image.Image | None:
     """the geometric textures drawn again exactly; None for anything else"""
     import numpy as np
     name = rel.split("/")[-1]
@@ -202,7 +205,7 @@ TEX = re.compile(r'<(texture\w*)([^>]*)>([^<$]*\.png)</\1>')
 _CONSTS = {}
 
 
-def num(c, tag):
+def num(c: str, tag: str) -> int | None:
     """a control's width / height in skin units: a number, or a skin constant (<constant>, any file)"""
     if not _CONSTS:
         _CONSTS.update({k: int(v) for k, v in re.findall(r'<constant name="(\w+)">(\d+)</constant>',
@@ -218,11 +221,11 @@ IMAGE = re.compile(r'<control type="image"(?:(?!</control>).)*?</control>', re.S
 SHAPES = (1.5, 0.5625)      # slot height / width: posters 2:3, backdrops and tiles 16:9
 
 
-def stretch_masked(texts):
+def stretch_masked(texts: dict[Path, str]) -> None:
     """3. masked images in poster / backdrop slots: "stretch", not "scale" (see the docstring)"""
     changed = 0
     for f, s in texts.items():
-        def fix(cm):
+        def fix(cm: re.Match[str]) -> str:
             nonlocal changed
             c = cm.group(0)
             w, h = num(c, "width"), num(c, "height")
@@ -243,11 +246,11 @@ def stretch_masked(texts):
 EMPTY = "special://skin/extras/empty/"
 
 
-def lists_box_wide(texts):
+def lists_box_wide(texts: dict[Path, str]) -> None:
     """4. the add-on lists: no reload on play / stop, and an empty folder for an empty source (see the docstring)"""
     names, sorted_n = set(), 0
     for f, s in texts.items():
-        def sort(m):
+        def sort(m: re.Match[str]) -> str:
             nonlocal sorted_n
             attrs, val = m.group(1), m.group(2)
             if "$VAR[" not in val:
@@ -263,7 +266,7 @@ def lists_box_wide(texts):
             f.write_text(new)
     fallback_n = 0
     for f, s in texts.items():
-        def fallback(m):
+        def fallback(m: re.Match[str]) -> str:
             nonlocal fallback_n
             name, body = m.group(1), m.group(2)
             if name not in names:
@@ -283,7 +286,7 @@ def lists_box_wide(texts):
     print(f"add-on lists: {sorted_n} sorted by playlist order, {fallback_n} sources given an empty-folder fallback")
 
 
-def badge(direction, px=BADGE_PX):
+def badge(direction: str, px: int = BADGE_PX) -> Image.Image:
     """an arrow badge: a disc with a triangle knocked out (pointing up / down / left / right), its centroid on the
     disc's centre - the 1080 originals' proportions (34 px: triangle 13 wide, 10 deep), drawn exactly"""
     from PIL import ImageDraw
@@ -301,7 +304,7 @@ def badge(direction, px=BADGE_PX):
     return Image.merge("RGBA", (Image.new("L", a.size, 255),) * 3 + (a,))
 
 
-def badges(texts):
+def badges(texts: dict[Path, str]) -> None:
     """6. the arrow badges: every screen uses the one set (sd/badge_<dir>.png, drawn exactly at BADGE_PX)"""
     n = 0
     for f, s in texts.items():
@@ -315,7 +318,7 @@ def badges(texts):
     print(f"arrow badges: one set of four, {n} uses pointed at it")
 
 
-def focus_instant(texts):
+def focus_instant(texts: dict[Path, str]) -> None:
     """5. no flash on first focus: Kodi builds an item's focused layout only when the item first gets focus, and an
     image there with background="true" (and a fade) shows the empty slot for a moment while it loads, though the
     unfocused layout already has that same picture in memory. Such images (same texture as one in the list's
@@ -325,11 +328,11 @@ def focus_instant(texts):
     img = re.compile(r'<control type="image">(?:(?!</control>).)*?</control>', re.S)
     changed = 0
     for f, s in texts.items():
-        def fix_pair(m):
+        def fix_pair(m: re.Match[str]) -> str:
             nonlocal changed
             shown = {t.group(2).strip() for t in tex.finditer(m.group(2))}
 
-            def fix_img(c):
+            def fix_img(c: re.Match[str]) -> str:
                 nonlocal changed
                 c = c.group(0)
                 t = tex.search(c)
@@ -354,17 +357,20 @@ def focus_instant(texts):
 # size on screen, every corner at two texels per unit. Marked <!-- 4k:x2 --> so a run never doubles it twice.
 X2_MARK = "<!-- 4k:x2 -->"
 X2_TAGS = ("left", "top", "width", "height", "textoffsetx", "textoffsety", "itemgap")
-ROUNDED = lambda rel: (rel in GEOM and not rel.startswith(("sd/tile_", "sd/card_", "sd/cwpill"))) or rel in DISCS
 
 
-def _constants():
+def ROUNDED(rel: str) -> bool:
+    return (rel in GEOM and not rel.startswith(("sd/tile_", "sd/card_", "sd/cwpill"))) or rel in DISCS
+
+
+def _constants() -> dict[str, int]:
     out = {}
     for m in re.finditer(r'<constant name="(\w+)">(-?\d+)</constant>', (XML / "Constants.xml").read_text()):
         out[m.group(1)] = int(m.group(2))
     return out
 
 
-def _controls(s):
+def _controls(s: str) -> list[list[int | str | None]]:
     """every <control> span in s (comments masked): [start, end, type, parent index]"""
     masked = re.sub(r"<!--.*?-->", lambda m: " " * len(m.group(0)), s, flags=re.S)
     out, stack = [], []
@@ -383,15 +389,15 @@ def _controls(s):
     return [c for c in out if c[1]]
 
 
-def _x2_block(block, consts, fonts_needed, tex_needed):
+def _x2_block(block: str, consts: dict[str, int], fonts_needed: set[str], tex_needed: set[str]) -> str:
     """the block's numbers, fonts and border textures at 2x, and its 50% zoom"""
-    def num(v):
+    def num(v: str) -> float | None:
         v = v.strip()
         if re.fullmatch(r"-?\d+(\.\d+)?", v):
             return float(v)
         return consts.get(v)
 
-    def dbl(m):
+    def dbl(m: re.Match[str]) -> str:
         tag, attrs, val = m.group(1), m.group(2), m.group(3)
         attrs = re.sub(r'max="(\d+)"', lambda a: f'max="{int(a.group(1)) * 2}"', attrs)
         n = num(val)
@@ -401,12 +407,12 @@ def _x2_block(block, consts, fonts_needed, tex_needed):
         return f"<{tag}{attrs}>{int(n) if n == int(n) else n}</{tag}>"
     block = re.sub(r"<(%s)([^>]*)>([^<]*)</\1>" % "|".join(X2_TAGS), dbl, block)
 
-    def font(m):
+    def font(m: re.Match[str]) -> str:
         fonts_needed.add(m.group(1))
         return f"<font>{m.group(1)}_x2</font>"
     block = re.sub(r"<font>(\w+)</font>", font, block)
 
-    def tex(m):
+    def tex(m: re.Match[str]) -> str:
         tag, attrs, rel = m.group(1), m.group(2), m.group(3).strip()
         b = re.search(r'border="([^"]*)"', attrs)
         if not b or rel.endswith("_x2.png"):
@@ -418,58 +424,71 @@ def _x2_block(block, consts, fonts_needed, tex_needed):
     return re.sub(r"<(texture\w*)([^>]*)>([^<$]*\.png)</\1>", tex, block)
 
 
-def x2_text_width(texts):
+def _draws_text_width(control: str, kind: str) -> bool | None:
+    """a control that draws a rounded border texture as wide as its text (a group or grouplist only holds them)"""
+    return (kind in ("button", "togglebutton", "radiobutton", "image")
+            and re.search(r"<width[^>]*>auto</width>", control)
+            and any(ROUNDED(t) for t in re.findall(r'border="[^"]*"[^>]*>([^<$]*\.png)<', control)))
+
+
+def _in_x2_block(s: str, controls: list[list[int | str | None]], n: int) -> bool:
+    while n is not None:
+        start, _end, _kind, parent = controls[n]
+        if s.startswith(X2_MARK, s.index(">", start) + 1):
+            return True
+        n = parent
+    return False
+
+
+def _own_and_children(block: str) -> tuple[str, str]:
+    """a control's text split at its first child: (its own tags, the rest)"""
+    child = block.find("<control", block.index(">"))
+    return (block[:child], block[child:]) if child > 0 else (block, "")
+
+
+def _x2_targets(s: str) -> list[tuple[int, int]]:
+    """where the blocks to draw at 2x stand: (start, end), the last first"""
+    controls, targets = _controls(s), set()
+    for n, (start, end, kind, parent) in enumerate(controls):
+        if not _draws_text_width(s[start:end], kind):
+            continue
+        target = parent if parent is not None and controls[parent][2] == "grouplist" else n
+        if _in_x2_block(s, controls, target):
+            continue
+        # the shrink needs the block's own corner; one placed only by its parent is left (and reported)
+        own, _children = _own_and_children(s[controls[target][0]:controls[target][1]])
+        if re.search(r"<left>", own) and re.search(r"<top>", own):
+            targets.add(tuple(controls[target][:2]))
+    # the outermost only, no nesting twice
+    outermost = {(a, b) for a, b in targets if not any(c < a and b <= d for c, d in targets)}
+    return sorted(outermost, reverse=True)
+
+
+def _shrunk_from_x2(block: str, consts: dict[str, int], fonts_needed: set[str], tex_needed: set[str]) -> str:
+    """the block keeps its own place (the zoom's centre); its size and everything inside it double"""
+    own, children = _own_and_children(block)
+    opening = own[:own.index(">") + 1]
+    own = own[len(opening):]
+    places, centre = {}, []
+    for side in ("left", "top"):
+        m = re.search(rf"<{side}>([^<]*)</{side}>", own)
+        centre.append(consts.get(m.group(1), m.group(1)))
+        places[side] = m.group(0)
+    own = re.sub(r"<(left|top)>([^<]*)</\1>", r"@@\1@@", own)
+    own = _x2_block(own, consts, fonts_needed, tex_needed)
+    for side, tag in places.items():
+        own = own.replace(f"@@{side}@@", tag)
+    zoom = (f'{X2_MARK}<animation effect="zoom" start="50" end="50" center="{centre[0]},{centre[1]}" time="0" '
+            f'condition="true">Conditional</animation>')
+    return opening + zoom + own + _x2_block(children, consts, fonts_needed, tex_needed)
+
+
+def x2_text_width(texts: dict[Path, str]) -> None:
     """7. see above: every block holding a text-width control with a rounded border texture"""
     consts, fonts_needed, tex_needed, blocks = _constants(), set(), set(), 0
     for f, s in texts.items():
-        ctl = _controls(s)
-        targets = set()
-        for i, (a, b, typ, parent) in enumerate(ctl):
-            c = s[a:b]
-            # the controls that draw the shape themselves (a group or grouplist only holds them)
-            if typ not in ("button", "togglebutton", "radiobutton", "image"):
-                continue
-            if not re.search(r"<width[^>]*>auto</width>", c):
-                continue
-            if not any(ROUNDED(t) for t in re.findall(r'border="[^"]*"[^>]*>([^<$]*\.png)<', c)):
-                continue
-            target = parent if parent is not None and ctl[parent][2] == "grouplist" else i
-            # inside a block already done: nothing to do
-            j, done = target, False
-            while j is not None:
-                o = s.index(">", ctl[j][0]) + 1
-                if s.startswith(X2_MARK, o):
-                    done = True
-                    break
-                j = ctl[j][3]
-            # the shrink needs the block's own corner; one placed only by its parent is left (and reported)
-            head = s[ctl[target][0]:ctl[target][1]]
-            child = head.find("<control", head.index(">"))
-            own = head[:child] if child > 0 else head
-            if not done and re.search(r"<left>", own) and re.search(r"<top>", own):
-                targets.add(target)
-        # outermost first, no nesting twice
-        targets = {t for t in targets if not any(ctl[o][0] < ctl[t][0] and ctl[t][1] <= ctl[o][1] for o in targets if o != t)}
-        for t in sorted(targets, key=lambda t: -ctl[t][0]):
-            a, b = ctl[t][0], ctl[t][1]
-            block = s[a:b]
-            head_end = block.index(">") + 1
-            child = block.find("<control", head_end)
-            own, kids = (block[head_end:child], block[child:]) if child > 0 else (block[head_end:], "")
-            # the block keeps its own place (the zoom's centre); its size and everything inside it double
-            left = re.search(r"<left>([^<]*)</left>", own)
-            top = re.search(r"<top>([^<]*)</top>", own)
-            cx = consts.get(left.group(1), left.group(1)) if left else 0
-            cy = consts.get(top.group(1), top.group(1)) if top else 0
-            pos = {}
-            own = re.sub(r"<(left|top)>([^<]*)</\1>", lambda m: pos.setdefault(m.group(1), m.group(0)) and f"@@{m.group(1)}@@", own)
-            own = _x2_block(own, consts, fonts_needed, tex_needed)
-            for k, v in pos.items():
-                own = own.replace(f"@@{k}@@", v)
-            kids = _x2_block(kids, consts, fonts_needed, tex_needed)
-            zoom = (f'{X2_MARK}<animation effect="zoom" start="50" end="50" center="{cx},{cy}" time="0" '
-                    f'condition="true">Conditional</animation>')
-            s = s[:a] + block[:head_end] + zoom + own + kids + s[b:]
+        for start, end in _x2_targets(s):
+            s = s[:start] + _shrunk_from_x2(s[start:end], consts, fonts_needed, tex_needed) + s[end:]
             blocks += 1
         if s != texts[f]:
             texts[f] = s
@@ -484,14 +503,14 @@ def x2_text_width(texts):
     print(f"text-width blocks drawn at 2x and shrunk: {blocks} new; {len(tex_needed)} 2x textures, {len(fonts_needed)} 2x fonts")
 
 
-def _x2_fonts(names):
+def _x2_fonts(names: set[str]) -> None:
     p = XML / "Font.xml"
     s = p.read_text()
     # a 2x font no block uses any more goes (its 1x font stays: the next 2x block may need it again)
     for old in set(re.findall(r"<name>(\w+)_x2</name>", s)) - set(names):
         s = re.sub(r"[ \t]*<font><name>%s_x2</name>.*?</font>\n" % old, "", s)
     for name in sorted(names):
-        def add(m):
+        def add(m: re.Match[str]) -> str:
             line = m.group(0)
             if f"<name>{name}_x2</name>" in s:
                 return line
@@ -502,7 +521,7 @@ def _x2_fonts(names):
     p.write_text(s)
 
 
-def _x2_texture(rel):
+def _x2_texture(rel: str) -> None:
     """rel at 2x: an exact redraw for the known shapes (GEOM), else resampled"""
     out = MEDIA / (rel[:-4] + "_x2.png")
     im = original(rel)
@@ -518,7 +537,7 @@ def _x2_texture(rel):
         im.resize((W * 2, H * 2), Image.LANCZOS).save(out)
 
 
-def soft_report(texts):
+def soft_report(texts: dict[Path, str]) -> None:
     """8. what's left soft: a rounded border texture still drawn at one texel per unit (fix it: a fixed size, or
     inside a 2x block)"""
     left = []
@@ -548,13 +567,13 @@ KIT_MIN_GPU = 1_000_000          # per-size textures heavier than this (bytes of
 WHITE = "common/white.png"
 
 
-def _kit_name(r, stroke):
+def _kit_name(r: float, stroke: int | str | None) -> str:
     rr = (f"{r:g}").replace(".", "p")
     kind = "fill" if stroke is None else ("caps" if stroke == "caps" else f"s{stroke:g}".replace(".", "p"))
     return f"sd/kit_r{rr}_{kind}_2x.png"
 
 
-def _kit_texture(r, stroke):
+def _kit_texture(r: float, stroke: int | str | None) -> Image.Image:
     """the top-left corner piece: r x r skin units at 2x, the shape's curve centred on its bottom-right corner"""
     side = math.ceil(2 * r) + 2
     full = rrect(side, side, r, stroke, 2)
@@ -562,7 +581,7 @@ def _kit_texture(r, stroke):
     return full.crop((0, 0, n, n))
 
 
-def _kit_group(c, w, h, r, stroke):
+def _kit_group(c: str, w: int, h: int, r: float, stroke: int | None) -> str:
     """the image control c (w x h, a rounded rect of radius r) as a group of pieces"""
     tex = re.search(r'<texture([^>]*)>[^<]*</texture>', c)
     attrs = re.sub(r'\s(border|flipx|flipy)="[^"]*"', "", tex.group(1))
@@ -573,7 +592,7 @@ def _kit_group(c, w, h, r, stroke):
     corner = _kit_name(r, stroke)
     pieces = []
 
-    def img(x, y, pw, ph, t, fx=False, fy=False):
+    def img(x: float, y: float, pw: float, ph: float, t: str, fx: bool = False, fy: bool = False) -> None:
         if pw <= 0 or ph <= 0:
             return
         flips = (' flipx="true"' if fx else "") + (' flipy="true"' if fy else "")
@@ -594,13 +613,13 @@ def _kit_group(c, w, h, r, stroke):
             + "".join(pieces) + "</control>")
 
 
-def corner_kits(files):
+def corner_kits(files: list[Path]) -> None:
     """9. see above"""
     made, n = set(), 0
     for f in files:
         s = f.read_text()
 
-        def fix(m):
+        def fix(m: re.Match[str]) -> str:
             nonlocal n
             c = m.group(0)
             t = re.search(r'<texture[^>]*>(sd/([a-z_0-9]+)_(\d+)x(\d+)_2x\.png)</texture>', c)
@@ -629,7 +648,7 @@ def corner_kits(files):
     print(f"big panels drawn from corner kits: {n} new; {len(made)} corner pieces")
 
 
-def list_unused(files):
+def list_unused(files: list[Path]) -> None:
     """per-size and 2x textures nothing seems to point at any more: only listed, never deleted here"""
     text = "".join(f.read_text() for f in files)
     for p in (MEDIA / "sd").glob("*.png"):
@@ -637,29 +656,26 @@ def list_unused(files):
             print("  looks unused:", p.relative_to(MEDIA))
 
 
-def main():
-    files = sorted(XML.glob("*.xml"))
-    texts = {f: f.read_text() for f in files}
-    stretch_masked(texts)
-    lists_box_wide(texts)
-    focus_instant(texts)
-    badges(texts)
-    x2_text_width(texts)
-    # 1. every fixed-size use (texture or diffuse) of each texture, and whether it is ever drawn with a border
+def fixed_uses(texts: dict[Path, str]) -> tuple[dict[str, list[tuple[int, int]]], set[str]]:
+    """({texture: the fixed sizes it is drawn at (texture or diffuse)}, the ones ever drawn with a border)"""
     draws, bordered = {}, set()
-    for s in texts.values():
-        for c in CONTROL.findall(s):
-            w, h = num(c, "width"), num(c, "height")
-            for m in TEX.finditer(c):
-                attrs, rel = m.group(2), m.group(3).strip()
-                names = [rel] + re.findall(r'\sdiffuse="([^"$]*\.png)"', attrs)
-                for n in names:
-                    if not n.startswith("sd/"):
-                        continue
-                    if n == rel and 'border="' in attrs:
-                        bordered.add(n)
-                    if w and h:
-                        draws.setdefault(n, []).append((w, h))
+    for control in (c for s in texts.values() for c in CONTROL.findall(s)):
+        w, h = num(control, "width"), num(control, "height")
+        for m in TEX.finditer(control):
+            attrs, rel = m.group(2), m.group(3).strip()
+            if rel.startswith("sd/") and 'border="' in attrs:
+                bordered.add(rel)
+            if not (w and h):
+                continue
+            for name in [rel] + re.findall(r'\sdiffuse="([^"$]*\.png)"', attrs):
+                if name.startswith("sd/"):
+                    draws.setdefault(name, []).append((w, h))
+    return draws, bordered
+
+
+def redraw_in_place(texts: dict[Path, str]) -> None:
+    """1. the textures drawn whole (no border), at the pixels their largest use needs"""
+    draws, bordered = fixed_uses(texts)
     done = 0
     for rel, sizes in sorted(draws.items()):
         if rel in bordered or rel.endswith("_2x.png") or rel in HIRES or not (MEDIA / rel).exists():
@@ -670,35 +686,44 @@ def main():
             continue   # fully transparent: only its size matters (a slider bar sets the nib's scale) - keep it
         need = max(max(w / W, h / H) for w, h in sizes)        # skin units per texture pixel, at most
         k = max(2, min(4, math.ceil(2 * need - 1e-6)))           # 2 screen pixels per skin unit
+        soft = any(x in rel for x in SOFT)
         # drawn icons (curves, connectors, stars) at 4x: Kodi brings them down, smoother than drawing them up
-        out = redraw(rel, im, k) or upscale(im, k if any(x in rel for x in SOFT) else 4, soft=any(x in rel for x in SOFT))
+        out = redraw(rel, im, k) or upscale(im, k if soft else 4, soft=soft)
         out.save(MEDIA / rel)
         done += 1
     print(f"redrawn in place: {done} textures")
-    # 2. border textures on fixed-size controls -> one texture per size
-    made = set()
-    for f, s in texts.items():
-        def fix(cm):
-            c = cm.group(0)
-            w, h = num(c, "width"), num(c, "height")
-            if not (w and h):
-                return c
 
-            def tex(m):
-                tag, attrs, rel = m.group(1), m.group(2), m.group(3).strip()
-                b = re.search(r'\sborder="([^"]*)"', attrs)
-                if rel not in PER_SIZE or not b:
-                    return m.group(0)
-                out = rel.replace(".png", f"_{w}x{h}_2x.png")
-                made.add(out)
-                return f'<{tag}{attrs.replace(b.group(0), "")}>{out}</{tag}>'
-            return TEX.sub(tex, c)
-        new = CONTROL.sub(fix, s)
+
+def point_at_sizes(texts: dict[Path, str]) -> set[str]:
+    """2. border textures on fixed-size controls -> one texture per size; returns their names"""
+    made = set()
+
+    def point(cm: re.Match[str]) -> str:
+        control = cm.group(0)
+        w, h = num(control, "width"), num(control, "height")
+        if not (w and h):
+            return control
+
+        def texture(m: re.Match[str]) -> str:
+            tag, attrs, rel = m.group(1), m.group(2), m.group(3).strip()
+            border = re.search(r'\sborder="([^"]*)"', attrs)
+            if rel not in PER_SIZE or not border:
+                return m.group(0)
+            out = rel.replace(".png", f"_{w}x{h}_2x.png")
+            made.add(out)
+            return f'<{tag}{attrs.replace(border.group(0), "")}>{out}</{tag}>'
+        return TEX.sub(texture, control)
+
+    for f, s in texts.items():
+        new = CONTROL.sub(point, s)
         if new != s:
             f.write_text(new)
             print("pointed", f.name, "at per-size textures")
-    corner_kits(files)
-    # every per-size texture the skin uses (this run's and earlier runs'), drawn exactly
+    return made
+
+
+def draw_sizes(files: list[Path], made: set[str]) -> None:
+    """every per-size texture the skin uses (this run's, made, and earlier runs'), drawn exactly"""
     for s in (f.read_text() for f in files):
         for m in re.finditer(r'(sd/[a-z_0-9]+)_(\d+)x(\d+)_2x\.png', s):
             if m.group(1) + ".png" in GEOM:
@@ -711,6 +736,20 @@ def main():
             r = min(w, h) / 2
         rrect(w, h, r, stroke, 2).save(MEDIA / out)
     print(f"per-size textures: {len(made)}")
+
+
+def main() -> None:
+    files = sorted(XML.glob("*.xml"))
+    texts = {f: f.read_text() for f in files}
+    stretch_masked(texts)
+    lists_box_wide(texts)
+    focus_instant(texts)
+    badges(texts)
+    x2_text_width(texts)
+    redraw_in_place(texts)
+    made = point_at_sizes(texts)
+    corner_kits(files)
+    draw_sizes(files, made)
     list_unused(files)
     soft_report({f: f.read_text() for f in files})
 

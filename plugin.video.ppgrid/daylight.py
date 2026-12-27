@@ -8,13 +8,16 @@ running time to match, unwatched ones only (POV's watched marks), a fresh pick e
     b      Continue watching: the paused films / episodes and Next Up, from POV's MDBList or Trakt (hub.continue_items)
     c      Just released (digital, last month) - or, with a weather add-on set in Kodi, something for rain / snow
 """
+from __future__ import annotations
+
 import datetime
 import random
+from typing import Any
 
 import xbmc
 import xbmcgui
 
-HOME = xbmcgui.Window(10000)
+from shared import HOME, Item
 RAIN = {1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 17, 18, 35, 37, 38, 39, 40, 45, 47}      # Weather.FanartCode, as the skin has it
 SNOW = {5, 7, 13, 14, 15, 16, 41, 42, 43, 46}
 SHORT = 99                  # "under 100 minutes"
@@ -22,15 +25,15 @@ HERO, ROW = 5, 12
 HERO_FROM = 10              # the pool's first ones are the hero's (some drop out: watched, no backdrop)
 
 
-def discover(shortest, longest, page, rating=7, votes=500, genre=""):
+def discover(shortest: int, longest: int | None, page: int, rating: int = 7, votes: int = 500, genre: str = "") -> dict[str, Any]:
     from indexers import tmdb_api
-    q = (f"discover/movie?language=en-US&include_adult=false&sort_by=popularity.desc&vote_average.gte={rating}"
-         f"&vote_count.gte={votes}&with_runtime.gte={shortest}" + (f"&with_runtime.lte={longest}" if longest else "")
-         + (f"&with_genres={genre}" if genre else "") + "&page=%s")
-    return tmdb_api.tmdb_media_discover(q, page) or {}
+    query = (f"discover/movie?language=en-US&include_adult=false&sort_by=popularity.desc&vote_average.gte={rating}"
+             f"&vote_count.gte={votes}&with_runtime.gte={shortest}" + (f"&with_runtime.lte={longest}" if longest else "")
+             + (f"&with_genres={genre}" if genre else "") + "&page=%s")
+    return tmdb_api.tmdb_media_discover(query, page) or {}
 
 
-def pool(name, count, **how):
+def pool(name: str, count: int, **how: int | None) -> list[int]:
     """count films for a slot, drawn from the 10 most popular pages that fit it: the same all day"""
     draw = random.Random(f"{datetime.date.today()}|{name}")
     pages = min(discover(page=1, **how).get("total_pages") or 1, 10)
@@ -42,24 +45,26 @@ def pool(name, count, **how):
     return ids[:count]
 
 
-def minutes(hms):
+def minutes(hms: str) -> int:
     try:
-        h, m, _s = hms.split(":")
-        return int(h) * 60 + int(m)
+        hours, mins, _seconds = hms.split(":")
+        return int(hours) * 60 + int(mins)
     except ValueError:
         return 0
 
 
-def limit(row, key):
+def limit(row: str, key: str) -> int:
     """the longest film the row may show, in minutes (0: any). Checked on the film itself too: discover's running times are
     a little behind TMDb's own details"""
     slot, _, left = key.partition("_")
     if row not in ("hero", "a"):
         return 0
-    return minutes(left) if slot == "fits" else SHORT if slot in ("night", "morning") else 0
+    if slot == "fits":
+        return minutes(left)
+    return SHORT if slot in ("night", "morning") else 0
 
 
-def slot_films(key):
+def slot_films(key: str) -> list[int]:
     slot, _, left = key.partition("_")
     left = minutes(left)
     how = {"shortest": 60, "longest": None}
@@ -74,13 +79,13 @@ def slot_films(key):
     return pool(key, HERO_FROM + 22, **how)
 
 
-def weather():
+def weather() -> str:
     """rain / rainshort (late) / snow, or nothing: no weather add-on, dry, or switched off in Skin settings"""
     if not xbmc.getInfoLabel("Weather.Plugin") or not xbmc.getCondVisibility("Weather.IsFetched") \
             or xbmc.getCondVisibility("Skin.HasSetting(daylight.noweather)"):
         return ""
-    code = xbmc.getInfoLabel("Weather.FanartCode")
-    code = int(code) if code.isdigit() else -1
+    said = xbmc.getInfoLabel("Weather.FanartCode")
+    code = int(said) if said.isdigit() else -1
     if code in SNOW:
         return "snow"
     if code in RAIN:
@@ -88,7 +93,7 @@ def weather():
     return ""
 
 
-def films(row, key):
+def films(row: str, key: str) -> tuple[list[int], int]:
     """(TMDb ids, how many the row shows); more ids than it shows, as watched ones drop out"""
     if row == "hero":
         return slot_films(key)[:HERO_FROM], HERO
@@ -100,10 +105,11 @@ def films(row, key):
         how = {"shortest": 60, "longest": 95} if sky == "rainshort" else {"shortest": 150, "longest": None}
         return pool(sky, 24, **how), ROW
     from indexers import tmdb_api
-    return [r["id"] for r in (tmdb_api.tmdb_movies_latest_releases(1) or {}).get("results", []) if r.get("poster_path")], ROW
+    released = (tmdb_api.tmdb_movies_latest_releases(1) or {}).get("results", [])
+    return [r["id"] for r in released if r.get("poster_path")], ROW
 
 
-def watching():
+def watching() -> list[Item]:
     """Continue watching with what the skin's cards and info page read from the item itself"""
     import hub
     items = hub.continue_items(ROW)
@@ -117,10 +123,10 @@ def watching():
         if episode:
             tag.setTvShowTitle(li.getLabel())
             tag.setTitle(get("eptitle") or li.getLabel())
-            s, _, e = get("sxe").replace("S", "").partition(" E")
-            if s.isdigit() and e.isdigit():
-                tag.setSeason(int(s))
-                tag.setEpisode(int(e))
+            season, _, number = get("sxe").replace("S", "").partition(" E")
+            if season.isdigit() and number.isdigit():
+                tag.setSeason(int(season))
+                tag.setEpisode(int(number))
         else:
             tag.setTitle(li.getLabel())
             if get("year").isdigit():

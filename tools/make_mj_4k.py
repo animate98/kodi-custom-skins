@@ -14,10 +14,13 @@ and rounded corners (a setting) were all drawn that way. Here:
 Soft things (halo, gradients) are left alone; pictures and masks were 2x already. Can be run again after any change.
 Standard library only. Run from the repo root:  python3 tools/make_mj_4k.py
 """
+from __future__ import annotations
+
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_dl_4k as d  # noqa: E402
@@ -50,31 +53,34 @@ REF = re.compile(r'<include(?: content="(\w+)")?( condition="[^"]*")?(?:/>|>(\w+
 WH = '<param name="w" value="{}"/><param name="h" value="{}"/>'
 
 
-def draw(w, h, margin, r, stroke):
+def draw(w: int, h: int, margin: int, r: int, stroke: int | None) -> list[bytes]:
     """alpha rows, pixels"""
     iw, ih = w - 2 * margin, h - 2 * margin
     side = bytes(margin)
     return [bytes(w)] * margin + [side + row + side for row in d.rrect(iw, ih, r, stroke)] + [bytes(w)] * margin
 
 
-def spec2(name):
+def spec2(name: str) -> tuple[int, int, int | None, int]:
     m, r, s, b = SHORT[name]
     return m * 2, r * 2, s and s * 2, b * 2
 
 
-def known(rel):
+def known(rel: str) -> bool:
     return rel.endswith(".png") and rel[:-4] in SHAPES
 
 
 # ---- 1. images
-def pieces(rel, attrs):
+def pieces(rel: str, attrs: str) -> list[str]:
     if rel.startswith("$VAR["):
         name = rel[5:-1]
         b, tex, filled = VARS[name], (lambda p: f"$VAR[{name}_{p}]"), name.startswith("ButtonFill")
     else:
         short = rel[:-4].split("/")[1]
         b, tex, filled = SHORT[short][3], (lambda p: f"px/{short}_{p}.png"), SHORT[short][2] is None
-    t = lambda p, flip="": f"<texture{attrs}{flip}>{tex(p)}</texture>"
+
+    def t(p: str, flip: str = "") -> str:
+        return f"<texture{attrs}{flip}>{tex(p)}</texture>"
+
     fx, fy = ' flipx="true"', ' flipy="true"'
     out = [d.piece(d.tags(**{x: 0, y: 0}, width=b, height=b), t("c", (fx if x == "right" else "") + (fy if y == "bottom" else "")))
            for y in ("top", "bottom") for x in ("left", "right")]
@@ -85,7 +91,7 @@ def pieces(rel, attrs):
     return out
 
 
-def images(s, name, left):
+def images(s: str, name: str, left: list[str]) -> tuple[str, int]:
     n = 0
     for a, b, typ, _p in sorted(d.controls(s), key=lambda c: -c[0]):
         c = s[a:b]
@@ -118,7 +124,7 @@ def images(s, name, left):
     return s, n
 
 
-def variables(s):
+def variables(s: str) -> str:
     """the frames' pieces in each corner style (mj_corners.py), between the marks"""
     begin, end = "\t<!-- BEGIN mj_corners.py -->\n", "\t<!-- END mj_corners.py -->\n"
     a, b = s.index(begin) + len(begin), s.index(end)
@@ -126,8 +132,8 @@ def variables(s):
 
 
 # ---- 2. buttons
-def sized(block, w, h):
-    def tex(m):
+def sized(block: str, w: str, h: str) -> str:
+    def tex(m: re.Match[str]) -> str:
         rel, attrs = m.group(3).strip(), re.sub(r' ?border="[^"]*"', "", m.group(2))
         if not d.BORDER.search(m.group(2)) or m.group(1).startswith("textureradio"):
             return m.group(0)
@@ -143,14 +149,14 @@ def sized(block, w, h):
     return d.TEX.sub(tex, block)
 
 
-def pass_size(block, w, h):
-    def ref(m):
+def pass_size(block: str, w: str, h: str) -> str:
+    def ref(m: re.Match[str]) -> str:
         name = m.group(1) or m.group(3)
         return f'<include content="{name}"{m.group(2) or ""}>{WH.format(w, h)}</include>' if name in SIZED else m.group(0)
     return REF.sub(ref, block)
 
 
-def definitions(s):
+def definitions(s: str) -> str:
     for inc in SIZED:
         m = re.search(rf'<include name="{inc}">(.*?)</include>(?=\s*(?:<include name|<!--|</includes>|<variable|<expression))', s, re.S)
         if not m or "$PARAM[w]" in m.group(1):
@@ -162,7 +168,7 @@ def definitions(s):
     return s
 
 
-def buttons(s, name, left):
+def buttons(s: str, name: str, left: list[str]) -> tuple[str, int]:
     n = 0
     spans = d.controls(s)
     for a, b, typ, parent in sorted(spans, key=lambda c: -c[0]):
@@ -191,10 +197,10 @@ def buttons(s, name, left):
     return s, n
 
 
-def radios(s, name):
+def radios(s: str, name: str) -> str:
     size = 14 if name == "Includes_Dialogs.xml" else None
 
-    def tex(m):
+    def tex(m: re.Match[str]) -> str:
         near = s[:m.start()]
         k = re.findall(r"<radiowidth>(\d+)</radiowidth>", near)
         return f"<{m.group(1)}{m.group(2)}>px/rect_outline_1_{k[-1] if k else size or 26}x{k[-1] if k else size or 26}.png</{m.group(1)}>"
@@ -202,7 +208,7 @@ def radios(s, name):
 
 
 # ---- 3. the media flags
-def flags(texts, consts):
+def flags(texts: dict[str, str], consts: dict[str, str]) -> int:
     d.SHAPES = {k: None for k in SHAPES}
     d.X2_INCLUDES = {"OSD_Flag": None}
     some = {f: s for f, s in texts.items() if 'content="OSD_Flag"' in s or 'name="OSD_Flag"' in s}
@@ -211,7 +217,7 @@ def flags(texts, consts):
     return n
 
 
-def pictures(skin):
+def pictures(skin: d.Skin) -> tuple[int, list[Any], list[Any]]:
     used, bad, made = skin.textures(), [], set()
     for rel, where in sorted(used.items()):
         out = MEDIA / rel
@@ -252,7 +258,7 @@ def pictures(skin):
     return len(made), unused, bad
 
 
-def smooth(rel, out, skin):
+def smooth(rel: str, out: Path, skin: d.Skin) -> bool:
     """the picture `rel` with the Smooth corner"""
     m = re.fullmatch(r"px/(\w+?)_p(\d+)_([chv])\.png", rel)
     if m and m.group(1) in ("outline_2_round", "outline_3_round"):
@@ -283,19 +289,19 @@ def smooth(rel, out, skin):
     return True
 
 
-def drawn(w, h, margin, r, ease, stroke):
+def drawn(w: int, h: int, margin: int, r: int, ease: float, stroke: int | None) -> list[bytes]:
     side = bytes(margin)
     return [bytes(w)] * margin + [side + row + side for row in mc.rrect(w - 2 * margin, h - 2 * margin, r, ease, stroke)] + [bytes(w)] * margin
 
 
-def size(skin, word):
+def size(skin: d.Skin, word: str) -> int | None:
     try:
         return round(float(skin.const.get(word, word)))
     except ValueError:
         return None
 
 
-def parse(rel, skin):
+def parse(rel: str, skin: d.Skin) -> tuple[tuple[int, int, int | None, int], int, int]:
     name = rel[3:-4]
     for key in sorted(SHORT, key=len, reverse=True):
         if name.startswith(key + "_"):
@@ -307,7 +313,7 @@ def parse(rel, skin):
     return None
 
 
-def main():
+def main() -> int:
     texts = {f.name: f.read_text() for f in sorted(XML.glob("*.xml"))}
     before, left, n_i, n_b = dict(texts), [], 0, 0
     consts = dict(re.findall(r'<constant name="(\w+)">(-?[\d.]+)</constant>', "".join(texts.values())))

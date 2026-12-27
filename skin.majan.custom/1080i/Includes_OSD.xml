@@ -994,6 +994,111 @@
 	</include>
 
 	<!-- ============================================================= bookmarks -->
+	<!-- a tile's picture. A chapter of a streamed film: the one the grid helper made (plugin.video.ppgrid/sd_player.py:
+	     ChapterPictures, Window(Home) sd.chap.<n>, once it is finished); Kodi can't make those itself. A bookmark, or a
+	     chapter of a local file: Kodi's own -->
+	<variable name="OSD_BookmarkThumb">
+		<value condition="!String.IsEqual(ListItem.Property(ischapter),true) | !String.StartsWith(Player.FilenameAndPath,http)">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),1)">$INFO[Window(Home).Property(sd.chap.1)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),2)">$INFO[Window(Home).Property(sd.chap.2)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),3)">$INFO[Window(Home).Property(sd.chap.3)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),4)">$INFO[Window(Home).Property(sd.chap.4)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),5)">$INFO[Window(Home).Property(sd.chap.5)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),6)">$INFO[Window(Home).Property(sd.chap.6)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),7)">$INFO[Window(Home).Property(sd.chap.7)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),8)">$INFO[Window(Home).Property(sd.chap.8)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),9)">$INFO[Window(Home).Property(sd.chap.9)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),10)">$INFO[Window(Home).Property(sd.chap.10)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),11)">$INFO[Window(Home).Property(sd.chap.11)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),12)">$INFO[Window(Home).Property(sd.chap.12)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),13)">$INFO[Window(Home).Property(sd.chap.13)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),14)">$INFO[Window(Home).Property(sd.chap.14)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),15)">$INFO[Window(Home).Property(sd.chap.15)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),16)">$INFO[Window(Home).Property(sd.chap.16)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),17)">$INFO[Window(Home).Property(sd.chap.17)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),18)">$INFO[Window(Home).Property(sd.chap.18)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),19)">$INFO[Window(Home).Property(sd.chap.19)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),20)">$INFO[Window(Home).Property(sd.chap.20)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),21)">$INFO[Window(Home).Property(sd.chap.21)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),22)">$INFO[Window(Home).Property(sd.chap.22)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),23)">$INFO[Window(Home).Property(sd.chap.23)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),24)">$INFO[Window(Home).Property(sd.chap.24)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),25)">$INFO[Window(Home).Property(sd.chap.25)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),26)">$INFO[Window(Home).Property(sd.chap.26)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),27)">$INFO[Window(Home).Property(sd.chap.27)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),28)">$INFO[Window(Home).Property(sd.chap.28)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),29)">$INFO[Window(Home).Property(sd.chap.29)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),30)">$INFO[Window(Home).Property(sd.chap.30)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),31)">$INFO[Window(Home).Property(sd.chap.31)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),32)">$INFO[Window(Home).Property(sd.chap.32)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),33)">$INFO[Window(Home).Property(sd.chap.33)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),34)">$INFO[Window(Home).Property(sd.chap.34)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),35)">$INFO[Window(Home).Property(sd.chap.35)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),36)">$INFO[Window(Home).Property(sd.chap.36)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),37)">$INFO[Window(Home).Property(sd.chap.37)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),38)">$INFO[Window(Home).Property(sd.chap.38)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),39)">$INFO[Window(Home).Property(sd.chap.39)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),40)">$INFO[Window(Home).Property(sd.chap.40)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),41)">$INFO[Window(Home).Property(sd.chap.41)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),42)">$INFO[Window(Home).Property(sd.chap.42)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),43)">$INFO[Window(Home).Property(sd.chap.43)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),44)">$INFO[Window(Home).Property(sd.chap.44)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),45)">$INFO[Window(Home).Property(sd.chap.45)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),46)">$INFO[Window(Home).Property(sd.chap.46)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),47)">$INFO[Window(Home).Property(sd.chap.47)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),48)">$INFO[Window(Home).Property(sd.chap.48)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),49)">$INFO[Window(Home).Property(sd.chap.49)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),50)">$INFO[Window(Home).Property(sd.chap.50)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),51)">$INFO[Window(Home).Property(sd.chap.51)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),52)">$INFO[Window(Home).Property(sd.chap.52)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),53)">$INFO[Window(Home).Property(sd.chap.53)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),54)">$INFO[Window(Home).Property(sd.chap.54)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),55)">$INFO[Window(Home).Property(sd.chap.55)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),56)">$INFO[Window(Home).Property(sd.chap.56)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),57)">$INFO[Window(Home).Property(sd.chap.57)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),58)">$INFO[Window(Home).Property(sd.chap.58)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),59)">$INFO[Window(Home).Property(sd.chap.59)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),60)">$INFO[Window(Home).Property(sd.chap.60)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),61)">$INFO[Window(Home).Property(sd.chap.61)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),62)">$INFO[Window(Home).Property(sd.chap.62)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),63)">$INFO[Window(Home).Property(sd.chap.63)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),64)">$INFO[Window(Home).Property(sd.chap.64)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),65)">$INFO[Window(Home).Property(sd.chap.65)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),66)">$INFO[Window(Home).Property(sd.chap.66)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),67)">$INFO[Window(Home).Property(sd.chap.67)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),68)">$INFO[Window(Home).Property(sd.chap.68)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),69)">$INFO[Window(Home).Property(sd.chap.69)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),70)">$INFO[Window(Home).Property(sd.chap.70)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),71)">$INFO[Window(Home).Property(sd.chap.71)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),72)">$INFO[Window(Home).Property(sd.chap.72)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),73)">$INFO[Window(Home).Property(sd.chap.73)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),74)">$INFO[Window(Home).Property(sd.chap.74)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),75)">$INFO[Window(Home).Property(sd.chap.75)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),76)">$INFO[Window(Home).Property(sd.chap.76)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),77)">$INFO[Window(Home).Property(sd.chap.77)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),78)">$INFO[Window(Home).Property(sd.chap.78)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),79)">$INFO[Window(Home).Property(sd.chap.79)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),80)">$INFO[Window(Home).Property(sd.chap.80)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),81)">$INFO[Window(Home).Property(sd.chap.81)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),82)">$INFO[Window(Home).Property(sd.chap.82)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),83)">$INFO[Window(Home).Property(sd.chap.83)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),84)">$INFO[Window(Home).Property(sd.chap.84)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),85)">$INFO[Window(Home).Property(sd.chap.85)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),86)">$INFO[Window(Home).Property(sd.chap.86)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),87)">$INFO[Window(Home).Property(sd.chap.87)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),88)">$INFO[Window(Home).Property(sd.chap.88)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),89)">$INFO[Window(Home).Property(sd.chap.89)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),90)">$INFO[Window(Home).Property(sd.chap.90)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),91)">$INFO[Window(Home).Property(sd.chap.91)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),92)">$INFO[Window(Home).Property(sd.chap.92)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),93)">$INFO[Window(Home).Property(sd.chap.93)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),94)">$INFO[Window(Home).Property(sd.chap.94)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),95)">$INFO[Window(Home).Property(sd.chap.95)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),96)">$INFO[Window(Home).Property(sd.chap.96)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),97)">$INFO[Window(Home).Property(sd.chap.97)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),98)">$INFO[Window(Home).Property(sd.chap.98)]</value>
+		<value condition="String.IsEqual(ListItem.Property(chapter),99)">$INFO[Window(Home).Property(sd.chap.99)]</value>
+	</variable>
 	<!-- One VideoOSDBookmarks thumb (item 344 x 290; thumb 320 x 180 at 8,12 so the focus frame
 	     is not clipped by the panel). No art -> raised block with the time. param label_color -->
 	<include name="OSD_BookmarkItem">
@@ -1037,7 +1142,7 @@
 				<label>$INFO[ListItem.Label2]</label>
 				<visible>String.IsEmpty(ListItem.Art(thumb))</visible>
 			</control>
-			<include content="When" condition="!$EXP[IsSmooth]">
+			<include content="When" condition="!$EXP[IsRounded]">
 				<control type="image">
 					<left>8</left>
 					<top>12</top>
@@ -1045,7 +1150,19 @@
 					<height>180</height>
 					<aspectratio>scale</aspectratio>
 					<fadetime>120</fadetime>
-					<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+					<texture background="true">$VAR[OSD_BookmarkThumb]</texture>
+					<visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<left>8</left>
+					<top>12</top>
+					<width>320</width>
+					<height>180</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<fadetime>120</fadetime>
+					<texture diffuse="px/pic_320x180.png" background="true">$VAR[OSD_BookmarkThumb]</texture>
 					<visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
 				</control>
 			</include>
@@ -1057,7 +1174,7 @@
 					<height>180</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<fadetime>120</fadetime>
-					<texture diffuse="smooth/px/pic_320x180.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+					<texture diffuse="smooth/px/pic_320x180.png" background="true">$VAR[OSD_BookmarkThumb]</texture>
 					<visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
 				</control>
 			</include>

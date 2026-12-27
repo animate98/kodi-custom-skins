@@ -1,23 +1,27 @@
 """What Majan Custom's film, show and person pages lead to (the skin's tools/make_mj_pages.py). Everything comes from POV: its
 TMDb calls and its copy of what you have watched.
 
-    title_item(params)      the film or episode itself, POV's item (its resume point, watched mark and length as they are now)
     crew_and_cast(...)      the people of a film or show: directors (creators) and writers first, then the cast
     series_ids(...)         the films of its series (TMDb's collection), oldest first
     like_ids(...)           more like it
-    person(...)             a person's facts and titles; person_page(...) a page of 20 of them
+    person_facts(...)       a person's facts, on Window(Home); titles(...) their films or shows, the best known first
     people(query)           Search's people
 """
+from __future__ import annotations
+
 import datetime
 import html
 import re
+from typing import Any
+from urllib.parse import quote
 
-import fit
 import xbmcgui
 
-HOME = xbmcgui.Window(10000)
-IMG = "https://image.tmdb.org/t/p/"
-FACE = IMG + "h632{}"
+import fit
+from shared import HOME, NOOP, Item, tmdb_image
+
+FACE = "h632"                   # TMDb's size for a person's picture
+TEXT_WIDTH, TEXT_SIZE = 1144, 26        # the pages' text column (make_mj_pages.py, text_column)
 WRITERS = ("Writer", "Screenplay", "Story", "Novel", "Characters", "Teleplay", "Original Story")
 CREW = 4                        # directors, and writers, at the front of the row
 ROW = 20
@@ -25,35 +29,38 @@ ACTING = "Acting"
 NOT_ROLES = re.compile(r"\b(self|himself|herself|themselves|archive footage)\b", re.I)
 
 
-def put(name, value=""):
-    HOME.setProperty(f"mj.{name}", str(value)) if value not in ("", None) else HOME.clearProperty(f"mj.{name}")
+def put(name: str, value: str = "") -> None:
+    if value in ("", None):
+        HOME.clearProperty(f"mj.{name}")
+    else:
+        HOME.setProperty(f"mj.{name}", str(value))
 
 
-def details(tmdb, tv):
+def details(tmdb: str, tv: bool) -> dict[str, Any]:
     """TMDb's details with credits, kept for a week, as the show page's (series.py) and the map's are"""
     from caches.main_cache import cache_object
     from indexers import tmdb_api
     from modules import settings
     lang = settings.get_language()
-    fn, kind = (tmdb_api.tvshow_details, "tv") if tv else (tmdb_api.movie_details, "movie")
-    return cache_object(fn, f"sd_station_{kind}_{tmdb}_{lang}", [tmdb, lang], expiration=168) or {}
+    fetch, kind = (tmdb_api.tvshow_details, "tv") if tv else (tmdb_api.movie_details, "movie")
+    return cache_object(fetch, f"sd_station_{kind}_{tmdb}_{lang}", [tmdb, lang], expiration=168) or {}
 
 
-def person_item(who, line, credit, pos):
+def person_item(who: dict[str, Any], line: str, credit: str, pos: int) -> tuple[str, xbmcgui.ListItem, bool]:
     li = xbmcgui.ListItem(who["name"], line)
     if who.get("profile_path"):
-        face = FACE.format(who["profile_path"])
+        face = tmdb_image(who["profile_path"], FACE)
         li.setArt({"thumb": face, "icon": face, "poster": face})
     li.setProperties({"person": str(who["id"]), "credit": credit, "i": str(pos), "initial": who["name"][:1].upper()})
-    return ("plugin://plugin.video.ppgrid/?mode=noop", li, False)
+    return NOOP, li, False
 
 
-def crew_and_cast(tmdb, tv, title):
+def crew_and_cast(tmdb: str, tv: bool, title: str) -> list[Item]:
     data = details(tmdb, tv)
     credits = data.get("credits") or {}
     rows, seen = [], set()
 
-    def add(who, line, credit):
+    def add(who: dict[str, Any], line: str, credit: str) -> None:
         if who.get("id") and who.get("name") and who["id"] not in seen:
             seen.add(who["id"])
             rows.append((who, line, credit))
@@ -76,45 +83,49 @@ def crew_and_cast(tmdb, tv, title):
     return [person_item(*r, n) for n, r in enumerate(rows)]
 
 
-def numbered(items):
-    for n, (_u, li, _f) in enumerate(items):
+def numbered(items: list[Item]) -> list[Item]:
+    for n, (_path, li, _folder) in enumerate(items):
         li.setProperty("i", str(n))
     return items
 
 
 # ---- a film's series, and more like it --------------------------------------------------------------------------------
-def series_ids(tmdb):
+def series_ids(tmdb: str) -> tuple[str, list[int]]:
     """(name, ids) of the films of its series that have a poster, oldest first; one that isn't out yet comes last"""
     from indexers import tmdb_api
-    col = details(tmdb, False).get("belongs_to_collection") or {}
-    if not col.get("id"):
+    collection = details(tmdb, False).get("belongs_to_collection") or {}
+    if not collection.get("id"):
         return "", []
-    data = tmdb_api.tmdb_movies_collection(col["id"]) or {}
+    data = tmdb_api.tmdb_movies_collection(collection["id"]) or {}
     parts = sorted((p for p in data.get("parts") or [] if p.get("poster_path")), key=lambda p: p.get("release_date") or "9999")
-    name = re.sub(r"\s*[-–(\[]?\s*(the )?collection\)?$", "", data.get("name") or col.get("name") or "", flags=re.I)
+    name = re.sub(r"\s*[-–(\[]?\s*(the )?collection\)?$", "", data.get("name") or collection.get("name") or "", flags=re.I)
     return (name, [p["id"] for p in parts]) if len(parts) > 1 else ("", [])
 
 
-def like_ids(tmdb, tv, without=()):
+def like_ids(tmdb: str, tv: bool, without: list[Any] = ()) -> list[int]:
     """TMDb's recommendations; its "similar" (by keywords) only where there are few"""
-    from indexers import tmdb_api as t
+    from indexers import tmdb_api
+    if tv:
+        sources = (tmdb_api.tmdb_tv_recommendations, tmdb_api.tmdb_tv_similar)
+    else:
+        sources = (tmdb_api.tmdb_movies_recommendations, tmdb_api.tmdb_movies_similar)
     out = []
-    for fn in ((t.tmdb_tv_recommendations, t.tmdb_tv_similar) if tv else (t.tmdb_movies_recommendations, t.tmdb_movies_similar)):
+    for fetch in sources:
         if len(out) >= 6:
             break
-        for r in (fn(tmdb, 1) or {}).get("results") or []:
+        for r in (fetch(tmdb, 1) or {}).get("results") or []:
             if r.get("poster_path") and r["id"] not in out and r["id"] not in without and str(r["id"]) != str(tmdb):
                 out.append(r["id"])
     return out[:ROW]
 
 
 # ---- a person ---------------------------------------------------------------------------------------------------------
-def info(person):
+def info(person: str) -> dict[str, Any]:
     from indexers import tmdb_api
     return tmdb_api.tmdb_people_full_info(person) or {}
 
 
-def titles(data, tv):
+def titles(data: dict[str, Any], tv: bool) -> list[int]:
     """their films or shows, the best known first. What they are known for decides: an actor's roles, a director's films;
     someone with none of those (an actor's one film as a director is no filmography): whatever there is"""
     credits = data.get("combined_credits") or {}
@@ -126,39 +137,36 @@ def titles(data, tv):
     # (a talk show's guest is not one of its cast)
     roles = [c for c in cast if not (tv and NOT_ROLES.search(c.get("character") or "") and (c.get("episode_count") or 0) < 5)]
     found = (roles or cast) if acts else (own or crew or cast)
-    out, seen = [], set()
-    for c in sorted(found, key=lambda c: (c.get("vote_count") or 0, c.get("popularity") or 0), reverse=True):
-        if c.get("poster_path") and c["id"] not in seen:
-            seen.add(c["id"])
-            out.append(c["id"])
-    return out
+    found = sorted(found, key=lambda c: (c.get("vote_count") or 0, c.get("popularity") or 0), reverse=True)
+    return list(dict.fromkeys(c["id"] for c in found if c.get("poster_path")))
 
 
-def seen(ids, tv):
+def seen(ids: list[int], tv: bool) -> int:
     """how many of them you have watched (a show: at least one episode)"""
     from caches import watched_cache as ws
     from modules import settings
     where = settings.watched_indicators()
-    got = {str(k) for k in (ws.get_watched_info_tv(where) if tv else ws.get_watched_info_movie(where))}
-    return sum(str(i) in got for i in ids)
+    watched = {str(k) for k in (ws.get_watched_info_tv(where) if tv else ws.get_watched_info_movie(where))}
+    return sum(str(i) in watched for i in ids)
 
 
-def date(text):
+def date(text: str | None) -> tuple[datetime.date | None, str]:
     try:
-        d = datetime.date.fromisoformat(text)
-        return d, f"{d.day} {d:%b} {d.year}"
+        day = datetime.date.fromisoformat(text)
+        return day, f"{day.day} {day:%b} {day.year}"
     except (TypeError, ValueError):
         return None, ""
 
 
-def plots(items):
+def plots(items: list[tuple[str | None, xbmcgui.ListItem, bool]]) -> None:
     """the story as it fits on the page (make_mj_pages.py, text_column)"""
     for _url, li, _folder in items:
         plot = li.getVideoInfoTag().getPlot()
-        li.setProperties({"plot6": fit.clip(plot, 1144, 6, 26), "plot5": fit.clip(plot, 1144, 5, 26)})
+        li.setProperties({"plot6": fit.clip(plot, TEXT_WIDTH, 6, TEXT_SIZE),
+                          "plot5": fit.clip(plot, TEXT_WIDTH, 5, TEXT_SIZE)})
 
 
-def person_facts(data):
+def person_facts(data: dict[str, Any]) -> None:
     born, born_text = date(data.get("birthday"))
     died, died_text = date(data.get("deathday"))
     age = ""
@@ -170,7 +178,7 @@ def person_facts(data):
     bio = re.sub(r" ?/[^/\n]{2,60}/;?", lambda m: "" if re.search("[ˈˌəɛɪʊɔːæʃʒθðŋɑ]", m[0]) else m[0], bio)     # how the name is said
     bio = re.sub(r"\( ", "(", bio)
     put("p.name", data.get("name"))
-    put("p.photo", FACE.format(data["profile_path"]) if data.get("profile_path") else HOME.getProperty("mj.p.photo"))
+    put("p.photo", tmdb_image(data.get("profile_path"), FACE) or HOME.getProperty("mj.p.photo"))
     put("p.born", born_text)
     put("p.died", died_text)
     put("p.age", age)
@@ -179,21 +187,20 @@ def person_facts(data):
     bio = bio or "There's no biography of them yet."
     put("p.bio", bio)
     for lines in (8, 6):        # with a name of one line, and of two
-        put(f"p.bio{lines}", fit.clip(bio, 1144, lines, 26))
+        put(f"p.bio{lines}", fit.clip(bio, TEXT_WIDTH, lines, TEXT_SIZE))
 
 
-def person_ids(person, tv):
+def person_ids(person: str, tv: bool) -> list[int]:
     return titles(info(person), tv)
 
 
-def seen_line(ids, tv):
+def seen_line(ids: list[int], tv: bool) -> str:
     n = seen(ids, tv)
     return f"You've seen {n} of {len(ids)}" if n else ""
 
 
-def people(query):
+def people(query: str) -> list[Item]:
     """TMDb's people for the query: those with a face and a known title"""
-    from urllib.parse import quote
     from indexers import tmdb_api
     found = [p for p in tmdb_api.tmdb_people_info(quote(query)) or [] if p.get("profile_path") and p.get("known_for")]
     found.sort(key=lambda p: p.get("popularity") or 0, reverse=True)

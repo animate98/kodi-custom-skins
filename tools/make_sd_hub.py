@@ -26,10 +26,13 @@ their Xperience layout (hub_live.py); this one is what Home shows without a link
 Run from the repo root:  python3 tools/make_sd_hub.py   (then make_sd_home.py, make_sd_grid.py, make_sd_4k.py, and
 last  python3 tools/make_sd_hub.py fixes  -> resources/hub_fix.json: what the 4K pass did, for the box)
 """
+from __future__ import annotations
+
 import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "plugin.video.ppgrid"))
@@ -40,7 +43,7 @@ from hub_rules import native  # noqa: E402
 DATA = ROOT / "tools/data"
 SKIN = ROOT / "skin.sixdegrees.custom/1080i"
 OUT_JSON = ROOT / "plugin.video.ppgrid/resources/hub.json"
-def load():
+def load() -> list[dict[str, Any]]:
     cols = json.loads((DATA / "xperience_collections.json").read_text())
     names = json.loads((DATA / "xperience_catalog_names.json").read_text())
     for ci, c in enumerate(cols):
@@ -89,7 +92,7 @@ TIMER = """\t<!-- Home's Continue Watching (tools/make_sd_hub.py): reload it onc
 """
 
 
-def art(cols):
+def art(cols: list[dict[str, Any]]) -> dict[str, Any]:
     """where Xperience keeps the art behind a cover: its own kind.name -> hero, logo; and each kind's usual two"""
     from collections import Counter
     cut = re.compile(r"/covers/([^/]+)/([a-z_]+)\.([A-Za-z0-9_-]+)\.")
@@ -109,7 +112,7 @@ def art(cols):
     return {"known": known, "usual": {k: [(c.most_common(1) or [("", 0)])[0][0] for c in v] for k, v in usual.items()}}
 
 
-def fixes():
+def fixes() -> None:
     """the 4K pass's changes to Includes_HomeHub.xml, line by line (see hub_build.fixed)"""
     a, b = build(load()).split("\n"), (SKIN / "Includes_HomeHub.xml").read_text().split("\n")
     assert len(a) == len(b), "the 4K pass changed the number of lines"
@@ -127,7 +130,7 @@ def fixes():
     print("wrote hub_fix.json:", len(out["f"]) + len(out["n"]), "lines")
 
 
-def main():
+def main() -> None:
     if sys.argv[1:] == ["fixes"]:
         return fixes()
     cols = load()

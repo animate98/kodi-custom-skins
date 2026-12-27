@@ -14,6 +14,8 @@ One setting, Skin.HasSetting(majan.moments); with Reduce motion there are none (
 Run from the repo root after make_mj_rows.py, then tools/make_mj_4k.py:
     python3 tools/make_mj_moments.py && python3 tools/make_mj_4k.py
 """
+from __future__ import annotations
+
 from pathlib import Path
 
 XML = Path(__file__).resolve().parent.parent / "skin.majan.custom" / "1080i"
@@ -29,26 +31,38 @@ PAGE = (96, 168, 520, 780)
 ROWS = {"h": (88, 222, 184, 276, 192, 10), "r": (320, 454, 156, 234, 164, 10)}        # Home's posters, the hubs': x, y, w, h, pitch, places
 
 
-def anim(kind, effects, cond):
+def anim(kind: str, effects: list[tuple[str, int | str, float | str, int, int, str]], cond: str) -> str:
     return (f'<animation type="{kind}" reversible="false" condition="{cond}">' +
             "".join(f'<effect type="{t}" start="{a}" end="{b}" time="{ms}" delay="{d}"{x}/>' for t, a, b, ms, d, x in effects) + "</animation>\n")
 
 
-def fly():
+def fly() -> str:
     """One condition moves everything, `away`: the poster is in its row, or on its way there. Kodi's Conditional animations start in
     their end when their condition holds as a page opens (mj.fly.there: the page has had its onloads), so opening is the way back run
     backwards, and Back halfway turns the poster round where it is. A page is only closed when its WindowClose has run: Moments_Window
     waits as long as the poster needs."""
-    away = lambda effects, more="": anim("Conditional", effects, "[$PARAM[away]]" + more).replace('reversible="false"', 'reversible="true"')
+
+    def away(effects: list[tuple[str, int | str, float | str, int, int, str]], more: str = "") -> str:
+        return anim("Conditional", effects, "[$PARAM[away]]" + more).replace('reversible="false"', 'reversible="true"')
+
     # (what is only there while away goes when it is over: a Conditional animation that has run back leaves its control as it is written)
-    there = lambda effects: anim("Conditional", effects, "![$PARAM[away]]").replace('reversible="false"', 'reversible="true"')
+    def there(effects: list[tuple[str, int, int, int, int, str]]) -> str:
+        return anim("Conditional", effects, "![$PARAM[away]]").replace('reversible="false"', 'reversible="true"')
+
     # (soft at both ends: opening the page takes Kodi a tenth of a second, which a quick start would lose)
     ease = ' tween="cubic" easing="inout"'
-    kind_is = lambda kind: f"String.StartsWith({HP('mj.fly')},{kind})"
-    curtain = lambda ms: ('\t\t\t<control type="image">\n\t\t\t\t<width>screen_w</width><height>screen_h</height>\n\t\t\t\t<texture colordiffuse="bg">common/white.png</texture>\n'
+
+    def kind_is(kind: str) -> str:
+        return f"String.StartsWith({HP('mj.fly')},{kind})"
+
+    def curtain(ms: int) -> str:
+        return ('\t\t\t<control type="image">\n\t\t\t\t<width>screen_w</width><height>screen_h</height>\n\t\t\t\t<texture colordiffuse="bg">common/white.png</texture>\n'
                           + f"\t\t\t\t<visible>{ON} + !String.IsEmpty({HP('mj.fly')})</visible>\n"
                           + "\t\t\t\t" + there([("fade", 100, 0, ms, 0, "")]) + "\t\t\t</control>\n")
-    face = lambda mask: f'<include content="VidView_ArtImage"><param name="art" value="$INFO[{HP("mj.fly.art")}]"/><param name="mask" value="{mask}"/></include>\n'
+
+    def face(mask: str) -> str:
+        return f'<include content="VidView_ArtImage"><param name="art" value="$INFO[{HP("mj.fly.art")}]"/><param name="mask" value="{mask}"/></include>\n'
+
     x, y, w, h = PAGE
     slides = zooms = under = stands = ""
     for kind, (rx, ry, rw, rh, pitch, count) in ROWS.items():
@@ -69,11 +83,15 @@ def fly():
 	<include name="Moments_Window">
 		<param name="wait">{TRAVEL}</param>
 		<definition>
-			<animation type="WindowOpen" condition="!{CALM} + ![$PARAM[open]]"><effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/><effect type="zoom" start="98" end="100" center="auto" time="200" tween="cubic" easing="out"/></animation>
-			<animation type="WindowOpen" condition="{CALM}"><effect type="fade" start="0" end="100" time="80"/></animation>
+			<include content="When" condition="!{CALM}">
+				<animation type="WindowOpen" condition="![$PARAM[open]]"><effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/><effect type="zoom" start="98" end="100" center="auto" time="200" tween="cubic" easing="out"/></animation>
+				<animation type="WindowClose" condition="![$PARAM[close]]"><effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/></animation>
+			</include>
+			<include content="When" condition="{CALM}">
+				<animation type="WindowOpen"><effect type="fade" start="0" end="100" time="80"/></animation>
+				<animation type="WindowClose"><effect type="fade" start="100" end="0" time="60"/></animation>
+			</include>
 			<animation type="WindowClose" condition="$PARAM[close]"><effect type="fade" start="100" end="100" time="$PARAM[wait]"/></animation>
-			<animation type="WindowClose" condition="!{CALM} + ![$PARAM[close]]"><effect type="fade" start="100" end="0" time="140" tween="cubic" easing="in"/></animation>
-			<animation type="WindowClose" condition="{CALM}"><effect type="fade" start="100" end="0" time="60"/></animation>
 		</definition>
 	</include>
 	<!-- last on Home: the curtain, and the poster where it stands in the row, until the page has it. Not over a title you moved on to.
@@ -114,14 +132,20 @@ def fly():
 
 
 # ---- the pause
-def pause():
+def pause() -> str:
     in_rows = "[[ControlGroup(9119).HasFocus() + !Control.HasFocus(9120)] | ControlGroup(9410).HasFocus() | ControlGroup(9510).HasFocus()]"
     title = "String.IsEmpty(ListItem.Property(terminus)) + String.IsEmpty(ListItem.Property(folder)) + String.IsEmpty(ListItem.Property(glow))"
-    aside = lambda y, h, font, ink, text: (f'\t\t\t\t<control type="textbox"><left>1288</left><top>{y}</top><width>440</width><height>{h}</height><align>right</align><font>{font}</font>'
+
+    def aside(y: int, h: int, font: str, ink: str, text: str) -> str:
+        return (f'\t\t\t\t<control type="textbox"><left>1288</left><top>{y}</top><width>440</width><height>{h}</height><align>right</align><font>{font}</font>'
                                            f'<textcolor>{ink}</textcolor><label>{text}</label></control>\n')
+
     li = "Container($PARAM[id]).ListItem"
     here = "[$EXP[Moments_Rest] + Control.HasFocus($PARAM[id])]"         # (gone at once: its words are the next title's by then)
-    fade = lambda a, b, ms, c: f'<animation effect="fade" start="{a}" end="{b}" time="{ms}" condition="{c}">Conditional</animation>'
+
+    def fade(a: int, b: int, ms: int, c: str) -> str:
+        return f'<animation effect="fade" start="{a}" end="{b}" time="{ms}" condition="{c}">Conditional</animation>'
+
     return f'''	<expression name="Moments_On">Skin.HasSetting(majan.moments) + !{CALM}</expression>
 	<!-- a second without a key, on Home's page itself, while no row runs by itself (moments.py: pick) -->
 	<expression name="Moments_Rest">{ON} + System.IdleTime(1) + Window.IsActive(home) + !System.HasActiveModalDialog + String.IsEmpty({HP("mj.pick")})</expression>
@@ -166,7 +190,7 @@ def pause():
 '''
 
 
-def main():
+def main() -> None:
     (XML / "Includes_Moments.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<includes>\n{pause()}{fly()}</includes>\n')
     print("moments: Includes_Moments.xml")
 

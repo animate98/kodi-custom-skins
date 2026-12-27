@@ -1,29 +1,37 @@
 """One watch party room: who is in it, what it plays and where, and the messages that keep everyone together.
 Follows NuvioMedia/NuvioTVSmart js/core/party/partyRepository.js (GPL-3.0). No Kodi in here (tested without it)."""
+from __future__ import annotations
+
 import queue
 import threading
 import time
+from collections.abc import Callable
+from typing import Any
 
 from . import rules
-from .api import ApiError
+from .api import ApiError, Session
 from .realtime import Channel
 
-ALIVE, KEEP, CLOCKS = 120, 1.5, 4
+ALIVE = 120                 # s between two signs of life to the server
+KEEP = 1.5                  # s after a change here before the server keeps it
+CLOCKS = 4                  # how often the server's clock is asked
 ERRORS = {"party_not_found": "notfound", "party_full": "full", "removed": "removed", "not_member": "removed", "party_ended": "ended",
           "rate_limited": "wait", "unavailable": "unavailable"}
 
 
-def problem(e):
+def problem(error: str | ApiError) -> str:
     """an ApiError or the server's word, as one of ours"""
-    if isinstance(e, ApiError):
-        return "signin" if e.status == 401 else "wait" if e.status == 429 else "network"
-    return ERRORS.get(e, "network")
+    if isinstance(error, ApiError):
+        return {401: "signin", 429: "wait"}.get(error.status, "network")
+    return ERRORS.get(error, "network")
 
 
 class Room:
     """listener: changed(), notice(name, what, position_ms), over(reason), media_changed(media)"""
 
-    def __init__(self, session, snapshot, sent, listener, log=print):
+    def __init__(self, session: Session, snapshot: dict[str, Any], sent: float, listener: Any,
+                 log: Callable[[str], None] = print) -> None:
+        """snapshot: the server's answer to create or join, asked for at sent"""
         self.session, self.listener, self.log = session, listener, log
         info = snapshot["party"]
         self.id, self.code, self.me = info["id"], info["code"], snapshot["member_id"]
@@ -41,48 +49,48 @@ class Room:
         self.accept(rules.playback(info.get("playback")))
         self.channel = Channel(self.id, self.me, session.token, self.event, self.present, self.link, log)
 
-    def start(self):
+    def start(self) -> Room:
         self.channel.start()
         threading.Thread(target=self.worker, daemon=True, name="watchparty-calls").start()
         return self
 
     # ---- the server's clock
-    def sample(self, server, sent):
+    def sample(self, server: float, sent: float) -> None:
         now = time.monotonic()
         trip = (now - sent) * 1000
         if trip <= self.best:
             self.best, self.anchor = trip, (server + trip / 2, now)
 
-    def now(self, mark=None):
+    def now(self, mark: float | None = None) -> float:
         if not self.anchor:
             return time.time() * 1000
         return self.anchor[0] + ((time.monotonic() if mark is None else mark) - self.anchor[1]) * 1000
 
-    def expected(self, mark=None):
+    def expected(self, mark: float | None = None) -> float:
         return rules.expected(self.play, self.now(mark))
 
     # ---- facts
     @property
-    def is_host(self):
+    def is_host(self) -> bool:
         return self.host == self.me
 
     @property
-    def can_control(self):
+    def can_control(self) -> bool:
         return self.is_host or not self.host_only
 
-    def member(self, who):
+    def member(self, who: str) -> dict[str, str] | None:
         return next((m for m in self.members if m.get("id") == who), None)
 
-    def name(self, who):
+    def name(self, who: str) -> str:
         return (self.member(who) or {}).get("display_name") or ""
 
-    def status(self, who):
+    def status(self, who: str | None) -> dict[str, Any] | None:
         if who == self.me:
             return self.mine
         return self.presence.get(who)
 
     # ---- calls to the server, one after another, never on the thread that watches the player
-    def worker(self):
+    def worker(self) -> None:
         while True:
             job = self.work.get()
             if job is None:
@@ -91,30 +99,33 @@ class Room:
                 job()
             except ApiError as e:
                 self.log(f"room: {e}")
-            except Exception as e:
+            except Exception as e:                      # (one bad answer must not end the calls)
                 self.log(f"room: {type(e).__name__} {str(e)[:120]}")
 
-    def call(self, name, then=None, **params):
-        def job():
-            snap = self.session.party(name, self.id, **params) or {}
+    def call(self, name: str, then: Callable | None = None, **params: dict[str, Any] | None) -> None:
+        def job() -> None:
+            answer = self.session.party(name, self.id, **params) or {}
             if not self.over:
-                self.snapshot(snap)
+                self.snapshot(answer)
                 if then:
                     then()
         self.work.put(job)
 
-    def snapshot(self, s):
-        if s.get("error"):
-            if s["error"] == "not_member":
-                return self.rejoin()
-            if s["error"] == "party_ended":
+    def snapshot(self, answer: dict[str, Any]) -> None:
+        """the room as the server has it"""
+        error, info = answer.get("error"), answer.get("party")
+        if error == "not_member":
+            self.rejoin()
+            return
+        if error:
+            if error == "party_ended":
                 self.finish("ended")
-            return self.log(f"room: the server says {s['error']}")
-        info = s.get("party")
+            self.log(f"room: the server says {error}")
+            return
         if not info:
             return
         with self.lock:
-            self.members, self.host = s.get("members") or [], info.get("host_member_id")
+            self.members, self.host = answer.get("members") or [], info.get("host_member_id")
             self.host_only, self.seats = bool(info.get("host_only")), info.get("max_members") or self.seats
             ids = {m["id"] for m in self.members}
             self.presence = {k: v for k, v in self.presence.items() if k in ids}
@@ -124,15 +135,21 @@ class Room:
             self.accept(rules.playback(info.get("playback")))
         self.listener.changed()
 
-    def rejoin(self):
+    def rejoin(self) -> None:
         """the server forgot us (a long break): back in with the same code, once"""
-        s = self.session.join(self.code) or {}
-        if s.get("error") or not s.get("party") or s.get("member_id") != self.me:
-            return self.finish("removed" if s.get("error") == "removed" else "ended")
-        self.snapshot(s)
+        answer = self.session.join(self.code) or {}
+        if answer.get("error") or not answer.get("party") or answer.get("member_id") != self.me:
+            self.finish("removed" if answer.get("error") == "removed" else "ended")
+            return
+        self.snapshot(answer)
 
     # ---- the live channel
-    def link(self, on):
+    def tell_all(self) -> None:
+        self.channel.tell("status", self.mine)
+        if self.play:
+            self.channel.tell("state", self.play)
+
+    def link(self, on: bool) -> None:
         with self.lock:
             self.connected = on
             if not on:
@@ -140,57 +157,78 @@ class Room:
         self.log("room: connected" if on else "room: connection lost")
         if on:
             self.channel.track(self.mine)
-            self.channel.tell("status", self.mine)
-            if self.play:
-                self.channel.tell("state", self.play)
+            self.tell_all()
             self.channel.tell("state_request", {"member_id": self.me})
         self.listener.changed()
 
-    def present(self, joins, leaves):
-        left = [k for k in leaves if k != self.me and k not in joins]
+    def present(self, joins: dict[str, dict[str, str | None]], leaves: dict[str, Any]) -> None:
+        left = [who for who in leaves if who != self.me and who not in joins]
         with self.lock:
-            for k in left:
-                self.presence.pop(k, None)
-            for k, v in joins.items():
-                if k != self.me and k not in self.presence:
-                    self.presence[k] = {**v, "member_id": k, "status": v.get("status") or "browsing"}
-                    self.wait.status(k, self.presence[k]["status"])
+            for who in left:
+                self.presence.pop(who, None)
+            for who, doing in joins.items():
+                if who != self.me and who not in self.presence:
+                    self.heard(who, {**doing, "member_id": who})
         if left:
             self.channel.tell("state_request", {"member_id": self.me})
         self.listener.changed()
 
-    def event(self, name, p):
-        who = p.get("member_id")
-        if name == "state":
-            self.accept(rules.playback(p))
-        elif name == "state_request":
-            if who != self.me:
-                self.channel.tell("status", self.mine)
-                if self.play:
-                    self.channel.tell("state", self.play)
-        elif name == "status":
-            if who and who != self.me:
-                with self.lock:
-                    self.presence[who] = {**p, "status": p.get("status") or "browsing"}
-                    self.wait.status(who, self.presence[who]["status"])
-                self.listener.changed()
-        elif name == "control":
-            if isinstance(p.get("host_only"), bool) and p["host_only"] != self.host_only:
-                self.host_only = p["host_only"]
-                if not self.is_host:
-                    self.listener.notice(self.name(self.host), "hostonly" if self.host_only else "shared", 0)
-                self.listener.changed()
-        elif name == "member_joined":
-            self.wait.joined[who] = time.monotonic()
-            self.call("heartbeat", then=lambda: who != self.me and self.name(who) and self.listener.notice(self.name(who), "joined", 0))
-        elif name == "member_left":
-            self.left(who, p.get("reason"), p.get("host_member_id"))
-        elif name == "ended":
-            self.finish("ended")
-        elif name == "media" and isinstance(p.get("media"), dict):
-            self.set_media(p["media"], rules.playback(p.get("playback")))
+    def heard(self, who: str, doing: dict[str, str | None]) -> None:
+        """what a member is doing (call it with the lock)"""
+        self.presence[who] = {**doing, "status": doing.get("status") or "browsing"}
+        self.wait.status(who, self.presence[who]["status"])
 
-    def left(self, who, reason, host):
+    def event(self, name: str, message: dict[str, Any]) -> None:
+        """a message on the channel"""
+        handle = {"state": self.on_state, "state_request": self.on_state_request, "status": self.on_status,
+                  "control": self.on_control, "member_joined": self.on_joined, "member_left": self.on_left,
+                  "ended": self.on_ended, "media": self.on_media}.get(name)
+        if handle:
+            handle(message)
+
+    def on_state(self, message: dict[str, Any]) -> None:
+        self.accept(rules.playback(message))
+
+    def on_state_request(self, message: dict[str, str]) -> None:
+        if message.get("member_id") != self.me:
+            self.tell_all()
+
+    def on_status(self, message: dict[str, str | None]) -> None:
+        who = message.get("member_id")
+        if who and who != self.me:
+            with self.lock:
+                self.heard(who, message)
+            self.listener.changed()
+
+    def on_control(self, message: dict[str, bool | None]) -> None:
+        host_only = message.get("host_only")
+        if not isinstance(host_only, bool) or host_only == self.host_only:
+            return
+        self.host_only = host_only
+        if not self.is_host:
+            self.listener.notice(self.name(self.host), "hostonly" if host_only else "shared", 0)
+        self.listener.changed()
+
+    def on_joined(self, message: dict[str, str]) -> None:
+        who = message.get("member_id")
+        self.wait.joined[who] = time.monotonic()
+
+        def welcome() -> None:
+            if who != self.me and self.name(who):
+                self.listener.notice(self.name(who), "joined", 0)
+        self.call("heartbeat", then=welcome)            # (the answer has the new member's name)
+
+    def on_left(self, message: dict[str, str | None]) -> None:
+        self.left(message.get("member_id"), message.get("reason"), message.get("host_member_id"))
+
+    def on_ended(self, _message: dict[str, Any]) -> None:
+        self.finish("ended")
+
+    def on_media(self, message: dict[str, Any]) -> None:
+        if isinstance(message.get("media"), dict):
+            self.set_media(message["media"], rules.playback(message.get("playback")))
+
+    def left(self, who: str, reason: str | None, host: str | None) -> None:
         if who == self.me:
             if reason == "removed":
                 self.finish("removed")
@@ -208,7 +246,7 @@ class Room:
         self.listener.changed()
 
     # ---- what plays
-    def set_media(self, media, play):
+    def set_media(self, media: dict[str, Any], play: dict[str, Any] | None) -> None:
         key = rules.media_key(media)
         with self.lock:
             changed = key != self.key
@@ -221,7 +259,7 @@ class Room:
             self.listener.media_changed(media)
         self.listener.changed()
 
-    def accept(self, new):
+    def accept(self, new: dict[str, Any] | None) -> None:
         with self.lock:
             if not new or (new["media_key"] and new["media_key"] != self.key):
                 return
@@ -237,14 +275,18 @@ class Room:
         if new["member_id"] != self.me and what and self.name(new["member_id"]):
             self.listener.notice(self.name(new["member_id"]), what, new["position_ms"])
 
-    def publish(self, paused, position, waiting=False, rate=1):
+    def next_play(self, paused: bool, position: float, waiting: bool = False, rate: float = 1) -> dict[str, Any]:
+        """this box's word on where the room is, after the last one (call it with the lock)"""
+        return {"seq": (self.play["seq"] if self.play else 0) + 1, "member_id": self.me, "paused": paused,
+                "position_ms": max(0, int(position)), "rate": rate, "at": int(self.now()), "media_key": self.key, "waiting": waiting}
+
+    def publish(self, paused: bool, position: float, waiting: bool = False, rate: float = 1) -> bool:
         """this box moved the room"""
         with self.lock:
             if not self.can_control or self.over:
                 return False
             old = self.play
-            new = {"seq": (old or {"seq": 0})["seq"] + 1, "member_id": self.me, "paused": bool(paused), "position_ms": max(0, int(position)),
-                   "rate": rate, "at": int(self.now()), "media_key": self.key, "waiting": waiting}
+            new = self.next_play(bool(paused), position, waiting, rate)
             self.wait.accepted(old, new, self.presence, self.key)
             self.play = new
             self.keep_at = time.monotonic() + KEEP
@@ -252,44 +294,52 @@ class Room:
         self.held(old, new)
         return True
 
-    def held(self, old, new):
+    def held(self, old: dict[str, Any] | None, new: dict[str, Any]) -> None:
         """paused for someone who's loading: say for whom"""
-        if new["waiting"] and not (old and old["waiting"]):
-            who = [self.name(m) for m in self.wait.waiting({**self.presence, self.me: self.mine}, self.key, None) if m != self.me]
-            if who and who[0]:
-                self.listener.notice(who[0], "waiting", 0)
+        if not new["waiting"] or old and old["waiting"]:
+            return
+        loading = self.wait.waiting({**self.presence, self.me: self.mine}, self.key, None)
+        who = next((self.name(member) for member in loading if member != self.me), "")
+        if who:
+            self.listener.notice(who, "waiting", 0)
 
-    def change_media(self, media, position=0, paused=False):
+    def change_media(self, media: dict[str, Any], position: int = 0, paused: bool = False) -> None:
         """the host goes on to another title: the server tells the others"""
         if not self.is_host:
             return
         with self.lock:
             if rules.media_key(media) == self.key:
                 return
-            seq = (self.play or {"seq": 0})["seq"] + 1
             self.media, self.key = media, rules.media_key(media)
             self.wait.fresh()
-            self.play = {"seq": seq, "member_id": self.me, "paused": paused, "position_ms": max(0, int(position)), "rate": 1,
-                         "at": int(self.now()), "media_key": self.key, "waiting": False}
+            self.play = self.next_play(paused, position)
             self.keep_at = 0
             play = self.play
         self.call("update", p_media=media, p_playback=play)
         self.listener.changed()
 
-    def report(self, status, behind=None):
+    def report(self, status: str, behind: float | None = None) -> None:
         """what this box is doing: browsing, loading, buffering, ready or behind"""
         mine = {"member_id": self.me, "status": status}
         if status != "browsing":
             mine["media_key"] = self.key
         if behind:
             mine["behind_ms"] = max(5000, int((behind + 2500) // 5000 * 5000))
-        if mine != self.mine:
-            self.mine = mine
-            self.wait.status(self.me, status, me=True)
-            self.channel.tell("status", mine)
-            self.listener.changed()
+        if mine == self.mine:
+            return
+        self.mine = mine
+        self.wait.status(self.me, status, me=True)
+        self.channel.tell("status", mine)
+        self.listener.changed()
 
-    def tick(self):
+    def ask_clock(self) -> None:
+        try:
+            sent = time.monotonic()
+            self.sample(self.session.clock(), sent)
+        finally:
+            self.clocks, self.busy = self.clocks + 1, False
+
+    def tick(self) -> None:
         """a few times a second, from the thread that watches the player; never waits for the network's answer"""
         if self.over:
             return
@@ -297,14 +347,7 @@ class Room:
         self.channel.keep_alive()
         if self.clocks < CLOCKS and t - self.clock_at > 0.4 and not self.busy:
             self.clock_at, self.busy = t, True
-
-            def ask():
-                try:
-                    sent = time.monotonic()
-                    self.sample(self.session.clock(), sent)
-                finally:
-                    self.clocks, self.busy = self.clocks + 1, False
-            self.work.put(ask)
+            self.work.put(self.ask_clock)
         if t - self.alive > ALIVE:
             self.alive = t
             self.call("heartbeat")
@@ -315,23 +358,22 @@ class Room:
             self.beat = t
             self.hold()
 
-    def hold(self):
+    def hold(self) -> None:
         """pause everyone while a member loads (only the member who looks after it: the host, when online)"""
         play = self.play
         if not self.connected or not play or not self.can_control:
             return
-        presence = {**self.presence, self.me: self.mine}
         if rules.coordinator(self.me, self.host, self.host_only, self.members, self.presence) != self.me:
             self.wait.since = None
             return
-        do = self.wait.decide(play, presence, self.key, self.me)
-        if do == "pause":
+        decision = self.wait.decide(play, {**self.presence, self.me: self.mine}, self.key, self.me)
+        if decision == "pause":
             self.publish(True, self.expected(), waiting=True, rate=play["rate"])
-        elif do == "resume":
+        elif decision == "resume":
             self.publish(False, play["position_ms"], rate=play["rate"])
 
     # ---- the way out
-    def finish(self, reason):
+    def finish(self, reason: str) -> None:
         if self.over:
             return
         self.over = True
@@ -339,7 +381,7 @@ class Room:
         self.work.put(None)
         self.listener.over(reason)
 
-    def leave(self, end=False):
+    def leave(self, end: bool = False) -> None:
         """out of the room; the server hears it in the background"""
         if self.over:
             return

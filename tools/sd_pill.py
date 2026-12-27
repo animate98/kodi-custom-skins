@@ -10,6 +10,8 @@ White with near-black text, and a faint dark edge so it holds on a light picture
 draws leftwards from its group's position: put it in a group whose left / top is the pill's top-right corner.
 One exact, sharp texture per width (tools/make_sd_4k.py draws sd/cwpill_<w>x32_2x.png).
 """
+from __future__ import annotations
+
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_Pill.xml"
@@ -18,7 +20,7 @@ PILL_MIN, PILL_MAX, PILL_STEP, PILL_H = 96, 240, 4, 32
 FILL, INK, EDGE = "F2FFFFFF", "FF15161A", "38000000"
 
 
-def include():
+def include() -> str:
     pills = []
     for w in range(PILL_MIN, PILL_MAX + 1, PILL_STEP):
         tex = f"sd/cwpill_{w}x{PILL_H}_2x.png"
@@ -49,7 +51,7 @@ def include():
 '''
 
 
-def media():
+def media() -> None:
     """the tick, drawn at 4x its use (16 units; tools/make_sd_4k.py leaves it: HIRES)"""
     from PIL import Image, ImageDraw
     size, k = 64, 8
@@ -67,12 +69,12 @@ def media():
     out.save(OUT.parent.parent / "media/sd/check_glyph.png")
 
 
-def write():
+def write() -> None:
     OUT.write_text(include())
     try:
         media()
     except ImportError:
-        pass
+        print("no Pillow: check_glyph.png not redrawn")
 
 
 if __name__ == "__main__":

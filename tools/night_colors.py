@@ -18,9 +18,12 @@ Six Degrees: its textures are white shapes, tinted already. Plain "white" has tw
 pill and white fills (station dots, focus outlines) - so white text becomes on_ink and white fills card (both
 white by day, dark at night).
 """
+from __future__ import annotations
+
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 KEEP = {"white", "black", "clear"}          # the same by day and night
@@ -42,15 +45,18 @@ WHITE_FILL, BLACK_SHADOW = (255, 255, 255), (0, 0, 0)
 TEXT_TAGS = "textcolor|focusedcolor|disabledcolor|selectedcolor|shadowcolor|invalidcolor"
 
 
-def names(skin):
+def names(skin: Path) -> list[str]:
     text = (skin / "colors/defaults.xml").read_text()
     all_ = re.findall(r'<color name="([a-z_0-9]+)"', text)
     return [n for n in all_ if not n.startswith("n_") and n not in KEEP]
 
 
-def convert(text, ns, cfg):
+def convert(text: str, ns: list[str], cfg: dict[str, Any]) -> str:
     alt = "|".join(sorted(ns, key=len, reverse=True))
-    v = lambda n: f"$VAR[C_{n}]"
+
+    def v(n: str) -> str:
+        return f"$VAR[C_{n}]"
+
     text = re.sub(rf'colordiffuse="({alt})"', lambda m: f'colordiffuse="{v(m[1])}"', text)
     text = re.sub(rf'<({TEXT_TAGS})>({alt})</', lambda m: f"<{m[1]}>{v(m[2])}</", text)
     text = re.sub(rf'(<param name="[a-z_0-9]+" value=")({alt})("\s*/>)', lambda m: m[1] + v(m[2]) + m[3], text)
@@ -69,7 +75,7 @@ def convert(text, ns, cfg):
     return text
 
 
-def bake_placards(skin):
+def bake_placards(skin: Path) -> None:
     try:
         from PIL import Image
     except ImportError:
@@ -90,7 +96,7 @@ def bake_placards(skin):
         print("baked", f"media/pp/{name}_w.png")
 
 
-def main():
+def main() -> None:
     skin_id = sys.argv[1] if len(sys.argv) > 1 else "skin.passepartout.custom"
     cfg, skin = SKINS[skin_id], ROOT / skin_id
     ns = names(skin)

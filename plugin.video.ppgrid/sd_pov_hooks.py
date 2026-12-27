@@ -22,28 +22,35 @@ that fix is skipped (and logged) and POV runs as it is. POV keeps its Python bet
   Continue Watching has the next one); the remote's Stop key there stops and goes Home, as the card's Stop does
   (Window(Home) sd.go.home, Timers.xml). Play now and an ignored countdown still go on to the next episode.
 """
+from __future__ import annotations
+
 import functools
 import importlib.abc
 import sys
+from collections.abc import Callable
+from types import ModuleType
+from typing import Any
 
 import xbmc
 import xbmcgui
 
+Maker = Callable[[Callable[..., Any]], Callable[..., Any]]       # given the original function, the one to put in its place
+
 TAG = "Six Degrees Custom: POV hook"
 DONE = "_sd_hooked"
+POV_CANCELLED = 32736           # the number of POV's text "Cancelled"
 # one playback's state (POV's player, its next-episode thread and the copies list share the interpreter)
 state = {"stopped": False, "ended": False, "nextep_play": False, "cancelled": False, "focus": None,
          "quiet_cancel": False,
          # the player panels (sd_player.py): the copies found, the one last resolved, a switch under way
-         "results": None, "resolved": None, "picked": None, "swap": False, "av": False, "swap_error": False,
-         "swap_stops": 0, "swap_user_stop": False}
+         "results": None, "resolved": None, "picked": None, "swap": False, "av": False, "swap_error": False}
 
 
-def log(msg, level=xbmc.LOGINFO):
+def log(msg: str, level: int = xbmc.LOGINFO) -> None:
     xbmc.log(f"{TAG}: {msg}", level)
 
 
-def wrap(owner, name, make):
+def wrap(owner: Any, name: str, make: Maker) -> bool:
     """owner.name = make(original); skipped (logged) when POV has no such function"""
     orig = getattr(owner, name, None)
     if orig is None or not callable(orig):
@@ -58,8 +65,22 @@ def wrap(owner, name, make):
     return True
 
 
+def wrap_classmethod(owner: Any, name: str, make: Maker) -> None:
+    """the same for one of the class's own classmethods: its function is wrapped, and put back as a classmethod"""
+    method = owner.__dict__.get(name)
+    if not isinstance(method, classmethod):
+        log(f"{owner.__name__}.{name} not found, that fix is off", xbmc.LOGWARNING)
+        return
+    orig = method.__func__
+    if getattr(orig, DONE, False):
+        return
+    new = make(orig)
+    functools.update_wrapper(new, orig)
+    setattr(new, DONE, True)
+    setattr(owner, name, classmethod(new))
 
-def subclass(mod, cls_name, makers):
+
+def subclass(mod: ModuleType, cls_name: str, makers: dict[str, Maker]) -> type | None:
     """mod.cls_name = a subclass whose methods wrap the original ones (make(original) for each name in makers).
     POV's player and windows are built on Kodi's own classes, whose methods can't be replaced in place; POV creates
     them through its module (POVPlayer(), create_window(('windows.sources', 'SourceResults'), ...)), so the subclass
@@ -86,67 +107,68 @@ def subclass(mod, cls_name, makers):
 
 # --- modules.player -------------------------------------------------------------------------------------------
 
-def hook_player(mod):
-    def stopped(orig):
-        def f(self, *a, **k):
+def hook_player(mod: ModuleType) -> None:
+    def stopped(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
             if state["swap"]:       # a copy being switched (sd_player.py): not a stop
                 return None
             state["stopped"] = True
-            return orig(self, *a, **k)
-        return f
+            return orig(self, *args, **kwargs)
+        return wrapped
 
-    def ended(orig):
-        def f(self, *a, **k):
+    def ended(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
             if state["swap"]:
                 return None
             state["ended"] = True
-            return orig(self, *a, **k)
-        return f
+            return orig(self, *args, **kwargs)
+        return wrapped
 
-    def started(orig):
-        def f(self, *a, **k):
+    def started(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
             state["av"] = True
-            return orig(self, *a, **k)
-        return f
+            return orig(self, *args, **kwargs)
+        return wrapped
 
-    def error(orig):
-        def f(self, *a, **k):
+    def error(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
             if state["swap"]:
                 state["swap_error"] = True
                 return None
-            return orig(self, *a, **k)
-        return f
+            return orig(self, *args, **kwargs)
+        return wrapped
 
-    def playing(orig):
+    def playing(orig: Callable[..., Any]) -> Callable[..., Any]:
         # POV's loop runs while this is true: hold it while a copy is being switched
-        def f(self, *a, **k):
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
             for _ in range(800):
                 if not state["swap"]:
                     break
                 xbmc.sleep(100)
-            return orig(self, *a, **k)
-        return f
+            return orig(self, *args, **kwargs)
+        return wrapped
 
-    def bookmarks(orig):
-        def f(self, *a, **k):
-            r = orig(self, *a, **k)
-            if r == "cancel":
+    def bookmarks(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
+            result = orig(self, *args, **kwargs)
+            if result == "cancel":
                 state["cancelled"] = True
-            return r
-        return f
+            return result
+        return wrapped
 
-    def run(orig):
-        def f(self, *a, **k):
+    def run(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
             state.update(stopped=False, ended=False, nextep_play=False, cancelled=False, picked=None, swap=False)
             watch = None
             try:
                 import sd_player
-                watch = sd_player.Watch(self, state, a[0] if a else k.get("url"), (a[1] if len(a) > 1 else k.get("filename")))
+                watch = sd_player.Watch(self, state, args[0] if args else kwargs.get("url"),
+                                        args[1] if len(args) > 1 else kwargs.get("filename"))
                 watch.start()
             except Exception as e:
                 log(f"player panels off ({e})", xbmc.LOGWARNING)
             try:
-                r = orig(self, *a, **k)
+                result = orig(self, *args, **kwargs)
             finally:
                 if watch is not None:
                     watch.done = True
@@ -167,20 +189,20 @@ def hook_player(mod):
                     xbmc.executebuiltin("ClearProperty(pov_total_autoplays,10000)")
                 except Exception as e:
                     log(f"couldn't drop the next episode ({e})", xbmc.LOGWARNING)
-            return r
-        return f
+            return result
+        return wrapped
 
-    def info_next(orig):
-        def f(self, *a, **k):
+    def info_next(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
             try:
                 credits, total = getattr(self, "credits", None), self.getTotalTime()
                 if credits is not None and not (credits and total / 2 < credits <= total):
                     log(f"credits time {credits} s of {int(total)} s ignored")
                     self.credits = None
-            except Exception:
-                pass
-            return orig(self, *a, **k)
-        return f
+            except Exception as e:
+                log(f"credits time not checked ({e})", xbmc.LOGDEBUG)
+            return orig(self, *args, **kwargs)
+        return wrapped
     subclass(mod, "POVPlayer", {"onPlayBackStopped": stopped, "onPlayBackEnded": ended, "check_bookmarks": bookmarks,
                                 "run": run, "info_next_ep": info_next, "onAVStarted": started,
                                 "onPlayBackError": error, "isPlayingVideo": playing})
@@ -188,7 +210,7 @@ def hook_player(mod):
 
 # --- modules.sources ------------------------------------------------------------------------------------------
 
-def hook_sources(mod):
+def hook_sources(mod: ModuleType) -> None:
     src = getattr(mod, "Sources", None)
     if src is None:
         log("Sources not found, the copies-list fixes are off", xbmc.LOGWARNING)
@@ -197,185 +219,177 @@ def hook_sources(mod):
         from modules import player
         if getattr(mod, "POVPlayer", None) is not None and getattr(player, "POVPlayer", None) is not None:
             mod.POVPlayer = player.POVPlayer
-    except Exception:
-        pass
+    except Exception as e:
+        log(f"the copies list keeps POV's own player ({e})", xbmc.LOGWARNING)
 
-    def factory(orig):
-        def f(cls, *a, **k):
+    def factory(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(cls: Any, *args: Any, **kwargs: Any) -> Any:
             # a new play: nothing left over from the last one (POV's Python, and this queue, outlive a call)
             state.update(stopped=False, nextep_play=False, cancelled=False, focus=None)
             try:
                 cls.nextep_params.clear()
-            except Exception:
-                pass
+            except AttributeError as e:         # (POV has no such queue any more)
+                log(f"next episode's queue not emptied ({e})", xbmc.LOGDEBUG)
             # the whole play flow (copies, playback, the next episodes) runs here: the skin holds its add-on lists'
             # reloads meanwhile (Window(Home) sd.pov.busy) - Kodi 22 RC loses a load started alongside this Python
             home = xbmcgui.Window(10000)
             home.setProperty("sd.pov.busy", "1")
             home.clearProperty("sd.pov.back")   # a new play flow: the skin's hand-off cover may show again
             try:
-                return orig(cls, *a, **k)
+                return orig(cls, *args, **kwargs)
             finally:
                 home.clearProperty("sd.pov.busy")
-        return f
-    # classmethods: wrap the bound function and put it back as a classmethod
-    raw = src.__dict__.get("factory")
-    if isinstance(raw, classmethod) and not getattr(raw.__func__, DONE, False):
-        fn = factory(raw.__func__)
-        functools.update_wrapper(fn, raw.__func__)
-        setattr(fn, DONE, True)
-        src.factory = classmethod(fn)
+        return wrapped
+    wrap_classmethod(src, "factory", factory)
 
-    raw = src.__dict__.get("nextep_callback")
-    if isinstance(raw, classmethod) and not getattr(raw.__func__, DONE, False):
-        orig_cb = raw.__func__
-
-        def callback(cls, params):
+    def callback(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(cls: Any, params: Any) -> Any:
             # an episode was picked in the player's panel: not the one POV had in mind as well
             if state["picked"] is not None and params is not state["picked"]:
                 return None
             # the next episode was found after playback was stopped by hand
             if state["stopped"] and not state["nextep_play"]:
                 log("playback already stopped, the next episode isn't queued")
-                return
-            return orig_cb(cls, params)
-        functools.update_wrapper(callback, orig_cb)
-        setattr(callback, DONE, True)
-        src.nextep_callback = classmethod(callback)
+                return None
+            return orig(cls, params)
+        return wrapped
+    wrap_classmethod(src, "nextep_callback", callback)
 
     # the copy POV plays: the last one it resolved (the copies list can hold the same name twice)
     base = getattr(mod, "Source", None)
     if base is not None and not getattr(base, DONE, False):
-        def source(item, *a, **k):
+        def source(item: Any, *args: Any, **kwargs: Any) -> Any:
             state["resolved"] = item
-            return base(item, *a, **k)
+            return base(item, *args, **kwargs)
         setattr(source, DONE, True)
         mod.Source = source
 
-    def play_file(orig):
-        def f(self, results, source=None, *a, **k):
+    def play_file(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, results: Any, source: Any = None, *args: Any, **kwargs: Any) -> Any:
             if not getattr(self, "background", False):
                 state["results"] = results
-            r = orig(self, results, source, *a, **k)
-            if r == "sd_cancel":
+            result = orig(self, results, source, *args, **kwargs)
+            if result == "sd_cancel":
                 state["cancelled"] = False
                 if source is not None and source in results and hasattr(self, "display_results"):
                     state["focus"] = results.index(source)
                     return self.display_results(results)
                 return None
-            return r
-        return f
+            return result
+        return wrapped
     wrap(src, "play_file", play_file)
 
 
 # --- the episode on POV's copies list and loading / Resume screens -----------------------------------------------
 
-def episode_props(prefix):
+def episode_props(prefix: str) -> Maker:
     """set_properties' wrapper: <prefix>.episode ("S6 E5") and <prefix>.epname for an episode, both empty for a film"""
-    def make(orig):
-        def f(self, *a, **k):
-            r = orig(self, *a, **k)
+    def make(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
+            result = orig(self, *args, **kwargs)
             try:
                 meta = getattr(self, "meta", None) or {}
-                s, e = meta.get("season"), meta.get("episode")
-                is_ep = meta.get("mediatype") == "episode" and s not in (None, "") and e not in (None, "")
-                self.setProperty(f"{prefix}.episode", f"S{s} E{e}" if is_ep else "")
-                self.setProperty(f"{prefix}.epname", (meta.get("ep_name") or "") if is_ep else "")
-            except Exception as ex:
-                log(f"no episode details ({ex})", xbmc.LOGDEBUG)
-            return r
-        return f
+                season, episode = meta.get("season"), meta.get("episode")
+                is_episode = meta.get("mediatype") == "episode" and season not in (None, "") and episode not in (None, "")
+                self.setProperty(f"{prefix}.episode", f"S{season} E{episode}" if is_episode else "")
+                self.setProperty(f"{prefix}.epname", (meta.get("ep_name") or "") if is_episode else "")
+            except Exception as e:
+                log(f"no episode details ({e})", xbmc.LOGDEBUG)
+            return result
+        return wrapped
     return make
 
 
-def hook_progress(mod):
+def hook_progress(mod: ModuleType) -> None:
     subclass(mod, "ProgressMedia", {"set_properties": episode_props("tikiskins.source_progress.sd")})
 
 
 # --- windows.sources ------------------------------------------------------------------------------------------
 
-def hook_results(mod):
-    def on_init(orig):
-        def f(self, *a, **k):
-            r = orig(self, *a, **k)
+def hook_results(mod: ModuleType) -> None:
+    def on_init(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
+            result = orig(self, *args, **kwargs)
             focus, state["focus"] = state["focus"], None
-            if focus is not None:
-                try:
-                    ctl = getattr(self, "win", None) or self.getControl(self.window_id)
-                    for i in range(ctl.size()):
-                        if ctl.getListItem(i).getProperty("source") == str(focus + 1):
-                            ctl.selectItem(i)
-                            break
-                except Exception as e:
-                    log(f"couldn't select the copy ({e})", xbmc.LOGWARNING)
-            return r
-        return f
-    def on_action(orig):
-        def f(self, action, *a, **k):
+            if focus is None:
+                return result
+            try:
+                copies = getattr(self, "win", None) or self.getControl(self.window_id)
+                for i in range(copies.size()):
+                    if copies.getListItem(i).getProperty("source") == str(focus + 1):
+                        copies.selectItem(i)
+                        break
+            except Exception as e:
+                log(f"couldn't select the copy ({e})", xbmc.LOGWARNING)
+            return result
+        return wrapped
+
+    def on_action(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, action: Any, *args: Any, **kwargs: Any) -> Any:
             try:
                 if action in getattr(self, "closing_actions", ()) and not getattr(self, "filter_applied", False):
                     # Back out of the copies: the skin's hand-off cover ("Looking for copies...") is for the way
                     # forward only - drop it now, not a second later (Window(Home) sd.pov.back)
                     home = xbmcgui.Window(10000)
                     home.setProperty("sd.pov.back", "1")
-                    for p in ("sd.playcover", "sd.playcover.seen", "pp.play", "pp.hold"):
-                        home.clearProperty(p)
+                    for name in ("sd.playcover", "sd.playcover.seen", "pp.play", "pp.hold"):
+                        home.clearProperty(name)
             except Exception as e:
                 log(f"copies list Back failed ({e})", xbmc.LOGWARNING)
-            return orig(self, action, *a, **k)
-        return f
+            return orig(self, action, *args, **kwargs)
+        return wrapped
     subclass(mod, "SourceResults", {"onInit": on_init, "onAction": on_action,
                                     "set_properties": episode_props("tikiskins.sd")})
 
 
 # --- modules.episode_tools ------------------------------------------------------------------------------------
 
-def hook_episodes(mod):
-    def control(orig):
-        def f(*a, **k):
-            r = orig(*a, **k)
-            if r == "play":
+def hook_episodes(mod: ModuleType) -> None:
+    def control(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(*args: Any, **kwargs: Any) -> Any:
+            result = orig(*args, **kwargs)
+            if result == "play":
                 state["nextep_play"] = True
-            return r
-        return f
+            return result
+        return wrapped
     # Up Next's Play (both the autoplay and the autoscrape paths) stops this episode to start the next
     wrap(mod, "_control_playback", control)
     wrap(mod, "_continue_action", control)
 
-    def next_info(orig):
-        def f(meta, *a, **k):
-            nmeta, params = orig(meta, *a, **k)
+    def next_info(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(meta: Any, *args: Any, **kwargs: Any) -> Any:
+            next_meta, params = orig(meta, *args, **kwargs)
             try:
-                if isinstance(params, dict) and isinstance(nmeta, dict):
+                if isinstance(params, dict) and isinstance(next_meta, dict):
                     from indexers.metadata import season_episodes_meta
                     from modules.settings import metadata_user_info
-                    eps = season_episodes_meta(params["season"], nmeta, metadata_user_info()) or []
-                    ep = next((e for e in eps if e.get("episode") == params["episode"]), {})
-                    nmeta["sd_thumb"] = ep.get("thumb") or ""
+                    episodes = season_episodes_meta(params["season"], next_meta, metadata_user_info()) or []
+                    episode = next((e for e in episodes if e.get("episode") == params["episode"]), {})
+                    next_meta["sd_thumb"] = episode.get("thumb") or ""
             except Exception as e:
                 log(f"no still for the next episode ({e})", xbmc.LOGDEBUG)
-            return nmeta, params
-        return f
+            return next_meta, params
+        return wrapped
     wrap(mod, "nextep_playback_info", next_info)
 
-    def quiet(orig):
-        def f(*a, **k):
-            if state["quiet_cancel"] and a and a[0] == 32736:
+    def quiet(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(*args: Any, **kwargs: Any) -> Any:
+            if state["quiet_cancel"] and args and args[0] == POV_CANCELLED:
                 state["quiet_cancel"] = False
                 return None
-            return orig(*a, **k)
-        return f
-    ku = getattr(mod, "kodi_utils", None)
-    if ku is not None:
-        wrap(ku, "notification", quiet)
+            return orig(*args, **kwargs)
+        return wrapped
+    kodi_utils = getattr(mod, "kodi_utils", None)
+    if kodi_utils is not None:
+        wrap(kodi_utils, "notification", quiet)
 
 
 # --- windows.episodes -----------------------------------------------------------------------------------------
 
-def hook_nextep(mod):
-    def props(orig):
-        def f(self, *a, **k):
-            r = orig(self, *a, **k)
+def hook_nextep(mod: ModuleType) -> None:
+    def props(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, *args: Any, **kwargs: Any) -> Any:
+            result = orig(self, *args, **kwargs)
             try:
                 meta = getattr(self, "meta", None) or {}
                 fanart = getattr(self, "fanart", "") or ""
@@ -384,10 +398,11 @@ def hook_nextep(mod):
                 self.setProperty("tikiskins.show", meta.get("title") or "")
             except Exception as e:
                 log(f"Up Next's card details failed ({e})", xbmc.LOGWARNING)
-            return r
-        return f
-    def on_action(orig):
-        def f(self, action, *a, **k):
+            return result
+        return wrapped
+
+    def on_action(orig: Callable[..., Any]) -> Callable[..., Any]:
+        def wrapped(self: Any, action: Any, *args: Any, **kwargs: Any) -> Any:
             try:
                 if getattr(self, "function", "") == "next_ep" and action in getattr(self, "closing_actions", ()):
                     # Back: no next episode (quietly - POV says "Cancelled" otherwise); Stop: and stop, then Home
@@ -400,8 +415,8 @@ def hook_nextep(mod):
                     return None
             except Exception as e:
                 log(f"Up Next's Back failed ({e})", xbmc.LOGWARNING)
-            return orig(self, action, *a, **k)
-        return f
+            return orig(self, action, *args, **kwargs)
+        return wrapped
     subclass(mod, "NextEpisode", {"set_properties": props, "onAction": on_action})
 
 
@@ -410,7 +425,7 @@ HOOKS = {"modules.player": hook_player, "modules.sources": hook_sources, "window
          "modules.episode_tools": hook_episodes, "windows.episodes": hook_nextep}
 
 
-def apply(name, module):
+def apply(name: str, module: ModuleType) -> None:
     try:
         HOOKS[name](module)
     except Exception as e:
@@ -419,7 +434,9 @@ def apply(name, module):
 
 class _Finder(importlib.abc.MetaPathFinder):
     """wraps POV's modules right after they load"""
-    def find_spec(self, name, path, target=None):
+    _sd = True                  # (install() knows it by this: the class is another one when this file is loaded again)
+
+    def find_spec(self, name: str, path: Any, target: ModuleType | None = None) -> Any:
         if name not in HOOKS:
             return None
         for finder in sys.meta_path:
@@ -433,20 +450,18 @@ class _Finder(importlib.abc.MetaPathFinder):
         loader = spec.loader
         if loader is None or not hasattr(loader, "exec_module"):
             return spec
-        run = loader.exec_module
+        load = loader.exec_module
 
-        def exec_module(module):
-            run(module)
+        def exec_module(module: ModuleType) -> None:
+            load(module)
             apply(name, module)
         loader.exec_module = exec_module
         return spec
 
 
-def install():
+def install() -> None:
     if not any(getattr(f, "_sd", False) for f in sys.meta_path):
-        finder = _Finder()
-        finder._sd = True
-        sys.meta_path.insert(0, finder)
+        sys.meta_path.insert(0, _Finder())
     for name in HOOKS:
         if name in sys.modules:
             apply(name, sys.modules[name])
