@@ -83,6 +83,43 @@ def variables():
     return "".join(out)
 
 
+CUSTOM = (9881, 9882, 9883)             # the user's own rows, below a section's last one (Includes_CustomRows.xml)
+MUSIC = (9231, 9232, 9233)
+
+
+def steps():
+    """Up and Down between the rows (make_mj_pages.py: place). A row leads to its neighbour: Home_On_<id>, it can take the focus, then
+    SetFocus with Home_Place_<id>; else its plain id, which Kodi passes over, on to that row's own neighbour, and so on"""
+    g_of = {sec: f"ControlGroup({group}).HasFocus()" for sec, group, _page in PAGES}
+    folders = lambda row: "true" if row == "cont" else f"String.IsEqual({P(f'r.{row}.kind')},folders)"
+    wide = " | ".join(f"[Control.HasFocus({i}) + {folders(row)}]" for row, i in PAGES[0][2])
+    episodes = " | ".join(f"Control.HasFocus({i})" for _s, _g, page in PAGES for row, i in page if row in CARDS)
+    out = [f'\t<expression name="Row_From_card">{wide}</expression>\n', f'\t<expression name="Row_From_hubcard">{episodes}</expression>\n']
+    card, hubcard, own = "$EXP[Row_From_card]", "$EXP[Row_From_hubcard]", "$EXP[CustomRowsFocus]"
+
+    def row(i, on, *values):
+        out.append(f'\t<expression name="Home_On_{i}">{on}</expression>\n' + g.variable(f"Home_Place_{i}", *values, (None, g.place())))
+    for sec, _group, page in PAGES:
+        for name, i in page:
+            on = f"{shown(name)} + {g.has(i)}"
+            if sec == "home":
+                row(i, on, (f"{card} + !{folders(name)}", g.place("card", "poster")), (f"!{card} + {folders(name)}", g.place("poster", "card")))
+            elif name in CARDS:
+                row(i, on, (own, g.place("poster", "hubcard")), (f"!{hubcard}", g.place("hub", "hubcard")))
+            else:
+                row(i, on, (own, g.place("poster", "hub")), (hubcard, g.place("hubcard", "hub")))
+        # from the menu, the hero's buttons: its first row
+        out.append(g.variable(f"Home_First_{sec}", *((f"$EXP[Home_On_{i}]", f"SetFocus({i},0)") for _r, i in page), (None, "noop")))
+    for i in MUSIC:
+        row(i, g.has(i), (own, g.place("poster", "cover")))
+    for i in CUSTOM:
+        row(i, g.has(i), (card, g.place("card", "poster")), (hubcard, g.place("hubcard", "poster")), (f"{g_of['movies']} | {g_of['tv']}", g.place("hub", "poster")),
+            (" | ".join(f"Control.HasFocus({m})" for m in MUSIC), g.place("cover", "poster")))
+    # where a page's first and last row lead to: no rows, plain ids
+    out += [f'\t<expression name="Home_On_{i}">false</expression>\n' for i in ("noop", 9000, 9004, *(base + 10 for base, _rest, _first in HEROES.values()))]
+    return "".join(out)
+
+
 def page_list(group, top, height, pitch, body):
     return (f'\t\t\t<control type="grouplist" id="{group}">\n\t\t\t\t<left>0</left>\n\t\t\t\t<top>{top}</top>\n\t\t\t\t<width>home_column_w</width>\n'
             f'\t\t\t\t<height>{height}</height>\n\t\t\t\t<orientation>vertical</orientation>\n\t\t\t\t<itemgap>{pitch - height}</itemgap>\n'
@@ -154,7 +191,7 @@ HEROES = {"movies": (9430, 9218, 9411), "tv": (9530, 9228, 9511)}       # its id
 def hero(sec):
     """Tonight's surprise, for the Movies / TV tab: Home's spotlight (Includes_Home.xml, Variables.xml) under other ids and
     names, so that a change to that one is a change to all three. The films or series are majan.py's mspot / tspot"""
-    base, _rest, first = HEROES[sec]
+    base = HEROES[sec][0]
     home, variables = (XML / "Includes_Home.xml").read_text(), (XML / "Variables.xml").read_text()
 
     def cut(text, pattern):
@@ -179,7 +216,7 @@ def hero(sec):
              ("$VAR[Home_SpotlightCaption]", "$LOCALIZE[31999]"), ("$LOCALIZE[31100]", "$LOCALIZE[31997]"),
              ("$LOCALIZE[31107]", "$LOCALIZE[31952]"),              # (nothing there: still loading. None at all: the page is up)
              ('<param name="cover" value="true"/>', f'<param name="cover" value="true"/>\n\t\t\t\t\t\t<param name="cover_id" value="{base}"/>'),
-             ("9120", str(first))]
+             ("$VAR[Home_First_home]", f"$VAR[Home_First_{sec}]")]
     if sec == "tv":
         play = cut(text, r'<include content="Majan_ButtonPrimary">.*?</include>')
         episodes = play.replace('name="cover" value="true"', 'name="icon" value="icons/osd_episodes.png"').replace("button_w_play", "button_w_episodes").replace("$LOCALIZE[208]", "$LOCALIZE[20360]")
@@ -316,7 +353,7 @@ def folder():
 			<label></label>
 			<texturefocus />
 			<texturenofocus />
-			<ondown>9611</ondown>
+			<ondown>$VAR[Home_First_folder]</ondown>
 		</control>
 		<include>Folder_Page</include>
 		<include content="Grid_TopBar">
@@ -398,7 +435,7 @@ def cards():
 
 def main():
     (XML / "Includes_Rows.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<includes>\n{variables()}{resets()}{cards()}{home()}'
+        f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<includes>\n{g.places()}{steps()}{variables()}{resets()}{cards()}{home()}'
         + hub("Home_RowsMovies", 9410, R_MOVIES, 9002, False) + hub("Home_RowsTV", 9510, R_TV, 9003, True)
         + hub("Folder_Page", 9610, R_FOLDER, None, False) + "</includes>\n")
     (XML / "Custom_1158_Folder.xml").write_text(folder())

@@ -23,7 +23,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_mj_pages import HERE, again, push  # noqa: E402
+from make_mj_pages import HERE, again, leave, nav_button, push  # noqa: E402
 
 SKIN = Path(__file__).resolve().parent.parent / "skin.majan.custom"
 XML = SKIN / "1080i"
@@ -149,9 +149,9 @@ def window():
 	<onload condition="{fresh}">SetFocus({HOLD})</onload>
 	<onload>ClearProperty(mj.g.fresh,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
-	<include>Anim_WindowOpenClose</include>
+{leave(HOLD)}	<include>Anim_WindowOpenClose</include>
 	<controls>
-		<include>Majan_Background</include>
+{nav_button()}		<include>Majan_Background</include>
 		<include content="VidView_ArtBackground">
 			<param name="scrim" value="common/scrim_left.png"/>
 			<param name="scrim_flip" value="false"/>

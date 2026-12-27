@@ -62,7 +62,7 @@
 			<label></label>
 			<texturefocus />
 			<texturenofocus />
-			<ondown>9611</ondown>
+			<ondown>$VAR[Home_First_folder]</ondown>
 		</control>
 		<include>Folder_Page</include>
 		<include content="Grid_TopBar">

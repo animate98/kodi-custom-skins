@@ -394,8 +394,6 @@
 		<start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(mj.q)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating] + !!String.IsEmpty(Window(Home).Property(mj.q.sent)) + [System.IdleTime(1) | !String.IsEmpty(Window(Home).Property(mj.q.go))]</start>
 		<onstart>ClearProperty(mj.q.go,home)</onstart>
 		<onstart>SetProperty(mj.s.sent,$INFO[Window(Home).Property(mj.s)],home)</onstart>
-		<onstart>SetProperty(mj.new.9101,1,home)</onstart>
-		<onstart>SetProperty(mj.new.9102,1,home)</onstart>
 		<onstart>SetProperty(mj.q.sent,"$INFO[Window(Home).Property(mj.q)]",home)</onstart>
 		<stop>!String.IsEmpty(Window(Home).Property(mj.q.sent)) | !Window.IsActive(1150)</stop>
 	</timer>
@@ -409,14 +407,6 @@
 		<onstart condition="Window.IsActive(1164)">SetProperty(mj.go,$INFO[Window(Home).Property(mj.p.stamp)],home)</onstart>
 		<onstart condition="Window.IsActive(1159)">SetProperty(mj.go,$INFO[Window(Home).Property(sd.series.stamp)],home)</onstart>
 		<stop>![[Window.IsActive(1163) + !String.IsEmpty(Window(Home).Property(mj.f.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(mj.f.stamp))] | [Window.IsActive(1164) + !String.IsEmpty(Window(Home).Property(mj.p.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(mj.p.stamp))] | [Window.IsActive(1159) + !String.IsEmpty(Window(Home).Property(sd.series.stamp)) + !String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(sd.series.stamp))]]</stop>
-	</timer>
-	<timer>
-		<name>mj_nav_back</name>
-		<description>Back on a page with one before it (Nav_Back). Not from the onback itself: Kodi would then give the same Back to the page that opens</description>
-		<start reset="true">!String.IsEmpty(Window(Home).Property(mj.goback))</start>
-		<onstart>ClearProperty(mj.goback,home)</onstart>
-		<onstart>ActivateWindow(1165)</onstart>
-		<stop>String.IsEmpty(Window(Home).Property(mj.goback))</stop>
 	</timer>
 	<timer>
 		<name>mj_nav_focus</name>

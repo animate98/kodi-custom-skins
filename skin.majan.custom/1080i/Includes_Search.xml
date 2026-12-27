@@ -23,9 +23,9 @@
 		<value>Films, shows and people</value>
 	</variable>
 	<variable name="Search_ToResults">
-		<value condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103)</value>
-		<value condition="Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101)</value>
-		<value condition="Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102)</value>
+		<value condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,0)</value>
+		<value condition="Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,0)</value>
+		<value condition="Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,0)</value>
 		<value>SetFocus(9312)</value>
 	</variable>
 	<variable name="Search_KeyInk">

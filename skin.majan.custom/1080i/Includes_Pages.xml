@@ -6,7 +6,7 @@
 	<expression name="Nav_In">Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)</expression>
 	<include name="Nav_Back">
 		<!-- (nothing before it: Kodi's own Back. Not Action(PreviousMenu) here: Search or a folder would get the same Back as well) -->
-		<onback condition="!String.IsEmpty(Window(Home).Property(mj.nav))">SetProperty(mj.goback,1,home)</onback>
+		<onback condition="!String.IsEmpty(Window(Home).Property(mj.nav))">9209</onback>
 	</include>
 	<variable name="Pages_ItemTmdb">
 		<value condition="!String.IsEmpty(ListItem.UniqueID(tmdb))">$INFO[ListItem.UniqueID(tmdb)]</value>
@@ -36,6 +36,7 @@
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onclick>
+		<onclick condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onclick>
@@ -45,6 +46,7 @@
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onclick>
@@ -54,6 +56,7 @@
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onclick>
@@ -63,6 +66,7 @@
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onclick>
@@ -100,6 +104,7 @@
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onclick>
+		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onclick>
@@ -109,6 +114,7 @@
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onclick>
@@ -118,6 +124,7 @@
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onclick>
@@ -127,6 +134,7 @@
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onclick>
 		<onclick condition="$EXP[Film_Is] + !$EXP[PartyPick] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onclick>
@@ -164,6 +172,7 @@
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onclick>
+		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onclick>
@@ -173,6 +182,7 @@
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onclick>
@@ -182,6 +192,7 @@
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onclick>
@@ -191,6 +202,7 @@
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onclick>
 		<onclick condition="$EXP[Show_IsShow] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onclick>
@@ -224,6 +236,7 @@
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onload>
+		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onload>
@@ -233,6 +246,7 @@
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onload>
@@ -242,6 +256,7 @@
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onload>
@@ -251,6 +266,7 @@
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onload>
 		<onload condition="$EXP[OkRouter_Info] + $EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onload>
@@ -288,6 +304,7 @@
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onload>
+		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onload>
@@ -297,6 +314,7 @@
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onload>
@@ -306,6 +324,7 @@
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onload>
@@ -315,6 +334,7 @@
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[OkRouter_Show] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onload>
 		<onload condition="$EXP[OkRouter_Show] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onload>
@@ -348,6 +368,7 @@
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onload>
+		<onload condition="$EXP[Film_Is] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onload>
@@ -357,6 +378,7 @@
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[Film_Is] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onload>
@@ -366,6 +388,7 @@
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[Film_Is] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onload>
@@ -375,6 +398,7 @@
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[Film_Is] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onload>
 		<onload condition="$EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onload>
 		<onload condition="$EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onload>
 		<onload condition="$EXP[Film_Is] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onload>
@@ -412,6 +436,7 @@
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onload>
+		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onload>
@@ -421,6 +446,7 @@
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onload>
@@ -430,6 +456,7 @@
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onload>
@@ -439,6 +466,7 @@
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onload>
+		<onload condition="$EXP[Show_IsShow] + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onload>
 		<onload condition="$EXP[Show_IsShow] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onload>
 		<onload condition="$EXP[Show_IsShow] + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onload>
@@ -472,6 +500,7 @@
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,$ESCINFO[Window(Home).Property(mj.f.e)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,$ESCINFO[Window(Home).Property(mj.f.show)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,$ESCINFO[Window(Home).Property(mj.f.fanart)],home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1163) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.f.stamp)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1159,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(sd.series.tmdb)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(sd.series.title)],home)</onclick>
@@ -481,6 +510,7 @@
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1159) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(sd.series.stamp)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1164,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.p.id)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.p.name)],home)</onclick>
@@ -490,6 +520,7 @@
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1164) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,$ESCINFO[Window(Home).Property(mj.p.stamp)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.w,1160,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.id,$ESCINFO[Window(Home).Property(mj.g.base)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.t,$ESCINFO[Window(Home).Property(mj.g.title)],home)</onclick>
@@ -499,6 +530,7 @@
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.c,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.d,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.e,home)</onclick>
+		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + Window.IsActive(1160) + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">ClearProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.k,home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.f,$INFO[System.CurrentControlID],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.h$INFO[Window(Home).Property(mj.nav)]x.g,$INFO[ListItem.Property(i)],home)</onclick>
 		<onclick condition="!String.IsEmpty(ListItem.Property(person)) + [Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)] + !String.IsEqual(Window(Home).Property(mj.nav),xxxxxxxxxxxx)">SetProperty(mj.nav,$INFO[Window(Home).Property(mj.nav)]x,home)</onclick>
@@ -600,30 +632,30 @@
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Film_Down9321">
-		<value condition="Integer.IsGreater(Container(9322).NumItems,0)">SetFocus(9322)</value>
-		<value condition="Integer.IsGreater(Container(9323).NumItems,0)">SetFocus(9323)</value>
+		<value condition="Integer.IsGreater(Container(9322).NumItems,0)">SetFocus(9322,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9323).NumItems,0)">SetFocus(9323,$VAR[Row_Place])</value>
 		<value>noop</value>
 	</variable>
 	<variable name="Film_Up9322">
-		<value condition="Integer.IsGreater(Container(9321).NumItems,0)">SetFocus(9321)</value>
+		<value condition="Integer.IsGreater(Container(9321).NumItems,0)">SetFocus(9321,$VAR[Row_Place])</value>
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Film_Down9322">
-		<value condition="Integer.IsGreater(Container(9323).NumItems,0)">SetFocus(9323)</value>
+		<value condition="Integer.IsGreater(Container(9323).NumItems,0)">SetFocus(9323,$VAR[Row_Place])</value>
 		<value>noop</value>
 	</variable>
 	<variable name="Film_Up9323">
-		<value condition="Integer.IsGreater(Container(9322).NumItems,0)">SetFocus(9322)</value>
-		<value condition="Integer.IsGreater(Container(9321).NumItems,0)">SetFocus(9321)</value>
+		<value condition="Integer.IsGreater(Container(9322).NumItems,0)">SetFocus(9322,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9321).NumItems,0)">SetFocus(9321,$VAR[Row_Place])</value>
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Film_Down9323">
 		<value>noop</value>
 	</variable>
 	<variable name="Film_Down">
-		<value condition="Integer.IsGreater(Container(9321).NumItems,0)">SetFocus(9321)</value>
-		<value condition="Integer.IsGreater(Container(9322).NumItems,0)">SetFocus(9322)</value>
-		<value condition="Integer.IsGreater(Container(9323).NumItems,0)">SetFocus(9323)</value>
+		<value condition="Integer.IsGreater(Container(9321).NumItems,0)">SetFocus(9321,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9322).NumItems,0)">SetFocus(9322,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9323).NumItems,0)">SetFocus(9323,$VAR[Row_Place])</value>
 		<value>noop</value>
 	</variable>
 	<variable name="Film_PathTitle">
@@ -690,19 +722,19 @@
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Person_Down9331">
-		<value condition="Integer.IsGreater(Container(9332).NumItems,0)">SetFocus(9332)</value>
+		<value condition="Integer.IsGreater(Container(9332).NumItems,0)">SetFocus(9332,$VAR[Row_Place])</value>
 		<value>noop</value>
 	</variable>
 	<variable name="Person_Up9332">
-		<value condition="Integer.IsGreater(Container(9331).NumItems,0)">SetFocus(9331)</value>
+		<value condition="Integer.IsGreater(Container(9331).NumItems,0)">SetFocus(9331,$VAR[Row_Place])</value>
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Person_Down9332">
 		<value>noop</value>
 	</variable>
 	<variable name="Person_Down">
-		<value condition="Integer.IsGreater(Container(9331).NumItems,0)">SetFocus(9331)</value>
-		<value condition="Integer.IsGreater(Container(9332).NumItems,0)">SetFocus(9332)</value>
+		<value condition="Integer.IsGreater(Container(9331).NumItems,0)">SetFocus(9331,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9332).NumItems,0)">SetFocus(9332,$VAR[Row_Place])</value>
 		<value>noop</value>
 	</variable>
 	<variable name="Person_PathFilms">

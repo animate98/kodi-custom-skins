@@ -26,7 +26,7 @@ HOME, FILM, SHOW = "home", 1163, 1159
 # ---- the travelling poster: from the row's card in focus (x of the first one, y, its width) to the title's page, by the place in the row
 TRAVEL, LEAVE = 360, 160                # on the page; Home's fading
 PAGE = (96, 168, 520, 780)
-ROWS = {"h": (88, 222, 184, 276, 192, 10), "r": (320, 454, 156, 234, 160, 11)}        # Home's posters, the hubs': x, y, w, h, pitch, places
+ROWS = {"h": (88, 222, 184, 276, 192, 10), "r": (320, 454, 156, 234, 164, 10)}        # Home's posters, the hubs': x, y, w, h, pitch, places
 
 
 def anim(kind, effects, cond):

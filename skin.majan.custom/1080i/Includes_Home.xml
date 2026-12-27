@@ -38,13 +38,13 @@
 	<constant name="home_hub_tv_row2_y">738</constant>    <!-- 466 + 238 card + 34 -->
 	<constant name="home_hub_label_w">200</constant>
 	<constant name="home_hub_list_x">308</constant>       <!-- items start at 328 (96 + 200 + 32), minus 16 pad and home_list_o -->
-	<constant name="home_list_o">4</constant>             <!-- offset: room for the shadow left of the first card; no more than the gap (20), or the card before it shows -->
-	<constant name="home_hub_list_w">1684</constant>      <!-- past the screen: Kodi cuts a card before it shrinks it. Not by one more card -->
+	<constant name="home_list_o">4</constant>             <!-- offset: room for the shadow left of the first card; with home_item_x no more than the gap, or the card before it shows -->
+	<constant name="home_hub_list_w">1624</constant>      <!-- past the screen, but less than ten posters: the tenth runs off it and never has the focus, or its frame would be cut -->
 	<constant name="home_list_pad">24</constant>          <!-- above and below a card, inside the list (it cuts what is outside): growth 12 + shadow 12 (tools/make_mj_light.py) -->
 	<constant name="home_item_x">16</constant>  <!-- with home_list_o 20: growth 8 + shadow 12 -->
 	<constant name="home_poster_s_w">140</constant>
 	<constant name="home_poster_s_h">210</constant>
-	<constant name="home_poster_s_pitch">160</constant>   <!-- gap 20 -->
+	<constant name="home_poster_s_pitch">164</constant>   <!-- gap 24, as Home's rows -->
 	<constant name="home_cover_w">210</constant>
 	<constant name="home_cover_pitch">230</constant>
 	<constant name="home_card_w">320</constant>
@@ -214,15 +214,15 @@
 	<!-- "Down" from any top-bar item: into the content of the active section -->
 	<include name="Home_MenuDown">
 		<ondown condition="$EXP[Home_SecHome] + Integer.IsGreater(Container(9101).NumItems,0)">9110</ondown>
-		<ondown condition="$EXP[Home_SecHome] + !Integer.IsGreater(Container(9101).NumItems,0)">9120</ondown>
+		<ondown condition="$EXP[Home_SecHome] + !Integer.IsGreater(Container(9101).NumItems,0)">$VAR[Home_First_home]</ondown>
 		<ondown condition="$EXP[Home_HubMovies] + Integer.IsGreater(Container(9430).NumItems,0)">9440</ondown>
-		<ondown condition="$EXP[Home_HubMovies] + !Integer.IsGreater(Container(9430).NumItems,0)">9411</ondown>
+		<ondown condition="$EXP[Home_HubMovies] + !Integer.IsGreater(Container(9430).NumItems,0)">$VAR[Home_First_movies]</ondown>
 		<ondown condition="$EXP[Home_HubTV] + Integer.IsGreater(Container(9530).NumItems,0)">9540</ondown>
-		<ondown condition="$EXP[Home_HubTV] + !Integer.IsGreater(Container(9530).NumItems,0)">9511</ondown>
-		<ondown condition="$EXP[Home_HubMusic]">9231</ondown>
-		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomRow1On]">9881</ondown>
-		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomRow1On] + $EXP[CustomRow2On]">9882</ondown>
-		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomRow1On] + !$EXP[CustomRow2On] + $EXP[CustomRow3On]">9883</ondown>
+		<ondown condition="$EXP[Home_HubTV] + !Integer.IsGreater(Container(9530).NumItems,0)">$VAR[Home_First_tv]</ondown>
+		<ondown condition="$EXP[Home_HubMusic]">SetFocus(9231,0)</ondown>
+		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + $EXP[CustomRow1On]">SetFocus(9881,0)</ondown>
+		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomRow1On] + $EXP[CustomRow2On]">SetFocus(9882,0)</ondown>
+		<ondown condition="$EXP[Menu_HideHome] + Skin.HasSetting(HideMenu.TVShows) + true + !$EXP[CustomRow1On] + !$EXP[CustomRow2On] + $EXP[CustomRow3On]">SetFocus(9883,0)</ondown>
 	</include>
 
 	<!-- One text menu item: its label; active = bold, primary, 3px underline.
@@ -779,7 +779,7 @@
 			<onleft>9110</onleft>
 			<onright condition="Control.IsVisible(9112)">9112</onright>
 			<onup>9000</onup>
-			<ondown>9120</ondown>
+			<ondown>$VAR[Home_First_home]</ondown>
 			<onback>9000</onback>
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9101,home)</onfocus>
 			<!-- custom: Details (the button sends OK here): the title's own page, and back to the button -->
@@ -1454,6 +1454,25 @@
 		</definition>
 	</include>
 
+	<!-- Up and Down from a row: to the card straight above or below in its neighbour (tools/make_mj_rows.py: steps); past a row that isn't
+	     there. params: to (its id, or where the page ends), when; customdown (the last row of a page: on into the custom rows) -->
+	<include name="Home_RowUp">
+		<param name="when">true</param>
+		<definition>
+			<onup condition="[$PARAM[when]] + $EXP[Home_On_$PARAM[to]]">SetFocus($PARAM[to],$VAR[Home_Place_$PARAM[to]])</onup>
+			<onup condition="[$PARAM[when]] + !$EXP[Home_On_$PARAM[to]]">$PARAM[to]</onup>
+		</definition>
+	</include>
+	<include name="Home_RowDown">
+		<definition>
+			<ondown condition="$PARAM[customdown] + $EXP[CustomRow1On]">SetFocus(9881,$VAR[Home_Place_9881])</ondown>
+			<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + $EXP[CustomRow2On]">SetFocus(9882,$VAR[Home_Place_9882])</ondown>
+			<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + !$EXP[CustomRow2On] + $EXP[CustomRow3On]">SetFocus(9883,$VAR[Home_Place_9883])</ondown>
+			<ondown condition="$EXP[Home_On_$PARAM[to]]">SetFocus($PARAM[to],$VAR[Home_Place_$PARAM[to]])</ondown>
+			<ondown condition="!$EXP[Home_On_$PARAM[to]]">$PARAM[to]</ondown>
+		</definition>
+	</include>
+
 	<include name="Home_RowBack">
 		<!-- the page back to its first row (top_id) on the way: the rows only move for the one in focus -->
 		<definition>
@@ -1502,13 +1521,8 @@
 					<width>home_hub_list_w</width>
 					<height>258</height>
 					<orientation>horizontal</orientation>
-					<onup>$PARAM[onup]</onup>
-					<!-- custom rows (1.0.12): the last row of a page continues down into them (listed before the
-					     param so they win when they apply); customdown false = never -->
-					<ondown condition="$PARAM[customdown] + $EXP[CustomRow1On]">9881</ondown>
-					<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + $EXP[CustomRow2On]">9882</ondown>
-					<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + !$EXP[CustomRow2On] + $EXP[CustomRow3On]">9883</ondown>
-					<ondown>$PARAM[ondown]</ondown>
+					<include content="Home_RowUp"><param name="to" value="$PARAM[onup]"/></include>
+					<include content="Home_RowDown"><param name="to" value="$PARAM[ondown]"/><param name="customdown" value="$PARAM[customdown]"/></include>
 					<onleft>noop</onleft>
 					<onright>noop</onright>
 					<include content="Home_RowBack" condition="$PARAM[home]"><param name="top_id" value="$PARAM[top_id]"/></include>
@@ -1575,13 +1589,8 @@
 					<width>home_hub_list_w</width>
 					<height>286</height>
 					<orientation>horizontal</orientation>
-					<onup>$PARAM[onup]</onup>
-					<!-- custom rows (1.0.12): the last row of a page continues down into them (listed before the
-					     param so they win when they apply); customdown false = never -->
-					<ondown condition="$PARAM[customdown] + $EXP[CustomRow1On]">9881</ondown>
-					<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + $EXP[CustomRow2On]">9882</ondown>
-					<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + !$EXP[CustomRow2On] + $EXP[CustomRow3On]">9883</ondown>
-					<ondown>$PARAM[ondown]</ondown>
+					<include content="Home_RowUp"><param name="to" value="$PARAM[onup]"/></include>
+					<include content="Home_RowDown"><param name="to" value="$PARAM[ondown]"/><param name="customdown" value="$PARAM[customdown]"/></include>
 					<onleft>noop</onleft>
 					<onright>noop</onright>
 					<include content="Home_RowBack" condition="$PARAM[home]"><param name="top_id" value="$PARAM[top_id]"/></include>
@@ -2524,7 +2533,7 @@
 				<param name="label" value="$LOCALIZE[208]"/>
 				<param name="onclick" value="RunPlugin($ESCINFO[Container(9101).ListItem.FilenameAndPath])"/>
 				<param name="onup" value="9000"/>
-				<param name="ondown" value="9120"/>
+				<param name="ondown" value="$VAR[Home_First_home]"/>
 				<param name="onback" value="9000"/>
 				<param name="onright" value="9111"/>
 				<param name="onleft" value="Control.Move(9101,-1)"/>
@@ -2538,7 +2547,7 @@
 				<param name="onclick2" value="Action(Select)"/>
 				<param name="focus_also" value="Control.HasFocus(9101)"/>
 				<param name="onup" value="9000"/>
-				<param name="ondown" value="9120"/>
+				<param name="ondown" value="$VAR[Home_First_home]"/>
 				<param name="onback" value="9000"/>
 				<param name="onleft" value="9110"/>
 				<param name="onright" value="9112"/>
@@ -2553,7 +2562,7 @@
 				<param name="onclick" value="PlayMedia($ESCINFO[Container(9101).ListItem.Trailer],playlist_type_hint=1)"/>
 				<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9101).ListItem.Trailer)"/>
 				<param name="onup" value="9000"/>
-				<param name="ondown" value="9120"/>
+				<param name="ondown" value="$VAR[Home_First_home]"/>
 				<param name="onback" value="9000"/>
 				<param name="onleft" value="9111"/>
 				<param name="onright_if" value="String.IsEmpty(Container(9101).ListItem(1).Trailer)"/>
@@ -2724,15 +2733,10 @@
 					<width>home_newest_list_w</width>
 					<height>300</height>
 					<orientation>horizontal</orientation>
-					<onup condition="!$PARAM[first]">$PARAM[up]</onup>
+					<include content="Home_RowUp"><param name="to" value="$PARAM[up]"/><param name="when" value="!$PARAM[first]"/></include>
 					<onup condition="$PARAM[first] + Integer.IsGreater(Container(9101).NumItems,0)">9110</onup>
 					<onup condition="$PARAM[first] + !Integer.IsGreater(Container(9101).NumItems,0)">9000</onup>
-					<!-- custom rows (1.0.12): the last row of a page continues down into them (listed before the
-					     param so they win when they apply); customdown false = never -->
-					<ondown condition="$PARAM[customdown] + $EXP[CustomRow1On]">9881</ondown>
-					<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + $EXP[CustomRow2On]">9882</ondown>
-					<ondown condition="$PARAM[customdown] + !$EXP[CustomRow1On] + !$EXP[CustomRow2On] + $EXP[CustomRow3On]">9883</ondown>
-					<ondown>$PARAM[ondown]</ondown>
+					<include content="Home_RowDown"><param name="to" value="$PARAM[ondown]"/><param name="customdown" value="$PARAM[customdown]"/></include>
 					<onleft>noop</onleft>
 					<onright>noop</onright>
 					<!-- the page back to its first row on the way (Continue watching, or the one below it while that is hidden) -->
@@ -2764,6 +2768,7 @@
 					<include content="Home_CardCells"><param name="id" value="$PARAM[id]"/><param name="folders" value="$PARAM[folders]"/></include>
 					<content target="videos" sortby="playlist" browse="never" limit="24">$PARAM[content]</content>
 				</control>
+				<control type="label" id="1$PARAM[id]"><left>offscreen</left><width>1</width><height>1</height><label></label><visible>Control.HasFocus($PARAM[id])</visible></control>  <!-- make_mj_pages.py: had_focus -->
 			</control>
 		</definition>
 	</include>
@@ -2950,21 +2955,22 @@
 	</include>
 
 	<!-- Up from row n: the custom row above it with items, else the last row of the section on show, else the bar -->
+	<!-- Up: the custom row above, else (top) the section's last row, else the menu -->
 	<include name="Home_CustomRowUp">
 		<definition>
-			<onup condition="$PARAM[after2] + $EXP[CustomRow2On]">9882</onup>
-			<onup condition="$PARAM[after1] + $EXP[CustomRow1On] + ![$PARAM[after2] + $EXP[CustomRow2On]]">9881</onup>
-			<onup condition="$EXP[Home_SecHome]">9324</onup>
-			<onup condition="$EXP[Home_HubMovies]">9428</onup>
-			<onup condition="$EXP[Home_HubTV]">9528</onup>
-			<onup condition="$EXP[Home_HubMusic]">9233</onup>
-			<onup>9000</onup>
+			<onup condition="$PARAM[after2] + $EXP[CustomRow2On]">SetFocus(9882,$VAR[Home_Place_9882])</onup>
+			<onup condition="$PARAM[after1] + $EXP[CustomRow1On] + ![$PARAM[after2] + $EXP[CustomRow2On]]">SetFocus(9881,$VAR[Home_Place_9881])</onup>
+			<include content="Home_RowUp"><param name="to" value="9324"/><param name="when" value="$EXP[Home_SecHome] + ![$PARAM[after1] + $EXP[CustomRow1On]] + ![$PARAM[after2] + $EXP[CustomRow2On]]"/></include>
+			<include content="Home_RowUp"><param name="to" value="9428"/><param name="when" value="$EXP[Home_HubMovies] + ![$PARAM[after1] + $EXP[CustomRow1On]] + ![$PARAM[after2] + $EXP[CustomRow2On]]"/></include>
+			<include content="Home_RowUp"><param name="to" value="9528"/><param name="when" value="$EXP[Home_HubTV] + ![$PARAM[after1] + $EXP[CustomRow1On]] + ![$PARAM[after2] + $EXP[CustomRow2On]]"/></include>
+			<include content="Home_RowUp"><param name="to" value="9233"/><param name="when" value="$EXP[Home_HubMusic] + ![$PARAM[after1] + $EXP[CustomRow1On]] + ![$PARAM[after2] + $EXP[CustomRow2On]]"/></include>
+			<onup condition="!$EXP[Home_SecHome] + !$EXP[Home_HubMovies] + !$EXP[Home_HubTV] + !$EXP[Home_HubMusic] + ![$PARAM[after1] + $EXP[CustomRow1On]] + ![$PARAM[after2] + $EXP[CustomRow2On]]">9000</onup>
 		</definition>
 	</include>
 	<include name="Home_CustomRowDown">
 		<definition>
-			<ondown condition="$PARAM[before2] + $EXP[CustomRow2On]">9882</ondown>
-			<ondown condition="$PARAM[before3] + $EXP[CustomRow3On] + ![$PARAM[before2] + $EXP[CustomRow2On]]">9883</ondown>
+			<ondown condition="$PARAM[before2] + $EXP[CustomRow2On]">SetFocus(9882,$VAR[Home_Place_9882])</ondown>
+			<ondown condition="$PARAM[before3] + $EXP[CustomRow3On] + ![$PARAM[before2] + $EXP[CustomRow2On]]">SetFocus(9883,$VAR[Home_Place_9883])</ondown>
 		</definition>
 	</include>
 

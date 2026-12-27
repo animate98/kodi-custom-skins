@@ -54,7 +54,7 @@ def play(poster, facts, path):
 
 def buttons():
     acts = play(f"$ESCINFO[{P('next.poster')}]", f"$ESCINFO[{P('next.label')}]", f"$ESCINFO[{P('next.path')}]")
-    nav = dict(down="$VAR[Show_Down]", down_if="true", back="SetProperty(mj.goback,1,home)", back_if=f"!String.IsEmpty({g.NAV})")
+    nav = dict(down="$VAR[Show_Down]", down_if="true", back=g.BACK_CID, back_if=f"!String.IsEmpty({g.NAV})")
     trailer = f"$EXP[ShowTrailerButton] + !String.IsEmpty({S}.Trailer)"
     party = "!String.IsEmpty(Window(Home).Property(watchparty.ready)) + !$EXP[PartyPick]"
     return ('\t\t\t<control type="grouplist" id="9000">\n\t\t\t\t<left>673</left>\n\t\t\t\t<top>883</top>\n\t\t\t\t<width>1165</width>\n\t\t\t\t<height>72</height>\n'
@@ -118,11 +118,11 @@ def about(nav, back):
 
 def window():
     fresh = f"String.IsEmpty({HP}(sd.series.away))"
-    rows = [g.Row(9310, "Seasons", "$VAR[Show_CountSeasons]", g.ROW_H, seasons, "$EXP[Show_Multi]", "$EXP[Show_Multi]"),
-            g.Row(9320, "$VAR[Show_EpisodesTitle]", "$VAR[Show_CountEpisodes]", 520, episodes, None, "true"),
+    rows = [g.Row(9310, "Seasons", "$VAR[Show_CountSeasons]", g.ROW_H, seasons, "$EXP[Show_Multi]", "$EXP[Show_Multi]", shape=None),      # (the season in focus is the one shown)
+            g.Row(9320, "$VAR[Show_EpisodesTitle]", "$VAR[Show_CountEpisodes]", 520, episodes, None, "true", shape="card", opens=True),
             g.Row(9341, "$LOCALIZE[31584]", "", g.ROW_H, lambda n, b: g.people_row(9341, "$VAR[Show_PathPeople]", n, b), f"!String.IsEqual({HP}(mj.n.sc),0)"),
             g.Row(9342, "More like this", "", g.ROW_H, lambda n, b: g.poster_row(9342, "$VAR[Show_PathLike]", n, b), f"!String.IsEqual({HP}(mj.n.sl),0)"),
-            g.Row(9340, "About the show", "", g.ROW_H, about, None, LOADED)]
+            g.Row(9340, "About the show", "", g.ROW_H, about, None, LOADED, shape=None)]
     on = g.on_rows(rows)
     body, variables = g.page_rows(rows, "Show")
     facts = [("$LOCALIZE[31409]", f"$INFO[{S}.Year]", f"!String.IsEmpty({S}.Year)"), ("$LOCALIZE[31410]", f"$INFO[{P('seasons')}]", f"Integer.IsGreater({P('seasons')},0)"),
@@ -134,23 +134,22 @@ def window():
 {NOTE}
 <!-- A series: what the film page shows, with where to go on, its seasons, episodes, people and details (see the script). -->
 <window type="window" id="{WIN}">
-	<defaultcontrol always="true">9201</defaultcontrol>
+	<defaultcontrol>9201</defaultcontrol>
 	<backgroundcolor>bg</backgroundcolor>
-	<!-- opened (Show_Open gives it a new stamp, which its lists wait for): the top. Back from POV: where you were (mj_show_back) -->
-	<onload condition="{fresh}">SetFocus(9201)</onload>
+	<!-- opened (Show_Open gives it a new stamp, which its lists wait for): the top. Back from POV (mj_show_back) or a page further on: where you were -->
+	<onload condition="{fresh} + !String.IsEqual({HP}(mj.fresh),same)">SetFocus(9201)</onload>
 	<!-- choosing a room's episode, or opened with Episodes (mj.show.eps): on to the episodes once they are there (mj_show_episode) -->
 	<onload condition="{fresh} + [$EXP[PartyPick] | String.IsEqual({HP}(mj.show.eps),{TMDB})]">SetProperty(sd.series.focus,9320,home)</onload>
 	<onload>ClearProperty(mj.show.eps,home)</onload>
 	<onload>ClearProperty(mj.fresh,home)</onload>
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9300,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
-	<onunload>ClearProperty(mj.go,home)</onunload>
-{"".join(f"	<onunload>ClearProperty(sd.loaded.{t},home)</onunload>{chr(10)}" for t in ("sr", "ss", "se", "sc", "sl"))}	<!-- straight from here to Home: Search, which this page was opened from, forgets its query too (make_mj_search.py) -->
+{g.leave()}{g.forget("sr", "ss", "se", "sc", "sl")}	<!-- straight from here to Home: Search, which this page was opened from, forgets its query too (make_mj_search.py) -->
 	<onunload condition="Window.Next(home)">ClearProperty(mj.q,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.qn,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.s,home)</onunload>
 {g.fly_window("sd.series.tmdb", on)}	<controls>
-		<include>Majan_Background</include>
+{g.nav_button()}		<include>Majan_Background</include>
 {include("VidView_ArtBackground", 2, scrim="common/scrim_left.png", scrim_flip="true")}{g.hidden(9300, "$VAR[Show_PathShow]", "the show")}{g.measure(f"$INFO[{S}.Plot]", title, 6)}		<control type="group">
 			<control type="group">
 {g.moves(on, [("fade", 'start="100" end="0"', 160), ("slide", 'start="0,0" end="0,-120"')])}{g.text_column(680, "$VAR[Show_Kicker]", title, facts, plot, credits)}{buttons()}			</control>

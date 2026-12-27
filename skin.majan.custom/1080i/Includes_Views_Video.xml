@@ -1734,7 +1734,7 @@
 				<orientation>vertical</orientation>
 				<preloaditems>1</preloaditems>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
-				<onup condition="$EXP[VidView_HasNextUp]">9310</onup>
+				<onup condition="$EXP[VidView_HasNextUp]">SetFocus(9310,$VAR[Row_Place_wall_strip])</onup>
 				<onup condition="!$EXP[VidView_HasNextUp]">9000</onup>
 				<ondown>noop</ondown>
 				<onleft>ActivateWindow(1155)</onleft>
@@ -1824,7 +1824,7 @@
 				<preloaditems>1</preloaditems>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<onup>9000</onup>
-				<ondown>50</ondown>
+				<ondown>SetFocus(502,$VAR[Row_Place_strip_wall])</ondown>
 				<onleft>ActivateWindow(1155)</onleft>
 				<onright>ActivateWindow(1155)</onright>
 				<itemlayout width="vidview_next_pitch" height="262">

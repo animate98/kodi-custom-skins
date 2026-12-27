@@ -8,8 +8,12 @@
 	<onload condition="!String.IsEmpty(Window(Home).Property(mj.g.fresh))">SetFocus(9780)</onload>
 	<onload>ClearProperty(mj.g.fresh,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
+	<onunload condition="Control.HasFocus(9209)">SetFocus(9780)</onunload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(mj.to.k))">SetProperty(mj.go,$INFO[Window(Home).Property(mj.to.k)],home)</onunload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(mj.to.k))">ClearProperty(mj.to.k,home)</onunload>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
+		<control type="button" id="9209"><left>offscreen</left><top>offscreen</top><width>1</width><height>1</height><label></label><texturefocus /><texturenofocus /><onfocus>ActivateWindow(1165)</onfocus></control>
 		<include>Majan_Background</include>
 		<include content="VidView_ArtBackground">
 			<param name="scrim" value="common/scrim_left.png"/>

@@ -36,7 +36,7 @@
 			<left>page_margin</left><top>242</top><width>552</width><height>480</height>
 			<orientation>vertical</orientation><scrolltime>0</scrolltime>
 			<onup>noop</onup><ondown>9310</ondown><onleft>noop</onleft>
-			<onright condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</onright><onright condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</onright><onright condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</onright>
+			<onright condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,0)</onright><onright condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,0)</onright><onright condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,0)</onright>
 			<onclick>SetProperty(mj.qh$INFO[Window(Home).Property(mj.qn)]x,"$INFO[Window(Home).Property(mj.q)]",home)</onclick>
 			<onclick>SetProperty(mj.qn,$INFO[Window(Home).Property(mj.qn)]x,home)</onclick>
 			<onclick condition="!String.IsEmpty(ListItem.Property(ch))">SetProperty(mj.q,"$INFO[Window(Home).Property(mj.q)]$INFO[ListItem.Property(ch)]",home)</onclick>
@@ -259,7 +259,7 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31236]</label>
 				<onclick>SetProperty(mj.s,best,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,0)</ondown>
 			</control>
 			<control type="button" id="9107">
 				<width>auto</width><height>subnav_h</height>
@@ -268,7 +268,7 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31813]</label>
 				<onclick>SetProperty(mj.s,year,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,0)</ondown>
 			</control>
 			<control type="button" id="9108">
 				<width>auto</width><height>subnav_h</height>
@@ -277,7 +277,7 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31814]</label>
 				<onclick>SetProperty(mj.s,votes,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,0)</ondown>
 			</control>
 			<control type="button" id="9109">
 				<width>auto</width><height>subnav_h</height>
@@ -286,14 +286,14 @@
 				<texturefocus colordiffuse="$VAR[ColorAccent]">common/white.png</texturefocus><texturenofocus />
 				<label>$LOCALIZE[31815]</label>
 				<onclick>SetProperty(mj.s,rating,home)</onclick>
-				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+				<onup>noop</onup><ondown condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,0)</ondown><ondown condition="!Integer.IsGreater(Container(9103).NumItems,0) + !Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,0)</ondown>
 			</control>
 		</control>
 		<control type="list" id="9103">
 			<left>684</left><top>288</top><width>1236</width><height>76</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime>
 			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-			<onup>9105</onup><ondown condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</ondown><ondown condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown>
+			<onup>9105</onup><ondown condition="Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,$VAR[Row_Place_people_found])</ondown><ondown condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,$VAR[Row_Place_people_found])</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
 			<onclick>SetProperty(mj.q.at,9103,home)</onclick>
 			<include>Person_Open</include>
@@ -344,11 +344,8 @@
 		<control type="list" id="9101">
 			<left>676</left><offsetx>home_list_o</offsetx><top>330</top><width>1300</width><height>308</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
-			<onup condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</onup><onup condition="!Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown condition="Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown><ondown condition="!Integer.IsGreater(Container(9102).NumItems,0)">noop</ondown>
+			<onup condition="Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,$VAR[Row_Place_found_people])</onup><onup condition="!Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown condition="Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102,$VAR[Row_Place])</ondown><ondown condition="!Integer.IsGreater(Container(9102).NumItems,0)">noop</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
-			<!-- the first time after a search: its first title, not the place on screen the last one was left at -->
-			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9101))">ClearProperty(mj.new.9101,home)</onfocus>
-			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9101))">SetFocus(9101,0,absolute)</onfocus>
 			<onclick condition="!$EXP[PartyPick]">SetProperty(mj.q.at,9101,home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is] + !$EXP[PartyPick]">Action(Info)</onclick>
 			<include content="Pages_FilmUnlessParty"/>
@@ -393,11 +390,8 @@
 		<control type="list" id="9102">
 			<left>676</left><offsetx>home_list_o</offsetx><top>686</top><width>1300</width><height>308</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
-			<onup condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9103).NumItems,0)">9103</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + !Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown>noop</ondown>
+			<onup condition="Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101,$VAR[Row_Place])</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9103).NumItems,0)">SetFocus(9103,$VAR[Row_Place_found_people])</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + !Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown>noop</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
-			<!-- the first time after a search: its first title, not the place on screen the last one was left at -->
-			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9102))">ClearProperty(mj.new.9102,home)</onfocus>
-			<onfocus condition="!String.IsEmpty(Window(Home).Property(mj.new.9102))">SetFocus(9102,0,absolute)</onfocus>
 			<onclick condition="!$EXP[PartyPick]">SetProperty(mj.q.at,9102,home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is] + !$EXP[PartyPick]">Action(Info)</onclick>
 			<include content="Pages_FilmUnlessParty"/>

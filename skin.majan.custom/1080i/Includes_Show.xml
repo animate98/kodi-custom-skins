@@ -75,9 +75,9 @@
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Show_Down9310">
-		<value condition="true">SetFocus(9320)</value>
-		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341)</value>
-		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342)</value>
+		<value condition="true">SetFocus(9320,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342,$VAR[Row_Place])</value>
 		<value condition="Integer.IsGreater(Container(9300).NumItems,0)">SetFocus(9340)</value>
 		<value>noop</value>
 	</variable>
@@ -86,24 +86,24 @@
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Show_Down9320">
-		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341)</value>
-		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342)</value>
+		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341,$VAR[Row_Place_card_poster])</value>
+		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342,$VAR[Row_Place_card_poster])</value>
 		<value condition="Integer.IsGreater(Container(9300).NumItems,0)">SetFocus(9340)</value>
 		<value>noop</value>
 	</variable>
 	<variable name="Show_Up9341">
-		<value condition="true">SetFocus(9320)</value>
+		<value condition="true">SetFocus(9320,$VAR[Row_Place_poster_card])</value>
 		<value condition="$EXP[Show_Multi]">SetFocus(9310)</value>
 		<value>SetFocus(9201)</value>
 	</variable>
 	<variable name="Show_Down9341">
-		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342)</value>
+		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342,$VAR[Row_Place])</value>
 		<value condition="Integer.IsGreater(Container(9300).NumItems,0)">SetFocus(9340)</value>
 		<value>noop</value>
 	</variable>
 	<variable name="Show_Up9342">
-		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341)</value>
-		<value condition="true">SetFocus(9320)</value>
+		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341,$VAR[Row_Place])</value>
+		<value condition="true">SetFocus(9320,$VAR[Row_Place_poster_card])</value>
 		<value condition="$EXP[Show_Multi]">SetFocus(9310)</value>
 		<value>SetFocus(9201)</value>
 	</variable>
@@ -112,9 +112,9 @@
 		<value>noop</value>
 	</variable>
 	<variable name="Show_Up9340">
-		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342)</value>
-		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341)</value>
-		<value condition="true">SetFocus(9320)</value>
+		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341,$VAR[Row_Place])</value>
+		<value condition="true">SetFocus(9320,$VAR[Row_Place])</value>
 		<value condition="$EXP[Show_Multi]">SetFocus(9310)</value>
 		<value>SetFocus(9201)</value>
 	</variable>
@@ -124,8 +124,8 @@
 	<variable name="Show_Down">
 		<value condition="$EXP[Show_Multi]">SetFocus(9310)</value>
 		<value condition="true">SetFocus(9320)</value>
-		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341)</value>
-		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342)</value>
+		<value condition="Integer.IsGreater(Container(9341).NumItems,0)">SetFocus(9341,$VAR[Row_Place])</value>
+		<value condition="Integer.IsGreater(Container(9342).NumItems,0)">SetFocus(9342,$VAR[Row_Place])</value>
 		<value condition="Integer.IsGreater(Container(9300).NumItems,0)">SetFocus(9340)</value>
 		<value>noop</value>
 	</variable>

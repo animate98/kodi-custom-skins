@@ -17,7 +17,8 @@ again (mj.again.<its id> is part of each path).
 
 Data: plugin.video.ppgrid (mj_title, mj_people, mj_related, mj_person; links.py), one call after another (Kodi 22 RC crashes when
 two add-on Pythons start together): each says it is done in Window(Home).Property(sd.loaded.<tag>) = the page's stamp, and the
-next one's path waits for that. The marks go as the page closes, so that coming back to it loads them in turn again.
+next one's path waits for that. The marks go as the page closes, so that coming back to it loads them in turn again; not when it
+leads on to another page: Back then finds it as it was left (same()).
 
 The way back. Film (1163), Show (1159), Person (1164) and a whole list (1160) open each other, and Kodi has one window of each. So
 the page that is left is noted down (Nav_Push: mj.h<x..x>.*, mj.nav = as many x's as pages) and Back opens the one before from
@@ -77,6 +78,39 @@ def has(cid):
     return f"Integer.IsGreater(Container({cid}).NumItems,0)"
 
 
+# ---- Up and Down between rows ----------------------------------------------------------------------------------------------
+# They go to the card straight above or below, not to the one a row was left at (as Kodi would): SetFocus(row,place) takes the
+# card at that place on the screen, however far the row is scrolled. In rows of the same cards that is the same place; in others the
+# card that is most in line. Each kind of row: the left edge of its first card, how wide a card is, from one to the next, how many fit
+SHAPES = {"poster": (96, 168, 192, 9), "card": (96, 320, 344, 5), "hub": (328, 140, 164, 9), "hubcard": (328, 320, 344, 4), "cover": (328, 210, 230, 6),
+          "found": (696, 144, 164, 7), "people": (696, 264, 288, 4),
+          "strip": (96, 320, 344, 5), "wall": (96, 158, 174, 10)}
+PAIRS = [("poster", "card"), ("hub", "hubcard"), ("hub", "poster"), ("hubcard", "poster"), ("cover", "poster"), ("people", "found"), ("strip", "wall")]
+LIBRARY = {"strip": 9310, "wall": 502}    # (there Container is the view, whatever has the focus)
+
+
+def in_line(a, b):
+    """for each place in a row of shape a, the one in line with it in a row of shape b"""
+    (ax, aw, ap, an), (bx, bw, bp, bn) = SHAPES[a], SHAPES[b]
+    shared = lambda i, j: min(ax + i * ap + aw, bx + j * bp + bw) - max(ax + i * ap, bx + j * bp)
+    return [max(range(bn), key=lambda j: (shared(i, j), -j)) for i in range(an)]
+
+
+def place(a=None, b=None):
+    """the place to go to from the row in focus, of shape a, in one of shape b; from a button: the first"""
+    return "$VAR[Row_Place]" if a == b or not (a and b) else f"$VAR[Row_Place_{a}_{b}]"
+
+
+def places():
+    """the variables place() names (in Includes_Rows.xml)"""
+    # (Container.Position(n): the list in focus is at n. As a label, without an id, it only works in the library)
+    out = variable("Row_Place", *((f"Container.Position({i})", i) for i in range(1, max(n for *_x, n in SHAPES.values()))), (None, 0))
+    for a, b in PAIRS + [(b, a) for a, b in PAIRS]:
+        at = f"Container({LIBRARY[a]})" if a in LIBRARY else "Container"
+        out += variable(f"Row_Place_{a}_{b}", *((f"{at}.Position({i})", j) for i, j in enumerate(in_line(a, b)) if j), (None, 0))
+    return out
+
+
 def flies(prop, on):
     """the poster travels from and to its row on Home (make_mj_moments.py): this page is that title's, and its poster in its place"""
     mine = f"!String.IsEmpty({HP}(mj.fly)) + String.IsEqual({HP}(mj.fly.tmdb),{HP}({prop}))"
@@ -123,7 +157,8 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=F
       the card beside it (Focus / Unfocus, only then: OnNext / OnPrevious);
     - from card to card, the one whose cell begins elsewhere now (the new one going right, the old one going left) starts where
       it stood, so the gaps stay as they are all the while;
-    - the row without focus: the cards after the chosen one close up; as it gets the focus they make room."""
+    - the row without focus: the cards after the chosen one close up; as it gets the focus they make room. The chosen one may be
+      another card then than it was (Up and Down: place), so that is not a move from card to card (had)."""
     bw, bh = big or GROWN[w, h]
     more, taller = bw - w, bh - h
     pitch = w + gap
@@ -131,6 +166,7 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=F
     after = f"Integer.IsGreater(ListItem.CurrentItem,Container({cid}).CurrentItem)"
     calm = f"!{REDUCE}"
     rest = f"!Control.HasFocus({cid})"
+    had = f"Control.IsVisible(1{cid})"                      # had_focus()
     moved = f"[Container({cid}).OnNext | Container({cid}).OnPrevious]"
     top, foot = (y - taller, y + h) if up else (y, y + bh)
     centre = f"{ITEM_X},{y + h if up else y}"
@@ -143,7 +179,7 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=F
                        for on, x, y in (("Focus", a, b), ("Unfocus", b, a)))
 
     beside, turn = (f'\t\t\t\t\t\t\t\t<include content="Dim_{k}"><param name="id" value="{cid}"/><param name="when" value="{lit}"/></include>\n' for k in ("Beside", "Turn"))      # "Dim the others"
-    aside = lambda on, way, sign: f'\t\t\t\t\t\t\t<animation effect="slide" start="{sign}{more},0" end="0,0" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="Container({cid}).{way} + {calm}">{on}</animation>\n'
+    aside = lambda on, way, sign, when="": f'\t\t\t\t\t\t\t<animation effect="slide" start="{sign}{more},0" end="0,0" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="Container({cid}).{way}{when} + {calm}">{on}</animation>\n'
     below = "" if up else by_focus(f'effect="slide" start="0,0" end="0,-{taller}"') + by_move('effect="slide"', f"0,-{taller}", "0,0")
     corner = f'effect="slide" start="0,0" end="-{more},{y - top}"'
 
@@ -161,19 +197,19 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=F
 {tags(ITEM_X, y, w, h, beside)}'''
     return f'''					<itemlayout width="{pitch}" height="{height}"{when}>
 						<control type="group">
-{by_focus(f'effect="slide" start="0,0" end="-{more},0"', f"{rest} + {after}")}							<control type="group">
+							<control type="group">
 								<visible>!{after}</visible>
 {card}							</control>
 							<control type="group">
 								<left>-{INWARD}</left>
 								<animation effect="slide" start="{INWARD},0" end="{INWARD},0" time="0" condition="true">Conditional</animation>
-								<visible>{after}</visible>
+{by_focus(f'effect="slide" start="0,0" end="-{more},0"')}								<visible>{after}</visible>
 {card}							</control>
 						</control>
 					</itemlayout>
 					<focusedlayout width="{pitch + more}" height="{height}"{when}>
 						<control type="group">
-{aside("Focus", "OnNext", "")}{aside("Unfocus", "OnPrevious", "-")}							<control type="group">
+{aside("Focus", "OnNext", "", f" + {had}")}{aside("Unfocus", "OnPrevious", "-")}							<control type="group">
 {turn}							<control type="group">
 								<left>{ITEM_X}</left><top>{top}</top><width>{bw}</width><height>{bh}</height>
 {by_focus(f'effect="zoom" start="100" end="{small}" center="{centre}"')}{by_move(f'effect="zoom" center="{centre}"', small, 100)}{body(True, bw, bh)}							</control>
@@ -201,6 +237,12 @@ def one_copy(cid, on, w, h, big=None):
 ROW_W = 1916
 
 
+def had_focus(cid):
+    """after a row's list: Control.IsVisible(1<cid>) is true from the frame after the one in which the row gets the focus (Kodi goes
+    through a page's controls in order)"""
+    return f'				<control type="label" id="1{cid}"><left>offscreen</left><width>1</width><height>1</height><label></label><visible>Control.HasFocus({cid})</visible></control>\n'
+
+
 def grow_row(cid, w, h, body, labels, path, nav, clicks, top=54, extra="", left=96, target="videos", over=""):
     tall = GROWN[w, h][1] + ITEM_Y + 74
     return f'''				<control type="list" id="{cid}">
@@ -217,7 +259,7 @@ def grow_row(cid, w, h, body, labels, path, nav, clicks, top=54, extra="", left=
 					<onup>ClearProperty(mj.to.f,home)</onup>
 {extra}{clicks}{grow_cells(cid, w, h, body, labels, tall, over=over)}					<content target="{target}" sortby="playlist" browse="never">{path}</content>
 				</control>
-'''
+{had_focus(cid)}'''
 
 
 def frame(cid, w, h):
@@ -266,9 +308,11 @@ def card_row(cid, path, nav, clicks):
 
 # ---- the rows of a page, one below the other -----------------------------------------------------------------------------
 class Row:
-    """there: the condition for it to be on the page (None: always); can: for it to take the focus (None: it has items)"""
-    def __init__(self, cid, title, right, height, draw, there=None, can=None):
+    """there: the condition for it to be on the page (None: always); can: for it to take the focus (None: it has items);
+    shape: of SHAPES (None: it keeps the card it is at); opens: the page puts it at a card, which the buttons above lead to"""
+    def __init__(self, cid, title, right, height, draw, there=None, can=None, shape="poster", opens=False):
         self.cid, self.title, self.right, self.height, self.draw, self.there = cid, title, right, height, draw, there
+        self.shape, self.opens = shape, opens
         self.can = can or has(cid)
 
     @property
@@ -286,9 +330,10 @@ def on_rows(rows):
     return " | ".join(r.focus for r in rows)
 
 
-def first(rows):
-    """SetFocus of the first row that has something in it; the next one from a row (to put in a variable)"""
-    return [(r.can, f"SetFocus({r.cid})") for r in rows]
+def first(rows, start=None):
+    """SetFocus of the first row that has something in it, from a row (start) or the buttons (to put in a variable)"""
+    keeps = lambda r: not r.shape or (r.opens and not start)
+    return [(r.can, f"SetFocus({r.cid})" if keeps(r) else f"SetFocus({r.cid},{place(start and start.shape, r.shape)})") for r in rows]
 
 
 def page_rows(rows, name, top=ROWS_TOP):
@@ -304,8 +349,8 @@ def page_rows(rows, name, top=ROWS_TOP):
         nav = (f"\t\t\t\t\t<onup>$VAR[{name}_Up{r.cid}]</onup>\n\t\t\t\t\t<ondown>$VAR[{name}_Down{r.cid}]</ondown>\n")
         out += (f'			<control type="group">\n				<top>{y}</top>\n{gone}{fade}{visible}'
                 + rule(r.title, r.right) + r.draw(nav, "\t\t\t\t\t<onback>9201</onback>\n") + "\t\t\t</control>\n")
-        variables += variable(f"{name}_Up{r.cid}", *first(rows[:n][::-1]), (None, "SetFocus(9201)"))
-        variables += variable(f"{name}_Down{r.cid}", *first(below), (None, "noop"))
+        variables += variable(f"{name}_Up{r.cid}", *first(rows[:n][::-1], r), (None, "SetFocus(9201)"))
+        variables += variable(f"{name}_Down{r.cid}", *first(below, r), (None, "noop"))
     variables += variable(f"{name}_Down", *first(rows), (None, "noop"))
     # the page moves up by the height of each row that is passed
     shift = moves(on_rows(rows), [("slide", f'start="0,0" end="0,-{top - ROWS_UP}"')])
@@ -454,7 +499,7 @@ def buttons(items, down, left=673):
                 skipped += f"![{o[4]}] + "
             return made
         clicks = {f"onclick{k if k > 1 else ''}": a for k, a in enumerate(acts, 1)}
-        out += include(kind, 4, id=cid, width=width, label=label, visible=when or "true", down=f"$VAR[{down}]", down_if="true", back="SetProperty(mj.goback,1,home)", back_if=f"!String.IsEmpty({NAV})",
+        out += include(kind, 4, id=cid, width=width, label=label, visible=when or "true", down=f"$VAR[{down}]", down_if="true", back=BACK_CID, back_if=f"!String.IsEmpty({NAV})",
                        **clicks, **way(items[n + 1:], "right"), **way(items[:n][::-1], "left"), **extra)
     return (f'			<control type="grouplist" id="9000">\n				<left>{left}</left><top>883</top><width>1165</width><height>72</height>\n'
             f'				<orientation>horizontal</orientation><usecontrolcoords>true</usecontrolcoords><itemgap>9</itemgap>\n{out}			</control>\n')
@@ -466,7 +511,11 @@ FIELDS = {FILM: dict(id="mj.f.tmdb", t="mj.f.title", p="mj.f.poster", a="mj.f.ty
           SHOW: dict(id="sd.series.tmdb", t="sd.series.title", p="mj.show.poster", a="sd.series.nseasons"),
           PERSON: dict(id="mj.p.id", t="mj.p.name", p="mj.p.photo", a="mj.p.credit"),
           GRID: dict(id="mj.g.base", t="mj.g.title", p="mj.g.stamp", a="mj.g.kicker", b="mj.g.sub")}
-KEYS = ("id", "t", "p", "a", "b", "c", "d", "e")
+KEYS = ("id", "t", "p", "a", "b", "c", "d", "e", "k")
+STAMPS = {FILM: "mj.f.stamp", SHOW: "sd.series.stamp", PERSON: "mj.p.stamp"}
+for _win, _stamp in STAMPS.items():
+    FIELDS[_win]["k"] = _stamp
+BACK_CID = 9209                                 # what Back goes to on a page with one before it (nav_button)
 NOW = "$INFO[System.Time(hh:mm:ss)]"
 # a page starts afresh: its lists ask again, one after another
 START = {FILM: [f"SetProperty(mj.f.stamp,$INFO[{f('tmdb')}].{NOW},home)"] + [f"ClearProperty(mj.{t},home)" for t in ("n.fc", "n.fs", "n.fl", "f.series", "f.seriesseen")],
@@ -503,6 +552,28 @@ def go(win):
             (f"Window.IsActive({win})", "SetFocus(9201)")] + [(f"Window.IsActive({win})", a) for a in to_start(win)]
 
 
+def nav_button():
+    """on each page: Back moves the focus here, and that opens the page before. (An action as the onback would not count as handled: Kodi
+    would go back as well, to Home, unseen, and Home would forget the row it was left from)"""
+    return (f'		<control type="button" id="{BACK_CID}"><left>offscreen</left><top>offscreen</top><width>1</width><height>1</height><label></label><texturefocus /><texturenofocus />'
+            f'<onfocus>ActivateWindow({BACK})</onfocus></control>\n')
+
+
+def leave(cid=9201):
+    """as a page closes by that button: the focus back to the page's first one. Kodi opens a page on the control it was left on, and the
+    next visit would go straight back. And the page that Back returns to may show its rows (mj.go) only now: until here this one fades,
+    and its own rows would go"""
+    to = f"!String.IsEmpty({HP}(mj.to.k))"
+    return (f'	<onunload condition="Control.HasFocus({BACK_CID})">SetFocus({cid})</onunload>\n	<onunload condition="{to}">SetProperty(mj.go,$INFO[{HP}(mj.to.k)],home)</onunload>\n'
+            f'	<onunload condition="{to}">ClearProperty(mj.to.k,home)</onunload>\n')
+
+
+def forget(*tags):
+    """as a page closes: its marks, unless it leads on to another page, which Back returns from"""
+    on = " | ".join(f"Window.Next({w})" for w in (FILM, SHOW, PERSON, GRID))
+    return "".join(f'	<onunload condition="![{on}]">ClearProperty({x},home)</onunload>\n' for x in ("mj.go", *(f"sd.loaded.{t}" for t in tags)))
+
+
 def a_fresh(win):
     return f"SetProperty(mj.fresh,{win},home)"
 
@@ -526,7 +597,11 @@ PERSON_SETS = ["SetProperty(mj.p.id,$INFO[ListItem.Property(person)],home)", "Se
 def back_window():
     """(Kodi checks every condition of a window's onloads before it runs the first one: these all see the page being left)"""
     acts = [(None, f"Dialog.Close({BACK},true)")]
-    same_list = ""
+
+    def same(at, win):
+        """the page is still there as it was left: no other title has been in its window since"""
+        return f"String.IsEqual({HP}({at}.k),{HP}({STAMPS[win]}))"
+    kept = lambda n: "[" + " | ".join(f"[String.IsEqual({HP}(mj.h{'x' * n}.w),{w}) + {same(f'mj.h' + 'x' * n, w)}]" for w in STAMPS) + "]"
     for n in range(1, DEEPEST + 1):
         now, at = f"String.IsEqual({NAV},{'x' * n})", f"mj.h{'x' * n}"
         to = lambda w: f"{now} + String.IsEqual({HP}({at}.w),{w})"
@@ -540,11 +615,14 @@ def back_window():
                          + ["ClearProperty(mj.g.p.0,home)", "ClearProperty(mj.g.p.2,home)", "ClearProperty(mj.g.pages,home)", "ClearProperty(mj.g.total,home)", "ClearProperty(mj.g.logo,home)", "ClearProperty(mj.g.xplogo,home)",
                             "SetProperty(mj.g.cur,1,home)", "SetProperty(mj.g.p.1,1,home)", "SetProperty(mj.g.fresh,1,home)"]]
             else:
-                acts += [(when, a) for a in START[win]] + [(when + f" + Window.IsActive({win})", a) for a in to_start(win)]
-        acts += [(now, f"SetProperty(mj.to.f,$INFO[{HP}({at}.f)],home)"), (now, f"SetProperty(mj.to.g,$INFO[{HP}({at}.g)],home)"),
-                 (now, f"SetProperty(mj.to.w,$INFO[{HP}({at}.w)],home)"), (now, f"SetProperty(mj.nav,{'x' * (n - 1)},home)" if n > 1 else "ClearProperty(mj.nav,home)")]
-    acts += [(None, f"SetProperty(mj.fresh,$INFO[{HP}(mj.to.w)],home)"), (None, f"ReplaceWindow($INFO[{HP}(mj.to.w)])")]
-    acts += [(f"String.IsEqual({NAV},{'x' * n}) + !String.IsEqual({HP}(mj.h{'x' * n}.w),{GRID})", "SetFocus(9201)") for n in range(1, DEEPEST + 1)]
+                new = f"{when} + !{same(at, win)}"
+                acts += [(new, a) for a in START[win]] + [(new + f" + Window.IsActive({win})", a) for a in to_start(win)]
+        # to where it was left: at once if it is still there (Kodi keeps the focus), else once that row has loaded (mj_nav_focus)
+        acts += [(f"{now} + !{kept(n)}", a) for a in (f"SetProperty(mj.to.f,$INFO[{HP}({at}.f)],home)", f"SetProperty(mj.to.g,$INFO[{HP}({at}.g)],home)", f"SetProperty(mj.fresh,$INFO[{HP}({at}.w)],home)")]
+        acts += [(f"{now} + {kept(n)}", a) for a in ("ClearProperty(mj.to.f,home)", "SetProperty(mj.fresh,same,home)", f"SetProperty(mj.to.k,$INFO[{HP}({at}.k)],home)")]
+        acts += [(now, f"SetProperty(mj.to.w,$INFO[{HP}({at}.w)],home)"), (now, f"SetProperty(mj.nav,{'x' * (n - 1)},home)" if n > 1 else "ClearProperty(mj.nav,home)")]
+    acts += [(None, f"ReplaceWindow($INFO[{HP}(mj.to.w)])")]
+    acts += [(f"String.IsEqual({NAV},{'x' * n}) + !String.IsEqual({HP}(mj.h{'x' * n}.w),{GRID}) + !{kept(n)}", "SetFocus(9201)") for n in range(1, DEEPEST + 1)]
     body = "".join(f"	<onload{f' condition={chr(34)}{c}{chr(34)}' if c else ''}>{a}</onload>\n" for c, a in acts)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<!-- Back to the page before this one (see the script). -->\n<window type="dialog" id="{BACK}">\n{body}	<controls/>\n</window>\n'
 
@@ -611,9 +689,8 @@ def film():
 	<onload>ClearProperty(mj.fresh,home)</onload>
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9300,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
-	<onunload>ClearProperty(mj.go,home)</onunload>
-{"".join(f"	<onunload>ClearProperty(sd.loaded.{t},home)</onunload>{chr(10)}" for t in ("ft", "fc", "fs", "fl"))}{fly_window("mj.f.tmdb", on)}	<controls>
-		<include>Majan_Background</include>
+{leave()}{forget("ft", "fc", "fs", "fl")}{fly_window("mj.f.tmdb", on)}	<controls>
+{nav_button()}		<include>Majan_Background</include>
 {include("VidView_ArtBackground", 2, scrim="common/scrim_left.png", scrim_flip="true")}{hidden(9300, "$VAR[Film_PathTitle]", "the film")}{show}{measure(f"$INFO[{S}.Plot]", title, 6)}		<control type="group">
 			<control type="group">
 {moves(on, [("fade", 'start="100" end="0"', 160), ("slide", 'start="0,0" end="0,-120"')], FOLD)}{text_column(680, "$VAR[Film_Kicker]", title, facts, (f"{S}.Plot", f"$INFO[{S}.Property(plot6)]", f"$INFO[{S}.Property(plot5)]"), credit)}{row}			</control>
@@ -687,12 +764,9 @@ def person():
 	<onload>ClearProperty(mj.fresh,home)</onload>
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9331,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
-	<onunload>ClearProperty(mj.go,home)</onunload>
-	<onunload>ClearProperty(sd.loaded.pm,home)</onunload>
-	<onunload>ClearProperty(sd.loaded.pt,home)</onunload>
-	<include>Anim_WindowOpenClose</include>
+{leave()}{forget("pm", "pt")}	<include>Anim_WindowOpenClose</include>
 	<controls>
-		<include>Majan_Background</include>
+{nav_button()}		<include>Majan_Background</include>
 {include("VidView_ArtBackground", 2, scrim="common/scrim_left.png", scrim_flip="false")}{measure(f"$INFO[{p('bio')}]", name, 8)}		<control type="group">
 			<control type="group">
 {moves(on, [("fade", 'start="100" end="0"', 160), ("slide", 'start="0,0" end="0,-120"')], FOLD)}{column}			</control>
@@ -834,7 +908,7 @@ def includes(film_vars, person_vars):
 	<expression name="Nav_In">{HERE}</expression>
 	<include name="Nav_Back">
 		<!-- (nothing before it: Kodi's own Back. Not Action(PreviousMenu) here: Search or a folder would get the same Back as well) -->
-		<onback condition="!String.IsEmpty({NAV})">SetProperty(mj.goback,1,home)</onback>
+		<onback condition="!String.IsEmpty({NAV})">{BACK_CID}</onback>
 	</include>
 '''
     out += variable("Pages_ItemTmdb", *ITEM_TMDB)
@@ -867,14 +941,6 @@ def timers():
 {started}		<stop>![{new}]</stop>
 	</timer>
 	<timer>
-		<name>mj_nav_back</name>
-		<description>Back on a page with one before it (Nav_Back). Not from the onback itself: Kodi would then give the same Back to the page that opens</description>
-		<start reset="true">!String.IsEmpty({HP}(mj.goback))</start>
-		<onstart>ClearProperty(mj.goback,home)</onstart>
-		<onstart>ActivateWindow({BACK})</onstart>
-		<stop>String.IsEmpty({HP}(mj.goback))</stop>
-	</timer>
-	<timer>
 		<name>mj_nav_focus</name>
 		<description>Back on a page: to the card you left it from, once its row is there (unless you have moved on)</description>
 		<start reset="true">!String.IsEmpty({HP}(mj.to.f)) + [Window.IsActive({FILM}) | Window.IsActive({PERSON}) | Window.IsActive({SHOW})] + Control.HasFocus(9201) + [{ready}] + [!Window.IsActive({SHOW}) | String.IsEqual({HP}(sd.series.placed.e),{HP}(sd.series.stamp))]</start>
@@ -901,7 +967,7 @@ def main():
     text, n = re.subn(re.escape(begin) + ".*?" + re.escape(end), lambda _m: begin + timers() + end, text, flags=re.S)
     assert n == 1
     file.write_text(text)
-    print("pages: Custom_1163_Film.xml, Custom_1164_Person.xml, Custom_1165_Back.xml, Custom_1166_Menu.xml, Includes_Pages.xml, 3 timers")
+    print("pages: Custom_1163_Film.xml, Custom_1164_Person.xml, Custom_1165_Back.xml, Custom_1166_Menu.xml, Includes_Pages.xml, 2 timers")
 
 
 if __name__ == "__main__":

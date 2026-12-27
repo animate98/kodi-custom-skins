@@ -60,9 +60,9 @@ class Majan:
                 f'<param name="width" value="{w}"/><param name="label" value="{text}"/><param name="visible" value="{visible}"/>{n}</include>')
 
     def focus(self, x, y, w, h, visible="true"):
-        size = "Pic" if h > 200 else "Small"          # a poster, or a row
+        size, mask = ("Pic", f'<param name="mask" value="px/pic_{w}x{h}.png"/>') if h > 200 else ("Small", "")      # a poster, or a row
         return (f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
-                f'<include content="Majan_FocusFrameAlways"><param name="size" value="{size}"/><param name="visible" value="{visible}"/></include></control>')
+                f'<include content="Majan_FocusFrameAlways">{mask}<param name="size" value="{size}"/><param name="visible" value="{visible}"/></include></control>')
 
     def art(self, x, y, w, h, src):
         return (f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
@@ -134,8 +134,13 @@ def window(t, name, default, parts, more=""):
     return HEAD.format(t.note) + (f'<window>\n<defaultcontrol always="true">{default}</defaultcontrol>\n{more}<controls>\n' + "\n".join(parts) + "\n</controls>\n</window>\n")
 
 
+def below(to, cid):
+    """from one list to what is straight above or below in another of the same pitch (if it has anything): when, what"""
+    return f"Integer.IsGreater(Container({to}).NumItems,0)", f"SetFocus({to},$INFO[Container({cid}).Position])"
+
+
 def container(cid, kind, x, y, w, h, orient, iw, ih, item, nav, extra=""):
-    n = "".join(f"<on{k}>{v}</on{k}>" for k, v in nav.items())
+    n = "".join(f'<on{k} condition="{v[0]}">{v[1]}</on{k}>' if isinstance(v, tuple) else f"<on{k}>{v}</on{k}>" for k, v in nav.items())
     return (f'<control type="{kind}" id="{cid}"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height><orientation>{orient}</orientation>'
             f'<scrolltime tween="cubic" easing="out">200</scrolltime>{n}{extra}\n<itemlayout width="{iw}" height="{ih}">{item(False)}</itemlayout>\n'
             f'<focusedlayout width="{iw}" height="{ih}">{item(True)}</focusedlayout></control>')
@@ -234,14 +239,14 @@ def room(t):
         t.text(x, 276, w, 32, "body", "dim", P("facts")),
         t.box(x, 320, w, 1, "rule"), t.para(x, 336, w, 104, P("plot")),
         container(300, "list", x - G, 452, 4 * aw + 4, 124, "horizontal", aw, 124, action(t, aw, 124),
-                  {"up": "noop", "down": 310, "left": "noop", "right": "noop"}),
+                  {"up": "noop", "down": below(310, 300), "left": "noop", "right": "noop"}),      # the one straight below
         t.box(x, 592, w, 1, "rule"),
         t.text(x, 606, 600, 28, "kicker", "accent", T(32035)),
         code(t, x, 636, 72), t.text(x, 730, 700, 30, "small", "dim", P("invite")), qr(t, x + w - 152, 608, 152),
         t.box(x, 776, w, 1, "rule"),
         t.text(x, 790, 600, 28, "kicker", "accent", T(32036)),
         t.text(x, 790, w, 28, "kicker", "faint", P("playback"), "right", f"<visible>{inside}</visible>"),
-        container(310, "panel", x - G, 824, 4 * mw + 4, 176, "vertical", mw, 88, member(t, mw, 88, 56), {"up": 300, "down": "noop", "left": "noop", "right": "noop"})])
+        container(310, "panel", x - G, 824, 4 * mw + 4, 176, "vertical", mw, 88, member(t, mw, 88, 56), {"up": below(300, 310), "down": "noop", "left": "noop", "right": "noop"})])
 
 
 def player(t):

@@ -76,9 +76,15 @@ def has(cid):
 
 
 def to_first(tag):
-    return (f'<{tag} condition="{has(PEOPLE)}">{PEOPLE}</{tag}>'
-            f'<{tag} condition="!{has(PEOPLE)} + {has(9101)}">9101</{tag}>'
-            f'<{tag} condition="!{has(PEOPLE)} + !{has(9101)} + {has(9102)}">9102</{tag}>')
+    """from the keys or the sort row: the first card on screen of the first row there is"""
+    return (f'<{tag} condition="{has(PEOPLE)}">SetFocus({PEOPLE},0)</{tag}>'
+            f'<{tag} condition="!{has(PEOPLE)} + {has(9101)}">SetFocus(9101,0)</{tag}>'
+            f'<{tag} condition="!{has(PEOPLE)} + !{has(9101)} + {has(9102)}">SetFocus(9102,0)</{tag}>')
+
+
+def across(cid, a="found", b="found"):
+    """from a row to the card in line with the one in focus (make_mj_pages.py: place)"""
+    return f"SetFocus({cid},{g.place(a, b)})"
 
 
 def put(name, value):
@@ -176,10 +182,10 @@ def sort_row():
 def row(cid, name, media, y):
     top = y + 62                                        # the posters
     if cid == 9101:
-        nav = f'<onup condition="{has(PEOPLE)}">{PEOPLE}</onup><onup condition="!{has(PEOPLE)}">9105</onup><ondown condition="{has(9102)}">9102</ondown><ondown condition="!{has(9102)}">noop</ondown>'
+        nav = f'<onup condition="{has(PEOPLE)}">{across(PEOPLE, b="people")}</onup><onup condition="!{has(PEOPLE)}">9105</onup><ondown condition="{has(9102)}">{across(9102)}</ondown><ondown condition="!{has(9102)}">noop</ondown>'
     else:
-        nav = f'<onup condition="{has(9101)}">9101</onup><onup condition="!{has(9101)} + {has(PEOPLE)}">{PEOPLE}</onup><onup condition="!{has(9101)} + !{has(PEOPLE)}">9105</onup><ondown>noop</ondown>'
-    it, new = f"$INFO[Container({cid}).ListItem", f"!String.IsEmpty({prop(f'mj.new.{cid}')})"
+        nav = f'<onup condition="{has(9101)}">{across(9101)}</onup><onup condition="!{has(9101)} + {has(PEOPLE)}">{across(PEOPLE, b="people")}</onup><onup condition="!{has(9101)} + !{has(PEOPLE)}">9105</onup><ondown>noop</ondown>'
+    it = f"$INFO[Container({cid}).ListItem"
     detail = f"{it}.Label]{it}.Year,  ·  ,]{it}.Director,  ·  ,]{it}.Rating,  ·  , / 10]"
 
     def item(on):
@@ -214,9 +220,6 @@ def row(cid, name, media, y):
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
 			{nav}
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
-			<!-- the first time after a search: its first title, not the place on screen the last one was left at -->
-			<onfocus condition="{new}">ClearProperty(mj.new.{cid},home)</onfocus>
-			<onfocus condition="{new}">SetFocus({cid},0,absolute)</onfocus>
 			<onclick condition="!$EXP[PartyPick]">SetProperty(mj.q.at,{cid},home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + !$EXP[Film_Is] + !$EXP[PartyPick]">Action(Info)</onclick>
 			<include content="Pages_FilmUnlessParty"/>
@@ -250,7 +253,7 @@ def people():
 			<left>{RX - 12}</left><top>{PEOPLE_Y}</top><width>{1920 - RX + 12}</width><height>{FACE_H + 16}</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime>
 			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-			<onup>9105</onup><ondown condition="{has(9101)}">9101</ondown><ondown condition="!{has(9101)} + {has(9102)}">9102</ondown>
+			<onup>9105</onup><ondown condition="{has(9101)}">{across(9101, "people")}</ondown><ondown condition="!{has(9101)} + {has(9102)}">{across(9102, "people")}</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
 			<onclick>SetProperty(mj.q.at,{PEOPLE},home)</onclick>
 			<include>Person_Open</include>
@@ -322,7 +325,7 @@ def includes():
     out += variable("Search_Path_people", (f"{some} + !String.IsEmpty({who})", f"plugin://plugin.video.ppgrid/?mode=mj_people&amp;$INFO[{who}]"), empty)
     out += variable("Search_PersonInk", (f"Control.HasFocus({PEOPLE})", ACCENT), (None, "text_primary"))
     out += variable("Search_Sub", ("$EXP[PartyPick]", "$LOCALIZE[31816]"), (None, "Films, shows and people"))
-    out += variable("Search_ToResults", (has(PEOPLE), f"SetFocus({PEOPLE})"), (has(9101), "SetFocus(9101)"), (has(9102), "SetFocus(9102)"), (None, "SetFocus(9312)"))
+    out += variable("Search_ToResults", (has(PEOPLE), f"SetFocus({PEOPLE},0)"), (has(9101), "SetFocus(9101,0)"), (has(9102), "SetFocus(9102,0)"), (None, "SetFocus(9312)"))
     out += variable("Search_KeyInk", ("Control.HasFocus(9300)", "ink"), (None, "text_primary"))
     out += variable("Search_KeyFill", ("$EXP[IsSmooth]", "smooth/" + key_px("rect_round8")), ("$EXP[IsRounded]", key_px("rect_round8")), (None, "common/white.png"))
     out += variable("Search_KeyOutline", ("$EXP[IsSmooth]", "smooth/" + key_px("rect_outline_1_round8")), ("$EXP[IsRounded]", key_px("rect_outline_1_round8")), (None, key_px("rect_outline_1")))
@@ -356,8 +359,6 @@ def timers():
 		<start reset="true">{ready} + !{asked} + [System.IdleTime(1) | !String.IsEmpty({prop("mj.q.go")})]</start>
 		<onstart>ClearProperty(mj.q.go,home)</onstart>
 		<onstart>SetProperty(mj.s.sent,$INFO[{SORT}],home)</onstart>
-		<onstart>SetProperty(mj.new.9101,1,home)</onstart>
-		<onstart>SetProperty(mj.new.9102,1,home)</onstart>
 		<onstart>{put("mj.q.sent", f"$INFO[{Q}]")}</onstart>
 		<stop>{asked} | !Window.IsActive(1150)</stop>
 	</timer>
