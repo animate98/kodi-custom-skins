@@ -55,9 +55,7 @@
 	<variable name="Show_CountEpisodes">
 		<value condition="Integer.IsGreater(Container(9320).NumItems,0)">$INFO[Container(9320).NumItems]</value>
 	</variable>
-	<variable name="Show_Dim">
-		<value>white</value>
-	</variable>
+	<expression name="Show_Dim">[Control.HasFocus(9101) | Control.HasFocus(9102) | Control.HasFocus(9781) | Control.HasFocus(9782) | Control.HasFocus(9783)]</expression>  <!-- Dim the others: Search, whole lists -->
 	<variable name="Show_EpisodesTitle">
 		<value condition="[$EXP[Show_Multi]] + !String.IsEmpty(Container(9310).ListItem.Label)">$INFO[Container(9310).ListItem.Label]</value>
 		<value>Episodes</value>

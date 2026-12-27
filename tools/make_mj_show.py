@@ -138,8 +138,9 @@ def window():
 	<backgroundcolor>bg</backgroundcolor>
 	<!-- opened (Show_Open gives it a new stamp, which its lists wait for): the top. Back from POV: where you were (mj_show_back) -->
 	<onload condition="{fresh}">SetFocus(9201)</onload>
-	<!-- choosing a room's episode: on to the episodes once they are there (mj_show_episode) -->
-	<onload condition="{fresh} + $EXP[PartyPick]">SetProperty(sd.series.focus,9320,home)</onload>
+	<!-- choosing a room's episode, or opened with Episodes (mj.show.eps): on to the episodes once they are there (mj_show_episode) -->
+	<onload condition="{fresh} + [$EXP[PartyPick] | String.IsEqual({HP}(mj.show.eps),{TMDB})]">SetProperty(sd.series.focus,9320,home)</onload>
+	<onload>ClearProperty(mj.show.eps,home)</onload>
 	<onload>ClearProperty(mj.fresh,home)</onload>
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9300,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
@@ -227,9 +228,7 @@ def includes(variables):
 	<variable name="Show_CountEpisodes">
 		<value condition="Integer.IsGreater(Container(9320).NumItems,0)">$INFO[Container(9320).NumItems]</value>
 	</variable>
-	<variable name="Show_Dim">
-		<value>white</value>
-	</variable>
+	<expression name="Show_Dim">[Control.HasFocus(9101) | Control.HasFocus(9102) | Control.HasFocus(9781) | Control.HasFocus(9782) | Control.HasFocus(9783)]</expression>  <!-- Dim the others: Search, whole lists -->
 	<variable name="Show_EpisodesTitle">
 		<value condition="[$EXP[Show_Multi]] + !String.IsEmpty(Container(9310).ListItem.Label)">$INFO[Container(9310).ListItem.Label]</value>
 		<value>Episodes</value>

@@ -114,7 +114,7 @@
 					<width>320</width>
 					<height>180</height>
 					<visible>Control.HasFocus(11)</visible>
-					<include>Majan_FocusFrameAlways</include>
+					<include content="Majan_FocusFrameAlways"><param name="mask" value="px/pic_320x180.png"/><param name="size" value="Pic"/></include>
 				</control>
 			</focusedlayout>
 		</control>

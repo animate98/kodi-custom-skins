@@ -257,6 +257,10 @@
 		<texturefocus colordiffuse="text_primary">px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
 		<texturenofocus colordiffuse="border_control">px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
 	</definition></include>
+	<include name="OSD_Tex_Box_Smooth"><definition>
+		<texturefocus colordiffuse="text_primary">smooth/px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
+		<texturenofocus colordiffuse="border_control">smooth/px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
+	</definition></include>
 
 	<!-- ============================================================= scrims -->
 	<!-- One top + one bottom scrim, nothing over the middle of the picture.
@@ -724,7 +728,8 @@
 					<width>osd_box</width>
 					<height>osd_box</height>
 					<label></label>
-					<include content="OSD_Tex_Box_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
+					<include content="OSD_Tex_Box_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
+					<include content="OSD_Tex_Box_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
 					<include content="OSD_Tex_Box" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
 					<onclick>$PARAM[onclick]</onclick>
 					<onclick>$PARAM[onclick2]</onclick>
@@ -764,7 +769,8 @@
 				<width>osd_box</width>
 				<height>osd_box</height>
 				<label></label>
-				<include content="Majan_Tex_ButtonPrimary_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
+				<include content="Majan_Tex_ButtonPrimary_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
+				<include content="Majan_Tex_ButtonPrimary_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
 				<include content="Majan_Tex_ButtonPrimary" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="osd_box"/><param name="h" value="osd_box"/></include>
 				<onclick>PlayerControl(Play)</onclick>
 				<onleft>$PARAM[onleft]</onleft>
@@ -999,6 +1005,23 @@
 				<width>320</width>
 				<height>180</height>
 				<texture colordiffuse="bg_raised">common/white.png</texture>
+				<visible>!$EXP[IsRounded]</visible>
+			</control>
+			<control type="image">
+				<left>8</left>
+				<top>12</top>
+				<width>320</width>
+				<height>180</height>
+				<texture diffuse="px/pic_320x180.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+			</control>
+			<control type="image">
+				<left>8</left>
+				<top>12</top>
+				<width>320</width>
+				<height>180</height>
+				<texture diffuse="smooth/px/pic_320x180.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsSmooth]</visible>
 			</control>
 			<control type="label">
 				<left>8</left>
@@ -1019,7 +1042,17 @@
 				<aspectratio>scale</aspectratio>
 				<fadetime>120</fadetime>
 				<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
-				<visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+				<visible>!String.IsEmpty(ListItem.Art(thumb)) + !$EXP[IsSmooth]</visible>
+			</control>
+			<control type="image">
+				<left>8</left>
+				<top>12</top>
+				<width>320</width>
+				<height>180</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<fadetime>120</fadetime>
+				<texture diffuse="smooth/px/pic_320x180.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+				<visible>!String.IsEmpty(ListItem.Art(thumb)) + $EXP[IsSmooth]</visible>
 			</control>
 			<control type="label">
 				<left>8</left>

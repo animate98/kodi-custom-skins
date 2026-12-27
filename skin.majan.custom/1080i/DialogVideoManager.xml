@@ -27,9 +27,11 @@
 				<width>280</width>
 				<height>420</height>
 				<include content="VidView_ArtFallback">
+					<param name="mask" value="px/pic_280x420.png"/>
 					<param name="label_visible" value="false"/>
 				</include>
 				<include content="VidView_ArtImage">
+					<param name="mask" value="px/pic_280x420.png"/>
 					<param name="art" value="$VAR[ListItemArt]"/>
 				</include>
 			</control>

@@ -33,10 +33,12 @@
 		<value>text_primary</value>
 	</variable>
 	<variable name="Search_KeyFill">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_round8_kb_key_wxkb_key_h.png</value>
 		<value condition="$EXP[IsRounded]">px/rect_round8_kb_key_wxkb_key_h.png</value>
 		<value>common/white.png</value>
 	</variable>
 	<variable name="Search_KeyOutline">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_outline_1_round8_kb_key_wxkb_key_h.png</value>
 		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_kb_key_wxkb_key_h.png</value>
 		<value>px/rect_outline_1_kb_key_wxkb_key_h.png</value>
 	</variable>

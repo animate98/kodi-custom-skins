@@ -250,7 +250,7 @@
 			<control type="image"><left>1080</left><top>300</top><width>480</width><height>270</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
 			<control type="image"><left>1080</left><top>564</top><width>250</width><height>6</height><texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture></control>
 			<control type="group"><left>1080</left><top>300</top><width>480</width><height>270</height>
-				<include content="Majan_FocusFrameAlways"/>
+				<include content="Majan_FocusFrameAlways"><param name="size" value="Small"/></include>
 			</control>
 			<control type="group"><left>1080</left><top>610</top><width>140</width><height>58</height>
 				<control type="image"><left>0</left><top>0</top><width>140</width><height>58</height><texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture></control>

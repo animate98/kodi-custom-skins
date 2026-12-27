@@ -37,10 +37,11 @@
 	<constant name="home_hub_row3_y">954</constant>
 	<constant name="home_hub_tv_row2_y">738</constant>    <!-- 466 + 238 card + 34 -->
 	<constant name="home_hub_label_w">200</constant>
-	<constant name="home_hub_list_x">312</constant>       <!-- items start at 328 (96 + 200 + 32), minus 16 pad -->
-	<constant name="home_hub_list_w">1608</constant>
-	<constant name="home_list_pad">22</constant>          <!-- room for lift 8 + zoom 5% + frame 7 inside the list clip rect -->
-	<constant name="home_item_x">16</constant>  <!-- card zoom 5% of 320 = 8 + frame 7: 15px must fit inside the list clip -->
+	<constant name="home_hub_list_x">308</constant>       <!-- items start at 328 (96 + 200 + 32), minus 16 pad and home_list_o -->
+	<constant name="home_list_o">4</constant>             <!-- offset: room for the shadow left of the first card; no more than the gap (20), or the card before it shows -->
+	<constant name="home_hub_list_w">1684</constant>      <!-- past the screen: Kodi cuts a card before it shrinks it. Not by one more card -->
+	<constant name="home_list_pad">24</constant>          <!-- above and below a card, inside the list (it cuts what is outside): growth 12 + shadow 12 (tools/make_mj_light.py) -->
+	<constant name="home_item_x">16</constant>  <!-- with home_list_o 20: growth 8 + shadow 12 -->
 	<constant name="home_poster_s_w">140</constant>
 	<constant name="home_poster_s_h">210</constant>
 	<constant name="home_poster_s_pitch">160</constant>   <!-- gap 20 -->
@@ -50,8 +51,14 @@
 	<constant name="home_card_h">180</constant>
 	<constant name="home_card_pitch">344</constant>       <!-- gap 24 -->
 	<constant name="home_card_item_h">238</constant>      <!-- thumb 180 + 10 + show 26 + 2 + code 20 -->
-	<constant name="home_newest_list_x">80</constant>     <!-- page_margin - home_item_x -->
-	<constant name="home_newest_list_y">44</constant>     <!-- row top + 66 - pad 22: the lifted focus frame stays clear of the row title -->
+	<constant name="home_newest_list_x">1.2</constant>
+	<!-- The rows are as wide as the screen: scrolled, their cards run off both edges. The first card starts at the margin (offset: 80 less
+	     the list's own left). Less than 1920 wide: with room for one more poster a list would scroll a card later. The odd numbers: Kodi
+	     cuts a small poster before it shrinks it, and so its picture reaches both edges -->
+	<constant name="home_newest_list_o">78.8</constant>
+	<constant name="home_newest_list_w">1919.9</constant>
+	<constant name="home_column_w">2000</constant>        <!-- the column the rows are in: it cuts them too -->
+	<constant name="home_newest_list_y">42</constant>     <!-- row top + 66 - pad 24: the lifted focus frame stays clear of the row title -->
 
 	<!-- ============================================================== expressions -->
 	<expression name="Home_SecHome">[String.IsEmpty(Window(Home).Property(majan.section)) | String.IsEqual(Window(Home).Property(majan.section),home)] + !Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies)</expression>
@@ -146,10 +153,10 @@
 		<value>art_faint</value>
 	</variable>
 
-	<!-- Row dimming: a row dims (opaque brightness .45) only while another row of the same block has focus -->
-	<variable name="Home_Dim_9231"><value condition="Control.HasFocus(9232) | Control.HasFocus(9233)">dim_row</value><value>white</value></variable>
-	<variable name="Home_Dim_9232"><value condition="Control.HasFocus(9231) | Control.HasFocus(9233)">dim_row</value><value>white</value></variable>
-	<variable name="Home_Dim_9233"><value condition="Control.HasFocus(9231) | Control.HasFocus(9232)">dim_row</value><value>white</value></variable>
+	<!-- "Dim the others" (IsDim): when a row's posters are darker, but for the one in focus: while a row of the same block has it -->
+	<expression name="Home_Dim_9231">[Control.HasFocus(9231) | Control.HasFocus(9232) | Control.HasFocus(9233)]</expression>
+	<expression name="Home_Dim_9232">[Control.HasFocus(9231) | Control.HasFocus(9232) | Control.HasFocus(9233)]</expression>
+	<expression name="Home_Dim_9233">[Control.HasFocus(9231) | Control.HasFocus(9232) | Control.HasFocus(9233)]</expression>
 
 	<!-- Spotlight credits: director (600, primary) and lead actor are separate labels (ListItem.Cast is
 	     newline-separated, so the 1-line textbox shows the lead actor: DATA 4.1 option a) -->
@@ -288,14 +295,25 @@
 					<label>$PARAM[label]</label>
 					<visible>!$PARAM[active]</visible>
 				</control>
-				<!-- 3px accent underline -->
+				<!-- where you are: 3px accent underline. While the item itself has the focus: the icons' frame instead (Search, Watch
+				     party, System: 16 beside, 52 high), so that the two never look the same -->
 				<control type="image">
 					<left>0</left>
 					<top>44</top>
 					<width>$PARAM[w]</width>
 					<height>topbar_underline_h</height>
 					<texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture>
-					<visible>$PARAM[active]</visible>
+					<visible>$PARAM[active] + !Control.HasFocus($PARAM[id])</visible>
+					<include>Majan_FocusFadesQuick</include>
+				</control>
+				<control type="group">
+					<left>-9</left>
+					<right>-9</right>
+					<top>5</top>
+					<height>38</height>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+					<include>Majan_FocusFadesQuick</include>
+					<include content="Majan_FocusFrameAlways"><param name="size" value="Small"/></include>
 				</control>
 			</control>
 		</definition>
@@ -861,12 +879,59 @@
 		</definition>
 	</include>
 
+	<!-- the same for a card that grows around its middle (gx, gy: its place, gc: what stays where it is). Kodi cuts a picture off at the
+	     list's edge by the size it has before it is shrunk: so placed, the first card is whole and the one before it all outside -->
+	<include name="Home_ArtGrownMid">
+		<definition>
+			<left>$PARAM[gx]</left>
+			<top>$PARAM[gy]</top>
+			<width>$PARAM[gw]</width>
+			<height>$PARAM[gh]</height>
+			<animation effect="zoom" start="$PARAM[gz]" end="$PARAM[gz]" center="$PARAM[gc]" time="0" condition="true">Conditional</animation>
+		</definition>
+	</include>
+
+	<!-- the card in focus at its full size: a mask of that size, so that its corners keep their radius (stretched, they would grow
+	     with the card). small: when it is drawn at the others' size -->
+	<include name="Home_ArtBig">
+		<definition>
+			<control type="group">
+				<visible>![$PARAM[small]]</visible>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="$PARAM[mask]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="smooth/$PARAM[mask]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
+					<visible>$EXP[IsSmooth]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
 	<include name="Home_Art">
 		<param name="diffuse">white</param>
-		<param name="mask_round">masks/poster_round8.png</param>
+		<param name="mask_round">px/pic_poster_m_wxposter_m_h.png</param>
 		<param name="mask_square">masks/poster_square.png</param>
 		<param name="title">$INFO[ListItem.Label]</param>
+		<param name="big">false</param>
+		<param name="mask_big">px/pic_poster_m_wxposter_m_h.png</param>
+		<param name="small">true</param>
 		<param name="grown">false</param>
+		<param name="mid">false</param>
+		<param name="gx">0</param>
+		<param name="gy">0</param>
+		<param name="gc">0,0</param>
 		<param name="gw">0</param>
 		<param name="gh">0</param>
 		<param name="gz">100</param>
@@ -877,6 +942,23 @@
 				<right>0</right>
 				<bottom>0</bottom>
 				<texture colordiffuse="bg_raised">common/white.png</texture>
+				<visible>!$EXP[IsRounded]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture diffuse="$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsRounded] + !$EXP[IsSmooth] + $PARAM[small]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture diffuse="smooth/$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsSmooth] + $PARAM[small]</visible>
 			</control>
 			<control type="textbox">
 				<left>12</left>
@@ -895,15 +977,38 @@
 					<param name="gh" value="$PARAM[gh]"/>
 					<param name="gz" value="$PARAM[gz]"/>
 				</include>
+				<include content="Home_ArtGrownMid" condition="$PARAM[mid]">
+					<param name="gx" value="$PARAM[gx]"/>
+					<param name="gy" value="$PARAM[gy]"/>
+					<param name="gc" value="$PARAM[gc]"/>
+					<param name="gw" value="$PARAM[gw]"/>
+					<param name="gh" value="$PARAM[gh]"/>
+					<param name="gz" value="$PARAM[gz]"/>
+				</include>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<aspectratio>scale</aspectratio>
+					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-					<visible>$EXP[IsRounded]</visible>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth] + $PARAM[small]</visible>
 				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="smooth/$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
+					<visible>$EXP[IsSmooth] + $PARAM[small]</visible>
+				</control>
+				<include content="Home_ArtBig" condition="$PARAM[big]">
+					<param name="art" value="$PARAM[art]"/>
+					<param name="diffuse" value="$PARAM[diffuse]"/>
+					<param name="mask" value="$PARAM[mask_big]"/>
+					<param name="small" value="$PARAM[small]"/>
+				</include>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -927,14 +1032,14 @@
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="border_button">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="border_button" flipx="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="border_button" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="border_button" flipx="true" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="border_button">$VAR[ButtonOutline_h]</texture></control>
-				<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="border_button" flipy="true">$VAR[ButtonOutline_h]</texture></control>
-				<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="border_button">$VAR[ButtonOutline_v]</texture></control>
-				<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="border_button" flipx="true">$VAR[ButtonOutline_v]</texture></control>
+				<control type="image"><left>0</left><top>0</top><width>34</width><height>34</height><texture colordiffuse="border_button">$VAR[ButtonOutlinePic_c]</texture></control>
+				<control type="image"><right>0</right><top>0</top><width>34</width><height>34</height><texture colordiffuse="border_button" flipx="true">$VAR[ButtonOutlinePic_c]</texture></control>
+				<control type="image"><left>0</left><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="border_button" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
+				<control type="image"><right>0</right><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="border_button" flipx="true" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
+				<control type="image"><left>34</left><right>34</right><top>0</top><height>34</height><texture colordiffuse="border_button">$VAR[ButtonOutlinePic_h]</texture></control>
+				<control type="image"><left>34</left><right>34</right><bottom>0</bottom><height>34</height><texture colordiffuse="border_button" flipy="true">$VAR[ButtonOutlinePic_h]</texture></control>
+				<control type="image"><top>34</top><bottom>34</bottom><left>0</left><width>34</width><texture colordiffuse="border_button">$VAR[ButtonOutlinePic_v]</texture></control>
+				<control type="image"><top>34</top><bottom>34</bottom><right>0</right><width>34</width><texture colordiffuse="border_button" flipx="true">$VAR[ButtonOutlinePic_v]</texture></control>
 			</control>
 			<control type="group">
 				<visible>!$PARAM[word]</visible>
@@ -976,46 +1081,143 @@
 	<!-- Unfocused / focused item for poster rows. params: id, w, h, dim, mask_round, mask_square, art -->
 	<include name="Home_PosterItem">
 		<param name="art">$VAR[Home_PosterArt]</param>
-		<param name="mask_round">masks/poster_round8.png</param>
 		<param name="mask_square">masks/poster_square.png</param>
 		<param name="focused">false</param>
 		<definition>
+			<include content="Home_PosterSmall" condition="!$PARAM[focused]"><param name="id" value="$PARAM[id]"/><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/><param name="dim" value="$PARAM[dim]"/><param name="art" value="$PARAM[art]"/><param name="mask_square" value="$PARAM[mask_square]"/></include>
+			<include content="Home_PosterBig" condition="$PARAM[focused]"><param name="id" value="$PARAM[id]"/><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/><param name="dim" value="$PARAM[dim]"/><param name="art" value="$PARAM[art]"/><param name="mask_square" value="$PARAM[mask_square]"/></include>
+		</definition>
+	</include>
+	<!-- the poster itself, as large as the group it is in: the picture and its marks, or a tile -->
+	<include name="Home_PosterFace">
+		<param name="big">false</param>
+		<param name="mask_big">px/pic_poster_m_wxposter_m_h.png</param>
+		<param name="small">true</param>
+		<param name="mid">false</param>
+		<param name="gx">0</param>
+		<param name="gy">0</param>
+		<param name="gc">0,0</param>
+		<param name="gw">0</param>
+		<param name="gh">0</param>
+		<param name="gz">100</param>
+		<definition>
 			<control type="group">
-				<left>home_item_x</left>
-				<top>home_list_pad</top>
-				<width>$PARAM[w]</width>
-				<height>$PARAM[h]</height>
-				<include condition="$PARAM[focused]">Anim_FocusLift</include>
-				<control type="group">
-					<visible>!$EXP[Home_IsMoreItem] + !$EXP[Home_IsWordItem]</visible>
-					<include content="Home_Art">
-						<param name="art" value="$PARAM[art]"/>
-						<param name="diffuse" value="$VAR[$PARAM[dim]]"/>
-						<param name="mask_round" value="$PARAM[mask_round]"/>
-						<param name="mask_square" value="$PARAM[mask_square]"/>
-					</include>
-					<include>Majan_WatchedMarkers</include>
-				</control>
-				<control type="group">
-					<visible>$EXP[Home_IsMoreItem]</visible>
-					<include>Home_SeeAllTile</include>
-				</control>
-				<control type="group">
-					<visible>$EXP[Home_IsWordItem]</visible>
-					<include content="Home_SeeAllTile"><param name="word" value="true"/></include>
-				</control>
-				<include content="Majan_FocusFrame" condition="$PARAM[focused]">
-					<param name="visible" value="Control.HasFocus($PARAM[id])"/>
+				<visible>!$EXP[Home_IsMoreItem] + !$EXP[Home_IsWordItem]</visible>
+				<include content="Home_Art">
+					<param name="art" value="$PARAM[art]"/>
+					<param name="mask_round" value="$PARAM[mask_round]"/>
+					<param name="mask_square" value="$PARAM[mask_square]"/>
+					<param name="big" value="$PARAM[big]"/>
+					<param name="mask_big" value="$PARAM[mask_big]"/>
+					<param name="small" value="$PARAM[small]"/>
+					<param name="mid" value="$PARAM[mid]"/>
+					<param name="gx" value="$PARAM[gx]"/>
+					<param name="gy" value="$PARAM[gy]"/>
+					<param name="gc" value="$PARAM[gc]"/>
+					<param name="gw" value="$PARAM[gw]"/>
+					<param name="gh" value="$PARAM[gh]"/>
+					<param name="gz" value="$PARAM[gz]"/>
 				</include>
+				<include>Majan_ProgressMark</include>
+			</control>
+			<control type="group">
+				<visible>$EXP[Home_IsMoreItem]</visible>
+				<include>Home_SeeAllTile</include>
+			</control>
+			<control type="group">
+				<visible>$EXP[Home_IsWordItem]</visible>
+				<include content="Home_SeeAllTile"><param name="word" value="true"/></include>
 			</control>
 		</definition>
 	</include>
 
 	<!-- TV card: 320x180 thumb + tag + show name + "S02E01 · title". params: id, dim, focused -->
 	<!-- the picture of a landscape card, as large as the group it is in -->
+	<!-- a card's tag, 8 px in from its top right corner: a dark box with a thin light line on its edge. params: w, label, visible -->
+	<include name="Home_CardTag">
+		<definition>
+			<control type="group">
+				<right>8</right>
+				<top>8</top>
+				<width>$PARAM[w]</width>
+				<height>26</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>26</height>
+					<texture colordiffuse="tag_fill">common/white.png</texture>
+					<visible>!$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>26</height>
+					<texture colordiffuse="tag_line">px/rect_outline_1_$PARAM[w]x26.png</texture>
+					<visible>!$EXP[IsRounded]</visible>
+				</control>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>26</height>
+					<texture colordiffuse="tag_fill">px/rect_round4_$PARAM[w]x26.png</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>26</height>
+					<texture colordiffuse="tag_line">px/rect_outline_1_round4_$PARAM[w]x26.png</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>26</height>
+					<texture colordiffuse="tag_fill">smooth/px/rect_round4_$PARAM[w]x26.png</texture>
+					<visible>$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>26</height>
+					<texture colordiffuse="tag_line">smooth/px/rect_outline_1_round4_$PARAM[w]x26.png</texture>
+					<visible>$EXP[IsSmooth]</visible>
+				</control>
+				<control type="label">
+					<width>$PARAM[w]</width>
+					<height>26</height>
+					<align>center</align>
+					<font>tab_13</font>
+					<textcolor>white</textcolor>
+					<label>$PARAM[label]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- the tags of a landscape card, in a group as large as the card. Where the card zooms, this group only moves with its corner:
+	     the tag keeps its size and its 8 px -->
+	<include name="Home_CardTags">
+		<control type="group">
+			<visible>!$EXP[Home_IsMoreItem]</visible>
+			<!-- tag: RESUME n% for what is part-watched, UP NEXT for an episode to begin; "n NEW" on show cards (fallback) -->
+			<include content="Home_CardTag">
+				<param name="w" value="104"/>
+				<param name="label" value="$LOCALIZE[31434] $INFO[ListItem.PercentPlayed]%"/>
+				<param name="visible" value="Integer.IsGreater(ListItem.PercentPlayed,0) + !String.IsEqual(ListItem.DBType,tvshow)"/>
+			</include>
+			<include content="Home_CardTag">
+				<param name="w" value="84"/>
+				<param name="label" value="$LOCALIZE[31126]"/>
+				<param name="visible" value="String.IsEqual(ListItem.DBType,episode) + !Integer.IsGreater(ListItem.PercentPlayed,0)"/>
+			</include>
+			<include content="Home_CardTag">
+				<param name="w" value="72"/>
+				<param name="label" value="$INFO[ListItem.Property(UnWatchedEpisodes),, $LOCALIZE[31435]]"/>
+				<param name="visible" value="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)"/>
+			</include>
+		</control>
+	</include>
 	<include name="Home_CardFace">
 		<param name="focused">false</param>
-		<param name="markers">false</param>
+		<param name="big">false</param>
+		<param name="mask_round">px/pic_320x180.png</param>
+		<param name="mask_big">px/pic_320x180.png</param>
+		<param name="small">true</param>
 		<param name="grown">false</param>
 		<param name="gw">0</param>
 		<param name="gh">0</param>
@@ -1025,8 +1227,10 @@
 						<visible>!$EXP[Home_IsMoreItem]</visible>
 						<include content="Home_Art">
 							<param name="art" value="$VAR[Home_CardArt]"/>
-							<param name="diffuse" value="$VAR[$PARAM[dim]]"/>
-							<param name="mask_round" value="masks/landscape_round8.png"/>
+							<param name="mask_round" value="$PARAM[mask_round]"/>
+							<param name="big" value="$PARAM[big]"/>
+							<param name="mask_big" value="$PARAM[mask_big]"/>
+							<param name="small" value="$PARAM[small]"/>
 							<param name="mask_square" value="masks/landscape_square.png"/>
 							<param name="title" value="$VAR[Home_CardTitle]"/>
 							<param name="grown" value="$PARAM[grown]"/>
@@ -1034,56 +1238,6 @@
 							<param name="gh" value="$PARAM[gh]"/>
 							<param name="gz" value="$PARAM[gz]"/>
 						</include>
-						<include condition="$PARAM[markers]">Majan_WatchedMarkers</include>  <!-- custom: the show page -->
-						<!-- tag: RESUME n% (accent) for part-watched episodes; "n NEW" on show cards (fallback) -->
-						<control type="group">
-							<right>0</right>
-							<top>0</top>
-							<width>104</width>
-							<height>26</height>
-							<visible>Integer.IsGreater(ListItem.PercentPlayed,0) + !String.IsEqual(ListItem.DBType,tvshow)</visible>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>104</width>
-								<height>26</height>
-								<texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture>
-							</control>
-							<control type="label">
-								<left>0</left>
-								<top>0</top>
-								<width>104</width>
-								<height>26</height>
-								<align>center</align>
-								<font>tab_13</font>
-								<textcolor>ink</textcolor>
-								<label>$LOCALIZE[31434] $INFO[ListItem.PercentPlayed]%</label>
-							</control>
-						</control>
-						<control type="group">
-							<right>0</right>
-							<top>0</top>
-							<width>72</width>
-							<height>26</height>
-							<visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>72</width>
-								<height>26</height>
-								<texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture>
-							</control>
-							<control type="label">
-								<left>0</left>
-								<top>0</top>
-								<width>72</width>
-								<height>26</height>
-								<align>center</align>
-								<font>tab_13</font>
-								<textcolor>ink</textcolor>
-								<label>$INFO[ListItem.Property(UnWatchedEpisodes),, $LOCALIZE[31435]]</label>
-							</control>
-						</control>
 						<!-- show progress (fallback show cards) -->
 						<control type="progress">
 							<left>0</left>
@@ -1093,7 +1247,17 @@
 							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
 							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
 							<info>ListItem.Property(WatchedEpisodePercent)</info>
-							<visible>String.IsEqual(ListItem.DBType,tvshow) + $EXP[ShowUnwatchedMarkers]</visible>
+							<visible>[String.IsEqual(ListItem.DBType,tvshow) + $EXP[ShowUnwatchedMarkers]] + !$EXP[IsSmooth]</visible>
+						</control>
+						<control type="progress">
+							<left>16</left>
+							<right>16</right>
+							<bottom>12</bottom>
+							<height>progress_h</height>
+							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
+							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
+							<info>ListItem.Property(WatchedEpisodePercent)</info>
+							<visible>[String.IsEqual(ListItem.DBType,tvshow) + $EXP[ShowUnwatchedMarkers]] + $EXP[IsSmooth]</visible>
 						</control>
 						<control type="progress">
 							<left>0</left>
@@ -1103,7 +1267,17 @@
 							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
 							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
 							<info>ListItem.PercentPlayed</info>
-							<visible>!String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<visible>[!String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)] + !$EXP[IsSmooth]</visible>
+						</control>
+						<control type="progress">
+							<left>16</left>
+							<right>16</right>
+							<bottom>12</bottom>
+							<height>progress_h</height>
+							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
+							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>[!String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)] + $EXP[IsSmooth]</visible>
 						</control>
 					</control>
 					<control type="group">
@@ -1111,29 +1285,31 @@
 						<include>Home_SeeAllTile</include>
 					</control>
 					<include content="Majan_FocusFrame" condition="$PARAM[focused]">
+						<param name="mask" value="$PARAM[mask_big]"/>
 						<param name="visible" value="Control.HasFocus($PARAM[id])"/>
 					</include>
 		</definition>
 	</include>
 	<include name="Home_CardItem">
 		<param name="focused">false</param>
-		<param name="markers">false</param>
 		<definition>
+			<control type="group">
+				<include content="Dim_Beside" condition="!$PARAM[focused]"><param name="when" value="$EXP[$PARAM[dim]]"/></include>
+				<include content="Dim_Turn" condition="$PARAM[focused]"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[$PARAM[dim]]"/></include>
 			<control type="group">
 				<left>home_item_x</left>
 				<top>home_list_pad</top>
 				<width>home_card_w</width>
 				<height>home_card_item_h</height>
-				<include condition="$PARAM[focused]">Anim_FocusLift</include>
+				<include condition="$PARAM[focused]">Anim_FocusZoom</include>
 				<control type="group">
 					<width>home_card_w</width>
 					<height>home_card_h</height>
 					<include content="Home_CardFace">
 						<param name="id" value="$PARAM[id]"/>
-						<param name="dim" value="$PARAM[dim]"/>
 						<param name="focused" value="$PARAM[focused]"/>
-						<param name="markers" value="$PARAM[markers]"/>
 					</include>
+					<include>Home_CardTags</include>
 				</control>
 				<control type="label">
 					<left>0</left>
@@ -1154,6 +1330,7 @@
 					<textcolor>text_secondary</textcolor>
 					<label>$VAR[Home_CardCode]</label>
 				</control>
+			</control>
 			</control>
 		</definition>
 	</include>
@@ -1257,8 +1434,10 @@
 	</include>
 
 	<include name="Home_RowBack">
+		<!-- the page back to its first row (top_id) on the way: the rows only move for the one in focus -->
 		<definition>
-			<onback>9000</onback>
+			<onback>SetFocus($PARAM[top_id])</onback>
+			<onback>SetFocus(9000)</onback>
 		</definition>
 	</include>
 
@@ -1275,7 +1454,6 @@
 		<param name="h">home_poster_s_h</param>
 		<param name="pitch">home_poster_s_pitch</param>
 		<param name="art">$VAR[Home_PosterArt]</param>
-		<param name="mask_round">masks/poster_round8.png</param>
 		<param name="mask_square">masks/poster_square.png</param>
 		<param name="delay">0</param>
 		<param name="rule">true</param>
@@ -1298,9 +1476,10 @@
 				</include>
 				<control type="list" id="$PARAM[id]">
 					<left>home_hub_list_x</left>
-					<top>-22</top>
+					<offsetx>home_list_o</offsetx>
+					<top>-24</top>
 					<width>home_hub_list_w</width>
-					<height>254</height>
+					<height>258</height>
 					<orientation>horizontal</orientation>
 					<onup>$PARAM[onup]</onup>
 					<!-- custom rows (1.0.12): the last row of a page continues down into them (listed before the
@@ -1311,30 +1490,28 @@
 					<ondown>$PARAM[ondown]</ondown>
 					<onleft>noop</onleft>
 					<onright>noop</onright>
-					<include content="Home_RowBack" condition="$PARAM[home]"/>
+					<include content="Home_RowBack" condition="$PARAM[home]"><param name="top_id" value="$PARAM[top_id]"/></include>
 					<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,$PARAM[id],home)</onfocus>
 					<include content="Home_RowClick"><param name="id" value="$PARAM[id]"/><param name="row" value="$PARAM[row]"/><param name="home" value="$PARAM[home]"/></include>
 					<preloaditems>2</preloaditems>
 					<scrolltime tween="cubic" easing="out">200</scrolltime>
-					<itemlayout width="$PARAM[pitch]" height="254">
+					<itemlayout width="$PARAM[pitch]" height="258">
 						<include content="Home_PosterItem">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="$PARAM[w]"/>
 							<param name="h" value="$PARAM[h]"/>
 							<param name="dim" value="Home_Dim_$PARAM[id]"/>
 							<param name="art" value="$PARAM[art]"/>
-							<param name="mask_round" value="$PARAM[mask_round]"/>
 							<param name="mask_square" value="$PARAM[mask_square]"/>
 						</include>
 					</itemlayout>
-					<focusedlayout width="$PARAM[pitch]" height="254">
+					<focusedlayout width="$PARAM[pitch]" height="258">
 						<include content="Home_PosterItem">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="$PARAM[w]"/>
 							<param name="h" value="$PARAM[h]"/>
 							<param name="dim" value="Home_Dim_$PARAM[id]"/>
 							<param name="art" value="$PARAM[art]"/>
-							<param name="mask_round" value="$PARAM[mask_round]"/>
 							<param name="mask_square" value="$PARAM[mask_square]"/>
 							<param name="focused" value="true"/>
 						</include>
@@ -1372,9 +1549,10 @@
 				</include>
 				<control type="list" id="$PARAM[id]">
 					<left>home_hub_list_x</left>
-					<top>-22</top>
+					<offsetx>home_list_o</offsetx>
+					<top>-24</top>
 					<width>home_hub_list_w</width>
-					<height>282</height>
+					<height>286</height>
 					<orientation>horizontal</orientation>
 					<onup>$PARAM[onup]</onup>
 					<!-- custom rows (1.0.12): the last row of a page continues down into them (listed before the
@@ -1385,18 +1563,18 @@
 					<ondown>$PARAM[ondown]</ondown>
 					<onleft>noop</onleft>
 					<onright>noop</onright>
-					<include content="Home_RowBack" condition="$PARAM[home]"/>
+					<include content="Home_RowBack" condition="$PARAM[home]"><param name="top_id" value="$PARAM[top_id]"/></include>
 					<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,$PARAM[id],home)</onfocus>
 					<include content="Home_RowClick"><param name="id" value="$PARAM[id]"/><param name="row" value="$PARAM[row]"/><param name="home" value="$PARAM[home]"/></include>
 					<preloaditems>2</preloaditems>
 					<scrolltime tween="cubic" easing="out">200</scrolltime>
-					<itemlayout width="home_card_pitch" height="282">
+					<itemlayout width="home_card_pitch" height="286">
 						<include content="Home_CardItem">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="dim" value="Home_Dim_$PARAM[id]"/>
 						</include>
 					</itemlayout>
-					<focusedlayout width="home_card_pitch" height="282">
+					<focusedlayout width="home_card_pitch" height="286">
 						<include content="Home_CardItem">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="dim" value="Home_Dim_$PARAM[id]"/>
@@ -1410,7 +1588,7 @@
 	</include>
 
 	<!-- ============================================================ hub info block -->
-	<!-- Frame: kicker "02 / NEWEST RELEASES", ghost position numeral. params: id, index, label, visible -->
+	<!-- Kicker "02 / NEWEST RELEASES". params: index, label -->
 	<include name="Home_InfoFrame">
 		<definition>
 			<control type="label">
@@ -1422,40 +1600,16 @@
 				<textcolor>$VAR[ColorAccent]</textcolor>
 				<label>$PARAM[index] / $PARAM[label]</label>
 			</control>
-			<!-- decorative position number (bg_ghost), right-aligned -->
-			<control type="label">
-				<left>0</left>
-				<top>-3</top>
-				<width>page_width</width>
-				<height>160</height>
-				<align>right</align>
-				<font>ghost_150</font>
-				<textcolor>bg_ghost</textcolor>
-				<label>0$INFO[Container($PARAM[id]).CurrentItem]</label>
-				<visible>Integer.IsLess(Container($PARAM[id]).CurrentItem,10)</visible>
-			</control>
-			<control type="label">
-				<left>0</left>
-				<top>-3</top>
-				<width>page_width</width>
-				<height>160</height>
-				<align>right</align>
-				<font>ghost_150</font>
-				<textcolor>bg_ghost</textcolor>
-				<label>$INFO[Container($PARAM[id]).CurrentItem]</label>
-				<visible>!Integer.IsLess(Container($PARAM[id]).CurrentItem,10)</visible>
-			</control>
 		</definition>
 	</include>
 
 	<!-- Title 68/800, 1 line. params: title -->
 	<include name="Home_InfoTitle">
-		<param name="w">home_hub_text_w</param>
 		<definition>
 			<control type="label">
 				<left>0</left>
 				<top>30</top>
-				<width>$PARAM[w]</width>
+				<width>page_width</width>
 				<height>70</height>
 				<font>display_68</font>
 				<textcolor>text_primary</textcolor>
@@ -1586,7 +1740,6 @@
 	<include name="Home_InfoMovie">
 		<param name="frame">true</param>
 		<param name="y">home_hub_info_y</param>
-		<param name="title_w">home_hub_text_w</param>
 		<definition>
 			<control type="group">
 				<left>page_margin</left>
@@ -1595,18 +1748,16 @@
 				<height>home_hub_info_h</height>
 				<visible>$PARAM[visible]</visible>
 				<include content="Home_InfoFrame" condition="$PARAM[frame]">
-					<param name="id" value="$PARAM[id]"/>
 					<param name="index" value="$PARAM[index]"/>
 					<param name="label" value="$PARAM[label]"/>
 				</include>
 				<include content="Home_InfoTitle">
-					<param name="w" value="$PARAM[title_w]"/>
 					<param name="title" value="$INFO[Container($PARAM[id]).ListItem.Label]"/>
 				</include>
 				<control type="grouplist">
 					<left>0</left>
 					<top>107</top>
-					<width>home_hub_text_w</width>
+					<width>page_width</width>
 					<height>24</height>
 					<orientation>horizontal</orientation>
 					<itemgap>0</itemgap>
@@ -1633,7 +1784,7 @@
 						<param name="id" value="$PARAM[id]"/>
 					</include>
 					<control type="label">
-						<width max="420">auto</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor>
+						<width max="1000">auto</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor>
 						<label>$INFO[Container($PARAM[id]).ListItem.Genre,  ·  ,]</label>
 					</control>
 					<include content="Home_MetaStatus">
@@ -1661,7 +1812,6 @@
 				<height>home_hub_info_h</height>
 				<visible>$PARAM[visible]</visible>
 				<include content="Home_InfoFrame">
-					<param name="id" value="$PARAM[id]"/>
 					<param name="index" value="$PARAM[index]"/>
 					<param name="label" value="$PARAM[label]"/>
 				</include>
@@ -1677,7 +1827,7 @@
 				<control type="grouplist">
 					<left>0</left>
 					<top>107</top>
-					<width>home_hub_text_w</width>
+					<width>page_width</width>
 					<height>24</height>
 					<orientation>horizontal</orientation>
 					<itemgap>0</itemgap>
@@ -1704,18 +1854,18 @@
 					</control>
 					<!-- episode: title · aired · runtime · status -->
 					<control type="group">
-						<width>1100</width>
+						<width>1640</width>
 						<height>24</height>
 						<visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Episode)</visible>
 						<control type="grouplist">
 							<left>0</left>
 							<top>0</top>
-							<width>1100</width>
+							<width>1640</width>
 							<height>24</height>
 							<orientation>horizontal</orientation>
 							<itemgap>0</itemgap>
 							<control type="label">
-								<width max="560">auto</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor>
+								<width max="1000">auto</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor>
 								<label>$INFO[Container($PARAM[id]).ListItem.Title,  ·  ,]</label>
 							</control>
 							<control type="label">
@@ -1734,13 +1884,13 @@
 					</control>
 					<!-- show (fallback): year · genre · progress -->
 					<control type="group">
-						<width>1240</width>
+						<width>page_width</width>
 						<height>24</height>
 						<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Episode)</visible>
 						<control type="label">
 							<left>0</left>
 							<top>0</top>
-							<width>1240</width>
+							<width>page_width</width>
 							<height>24</height>
 							<font>mono_17</font>
 							<textcolor>text_secondary</textcolor>
@@ -1750,7 +1900,7 @@
 						<control type="label">
 							<left>0</left>
 							<top>0</top>
-							<width>1240</width>
+							<width>page_width</width>
 							<height>24</height>
 							<font>mono_17</font>
 							<textcolor>text_secondary</textcolor>
@@ -1779,7 +1929,6 @@
 				<height>home_hub_info_h</height>
 				<visible>$PARAM[visible]</visible>
 				<include content="Home_InfoFrame">
-					<param name="id" value="$PARAM[id]"/>
 					<param name="index" value="$PARAM[index]"/>
 					<param name="label" value="$PARAM[label]"/>
 				</include>
@@ -1789,7 +1938,7 @@
 				<control type="label">
 					<left>0</left>
 					<top>107</top>
-					<width>home_hub_text_w</width>
+					<width>page_width</width>
 					<height>34</height>
 					<font>title_28_semibold</font>
 					<textcolor>text_primary</textcolor>
@@ -1798,7 +1947,7 @@
 				<control type="label">
 					<left>0</left>
 					<top>151</top>
-					<width>home_hub_text_w</width>
+					<width>page_width</width>
 					<height>24</height>
 					<font>mono_17</font>
 					<textcolor>text_secondary</textcolor>
@@ -1860,6 +2009,7 @@
 			<control type="group">
 				<include content="Home_AnimRowFadeAway"><param name="row3" value="9233"/></include>
 				<include content="Home_HubPosterRow">
+					<param name="top_id" value="9231"/>
 					<param name="id" value="9231"/>
 					<param name="top" value="home_hub_row1_y"/>
 					<param name="index" value="01"/>
@@ -1871,7 +2021,6 @@
 					<param name="h" value="home_cover_w"/>
 					<param name="pitch" value="home_cover_pitch"/>
 					<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-					<param name="mask_round" value="masks/square_round8.png"/>
 					<param name="mask_square" value="masks/square_square.png"/>
 					<param name="onup" value="9004"/>
 					<param name="ondown" value="9232"/>
@@ -1881,6 +2030,7 @@
 			<control type="group">
 				<include content="Home_AnimRowScrollUp"><param name="row3" value="9233"/></include>
 				<include content="Home_HubPosterRow">
+					<param name="top_id" value="9231"/>
 					<param name="id" value="9232"/>
 					<param name="top" value="home_hub_row2_y"/>
 					<param name="index" value="02"/>
@@ -1892,13 +2042,13 @@
 					<param name="h" value="home_cover_w"/>
 					<param name="pitch" value="home_cover_pitch"/>
 					<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-					<param name="mask_round" value="masks/square_round8.png"/>
 					<param name="mask_square" value="masks/square_square.png"/>
 					<param name="onup" value="9231"/>
 					<param name="ondown" value="9233"/>
 					<param name="delay" value="50"/>
 				</include>
 				<include content="Home_HubPosterRow">
+					<param name="top_id" value="9231"/>
 					<param name="id" value="9233"/>
 					<param name="top" value="home_hub_row3_y"/>
 					<param name="index" value="03"/>
@@ -1910,7 +2060,6 @@
 					<param name="h" value="home_cover_w"/>
 					<param name="pitch" value="home_cover_pitch"/>
 					<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-					<param name="mask_round" value="masks/square_round8.png"/>
 					<param name="mask_square" value="masks/square_square.png"/>
 					<param name="onup" value="9232"/>
 					<param name="ondown" value="noop"/>
@@ -1995,6 +2144,23 @@
 				<width>spot_img_w</width>
 				<height>spot_img_h</height>
 				<texture colordiffuse="bg_raised">common/white.png</texture>
+				<visible>!$EXP[IsRounded]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>spot_img_w</width>
+				<height>spot_img_h</height>
+				<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>spot_img_w</width>
+				<height>spot_img_h</height>
+				<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsSmooth]</visible>
 			</control>
 			<!-- wide art -->
 			<control type="group">
@@ -2004,10 +2170,20 @@
 					<top>0</top>
 					<width>spot_img_w</width>
 					<height>spot_img_h</height>
-					<aspectratio>scale</aspectratio>
+					<aspectratio scalediffuse="false">scale</aspectratio>
 					<fadetime>200</fadetime>
-					<texture background="true" diffuse="masks/landscape_round8_large.png">$VAR[SpotlightArt]</texture>
-					<visible>$EXP[IsRounded]</visible>
+					<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt]</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt]</texture>
+					<visible>$EXP[IsSmooth]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -2031,8 +2207,16 @@
 					<top>0</top>
 					<width>spot_img_w</width>
 					<height>spot_img_h</height>
-					<texture diffuse="masks/landscape_round8_large.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsRounded]</visible>
+					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsSmooth]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -2096,27 +2280,45 @@
 			<textcolor>$VAR[ColorCaption]</textcolor>
 			<label>$VAR[Home_SpotlightCaption]</label>
 		</control>
-		<control type="label">
+		<!-- the arrows: Left on the first button and Right on the last one turn to another pick. Bright while a button has the focus -->
+		<control type="grouplist">
 			<left>spot_img_x</left>
 			<top>722</top>
 			<width>spot_img_w</width>
 			<height>22</height>
+			<orientation>horizontal</orientation>
 			<align>right</align>
-			<font>mono_14</font>
-			<textcolor>$VAR[ColorCaption]</textcolor>
-			<label>$INFO[Container(9101).CurrentItem]$INFO[Container(9101).NumItems, / ,]</label>
+			<itemgap>8</itemgap>
+			<control type="image">
+				<width>20</width>
+				<height>20</height>
+				<texture colordiffuse="$VAR[SpotlightArrows]" flipx="true">icons/chevron_right.png</texture>
+				<visible>Integer.IsGreater(Container(9101).NumItems,1)</visible>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>22</height>
+				<font>mono_14</font>
+				<textcolor>$VAR[SpotlightArrows]</textcolor>
+				<label>$INFO[Container(9101).CurrentItem]$INFO[Container(9101).NumItems, / ,]</label>
+			</control>
+			<control type="image">
+				<width>20</width>
+				<height>20</height>
+				<texture colordiffuse="$VAR[SpotlightArrows]">icons/chevron_right.png</texture>
+				<visible>Integer.IsGreater(Container(9101).NumItems,1)</visible>
+			</control>
 		</control>
 	</include>
 
 	<!-- Spotlight text column (HomeTuned): kicker, title (2-line clamp), facts strip, plot (3-line clamp),
-	     credits (1 line), buttons. Item gap 18 (mockup 22) so a 2-line title + 3-line plot still ends
-	     above the Newest row at y 760 (worst case ends at 739). -->
+	     credits (1 line); the buttons stand below it, in a place of their own. -->
 	<include name="Home_SpotlightText">
 		<control type="grouplist">
-			<left>88</left>  <!-- page_margin - 8 and every child at left 8: room for the Play button focus frame (grouplists clip) -->
+			<left>88</left>  
 			<top>content_top</top>
 			<width>760</width>  <!-- 712 + room for the plot's "..." past the column (1.0.17); the art starts at 864 -->
-			<height>592</height>  <!-- to y 760 (the Newest rule): room for the Play focus frame under a 2-line title + 3-line plot -->
+			<height>504</height>  <!-- to y 672, above the buttons. The tallest (2-line title + 2-line plot) is 498 -->
 			<orientation>vertical</orientation>
 			<itemgap>14</itemgap>
 			<usecontrolcoords>true</usecontrolcoords>
@@ -2213,7 +2415,7 @@
 				</control>
 			</control>
 			<!-- plot (3-line clamp) -> tagline. 1.0.14: 2 lines under a 2-line title at 100, which is 30 px taller
-			     than before: the column still ends above the Newest rule (2-line title + 2-line plot = 572 of 592).
+			     than before: the column still ends above the buttons.
 			     1.0.17: no autoscroll any more (Kodi's crawl always showed half lines at the top and bottom, and the
 			     spotlight moves on anyway): the box is 3 / 2 whole lines of body_25 (pitch 33 x 1.09 = 35.97: 108 / 72;
 			     107 held only 2 lines a page and showed most of a 3rd) and a "..." marks a plot that runs on. -->
@@ -2265,61 +2467,60 @@
 					<param name="cast_w" value="374"/>
 				</include>
 			</control>
-			<!-- buttons: Play (accent) / Details / Trailer. Left off Play = previous spotlight item, Right off the
-			     last visible button = next (Control.Move wraps 9101; rotation pauses while a button has focus).
-			     If the next item has no trailer, focus steps back to Details first so it never sits on a hidden button. -->
-			<control type="group">
-				<left>8</left>
-				<width>spot_text_w</width>
-				<height>62</height>
-				<control type="group">
-					<top>4</top>
-					<include content="Majan_ButtonPrimary">
-						<param name="id" value="9110"/>
-						<param name="cover" value="true"/>
-						<param name="left" value="0"/>
-						<param name="width" value="button_w_play"/>
-						<param name="label" value="$LOCALIZE[208]"/>
-						<param name="onclick" value="RunPlugin($ESCINFO[Container(9101).ListItem.FilenameAndPath])"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9120"/>
-						<param name="onback" value="9000"/>
-						<param name="onright" value="9111"/>
-						<param name="onleft" value="Control.Move(9101,-1)"/>
-					</include>
-					<include content="Majan_ButtonSecondary">
-						<param name="id" value="9111"/>
-						<param name="left" value="button_x_details"/>
-						<param name="width" value="button_w_details"/>
-						<param name="label" value="$LOCALIZE[31105]"/>
-						<param name="onclick" value="SetFocus(9101)"/>
-						<param name="onclick2" value="Action(Select)"/>
-						<param name="focus_also" value="Control.HasFocus(9101)"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9120"/>
-						<param name="onback" value="9000"/>
-						<param name="onleft" value="9110"/>
-						<param name="onright" value="9112"/>
-						<param name="onright_if" value="!Control.IsVisible(9112)"/>
-						<param name="onright_then" value="Control.Move(9101,1)"/>
-					</include>
-					<include content="Majan_ButtonSecondary">
-						<param name="id" value="9112"/>
-						<param name="left" value="button_x_trailer"/>
-						<param name="width" value="button_w_trailer"/>
-						<param name="label" value="$LOCALIZE[20410]"/>
-						<param name="onclick" value="PlayMedia($ESCINFO[Container(9101).ListItem.Trailer],playlist_type_hint=1)"/>
-						<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9101).ListItem.Trailer)"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9120"/>
-						<param name="onback" value="9000"/>
-						<param name="onleft" value="9111"/>
-						<param name="onright_if" value="String.IsEmpty(Container(9101).ListItem(1).Trailer)"/>
-						<param name="onright_then" value="SetFocus(9111)"/>
-						<param name="onright" value="Control.Move(9101,1)"/>
-					</include>
-				</control>
-			</control>
+		</control>
+		<!-- buttons: Play (accent) / Details / Trailer, always in the same place, whatever the title and plot above:
+		     their bottom edge is on the baseline of the caption and the counter under the picture. Left off Play = previous spotlight item, Right off the
+		     last visible button = next (Control.Move wraps 9101; rotation pauses while a button has focus).
+		     If the next item has no trailer, focus steps back to Details first so it never sits on a hidden button. -->
+		<control type="group">
+			<left>page_margin</left>
+			<top>spot_buttons_y</top>
+			<width>spot_text_w</width>
+			<height>button_h</height>
+			<include content="Majan_ButtonPrimary">
+				<param name="id" value="9110"/>
+				<param name="cover" value="true"/>
+				<param name="left" value="0"/>
+				<param name="width" value="button_w_play"/>
+				<param name="label" value="$LOCALIZE[208]"/>
+				<param name="onclick" value="RunPlugin($ESCINFO[Container(9101).ListItem.FilenameAndPath])"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9120"/>
+				<param name="onback" value="9000"/>
+				<param name="onright" value="9111"/>
+				<param name="onleft" value="Control.Move(9101,-1)"/>
+			</include>
+			<include content="Majan_ButtonSecondary">
+				<param name="id" value="9111"/>
+				<param name="left" value="button_x_details"/>
+				<param name="width" value="button_w_details"/>
+				<param name="label" value="$LOCALIZE[31105]"/>
+				<param name="onclick" value="SetFocus(9101)"/>
+				<param name="onclick2" value="Action(Select)"/>
+				<param name="focus_also" value="Control.HasFocus(9101)"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9120"/>
+				<param name="onback" value="9000"/>
+				<param name="onleft" value="9110"/>
+				<param name="onright" value="9112"/>
+				<param name="onright_if" value="!Control.IsVisible(9112)"/>
+				<param name="onright_then" value="Control.Move(9101,1)"/>
+			</include>
+			<include content="Majan_ButtonSecondary">
+				<param name="id" value="9112"/>
+				<param name="left" value="button_x_trailer"/>
+				<param name="width" value="button_w_trailer"/>
+				<param name="label" value="$LOCALIZE[20410]"/>
+				<param name="onclick" value="PlayMedia($ESCINFO[Container(9101).ListItem.Trailer],playlist_type_hint=1)"/>
+				<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9101).ListItem.Trailer)"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9120"/>
+				<param name="onback" value="9000"/>
+				<param name="onleft" value="9111"/>
+				<param name="onright_if" value="String.IsEmpty(Container(9101).ListItem(1).Trailer)"/>
+				<param name="onright_then" value="SetFocus(9111)"/>
+				<param name="onright" value="Control.Move(9101,1)"/>
+			</include>
 		</control>
 		<!-- visible spotlight title: same place as the layout textbox (content_top + kicker 20 + gap 14 = 202),
 		     taller than two lines so the 2nd line's descenders aren't clipped; still clamps at 2 lines -->
@@ -2476,9 +2677,10 @@
 				</control>
 				<control type="list" id="$PARAM[id]">
 					<left>home_newest_list_x</left>
+					<offsetx>home_newest_list_o</offsetx>
 					<top>home_newest_list_y</top>
-					<width>1836</width>
-					<height>296</height>
+					<width>home_newest_list_w</width>
+					<height>300</height>
 					<orientation>horizontal</orientation>
 					<onup condition="!$PARAM[first]">$PARAM[up]</onup>
 					<onup condition="$PARAM[first] + Integer.IsGreater(Container(9101).NumItems,0)">9110</onup>
@@ -2491,12 +2693,15 @@
 					<ondown>$PARAM[ondown]</ondown>
 					<onleft>noop</onleft>
 					<onright>noop</onright>
-					<onback>9000</onback>
+					<!-- the page back to its first row on the way (Continue watching, or the one below it while that is hidden) -->
+					<onback>SetFocus(9301)</onback>
+					<onback>SetFocus(9120)</onback>
+					<onback>SetFocus(9000)</onback>
 					<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,$PARAM[id],home)</onfocus>
 					<include content="Home_RowClick"><param name="id" value="$PARAM[id]"/><param name="row" value="$PARAM[row]"/></include>
 					<preloaditems>2</preloaditems>
 					<scrolltime tween="cubic" easing="out">200</scrolltime>
-					<itemlayout width="poster_m_pitch" height="296" condition="!$PARAM[folders]">
+					<itemlayout width="poster_m_pitch" height="300" condition="!$PARAM[folders]">
 						<include content="Home_PosterItem">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="poster_m_w"/>
@@ -2504,7 +2709,7 @@
 							<param name="dim" value="Home_Dim_$PARAM[id]"/>
 						</include>
 					</itemlayout>
-					<focusedlayout width="poster_m_pitch" height="296" condition="!$PARAM[folders]">
+					<focusedlayout width="poster_m_pitch" height="300" condition="!$PARAM[folders]">
 						<include content="Home_PosterItem">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="poster_m_w"/>
@@ -2621,27 +2826,9 @@
 	<!-- Opt-in rows from Skin settings > Custom rows (Includes_CustomRows.xml, generated): a page below whichever
 	     section is shown (Home overview or a hub), so hiding menu items never hides them. Down from the last row
 	     of the page scrolls one screen up to them; Up from the first one / Back return. Drawn like the Newest row
-	     (rule, section_24 title, mono count, 168x252 posters, Anim_FocusLift + accent frame). Nothing changes
+	     (rule, section_24 title, mono count, 168x252 posters, Home_PosterItem). Nothing changes
 	     on Home until a row has items: the block sits below the screen and its rows draw nothing while empty. -->
-	<include name="Home_CustomPosterItem">
-		<param name="focused">false</param>
-		<definition>
-			<control type="group">
-				<left>home_item_x</left>
-				<top>home_list_pad</top>
-				<width>poster_m_w</width>
-				<height>poster_m_h</height>
-				<include condition="$PARAM[focused]">Anim_FocusLift</include>
-				<include content="Home_Art">
-					<param name="art" value="$VAR[CustomRow_PosterArt]"/>
-				</include>
-				<include>Majan_WatchedMarkers</include>
-				<include content="Majan_FocusFrame" condition="$PARAM[focused]">
-					<param name="visible" value="Control.HasFocus($PARAM[id])"/>
-				</include>
-			</control>
-		</definition>
-	</include>
+	<expression name="CustomRow_Dim">[Control.HasFocus(9881) | Control.HasFocus(9882) | Control.HasFocus(9883)]</expression>
 
 	<!-- one custom row. params: n (1-3), id, after1 / after2 (row 1 / 2 is above it), before2 / before3 (row 2 / 3 below) -->
 	<include name="Home_CustomRow">
@@ -2681,9 +2868,10 @@
 				</control>
 				<control type="list" id="$PARAM[id]">
 					<left>home_newest_list_x</left>
+					<offsetx>home_newest_list_o</offsetx>
 					<top>home_newest_list_y</top>
-					<width>1836</width>
-					<height>296</height>
+					<width>home_newest_list_w</width>
+					<height>300</height>
 					<orientation>horizontal</orientation>
 					<include content="Home_CustomRowUp"><param name="after1" value="$PARAM[after1]"/><param name="after2" value="$PARAM[after2]"/></include>
 					<include content="Home_CustomRowDown"><param name="before2" value="$PARAM[before2]"/><param name="before3" value="$PARAM[before3]"/></include>
@@ -2694,13 +2882,21 @@
 					<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,$PARAM[id],home)</onfocus>
 					<preloaditems>2</preloaditems>
 					<scrolltime tween="cubic" easing="out">200</scrolltime>
-					<itemlayout width="poster_m_pitch" height="296">
-						<include content="Home_CustomPosterItem">
+					<itemlayout width="poster_m_pitch" height="300">
+						<include content="Home_PosterItem">
+							<param name="w" value="poster_m_w"/>
+							<param name="h" value="poster_m_h"/>
+							<param name="art" value="$VAR[CustomRow_PosterArt]"/>
+							<param name="dim" value="CustomRow_Dim"/>
 							<param name="id" value="$PARAM[id]"/>
 						</include>
 					</itemlayout>
-					<focusedlayout width="poster_m_pitch" height="296">
-						<include content="Home_CustomPosterItem">
+					<focusedlayout width="poster_m_pitch" height="300">
+						<include content="Home_PosterItem">
+							<param name="w" value="poster_m_w"/>
+							<param name="h" value="poster_m_h"/>
+							<param name="art" value="$VAR[CustomRow_PosterArt]"/>
+							<param name="dim" value="CustomRow_Dim"/>
 							<param name="id" value="$PARAM[id]"/>
 							<param name="focused" value="true"/>
 						</include>

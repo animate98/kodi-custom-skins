@@ -72,6 +72,7 @@
 							<colordiffuse>$INFO[ListItem.Label2]</colordiffuse>
 						</control>
 						<include content="Majan_FocusFrameAlways">
+							<param name="size" value="Small"/>
 							<param name="visible" value="Control.HasFocus(6)"/>
 						</include>
 					</control>

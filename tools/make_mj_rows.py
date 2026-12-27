@@ -29,7 +29,7 @@ XML = Path(__file__).resolve().parent.parent / "skin.majan.custom" / "1080i"
 HOME, MOVIES, TV, FOLDER = 24, 18, 18, 12
 HOME_H, HOME_PITCH = 912, 340           # 1080 - content_top 168
 OPEN_Y, OPEN = 308, 232                  # Home: the title of the poster row in focus (its block, below the posters), the room it takes
-HUB_TOP, HUB_PAD, POSTER_PITCH, CARD_PITCH = 442, 24, 244, 272
+HUB_TOP, HUB_PAD, HUB_PITCH = 442, 24, 272      # HUB_PAD: home_list_pad. HUB_PITCH: Movies, TV and folders alike, room for a card's two lines below it
 HUB_H = 1080 - HUB_TOP
 HERO_GAP = 24                            # Movies / TV, the surprise in view: a rule across the page where Home has it (home_row_y),
 HERO_SHIFT = 760 + HERO_GAP - HUB_TOP - HUB_PAD    # the first row this far below it (without its own short rule meanwhile)
@@ -79,12 +79,12 @@ def variables():
                 out.append(f'\t<variable name="Home_Path_{row}">\n\t\t<value condition="!String.IsEmpty({P(f"key.{row}")}){here}">'
                            f'plugin://plugin.video.ppgrid/?mode=mj_row&amp;row={row}&amp;key={info(f"key.{row}")}</value>\n'
                            f'\t\t<value>special://skin/extras/empty/</value>\n\t</variable>\n')
-            out.append(f'\t<variable name="Home_Dim_{i}"><value condition="ControlGroup({group}).HasFocus() + !Control.HasFocus({i})">dim_row</value><value>white</value></variable>\n')
+            out.append(f'\t<expression name="Home_Dim_{i}">ControlGroup({group}).HasFocus()</expression>\n')
     return "".join(out)
 
 
 def page_list(group, top, height, pitch, body):
-    return (f'\t\t\t<control type="grouplist" id="{group}">\n\t\t\t\t<left>0</left>\n\t\t\t\t<top>{top}</top>\n\t\t\t\t<width>screen_w</width>\n'
+    return (f'\t\t\t<control type="grouplist" id="{group}">\n\t\t\t\t<left>0</left>\n\t\t\t\t<top>{top}</top>\n\t\t\t\t<width>home_column_w</width>\n'
             f'\t\t\t\t<height>{height}</height>\n\t\t\t\t<orientation>vertical</orientation>\n\t\t\t\t<itemgap>{pitch - height}</itemgap>\n'
             f'\t\t\t\t<scrolltime tween="cubic" easing="out">200</scrolltime>\n{body}\t\t\t</control>\n')
 
@@ -121,10 +121,10 @@ def home():
             fade = "".join(f'\t\t\t\t<animation effect="fade" start="{a}" end="{b}" time="{t}" delay="{d}" condition="!Skin.HasSetting(majan.reducemotion)">{kind}</animation>\n'
                            for a, b, t, d, kind in ((0, 100, 160, 140, "Visible"), (100, 0, 60, 0, "Hidden")))
             info_blocks += (f'\t\t\t<control type="group">\n\t\t\t\t<top>home_row_y</top>\n\t\t\t\t<visible>{opened(row)}</visible>\n{fade}'
-                            + include("Home_InfoMovie", 4, id=i, frame="false", y=OPEN_Y, title_w="page_width", visible=f"String.IsEmpty({more})")
+                            + include("Home_InfoMovie", 4, id=i, frame="false", y=OPEN_Y, visible=f"String.IsEmpty({more})")
                             # on See all: the list's own name
                             + f'\t\t\t\t<control type="group">\n\t\t\t\t\t<left>page_margin</left>\n\t\t\t\t\t<top>{OPEN_Y}</top>\n\t\t\t\t\t<visible>!String.IsEmpty({more})</visible>\n'
-                            + include("Home_InfoTitle", 5, title=info(f"r.{row}.title"), w="page_width")
+                            + include("Home_InfoTitle", 5, title=info(f"r.{row}.title"))
                             + '\t\t\t\t\t<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font>'
                             + '<textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>\n\t\t\t\t</control>\n\t\t\t</control>\n')
         body += row_group(row, HOME_H, include(
@@ -180,8 +180,17 @@ def hero(sec):
     if sec == "tv":
         play = cut(text, r'<include content="Majan_ButtonPrimary">.*?</include>')
         episodes = play.replace('name="cover" value="true"', 'name="icon" value="icons/osd_episodes.png"').replace("button_w_play", "button_w_episodes").replace("$LOCALIZE[208]", "$LOCALIZE[20360]")
-        episodes = re.sub(r'(name="onclick" value=")[^"]+("/>)', r'\1SetFocus(9101)\2\n\t\t\t\t\t\t<param name="onclick2" value="Action(Select)"/>', episodes)
+        # its page, on to the episodes (make_mj_show.py: mj.show.eps); Details: the top of the same page
+        eps = "String.IsEqual(Window(Home).Property(mj.show.eps),Container(9101).ListItem.UniqueID(tmdb))"
+        episodes = re.sub(r'(name="onclick" value=")[^"]+("/>)', r'\1SetProperty(mj.show.eps,$INFO[Container(9101).ListItem.UniqueID(tmdb)],home)\2\n\t\t\t\t\t\t<param name="onclick2" value="SetFocus(9101)"/>'
+                          rf'\n\t\t\t\t\t\t<param name="onclick3" value="Action(Select)"/>\n\t\t\t\t\t\t<param name="focus_also" value="Control.HasFocus(9101) + {eps}"/>', episodes)
         text = text.replace(play, episodes)
+        back = '<onclick condition="$EXP[Film_Is] | $EXP[Show_IsShow]">SetProperty(mj.home.back,9111,home)</onclick>'
+        for a, b in ((back, f'{back}\n\t\t\t<onclick condition="$EXP[Show_IsShow] + {eps}">SetProperty(mj.home.back,9110,home)</onclick>'),
+                     ('name="focus_also" value="Control.HasFocus(9101)"', f'name="focus_also" value="Control.HasFocus(9101) + !{eps}"')):
+            if text.count(a) != 1:
+                raise SystemExit(f"hero: Home's spotlight no longer has {a}")
+            text = text.replace(a, b)
         swaps = [s for s in swaps if "cover" not in s[0]] + [
             ("button_x_details", "button_x_details_tv"), ("button_x_trailer", "button_x_trailer_tv"),
             # a series: how many seasons, not how long (TMDb seldom knows)
@@ -193,7 +202,7 @@ def hero(sec):
             raise SystemExit(f"hero: Home's spotlight no longer has {a}")
         text = text.replace(a, b)
     text = re.sub(r"\b91(0[1-9]|1[0-2])\b", lambda m: str(base + int(m[1]) - (1 if int(m[1]) < 10 else 0)), text)
-    return re.sub(r"\b(Home_Spot\w+|Home_Rotate\d+|Spotlight(?:Art|Runtime|MPAA|Title))\b", rf"\1_{sec}", text)
+    return re.sub(r"\b(Home_Spot\w+|Home_Rotate\d+|Spotlight(?:Arrows|Art|Runtime|MPAA|Title))\b", rf"\1_{sec}", text)
 
 
 def hub(name, group, page, menu, tv):
@@ -209,7 +218,6 @@ def hub(name, group, page, menu, tv):
         out += (f'\t\t\t<control type="group">\n\t\t\t\t<animation effect="fade" start="100" end="0" time="160" condition="{up}">Conditional</animation>\n'
                 f'\t\t\t\t<include>Home_Spotlight_{sec}</include>\n' + include("Majan_Rule", 4, top="home_row_y", color="$VAR[ColorRuleStrong]") + '\t\t\t</control>\n'
                 f'\t\t\t<control type="group">\n\t\t\t\t<animation effect="fade" start="100" end="0" time="160" condition="!{up}">Conditional</animation>\n')
-    pitch = CARD_PITCH if tv else POSTER_PITCH
     first, body = page[0][1], ""
     for n, (row, i) in enumerate(page):
         last = n == len(page) - 1
@@ -220,12 +228,13 @@ def hub(name, group, page, menu, tv):
             nav["customdown"] = "true" if last else "false"
         else:
             nav["home"] = "false"
+        nav["top_id"] = page[0][1]
         if sec and not n:
             nav["rule"] = up
         body += row_group(row, HUB_H, include(
             "Home_HubCardRow" if row in CARDS else "Home_HubPosterRow", 6, id=i, row=row, top=0, index=info(f"r.{row}.no"),
             label=info(f"r.{row}.title"), sub=info(f"r.{row}.sub"), path=f"$VAR[Home_Path_{row}]", **nav), HUB_PAD)
-    rows_page = page_list(group, HUB_TOP, HUB_H, pitch, body)
+    rows_page = page_list(group, HUB_TOP, HUB_H, HUB_PITCH, body)
     if sec:
         down = "".join(f'\t\t\t\t<animation effect="slide" start="0,0" end="0,{HERO_SHIFT}" time="{t}" tween="cubic" easing="out" '
                        f'condition="!{up} + {m}Skin.HasSetting(majan.reducemotion)">Conditional</animation>\n' for t, m in ((240, "!"), (0, "")))
@@ -358,13 +367,14 @@ def cards():
     """Continue watching and the folders on Home: the card in focus grows (upward: the row stands at the bottom of the screen), those
     beside it make room"""
     cid = "$PARAM[id]"
-    face = lambda on, w, h: g.include("Home_CardFace", 8, id=cid, dim=f"Home_Dim_{cid}", focused="true" if on else "false", **g.one_copy(on, w, h, 1.08))
+    face = lambda on, w, h: g.include("Home_CardFace", 8, id=cid, focused="true" if on else "false", **g.one_copy(cid, on, w, h, (340, 192)))
     line = lambda top, h, font, ink, text, extra="": lambda w: (f'\t\t\t\t\t\t\t\t<control type="label"><top>{top}</top><width>{w}</width><height>{h}</height><font>{font}</font>'
                                                                f'<textcolor>{ink}</textcolor><label>{text}</label>{extra}</control>\n')
     one, two = (line(10, 26, "card_21_bold", "text_primary", "$VAR[Home_CardTitle]", "<visible>!$EXP[Home_IsMoreItem]</visible>"),
                 line(38, 20, "num_14", "text_secondary", "$VAR[Home_CardCode]"))
     return (f'\t<include name="Home_CardCells">\n\t\t<definition>\n'
-            + g.grow_cells(cid, 320, 180, face, lambda w: one(w) + two(w), 296, y=22, grow=1.08, up=True, when=' condition="$PARAM[folders]"')
+            + g.grow_cells(cid, 320, 180, face, lambda w: one(w) + two(w), 300, y=24, big=(340, 192), up=True, when=' condition="$PARAM[folders]"',
+                           over="\t\t\t\t\t\t\t\t<include>Home_CardTags</include>\n", lit=f"$EXP[Home_Dim_{cid}]")
             + "\t\t</definition>\n\t</include>\n")
 
 

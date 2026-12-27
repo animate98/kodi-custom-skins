@@ -190,14 +190,14 @@
 							<width>280</width>
 							<height>60</height>
 							<visible>Control.HasFocus(150)</visible>
-							<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-							<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-							<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-							<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+							<control type="image"><left>0</left><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><right>0</right><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><left>0</left><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><right>0</right><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><left>22</left><right>22</right><top>0</top><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+							<control type="image"><left>22</left><right>22</right><bottom>0</bottom><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+							<control type="image"><top>22</top><bottom>22</bottom><left>0</left><width>22</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
+							<control type="image"><top>22</top><bottom>22</bottom><right>0</right><width>22</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
 						</control>
 					</focusedlayout>
 				</control>
@@ -335,14 +335,14 @@
 							<width>696</width>
 							<height>84</height>
 							<visible>Control.HasFocus(120)</visible>
-							<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-							<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-							<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-							<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-							<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+							<control type="image"><left>0</left><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><right>0</right><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><left>0</left><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><right>0</right><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+							<control type="image"><left>22</left><right>22</right><top>0</top><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+							<control type="image"><left>22</left><right>22</right><bottom>0</bottom><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+							<control type="image"><top>22</top><bottom>22</bottom><left>0</left><width>22</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
+							<control type="image"><top>22</top><bottom>22</bottom><right>0</right><width>22</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
 						</control>
 					</focusedlayout>
 				</control>

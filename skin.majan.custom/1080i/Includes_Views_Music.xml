@@ -17,19 +17,25 @@
 		<param name="focused">false</param>
 		<definition>
 			<control type="group">
+				<include content="Dim_Turn" condition="$PARAM[focused]"><param name="id" value="504"/><param name="when" value="Control.HasFocus(504)"/></include>
+			<control type="group">
 				<left>music_pad</left>
 				<top>music_pad</top>
 				<width>music_tile</width>
 				<height>music_tile</height>
+				<include content="Dim_Beside" condition="!$PARAM[focused]"><param name="id" value="504"/><param name="when" value="Control.HasFocus(504)"/></include>
 				<include condition="$PARAM[focused]">Anim_FocusZoom</include>
 				<include content="Music_Cover">
-					<param name="mask_round" value="masks/square_round8.png"/>
+					<param name="mask_round" value="px/pic_music_tilexmusic_tile.png"/>
 					<param name="parent_icon" value="48"/>
 					<param name="parent_caption" value="true"/>
 				</include>
 				<include content="Majan_FocusFrame" condition="$PARAM[focused]">
+					<param name="mask" value="px/pic_music_tilexmusic_tile.png"/>
 					<param name="visible" value="Control.HasFocus(504)"/>
+					<param name="quick" value="true"/>
 				</include>
+			</control>
 			</control>
 			<control type="label">
 				<left>music_pad</left>
@@ -126,13 +132,15 @@
 				<include condition="$PARAM[focused]">Anim_FocusZoom</include>
 				<include condition="$PARAM[focused]">Music_BigFocusUnderlay</include>
 				<include content="Music_Cover">
-					<param name="mask_round" value="masks/square_round8_large.png"/>
+					<param name="mask_round" value="px/pic_music_bigxmusic_big.png"/>
 					<param name="title" value="$VAR[Music_SongTitle]"/>
 					<param name="parent_icon" value="64"/>
 					<param name="parent_caption" value="true"/>
 				</include>
 				<include content="Majan_FocusFrame" condition="$PARAM[focused]">
+					<param name="mask" value="px/pic_music_bigxmusic_big.png"/>
 					<param name="visible" value="Control.HasFocus(505)"/>
+					<param name="quick" value="true"/>
 				</include>
 			</control>
 		</definition>

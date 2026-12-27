@@ -70,7 +70,8 @@
 	<!-- ============================================================ texture switches -->
 	<!-- (button textures can't take $VAR, so corners / outline weight are picked at window load) -->
 	<include name="Dlg_Tex_DialogButton"><definition>
-		<include content="Dlg_Tex_DialogButton_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_DialogButton_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_DialogButton_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 		<include content="Dlg_Tex_DialogButton_Square" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 	</definition></include>
 	<include name="Dlg_Tex_DialogButton_Square"><definition>
@@ -81,18 +82,26 @@
 		<texturefocus colordiffuse="$VAR[ColorAccent]">px/rect_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
 		<texturenofocus colordiffuse="border_control">px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
 	</definition></include>
+	<include name="Dlg_Tex_DialogButton_Smooth"><definition>
+		<texturefocus colordiffuse="$VAR[ColorAccent]">smooth/px/rect_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
+		<texturenofocus colordiffuse="border_control">smooth/px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
+	</definition></include>
 
 	<!-- Accent frame drawn AT the control rect (stroke sits 1-3px inside), for Kodi-cloned rows -->
 	<include name="Dlg_Tex_RowFocus"><definition>
 		<include content="Dlg_Tex_RowFocus_S2" condition="!Skin.HasSetting(majan.roundedcorners) + !String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 		<include content="Dlg_Tex_RowFocus_S3" condition="!Skin.HasSetting(majan.roundedcorners) + String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
-		<include content="Dlg_Tex_RowFocus_R2" condition="Skin.HasSetting(majan.roundedcorners) + !String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
-		<include content="Dlg_Tex_RowFocus_R3" condition="Skin.HasSetting(majan.roundedcorners) + String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_RowFocus_R2" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners) + !String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_RowFocus_Sm2" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners) + !String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_RowFocus_R3" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners) + String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_RowFocus_Sm3" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners) + String.IsEqual(Skin.String(majan.focusoutline),medium)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 	</definition></include>
 	<include name="Dlg_Tex_RowFocus_S2"><definition><texturefocus colordiffuse="$VAR[ColorAccent]">px/outline_2_$PARAM[w]x$PARAM[h].png</texturefocus></definition></include>
 	<include name="Dlg_Tex_RowFocus_S3"><definition><texturefocus colordiffuse="$VAR[ColorAccent]">px/outline_3_$PARAM[w]x$PARAM[h].png</texturefocus></definition></include>
 	<include name="Dlg_Tex_RowFocus_R2"><definition><texturefocus colordiffuse="$VAR[ColorAccent]">px/outline_2_round_$PARAM[w]x$PARAM[h].png</texturefocus></definition></include>
+	<include name="Dlg_Tex_RowFocus_Sm2"><definition><texturefocus colordiffuse="$VAR[ColorAccent]">smooth/px/outline_2_round_$PARAM[w]x$PARAM[h].png</texturefocus></definition></include>
 	<include name="Dlg_Tex_RowFocus_R3"><definition><texturefocus colordiffuse="$VAR[ColorAccent]">px/outline_3_round_$PARAM[w]x$PARAM[h].png</texturefocus></definition></include>
+	<include name="Dlg_Tex_RowFocus_Sm3"><definition><texturefocus colordiffuse="$VAR[ColorAccent]">smooth/px/outline_3_round_$PARAM[w]x$PARAM[h].png</texturefocus></definition></include>
 
 	<!-- Hairline under a row (texturenofocus of Kodi-cloned rows), and over one. The top rule has its own texture:
 	     flipy turns the picture but not the border, so a flipped row_rule.png stretched the opaque line down the
@@ -254,14 +263,14 @@
 				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<visible>Control.HasFocus($PARAM[list_id])</visible>
-				<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-				<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-				<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-				<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+				<control type="image"><left>0</left><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+				<control type="image"><right>0</right><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+				<control type="image"><left>0</left><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+				<control type="image"><right>0</right><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+				<control type="image"><left>22</left><right>22</right><top>0</top><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+				<control type="image"><left>22</left><right>22</right><bottom>0</bottom><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+				<control type="image"><top>22</top><bottom>22</bottom><left>0</left><width>22</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
+				<control type="image"><top>22</top><bottom>22</bottom><right>0</right><width>22</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
 			</control>
 		</definition>
 	</include>
@@ -959,7 +968,8 @@
 		<aligny>center</aligny>
 		<textoffsetx>0</textoffsetx>
 		<pulseonselect>false</pulseonselect>
-		<include content="Dlg_Tex_Key_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_Key_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_Key_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 		<include content="Dlg_Tex_Key_Square" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 	</definition></include>
 	<include name="Majan_KeyboardFunc"><definition>
@@ -971,7 +981,8 @@
 		<aligny>center</aligny>
 		<textoffsetx>0</textoffsetx>
 		<pulseonselect>false</pulseonselect>
-		<include content="Dlg_Tex_Key_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_Key_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
+		<include content="Dlg_Tex_Key_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 		<include content="Dlg_Tex_Key_Square" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/></include>
 	</definition></include>
 	<!-- Symbols / Caps / Shift state: a small mark in the key's top-right corner, clear of the centred label; the
@@ -992,5 +1003,9 @@
 	<include name="Dlg_Tex_Key_Round"><definition>
 		<texturefocus colordiffuse="$VAR[ColorAccent]">px/rect_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
 		<texturenofocus colordiffuse="hairline_strong">px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
+	</definition></include>
+	<include name="Dlg_Tex_Key_Smooth"><definition>
+		<texturefocus colordiffuse="$VAR[ColorAccent]">smooth/px/rect_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
+		<texturenofocus colordiffuse="hairline_strong">smooth/px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
 	</definition></include>
 </includes>

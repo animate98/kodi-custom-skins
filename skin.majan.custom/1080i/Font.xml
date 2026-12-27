@@ -9,7 +9,6 @@
 		<font><name>display_72</name><filename>MajanDisplay-ExtraBold.ttf</filename><size>72</size><linespacing>0.73</linespacing></font>
 		<font><name>display_68</name><filename>MajanDisplay-ExtraBold.ttf</filename><size>68</size><linespacing>0.73</linespacing></font>
 		<font><name>display_64</name><filename>MajanDisplay-ExtraBold.ttf</filename><size>64</size><linespacing>0.73</linespacing></font>
-		<font><name>ghost_150</name><filename>MajanDisplay-ExtraBold.ttf</filename><size>150</size></font>
 		<font><name>header_34</name><filename>MajanDisplay-ExtraBold.ttf</filename><size>34</size></font>
 		<font><name>display_56</name><filename>MajanDisplay-ExtraBold.ttf</filename><size>56</size></font>
 		<font><name>display_48</name><filename>MajanDisplay-ExtraBold.ttf</filename><size>48</size><linespacing>0.75</linespacing></font>
@@ -60,7 +59,6 @@
 		<font><name>display_72</name><filename>arial.ttf</filename><size>72</size><linespacing>0.73</linespacing></font>
 		<font><name>display_68</name><filename>arial.ttf</filename><size>68</size><linespacing>0.73</linespacing></font>
 		<font><name>display_64</name><filename>arial.ttf</filename><size>64</size><linespacing>0.73</linespacing></font>
-		<font><name>ghost_150</name><filename>arial.ttf</filename><size>150</size></font>
 		<font><name>header_34</name><filename>arial.ttf</filename><size>34</size></font>
 		<font><name>display_56</name><filename>arial.ttf</filename><size>56</size></font>
 		<font><name>display_48</name><filename>arial.ttf</filename><size>48</size><linespacing>0.75</linespacing></font>

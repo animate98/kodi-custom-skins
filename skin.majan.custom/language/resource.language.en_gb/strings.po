@@ -433,15 +433,15 @@ msgid "Square"
 msgstr ""
 
 msgctxt "#31460"
-msgid "Slightly rounded"
+msgid "Rounded"
 msgstr ""
 
 msgctxt "#31461"
-msgid "Focus outline"
+msgid "Focus"
 msgstr ""
 
 msgctxt "#31462"
-msgid "The line around your pick"
+msgid "How your pick stands out"
 msgstr ""
 
 msgctxt "#31463"
@@ -705,7 +705,7 @@ msgid "Left and Right choose. The text on it stays dark, so every colour is easy
 msgstr ""
 
 msgctxt "#31528"
-msgid "Square or slightly rounded corners on posters, episode pictures and buttons."
+msgid "Square, slightly rounded, or larger and softer corners on posters, episode pictures and buttons."
 msgstr ""
 
 msgctxt "#31529"
@@ -713,7 +713,7 @@ msgid "The skin reloads, which takes a few seconds."
 msgstr ""
 
 msgctxt "#31530"
-msgid "The line around the poster you're on. With Off it still grows, so you never lose your place; buttons and lists keep their line."
+msgid "The poster you're on always grows. Thin and Medium also draw a line around it, Light shines on it from above. Buttons and lists keep their line."
 msgstr ""
 
 msgctxt "#31531"
@@ -2542,4 +2542,32 @@ msgstr ""
 
 msgctxt "#31125"
 msgid "Shows the title in its own lettering in the corner of the big picture on Home, Movies and TV shows. A title without such lettering shows only the picture."
+msgstr ""
+
+msgctxt "#31126"
+msgid "UP NEXT"
+msgstr ""
+
+msgctxt "#31127"
+msgid "Smooth"
+msgstr ""
+
+msgctxt "#31128"
+msgid "Preview  ·  Smooth"
+msgstr ""
+
+msgctxt "#31129"
+msgid "Light"
+msgstr ""
+
+msgctxt "#31130"
+msgid "Dim the others"
+msgstr ""
+
+msgctxt "#31131"
+msgid "Your pick stays bright"
+msgstr ""
+
+msgctxt "#31132"
+msgid "Darkens every poster but the one you're on, whatever Focus is set to."
 msgstr ""

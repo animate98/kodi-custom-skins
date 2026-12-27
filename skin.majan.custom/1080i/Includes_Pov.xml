@@ -41,8 +41,8 @@
 		<include content="Majan_TopBar"><param name="index_on" value="false"/><param name="title" value="Play"/></include>
 		<control type="group">
 			<left>page_margin</left><top>content_top</top><width>vidview_hero_w</width><height>vidview_hero_h</height>
-			<include content="VidView_ArtFallback"><param name="mask" value="masks/poster_round8_xl.png"/><param name="label_visible" value="false"/></include>
-			<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.cover.poster)]"/><param name="mask" value="masks/poster_round8_xl.png"/><param name="fade" value="0"/></include>
+			<include content="VidView_ArtFallback"><param name="mask" value="px/pic_520x780.png"/><param name="label_visible" value="false"/></include>
+			<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.cover.poster)]"/><param name="mask" value="px/pic_520x780.png"/><param name="fade" value="0"/></include>
 		</control>
 		<control type="label"><left>680</left><top>168</top><width>1144</width><height>22</height><align>left</align><aligny>center</aligny><font>mono_15</font><textcolor>$VAR[ColorAccent]</textcolor><label>Looking for sources</label></control>
 		<control type="label"><left>680</left><top>196</top><width>1144</width><height>74</height><align>left</align><aligny>center</aligny><font>display_64</font><textcolor>text_primary</textcolor><label>$INFO[Window(Home).Property(mj.cover.title)]</label></control>

@@ -51,11 +51,12 @@ KB_H = 6 * (KEY_H + KEY_GAP)                            # 36 keys: a-z, 0-9
 FN_W = (KB_W - KEY_GAP) // 2
 RX = LEFT + KB_W + 56
 RW = LEFT + WIDTH - RX
+PAST = 56                                               # a row ends past the screen: Kodi cuts a card before it shrinks it
 PW, PH, PITCH = 144, 216, 164                           # seven posters, column edge to margin
-ITEM_X, PAD = 16, 22                                    # Home_PosterItem's place in its cell (home_item_x, home_list_pad)
-ITEM_H = PAD + PH + 64
+ITEM_X, PAD, SIDE = 16, 24, 4                           # Home_PosterItem's place in its cell (home_item_x, home_list_pad), home_list_o
+ITEM_H = PAD + PH + 68
 SORT_Y, SORT_H = 236, 40                                # subnav_h
-ROWS = [(9101, "$LOCALIZE[342]", "movies", 292), (9102, "$LOCALIZE[20343]", "tvshows", 656)]
+ROWS = [(9101, "$LOCALIZE[342]", "movies", 292), (9102, "$LOCALIZE[20343]", "tvshows", 648)]
 PEOPLE, PEOPLE_Y, PEOPLE_H = 9103, 288, 84             # the people it finds: a row of names above the films, only when there are any
 FACE_W, FACE_H, CHIP_W = 40, 60, 288
 MAX_LEN = 60                                            # Delete steps back up to this many characters
@@ -186,8 +187,8 @@ def row(cid, name, media, y):
         return f'''				<include content="Home_PosterItem">
 					<param name="id" value="{cid}"/><param name="w" value="{PW}"/><param name="h" value="{PH}"/><param name="dim" value="Show_Dim"/>{'<param name="focused" value="true"/>' if on else ""}
 				</include>
-				<control type="label"><left>home_item_x</left><top>{PAD + PH + 14}</top><width>{PW}</width><height>24</height><font>small_19_bold</font><textcolor>{ink}</textcolor><label>$INFO[ListItem.Label]</label></control>
-				<control type="label"><left>home_item_x</left><top>{PAD + PH + 40}</top><width>{PW}</width><height>20</height><font>mono_14</font><textcolor>{ink2}</textcolor><label>$INFO[ListItem.Year]</label></control>
+				<control type="label"><left>home_item_x</left><top>{PAD + PH + 20}</top><width>{PW}</width><height>24</height><font>small_19_bold</font><textcolor>{ink}</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="label"><left>home_item_x</left><top>{PAD + PH + 44}</top><width>{PW}</width><height>20</height><font>mono_14</font><textcolor>{ink2}</textcolor><label>$INFO[ListItem.Year]</label></control>
 '''
     pick = "".join(f'\t\t\t<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">{a}</onclick>\n' for a in (
         "SetProperty(watchparty.new.type,movie,home)", "SetProperty(watchparty.new.imdb,$INFO[ListItem.IMDBNumber],home)",
@@ -209,7 +210,7 @@ def row(cid, name, media, y):
 			<font>mono_14</font><textcolor>text_secondary</textcolor><label>{detail}</label><visible>Control.HasFocus({cid})</visible>
 		</control>
 {say("$LOCALIZE[31235]", f"![{settled}]")}{say(f"$LOCALIZE[31238] “$INFO[{Q}]”", settled)}		<control type="list" id="{cid}">
-			<left>{RX - ITEM_X}</left><top>{top - PAD}</top><width>{1920 - RX + ITEM_X}</width><height>{ITEM_H}</height>
+			<left>{RX - ITEM_X - SIDE}</left><offsetx>home_list_o</offsetx><top>{top - PAD}</top><width>{1920 - RX + ITEM_X + SIDE + PAST}</width><height>{ITEM_H}</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
 			{nav}
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
@@ -233,13 +234,13 @@ def people():
     """names with a face; OK opens the person's page. The films and shows make room for it"""
     def item(on):
         ink = "$VAR[Search_PersonInk]" if on else "text_primary"
-        ring = f'''						<include content="Majan_FocusFrameAlways"><param name="visible" value="Control.HasFocus({PEOPLE})"/></include>
+        ring = f'''						<include content="Majan_FocusFrameAlways"><param name="size" value="Small"/><param name="visible" value="Control.HasFocus({PEOPLE})"/></include>
 ''' if on else ""
         return f'''				<control type="group">
 					<left>12</left><top>8</top><width>{CHIP_W - 24}</width><height>{FACE_H}</height>
-					<control type="image"><width>{FACE_W}</width><height>{FACE_H}</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
+					<control type="image"><width>{FACE_W}</width><height>{FACE_H}</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 					<control type="group"><width>{FACE_W}</width><height>{FACE_H}</height>
-						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/></include>
+						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="mask" value="px/pic_{FACE_W}x{FACE_H}.png"/></include>
 {ring}					</control>
 					<control type="label"><left>{FACE_W + 16}</left><top>3</top><width>{CHIP_W - 24 - FACE_W - 16}</width><height>28</height><font>card_21_bold</font><textcolor>{ink}</textcolor><label>$INFO[ListItem.Label]</label></control>
 					<control type="label"><left>{FACE_W + 16}</left><top>31</top><width>{CHIP_W - 24 - FACE_W - 16}</width><height>26</height><font>card_21</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label2]</label></control>
@@ -323,8 +324,8 @@ def includes():
     out += variable("Search_Sub", ("$EXP[PartyPick]", "$LOCALIZE[31816]"), (None, "Films, shows and people"))
     out += variable("Search_ToResults", (has(PEOPLE), f"SetFocus({PEOPLE})"), (has(9101), "SetFocus(9101)"), (has(9102), "SetFocus(9102)"), (None, "SetFocus(9312)"))
     out += variable("Search_KeyInk", ("Control.HasFocus(9300)", "ink"), (None, "text_primary"))
-    out += variable("Search_KeyFill", ("$EXP[IsRounded]", key_px("rect_round8")), (None, "common/white.png"))
-    out += variable("Search_KeyOutline", ("$EXP[IsRounded]", key_px("rect_outline_1_round8")), (None, key_px("rect_outline_1")))
+    out += variable("Search_KeyFill", ("$EXP[IsSmooth]", "smooth/" + key_px("rect_round8")), ("$EXP[IsRounded]", key_px("rect_round8")), (None, "common/white.png"))
+    out += variable("Search_KeyOutline", ("$EXP[IsSmooth]", "smooth/" + key_px("rect_outline_1_round8")), ("$EXP[IsRounded]", key_px("rect_outline_1_round8")), (None, key_px("rect_outline_1")))
     for cid, *_ in ROWS:
         out += variable(f"Search_Ink{cid}", (f"Control.HasFocus({cid})", "text_primary"), (None, "text_secondary"))
     for n, (val, _label) in enumerate(SORTS):

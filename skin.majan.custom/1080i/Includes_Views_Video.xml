@@ -16,7 +16,7 @@
 
 	Settings read (SETTINGS.md): majan.watchedmarkers ($EXP[ShowUnwatchedMarkers]/[ShowWatchedMarkers]),
 	majan.roundedcorners (include conditions; toggling runs ReloadSkin), majan.artbackground
-	($EXP[ArtBackgroundOn]), majan.focusoutline ($VAR[FocusFrame]).
+	($EXP[ArtBackgroundOn]), majan.focusoutline ($VAR[FocusFramePic_c]).
 	Prefix: VidView_ (variables, expressions, includes), vidview_ (constants).
 -->
 <includes>
@@ -41,8 +41,6 @@
 	<constant name="vidview_big_w">330</constant>             <!-- Big Poster -->
 	<constant name="vidview_big_h">495</constant>
 	<constant name="vidview_big_pitch">354</constant>
-	<constant name="vidview_big_marker">14</constant>
-	<constant name="vidview_big_tab">24</constant>
 	<constant name="vidview_bigstill_w">768</constant>        <!-- Big Poster for episodes ("Big still", 1.0.18) -->
 	<constant name="vidview_bigstill_h">432</constant>
 	<constant name="vidview_bigstill_pitch">792</constant>
@@ -363,14 +361,14 @@
 					<top>0</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="hairline_strong" flipx="true" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutline_h]</texture></control>
-					<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutline_h]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="hairline_strong">$VAR[ButtonOutline_v]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutline_v]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>34</width><height>34</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>34</width><height>34</height><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="hairline_strong" flipx="true" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><left>34</left><right>34</right><top>0</top><height>34</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutlinePic_h]</texture></control>
+					<control type="image"><left>34</left><right>34</right><bottom>0</bottom><height>34</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutlinePic_h]</texture></control>
+					<control type="image"><top>34</top><bottom>34</bottom><left>0</left><width>34</width><texture colordiffuse="hairline_strong">$VAR[ButtonOutlinePic_v]</texture></control>
+					<control type="image"><top>34</top><bottom>34</bottom><right>0</right><width>34</width><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutlinePic_v]</texture></control>
 				</control>
 				<control type="image">
 					<centerleft>50%</centerleft>
@@ -401,7 +399,7 @@
 	     params: list, offset (-1 previous / 1, 2 ... ahead), left, top, width, height, mask, tex -->
 	<include name="VidView_SlotDim">
 		<param name="tex">vidview/dim_ahead.png</param>
-		<param name="mask">masks/poster_round8.png</param>
+		<param name="mask">px/pic_poster_m_wxposter_m_h.png</param>
 		<definition>
 			<control type="group">
 				<left>$PARAM[left]</left>
@@ -409,9 +407,13 @@
 				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<visible>!String.IsEmpty(Container($PARAM[list]).ListItemNoWrap($PARAM[offset]).Label)</visible>
-				<include content="VidView_SlotDimRound" condition="Skin.HasSetting(majan.roundedcorners)">
+				<include content="VidView_SlotDimRound" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">
 					<param name="tex" value="$PARAM[tex]"/>
 					<param name="mask" value="$PARAM[mask]"/>
+				</include>
+				<include content="VidView_SlotDimRound" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">
+					<param name="tex" value="$PARAM[tex]"/>
+					<param name="mask" value="smooth/$PARAM[mask]"/>
 				</include>
 				<include content="VidView_SlotDimSquare" condition="!Skin.HasSetting(majan.roundedcorners)">
 					<param name="tex" value="$PARAM[tex]"/>
@@ -445,7 +447,7 @@
 	<!-- Raised fallback block + title for missing art (DESIGN 6). Sits under the artwork.
 	     params: mask (rounded-mode mask), label, label_visible -->
 	<include name="VidView_ArtFallback">
-		<param name="mask">masks/poster_round8.png</param>
+		<param name="mask">px/pic_poster_m_wxposter_m_h.png</param>
 		<param name="label">$INFO[ListItem.Label]</param>
 		<param name="label_visible">String.IsEmpty(ListItem.Art(poster))</param>
 		<param name="parent_icon">40</param>
@@ -461,8 +463,11 @@
 			<right>0</right>
 			<bottom>0</bottom>
 			<visible>!ListItem.IsParentFolder</visible>
-			<include content="VidView_ArtFallbackRound" condition="Skin.HasSetting(majan.roundedcorners)">
+			<include content="VidView_ArtFallbackRound" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">
 				<param name="mask" value="$PARAM[mask]"/>
+			</include>
+			<include content="VidView_ArtFallbackRound" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">
+				<param name="mask" value="smooth/$PARAM[mask]"/>
 			</include>
 			<include condition="!Skin.HasSetting(majan.roundedcorners)">VidView_ArtFallbackSquare</include>
 			<control type="label">
@@ -481,7 +486,7 @@
 		</definition>
 	</include>
 	<include name="VidView_ArtFallbackRound">
-		<param name="mask">masks/poster_round8.png</param>
+		<param name="mask">px/pic_poster_m_wxposter_m_h.png</param>
 		<definition>
 			<control type="image">
 				<left>0</left>
@@ -506,15 +511,23 @@
 	     params: art, mask (rounded mode), color (dim diffuse, default white), visible, aspect, fade -->
 	<include name="VidView_ArtImage">
 		<param name="art">$INFO[ListItem.Art(poster)]</param>
-		<param name="mask">masks/poster_round8.png</param>
+		<param name="mask">px/pic_poster_m_wxposter_m_h.png</param>
 		<param name="color">white</param>
 		<param name="visible">true</param>
 		<param name="aspect">scale</param>
 		<param name="fade">0</param>
 		<definition>
-			<include content="VidView_ArtImageRound" condition="Skin.HasSetting(majan.roundedcorners)">
+			<include content="VidView_ArtImageRound" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">
 				<param name="art" value="$PARAM[art]"/>
 				<param name="mask" value="$PARAM[mask]"/>
+				<param name="color" value="$PARAM[color]"/>
+				<param name="visible" value="$PARAM[visible]"/>
+				<param name="aspect" value="$PARAM[aspect]"/>
+				<param name="fade" value="$PARAM[fade]"/>
+			</include>
+			<include content="VidView_ArtImageRound" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">
+				<param name="art" value="$PARAM[art]"/>
+				<param name="mask" value="smooth/$PARAM[mask]"/>
 				<param name="color" value="$PARAM[color]"/>
 				<param name="visible" value="$PARAM[visible]"/>
 				<param name="aspect" value="$PARAM[aspect]"/>
@@ -536,7 +549,7 @@
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<aspectratio>$PARAM[aspect]</aspectratio>
+				<aspectratio scalediffuse="false">$PARAM[aspect]</aspectratio>
 				<fadetime>$PARAM[fade]</fadetime>
 				<texture background="true" diffuse="$PARAM[mask]" colordiffuse="$PARAM[color]">$PARAM[art]</texture>
 				<visible>$PARAM[visible]</visible>
@@ -550,7 +563,7 @@
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<aspectratio>$PARAM[aspect]</aspectratio>
+				<aspectratio scalediffuse="false">$PARAM[aspect]</aspectratio>
 				<fadetime>$PARAM[fade]</fadetime>
 				<texture background="true" colordiffuse="$PARAM[color]">$PARAM[art]</texture>
 				<visible>$PARAM[visible]</visible>
@@ -563,61 +576,22 @@
 	     is never invisible. param id: container id -->
 	<include name="VidView_PosterFocus">
 		<definition>
-			<control type="group">
-				<left>focus_out</left>
-				<top>focus_out</top>
-				<right>focus_out</right>
-				<bottom>focus_out</bottom>
-				<visible>Control.HasFocus($PARAM[id])</visible>
-				<include>Anim_FocusFrame</include>
-				<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrame_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrame_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrame_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrame_c]</texture></control>
-				<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrame_h]</texture></control>
-				<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrame_h]</texture></control>
-				<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrame_v]</texture></control>
-				<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrame_v]</texture></control>
-			</control>
-			<control type="group">
-				<left>focus_out</left>
-				<top>focus_out</top>
-				<right>focus_out</right>
-				<bottom>focus_out</bottom>
-				<visible>Control.HasFocus($PARAM[id]) + $EXP[FocusOutlineOff] + $EXP[ReduceMotion]</visible>
-				<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-				<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-				<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-				<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-				<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
-			</control>
+			<include content="Majan_FocusFrame"><param name="mask" value="$PARAM[mask]"/><param name="visible" value="Control.HasFocus($PARAM[id])"/><param name="quick" value="true"/></include>
 		</definition>
 	</include>
-	<!-- Grid/row tiles that don't zoom by design get a 4% zoom only when the outline is Off (DESIGN 7.2) -->
-	<include name="VidView_FocusZoomIfNoOutline">
-		<animation type="Focus" reversible="true" condition="$EXP[FocusOutlineOff] + !$EXP[ReduceMotion]">
+	<!-- Grid/row tiles: a smaller zoom, 4% -->
+	<include name="VidView_FocusZoom">
+		<animation type="Focus" reversible="true" condition="!$EXP[ReduceMotion]">
 			<effect type="zoom" start="100" end="104" center="auto" time="150" tween="cubic" easing="out"/>
 		</animation>
 	</include>
 
 	<!-- ============================================================== watched markers -->
 
-	<!-- Movies / episodes / sets (DESIGN 7.3). Inside the art group. params: marker, tab -->
+	<!-- Movies / episodes / sets (DESIGN 7.3). Inside the art group -->
 	<include name="VidView_Markers">
-		<param name="marker">marker_s</param>
-		<param name="tab">marker_tab</param>
-		<definition>
-			<include content="VidView_MarkersRound" condition="Skin.HasSetting(majan.roundedcorners)">
-				<param name="marker" value="$PARAM[marker]"/>
-				<param name="tab" value="$PARAM[tab]"/>
-			</include>
-			<include content="VidView_MarkersSquare" condition="!Skin.HasSetting(majan.roundedcorners)">
-				<param name="marker" value="$PARAM[marker]"/>
-				<param name="tab" value="$PARAM[tab]"/>
-			</include>
+			<include content="Majan_MarkUnwatched"><param name="visible" value="$EXP[ShowUnwatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched]] | [String.IsEqual(ListItem.DBType,set) + !$EXP[VidView_SetDone]]]"/></include>
+			<include content="Majan_MarkWatched"><param name="visible" value="$EXP[ShowWatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]] | $EXP[VidView_SetDone]]"/></include>
 			<!-- in progress: 4px accent bar on the bottom edge -->
 			<control type="progress">
 				<left>0</left>
@@ -627,49 +601,37 @@
 				<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
 				<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
 				<info>ListItem.PercentPlayed</info>
-				<visible>$EXP[ShowUnwatchedMarkers] + ListItem.IsResumable + !$EXP[VidView_IsFolderType]</visible>
+				<visible>[$EXP[ShowUnwatchedMarkers] + ListItem.IsResumable + !$EXP[VidView_IsFolderType]] + !$EXP[IsSmooth]</visible>
 			</control>
-		</definition>
+			<control type="progress">
+				<left>16</left>
+				<right>16</right>
+				<bottom>12</bottom>
+				<height>progress_h</height>
+				<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
+				<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
+				<info>ListItem.PercentPlayed</info>
+				<visible>[$EXP[ShowUnwatchedMarkers] + ListItem.IsResumable + !$EXP[VidView_IsFolderType]] + $EXP[IsSmooth]</visible>
+			</control>
 	</include>
+	<!-- the poster wall: its posters are square whatever Corners says -->
 	<include name="VidView_MarkersSquare">
-		<definition>
 			<control type="image">
 				<right>0</right>
 				<top>0</top>
-				<width>$PARAM[marker]</width>
-				<height>$PARAM[marker]</height>
+				<width>marker_s</width>
+				<height>marker_s</height>
 				<texture colordiffuse="$VAR[ColorAccent]">markers/unwatched.png</texture>
 				<visible>$EXP[ShowUnwatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched]] | [String.IsEqual(ListItem.DBType,set) + !$EXP[VidView_SetDone]]]</visible>
 			</control>
 			<control type="image">
 				<right>0</right>
 				<top>0</top>
-				<width>$PARAM[tab]</width>
-				<height>$PARAM[tab]</height>
+				<width>marker_tab</width>
+				<height>marker_tab</height>
 				<texture>markers/watched.png</texture>
 				<visible>$EXP[ShowWatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]] | $EXP[VidView_SetDone]]</visible>
 			</control>
-		</definition>
-	</include>
-	<include name="VidView_MarkersRound">
-		<definition>
-			<control type="image">
-				<right>8</right>
-				<top>8</top>
-				<width>$PARAM[marker]</width>
-				<height>$PARAM[marker]</height>
-				<texture colordiffuse="$VAR[ColorAccent]">markers/unwatched_round.png</texture>
-				<visible>$EXP[ShowUnwatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched]] | [String.IsEqual(ListItem.DBType,set) + !$EXP[VidView_SetDone]]]</visible>
-			</control>
-			<control type="image">
-				<right>6</right>
-				<top>6</top>
-				<width>$PARAM[tab]</width>
-				<height>$PARAM[tab]</height>
-				<texture>markers/watched_round.png</texture>
-				<visible>$EXP[ShowWatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]] | $EXP[VidView_SetDone]]</visible>
-			</control>
-		</definition>
 	</include>
 
 	<!-- TV shows / seasons: unwatched count tab, watched/total bar, check when complete (SPEC 6).
@@ -677,6 +639,7 @@
 	<include name="VidView_TVMarkers">
 		<include condition="Skin.HasSetting(majan.roundedcorners)">VidView_TVMarkersRound</include>
 		<include condition="!Skin.HasSetting(majan.roundedcorners)">VidView_TVMarkersSquare</include>
+		<include content="Majan_MarkWatched"><param name="visible" value="$EXP[ShowWatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVDone]"/></include>
 		<control type="progress">
 			<left>0</left>
 			<right>0</right>
@@ -685,7 +648,17 @@
 			<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
 			<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
 			<info>ListItem.Property(WatchedEpisodePercent)</info>
-			<visible>$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVStarted]</visible>
+			<visible>[$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVStarted]] + !$EXP[IsSmooth]</visible>
+		</control>
+		<control type="progress">
+			<left>16</left>
+			<right>16</right>
+			<bottom>12</bottom>
+			<height>progress_h</height>
+			<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
+			<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
+			<info>ListItem.Property(WatchedEpisodePercent)</info>
+			<visible>[$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVStarted]] + $EXP[IsSmooth]</visible>
 		</control>
 	</include>
 	<include name="VidView_TVMarkersSquare">
@@ -705,39 +678,23 @@
 			<visible>$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),99)</visible>
 			<include>VidView_CountTab</include>
 		</control>
-		<control type="image">
-			<right>0</right>
-			<top>0</top>
-			<width>marker_tab</width>
-			<height>marker_tab</height>
-			<texture>markers/watched.png</texture>
-			<visible>$EXP[ShowWatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVDone]</visible>
-		</control>
 	</include>
 	<include name="VidView_TVMarkersRound">
 		<control type="group">
-			<right>6</right>
-			<top>6</top>
+			<right>8</right>
+			<top>8</top>
 			<width>34</width>
 			<height>26</height>
 			<visible>$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsLess(ListItem.Property(UnWatchedEpisodes),100)</visible>
 			<include>VidView_CountTabRound</include>
 		</control>
 		<control type="group">
-			<right>6</right>
-			<top>6</top>
+			<right>8</right>
+			<top>8</top>
 			<width>44</width>
 			<height>26</height>
 			<visible>$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),99)</visible>
 			<include>VidView_CountTabRound</include>
-		</control>
-		<control type="image">
-			<right>6</right>
-			<top>6</top>
-			<width>marker_tab</width>
-			<height>marker_tab</height>
-			<texture>markers/watched_round.png</texture>
-			<visible>$EXP[ShowWatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVDone]</visible>
 		</control>
 	</include>
 	<include name="VidView_CountTab">
@@ -1183,13 +1140,13 @@
 				<width>vidview_hero_w</width>
 				<height>vidview_hero_h</height>
 				<include content="VidView_ArtFallback">
-					<param name="mask" value="masks/poster_round8_xl.png"/>
+					<param name="mask" value="px/pic_vidview_hero_wxvidview_hero_h.png"/>
 					<param name="parent_icon" value="96"/>
 					<param name="parent_caption" value="true"/>
 				</include>
 				<include content="VidView_ArtImage">
 					<param name="art" value="$INFO[ListItem.Art(poster)]"/>
-					<param name="mask" value="masks/poster_round8_xl.png"/>
+					<param name="mask" value="px/pic_vidview_hero_wxvidview_hero_h.png"/>
 					<param name="fade" value="120"/>
 				</include>
 			</control>
@@ -1323,10 +1280,11 @@
 						<width>vidview_strip_w</width>
 						<height>vidview_strip_h</height>
 						<include content="VidView_ArtFallback">
+							<param name="mask" value="px/pic_vidview_strip_wxvidview_strip_h.png"/>
 							<param name="label_visible" value="false"/>
 							<param name="parent_icon" value="28"/>
 						</include>
-						<include content="VidView_ArtImage"/>
+						<include content="VidView_ArtImage"><param name="mask" value="px/pic_vidview_strip_wxvidview_strip_h.png"/></include>
 					</control>
 				</itemlayout>
 				<focusedlayout width="vidview_strip_pitch" height="170">
@@ -1335,11 +1293,13 @@
 						<width>vidview_strip_w</width>
 						<height>vidview_strip_h</height>
 						<include content="VidView_ArtFallback">
+							<param name="mask" value="px/pic_vidview_strip_wxvidview_strip_h.png"/>
 							<param name="label_visible" value="false"/>
 							<param name="parent_icon" value="28"/>
 						</include>
-						<include content="VidView_ArtImage"/>
+						<include content="VidView_ArtImage"><param name="mask" value="px/pic_vidview_strip_wxvidview_strip_h.png"/></include>
 						<include content="VidView_PosterFocus">
+							<param name="mask" value="px/pic_vidview_strip_wxvidview_strip_h.png"/>
 							<param name="id" value="500"/>
 						</include>
 					</control>
@@ -1347,6 +1307,7 @@
 			</control>
 			<!-- strip dimming: slot 1 = previous (dim_passed), slots 3+ = ahead (dim_ahead) -->
 			<include content="VidView_SlotDim">
+				<param name="mask" value="px/pic_vidview_strip_wxvidview_strip_h.png"/>
 				<param name="list" value="500"/>
 				<param name="offset" value="-1"/>
 				<param name="tex" value="vidview/dim_passed.png"/>
@@ -1378,6 +1339,7 @@
 	<include name="VidView_StripDimAhead">
 		<definition>
 			<include content="VidView_SlotDim">
+				<param name="mask" value="px/pic_vidview_strip_wxvidview_strip_h.png"/>
 				<param name="list" value="500"/>
 				<param name="offset" value="$PARAM[offset]"/>
 				<param name="left" value="$PARAM[left]"/>
@@ -1439,6 +1401,7 @@
 						<include>Anim_FocusZoom</include>
 						<include content="VidView_BigStill"/>
 						<include content="VidView_PosterFocus">
+							<param name="mask" value="px/pic_vidview_bigstill_wxvidview_bigstill_h.png"/>
 							<param name="id" value="501"/>
 						</include>
 					</control>
@@ -1449,17 +1412,14 @@
 						<width>vidview_big_w</width>
 						<height>vidview_big_h</height>
 						<include content="VidView_ArtFallback">
-							<param name="mask" value="masks/poster_round8_large.png"/>
+							<param name="mask" value="px/pic_vidview_big_wxvidview_big_h.png"/>
 							<param name="parent_icon" value="64"/>
 							<param name="parent_caption" value="true"/>
 						</include>
 						<include content="VidView_ArtImage">
-							<param name="mask" value="masks/poster_round8_large.png"/>
+							<param name="mask" value="px/pic_vidview_big_wxvidview_big_h.png"/>
 						</include>
-						<include content="VidView_Markers">
-							<param name="marker" value="vidview_big_marker"/>
-							<param name="tab" value="vidview_big_tab"/>
-						</include>
+						<include>VidView_Markers</include>
 						<include>VidView_TVMarkers</include>
 					</control>
 				</itemlayout>
@@ -1470,19 +1430,17 @@
 						<height>vidview_big_h</height>
 						<include>Anim_FocusZoom</include>
 						<include content="VidView_ArtFallback">
-							<param name="mask" value="masks/poster_round8_large.png"/>
+							<param name="mask" value="px/pic_vidview_big_wxvidview_big_h.png"/>
 							<param name="parent_icon" value="64"/>
 							<param name="parent_caption" value="true"/>
 						</include>
 						<include content="VidView_ArtImage">
-							<param name="mask" value="masks/poster_round8_large.png"/>
+							<param name="mask" value="px/pic_vidview_big_wxvidview_big_h.png"/>
 						</include>
-						<include content="VidView_Markers">
-							<param name="marker" value="vidview_big_marker"/>
-							<param name="tab" value="vidview_big_tab"/>
-						</include>
+						<include>VidView_Markers</include>
 						<include>VidView_TVMarkers</include>
 						<include content="VidView_PosterFocus">
+							<param name="mask" value="px/pic_vidview_big_wxvidview_big_h.png"/>
 							<param name="id" value="501"/>
 						</include>
 					</control>
@@ -1495,7 +1453,7 @@
 					<param name="list" value="501"/>
 					<param name="offset" value="-1"/>
 					<param name="tex" value="vidview/dim_passed.png"/>
-					<param name="mask" value="masks/poster_round8_large.png"/>
+					<param name="mask" value="px/pic_vidview_big_wxvidview_big_h.png"/>
 					<param name="left" value="page_margin"/>
 					<param name="top" value="160"/>
 					<param name="width" value="vidview_big_w"/>
@@ -1512,7 +1470,7 @@
 					<param name="list" value="501"/>
 					<param name="offset" value="-1"/>
 					<param name="tex" value="vidview/dim_passed.png"/>
-					<param name="mask" value="masks/landscape_round8.png"/>
+					<param name="mask" value="px/pic_vidview_bigstill_wxvidview_bigstill_h.png"/>
 					<param name="left" value="-342"/>
 					<param name="top" value="223"/>
 					<param name="width" value="vidview_bigstill_w"/>
@@ -1521,7 +1479,7 @@
 				<include content="VidView_SlotDim">
 					<param name="list" value="501"/>
 					<param name="offset" value="1"/>
-					<param name="mask" value="masks/landscape_round8.png"/>
+					<param name="mask" value="px/pic_vidview_bigstill_wxvidview_bigstill_h.png"/>
 					<param name="left" value="1242"/>
 					<param name="top" value="223"/>
 					<param name="width" value="vidview_bigstill_w"/>
@@ -1648,7 +1606,7 @@
 	     the title on the raised block, never an empty frame), the still, the watched markers -->
 	<include name="VidView_BigStill">
 		<include content="VidView_ArtFallback">
-			<param name="mask" value="masks/landscape_round8.png"/>
+			<param name="mask" value="px/pic_vidview_bigstill_wxvidview_bigstill_h.png"/>
 			<param name="label" value="$VAR[VidView_ItemTitle]"/>
 			<param name="label_visible" value="true"/>
 			<param name="parent_icon" value="64"/>
@@ -1656,19 +1614,16 @@
 		</include>
 		<include content="VidView_ArtImage">
 			<param name="art" value="$VAR[VidView_StillArt]"/>
-			<param name="mask" value="masks/landscape_round8.png"/>
+			<param name="mask" value="px/pic_vidview_bigstill_wxvidview_bigstill_h.png"/>
 		</include>
-		<include content="VidView_Markers">
-			<param name="marker" value="vidview_big_marker"/>
-			<param name="tab" value="vidview_big_tab"/>
-		</include>
+		<include>VidView_Markers</include>
 	</include>
 	<include name="VidView_BigDimAhead">
 		<definition>
 			<include content="VidView_SlotDim">
 				<param name="list" value="501"/>
 				<param name="offset" value="$PARAM[offset]"/>
-				<param name="mask" value="masks/poster_round8_large.png"/>
+				<param name="mask" value="px/pic_vidview_big_wxvidview_big_h.png"/>
 				<param name="left" value="$PARAM[left]"/>
 				<param name="top" value="160"/>
 				<param name="width" value="vidview_big_w"/>
@@ -1792,24 +1747,29 @@
 						<top>8</top>
 						<width>vidview_wall_w</width>
 						<height>vidview_wall_h</height>
-						<include content="VidView_ArtFallback"/>
-						<include content="VidView_ArtImage"/>
+						<include content="Dim_Beside"><param name="id" value="502"/><param name="when" value="Control.HasFocus(502)"/></include>
+						<include content="VidView_ArtFallback"><param name="mask" value="px/pic_vidview_wall_wxvidview_wall_h.png"/></include>
+						<include content="VidView_ArtImage"><param name="mask" value="px/pic_vidview_wall_wxvidview_wall_h.png"/></include>
 						<include>VidView_TVMarkers</include>
 					</control>
 				</itemlayout>
 				<focusedlayout width="vidview_wall_pitch_x" height="vidview_wall_pitch_y">
 					<control type="group">
+						<include content="Dim_Turn"><param name="id" value="502"/><param name="when" value="Control.HasFocus(502)"/></include>
+					<control type="group">
 						<left>8</left>
 						<top>8</top>
 						<width>vidview_wall_w</width>
 						<height>vidview_wall_h</height>
-						<include>VidView_FocusZoomIfNoOutline</include>
-						<include content="VidView_ArtFallback"/>
-						<include content="VidView_ArtImage"/>
+						<include>VidView_FocusZoom</include>
+						<include content="VidView_ArtFallback"><param name="mask" value="px/pic_vidview_wall_wxvidview_wall_h.png"/></include>
+						<include content="VidView_ArtImage"><param name="mask" value="px/pic_vidview_wall_wxvidview_wall_h.png"/></include>
 						<include>VidView_TVMarkers</include>
 						<include content="VidView_PosterFocus">
+							<param name="mask" value="px/pic_vidview_wall_wxvidview_wall_h.png"/>
 							<param name="id" value="502"/>
 						</include>
+					</control>
 					</control>
 				</focusedlayout>
 			</control>
@@ -1887,16 +1847,19 @@
 			<left>16</left>
 			<top>12</top>
 			<control type="group">
+				<include content="Dim_Turn" condition="$PARAM[focused]"><param name="id" value="9310"/><param name="when" value="Control.HasFocus(9310)"/></include>
+			<control type="group">
 				<width>vidview_next_w</width>
 				<height>vidview_next_h</height>
+				<include content="Dim_Beside" condition="!$PARAM[focused]"><param name="id" value="9310"/><param name="when" value="Control.HasFocus(9310)"/></include>
 				<include condition="$PARAM[focused]">Anim_FocusZoom</include>
 				<include content="VidView_ArtFallback">
-					<param name="mask" value="masks/landscape_round8.png"/>
+					<param name="mask" value="px/pic_vidview_next_wxvidview_next_h.png"/>
 					<param name="label_visible" value="false"/>
 				</include>
 				<include content="VidView_ArtImage">
 					<param name="art" value="$VAR[VidView_NextUpThumb]"/>
-					<param name="mask" value="masks/landscape_round8.png"/>
+					<param name="mask" value="px/pic_vidview_next_wxvidview_next_h.png"/>
 				</include>
 				<include>VidView_NextUpTag</include>
 				<control type="progress">
@@ -1907,11 +1870,23 @@
 					<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
 					<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
 					<info>ListItem.Property(WatchedEpisodePercent)</info>
-					<visible>$EXP[ShowUnwatchedMarkers] + String.IsEqual(ListItem.DBType,tvshow) + $EXP[VidView_TVStarted]</visible>
+					<visible>[$EXP[ShowUnwatchedMarkers] + String.IsEqual(ListItem.DBType,tvshow) + $EXP[VidView_TVStarted]] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="progress">
+					<left>16</left>
+					<right>16</right>
+					<bottom>12</bottom>
+					<height>progress_h</height>
+					<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
+					<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
+					<info>ListItem.Property(WatchedEpisodePercent)</info>
+					<visible>[$EXP[ShowUnwatchedMarkers] + String.IsEqual(ListItem.DBType,tvshow) + $EXP[VidView_TVStarted]] + $EXP[IsSmooth]</visible>
 				</control>
 				<include content="VidView_PosterFocus" condition="$PARAM[focused]">
+					<param name="mask" value="px/pic_vidview_next_wxvidview_next_h.png"/>
 					<param name="id" value="9310"/>
 				</include>
+			</control>
 			</control>
 			<control type="label">
 				<left>0</left>
@@ -2070,12 +2045,12 @@
 				<height>vidview_ep_thumb_h</height>
 				<visible>String.IsEqual(ListItem.DBType,episode)</visible>
 				<include content="VidView_ArtFallback">
-					<param name="mask" value="masks/landscape_round8.png"/>
+					<param name="mask" value="px/pic_vidview_ep_thumb_wxvidview_ep_thumb_h.png"/>
 					<param name="label_visible" value="false"/>
 				</include>
 				<include content="VidView_ArtImage">
 					<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-					<param name="mask" value="masks/landscape_round8.png"/>
+					<param name="mask" value="px/pic_vidview_ep_thumb_wxvidview_ep_thumb_h.png"/>
 				</include>
 				<include>VidView_Markers</include>
 			</control>
@@ -2087,12 +2062,14 @@
 				<height>vidview_ep_thumb_h</height>
 				<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
 				<include content="VidView_ArtFallback">
+					<param name="mask" value="px/pic_96xvidview_ep_thumb_h.png"/>
 					<param name="label_visible" value="false"/>
 				</include>
 				<include content="VidView_ArtImage">
+					<param name="mask" value="px/pic_96xvidview_ep_thumb_h.png"/>
 					<param name="art" value="$VAR[ListItemArt]"/>
 				</include>
-				<include content="VidView_Markers"/>
+				<include>VidView_Markers</include>
 				<include>VidView_TVMarkers</include>
 			</control>
 			<include content="VidView_EpisodeRowText">
@@ -2220,7 +2197,7 @@
 	<!-- one card: name card, art, markers (inside a group of the card size) -->
 	<include name="VidView_StillCard">
 		<include content="VidView_ArtFallback">
-			<param name="mask" value="masks/landscape_round8.png"/>
+			<param name="mask" value="px/pic_vidview_still_wxvidview_still_h.png"/>
 			<param name="label_visible" value="false"/>
 			<param name="parent_icon" value="48"/>
 			<param name="parent_caption" value="true"/>
@@ -2264,7 +2241,7 @@
 		</control>
 		<include content="VidView_ArtImage">
 			<param name="art" value="$VAR[VidView_StillArt]"/>
-			<param name="mask" value="masks/landscape_round8.png"/>
+			<param name="mask" value="px/pic_vidview_still_wxvidview_still_h.png"/>
 			<param name="visible" value="!$EXP[VidView_IsNameNode]"/>
 		</include>
 		<!-- a person's photo (any own picture of a name node) at portrait shape on the right of the card -->
@@ -2276,25 +2253,30 @@
 			<visible>$EXP[VidView_IsNameNode] + $EXP[VidView_HasOwnThumb] + !ListItem.IsParentFolder</visible>
 			<include content="VidView_ArtImage">
 				<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-				<param name="mask" value="masks/poster_round8.png"/>
+				<param name="mask" value="px/pic_156xvidview_still_h.png"/>
 			</include>
 		</control>
-		<include content="VidView_Markers"/>
+		<include>VidView_Markers</include>
 		<include>VidView_TVMarkers</include>
 	</include>
 	<include name="VidView_StillItem">
 		<param name="focused">false</param>
 		<definition>
 			<control type="group">
+				<include content="Dim_Turn" condition="$PARAM[focused]"><param name="id" value="507"/><param name="when" value="Control.HasFocus(507)"/></include>
+			<control type="group">
 				<left>8</left>
 				<top>8</top>
 				<width>vidview_still_w</width>
 				<height>vidview_still_h</height>
-				<include condition="$PARAM[focused]">VidView_FocusZoomIfNoOutline</include>
+				<include content="Dim_Beside" condition="!$PARAM[focused]"><param name="id" value="507"/><param name="when" value="Control.HasFocus(507)"/></include>
+				<include condition="$PARAM[focused]">VidView_FocusZoom</include>
 				<include>VidView_StillCard</include>
 				<include content="VidView_PosterFocus" condition="$PARAM[focused]">
+					<param name="mask" value="px/pic_vidview_still_wxvidview_still_h.png"/>
 					<param name="id" value="507"/>
 				</include>
+			</control>
 			</control>
 			<control type="label">
 				<left>8</left>

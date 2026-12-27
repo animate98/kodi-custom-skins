@@ -31,7 +31,7 @@
 	<constant name="menu_x_music">536</constant>
 	<constant name="menu_w_home">69</constant>
 	<constant name="menu_w_movies">85</constant>
-	<constant name="menu_w_tv">118</constant>
+	<constant name="menu_w_tv">113</constant>
 	<constant name="menu_w_music">71</constant>
 
 	<!-- Buttons (DESIGN 7.6), widths measured from the button fonts + padding 32 / 28 -->
@@ -46,6 +46,9 @@
 	<constant name="button_x_trailer">302</constant>      <!-- 156 + 130 + 16 -->
 
 	<!-- Focus frame geometry (DESIGN 7.2): frame = item rect expanded 7px on every side -->
+	<constant name="frame_Pic">44</constant>
+	<constant name="frame_Ctl">32</constant>
+	<constant name="frame_Small">22</constant>
 	<constant name="focus_out">-7</constant>
 
 	<!-- Posters / rows -->
@@ -53,7 +56,7 @@
 	<constant name="poster_m_h">252</constant>
 	<constant name="poster_m_pitch">192</constant>        <!-- 168 + gap 24 -->
 	<constant name="marker_s">12</constant>               <!-- unwatched square in rows -->
-	<constant name="marker_tab">22</constant>             <!-- watched tab in rows -->
+	<constant name="marker_tab">24</constant>             <!-- watched tab in rows -->
 	<constant name="progress_h">4</constant>
 
 	<!-- Home spotlight (HomeTuned.dc.html) -->
@@ -61,6 +64,7 @@
 	<constant name="spot_img_x">864</constant>
 	<constant name="spot_img_w">960</constant>
 	<constant name="spot_img_h">540</constant>
+	<constant name="spot_buttons_y">680</constant>        <!-- the caption's baseline (y 738) - button_h -->
 	<constant name="spot_fact_w">176</constant>           <!-- 704 / 4 cells -->
 	<constant name="spot_fact_h">84</constant>
 	<constant name="home_row_y">760</constant>            <!-- rule above "Newest additions" -->

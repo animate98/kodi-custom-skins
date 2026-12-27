@@ -11,10 +11,10 @@
 			<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
 			<control type="image"><left>0</left><top>0</top><width>880</width><height>264</height><texture colordiffuse="hairline_strong">common/white.png</texture></control>
 			<control type="image"><left>1</left><top>1</top><width>878</width><height>262</height><texture colordiffuse="bg">common/white.png</texture></control>
-			<control type="image"><left>24</left><top>24</top><width>384</width><height>216</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
+			<control type="group"><visible>!$EXP[IsSmooth]</visible><control type="image"><left>24</left><top>24</top><width>384</width><height>216</height><texture colordiffuse="bg_raised">common/white.png</texture></control></control>
 			<control type="group">
 				<left>24</left><top>24</top><width>384</width><height>216</height>
-				<include content="VidView_ArtImage"><param name="art" value="$INFO[Window.Property(tikiskins.thumb)]"/><param name="mask" value="masks/landscape_round8.png"/></include>
+				<include content="VidView_ArtImage"><param name="art" value="$INFO[Window.Property(tikiskins.thumb)]"/><param name="mask" value="px/pic_384x216.png"/></include>
 			</control>
 			<control type="label"><left>440</left><top>24</top><width>408</width><height>22</height><align>left</align><aligny>center</aligny><font>mono_15</font><textcolor>$VAR[ColorAccent]</textcolor><label>$VAR[MJ_UpNext_Kicker]</label></control>
 			<control type="textbox"><left>440</left><top>50</top><width>408</width><height>76</height><font>title_28_bold</font><textcolor>text_primary</textcolor><label>$VAR[MJ_UpNext_Title]</label></control>

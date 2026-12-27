@@ -301,9 +301,9 @@
 			<itemlayout width="288" height="76">
 				<control type="group">
 					<left>12</left><top>8</top><width>264</width><height>60</height>
-					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
+					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 					<control type="group"><width>40</width><height>60</height>
-						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/></include>
+						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="mask" value="px/pic_40x60.png"/></include>
 					</control>
 					<control type="label"><left>56</left><top>3</top><width>208</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
 					<control type="label"><left>56</left><top>31</top><width>208</width><height>26</height><font>card_21</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label2]</label></control>
@@ -312,10 +312,10 @@
 			<focusedlayout width="288" height="76">
 				<control type="group">
 					<left>12</left><top>8</top><width>264</width><height>60</height>
-					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
+					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 					<control type="group"><width>40</width><height>60</height>
-						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/></include>
-						<include content="Majan_FocusFrameAlways"><param name="visible" value="Control.HasFocus(9103)"/></include>
+						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="mask" value="px/pic_40x60.png"/></include>
+						<include content="Majan_FocusFrameAlways"><param name="size" value="Small"/><param name="visible" value="Control.HasFocus(9103)"/></include>
 					</control>
 					<control type="label"><left>56</left><top>3</top><width>208</width><height>28</height><font>card_21_bold</font><textcolor>$VAR[Search_PersonInk]</textcolor><label>$INFO[ListItem.Label]</label></control>
 					<control type="label"><left>56</left><top>31</top><width>208</width><height>26</height><font>card_21</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label2]</label></control>
@@ -342,7 +342,7 @@
 		<control type="label"><left>696</left><top>354</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31235]</label><visible>!Integer.IsGreater(Container(9101).NumItems,0) + ![String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]]</visible></control>
 		<control type="label"><left>696</left><top>354</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31238] “$INFO[Window(Home).Property(mj.q)]”</label><visible>!Integer.IsGreater(Container(9101).NumItems,0) + String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]</visible></control>
 		<control type="list" id="9101">
-			<left>680</left><top>332</top><width>1240</width><height>302</height>
+			<left>676</left><offsetx>home_list_o</offsetx><top>330</top><width>1300</width><height>308</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
 			<onup condition="Integer.IsGreater(Container(9103).NumItems,0)">9103</onup><onup condition="!Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown condition="Integer.IsGreater(Container(9102).NumItems,0)">9102</ondown><ondown condition="!Integer.IsGreater(Container(9102).NumItems,0)">noop</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
@@ -360,38 +360,38 @@
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">ClearProperty(watchparty.new.episode,home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">NotifyAll(script.watchparty,create)</onclick>
 			<include>Show_Open</include>
-			<itemlayout width="164" height="302">
+			<itemlayout width="164" height="308">
 				<include content="Home_PosterItem">
 					<param name="id" value="9101"/><param name="w" value="144"/><param name="h" value="216"/><param name="dim" value="Show_Dim"/>
 				</include>
-				<control type="label"><left>home_item_x</left><top>252</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
-				<control type="label"><left>home_item_x</left><top>278</top><width>144</width><height>20</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$INFO[ListItem.Year]</label></control>
+				<control type="label"><left>home_item_x</left><top>260</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="label"><left>home_item_x</left><top>284</top><width>144</width><height>20</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$INFO[ListItem.Year]</label></control>
 			</itemlayout>
-			<focusedlayout width="164" height="302">
+			<focusedlayout width="164" height="308">
 				<include content="Home_PosterItem">
 					<param name="id" value="9101"/><param name="w" value="144"/><param name="h" value="216"/><param name="dim" value="Show_Dim"/><param name="focused" value="true"/>
 				</include>
-				<control type="label"><left>home_item_x</left><top>252</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>$VAR[Search_Ink9101]</textcolor><label>$INFO[ListItem.Label]</label></control>
-				<control type="label"><left>home_item_x</left><top>278</top><width>144</width><height>20</height><font>mono_14</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Year]</label></control>
+				<control type="label"><left>home_item_x</left><top>260</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>$VAR[Search_Ink9101]</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="label"><left>home_item_x</left><top>284</top><width>144</width><height>20</height><font>mono_14</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Year]</label></control>
 			</focusedlayout>
 			<content target="videos" sortby="playlist" browse="never">$VAR[Search_Path_movies]</content>
 		</control>
 		<!-- tvshows -->
-		<include content="Majan_Rule"><param name="left" value="696"/><param name="top" value="656"/><param name="width" value="1128"/><param name="color" value="$VAR[ColorRuleStrong]"/></include>
+		<include content="Majan_Rule"><param name="left" value="696"/><param name="top" value="648"/><param name="width" value="1128"/><param name="color" value="$VAR[ColorRuleStrong]"/></include>
 		<control type="grouplist">
-			<left>696</left><top>666</top><width>300</width><height>30</height>
+			<left>696</left><top>658</top><width>300</width><height>30</height>
 			<orientation>horizontal</orientation><itemgap>16</itemgap><usecontrolcoords>true</usecontrolcoords>
 			<control type="label"><width>auto</width><height>30</height><font>section_24</font><textcolor>text_primary</textcolor><label>$LOCALIZE[20343]</label></control>
 			<control type="label"><top>4</top><width>auto</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorAccent]</textcolor><label>$INFO[Container(9102).NumItems]</label><visible>Integer.IsGreater(Container(9102).NumItems,0)</visible></control>
 		</control>
 		<control type="label">
-			<left>996</left><top>670</top><width>828</width><height>24</height><align>right</align>
+			<left>996</left><top>662</top><width>828</width><height>24</height><align>right</align>
 			<font>mono_14</font><textcolor>text_secondary</textcolor><label>$INFO[Container(9102).ListItem.Label]$INFO[Container(9102).ListItem.Year,  ·  ,]$INFO[Container(9102).ListItem.Director,  ·  ,]$INFO[Container(9102).ListItem.Rating,  ·  , / 10]</label><visible>Control.HasFocus(9102)</visible>
 		</control>
-		<control type="label"><left>696</left><top>718</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31235]</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + ![String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]]</visible></control>
-		<control type="label"><left>696</left><top>718</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31238] “$INFO[Window(Home).Property(mj.q)]”</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]</visible></control>
+		<control type="label"><left>696</left><top>710</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31235]</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + ![String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]]</visible></control>
+		<control type="label"><left>696</left><top>710</top><width>1128</width><height>24</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$LOCALIZE[31238] “$INFO[Window(Home).Property(mj.q)]”</label><visible>!Integer.IsGreater(Container(9102).NumItems,0) + String.IsEqual(Window(Home).Property(mj.q),Window(Home).Property(mj.q.sent)) + ![Container(9101).IsUpdating | Container(9102).IsUpdating | Container(9103).IsUpdating]</visible></control>
 		<control type="list" id="9102">
-			<left>680</left><top>696</top><width>1240</width><height>302</height>
+			<left>676</left><offsetx>home_list_o</offsetx><top>686</top><width>1300</width><height>308</height>
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><preloaditems>2</preloaditems>
 			<onup condition="Integer.IsGreater(Container(9101).NumItems,0)">9101</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + Integer.IsGreater(Container(9103).NumItems,0)">9103</onup><onup condition="!Integer.IsGreater(Container(9101).NumItems,0) + !Integer.IsGreater(Container(9103).NumItems,0)">9105</onup><ondown>noop</ondown>
 			<onleft>9300</onleft><onright>noop</onright><onback>9300</onback>
@@ -409,19 +409,19 @@
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">ClearProperty(watchparty.new.episode,home)</onclick>
 			<onclick condition="!$EXP[Show_IsShow] + $EXP[PartyPick]">NotifyAll(script.watchparty,create)</onclick>
 			<include>Show_Open</include>
-			<itemlayout width="164" height="302">
+			<itemlayout width="164" height="308">
 				<include content="Home_PosterItem">
 					<param name="id" value="9102"/><param name="w" value="144"/><param name="h" value="216"/><param name="dim" value="Show_Dim"/>
 				</include>
-				<control type="label"><left>home_item_x</left><top>252</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
-				<control type="label"><left>home_item_x</left><top>278</top><width>144</width><height>20</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$INFO[ListItem.Year]</label></control>
+				<control type="label"><left>home_item_x</left><top>260</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="label"><left>home_item_x</left><top>284</top><width>144</width><height>20</height><font>mono_14</font><textcolor>$VAR[ColorCaption]</textcolor><label>$INFO[ListItem.Year]</label></control>
 			</itemlayout>
-			<focusedlayout width="164" height="302">
+			<focusedlayout width="164" height="308">
 				<include content="Home_PosterItem">
 					<param name="id" value="9102"/><param name="w" value="144"/><param name="h" value="216"/><param name="dim" value="Show_Dim"/><param name="focused" value="true"/>
 				</include>
-				<control type="label"><left>home_item_x</left><top>252</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>$VAR[Search_Ink9102]</textcolor><label>$INFO[ListItem.Label]</label></control>
-				<control type="label"><left>home_item_x</left><top>278</top><width>144</width><height>20</height><font>mono_14</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Year]</label></control>
+				<control type="label"><left>home_item_x</left><top>260</top><width>144</width><height>24</height><font>small_19_bold</font><textcolor>$VAR[Search_Ink9102]</textcolor><label>$INFO[ListItem.Label]</label></control>
+				<control type="label"><left>home_item_x</left><top>284</top><width>144</width><height>20</height><font>mono_14</font><textcolor>text_secondary</textcolor><label>$INFO[ListItem.Year]</label></control>
 			</focusedlayout>
 			<content target="videos" sortby="playlist" browse="never">$VAR[Search_Path_tvshows]</content>
 		</control>

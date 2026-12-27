@@ -10,7 +10,7 @@
 	onunload: that crashed Kodi on the Shield (2026-10-18).
 	Artwork background also drives TMDb Helper's blur: Off resets TMDbHelper.EnableBlur (and clears
 	TMDbHelper.Service, never set: it would do per-item TMDb lookups); Faint / Soft / Visible set EnableBlur plus Blur.Size 480 / Radius 12.
-	Ids: rows 9510-9516 / 9521-9522 / 9530-9531 / 9560-9564 (main menu) / 9570-9572 (custom rows) / 9573-9575 (custom menu items, 1.0.17), categories 9550-9556,
+	Ids: rows 9510-9518 / 9516, 9520-9523 (Home and player) / 9530-9531 / 9560-9564 (main menu) / 9570-9572 (custom rows) / 9573-9575 (custom menu items, 1.0.17), categories 9550-9556,
 	preview data list 9590, favourites data list 9889 (custom rows picker).
 	Generated once by a scratch script; edit by hand.
 -->
@@ -145,7 +145,7 @@
 				</include>
 				<control type="button" id="9510">
 					<include>Dlg_SkinRowButton</include>
-					<onup>9516</onup>
+					<onup>9515</onup>
 					<ondown>9517</ondown>
 					<onback>9550</onback>
 					<onright condition="$EXP[Dlg_AccentSignal]">Skin.SetString(majan.accent,cobalt)</onright>
@@ -221,25 +221,42 @@
 					<onup>9517</onup>
 					<ondown>9512</ondown>
 					<onback>9550</onback>
+					<onright condition="!Skin.HasSetting(majan.roundedcorners)">Skin.Reset(majan.smoothcorners)</onright>
 					<onright condition="!Skin.HasSetting(majan.roundedcorners)">Skin.SetBool(majan.roundedcorners)</onright>
 					<onright condition="!Skin.HasSetting(majan.roundedcorners)">SetProperty(majan.refocus,9511,home)</onright>
 					<onright condition="!Skin.HasSetting(majan.roundedcorners)">ReloadSkin()</onright>
 					<onleft condition="!Skin.HasSetting(majan.roundedcorners)">SetFocus(9550)</onleft>
+					<onclick condition="!Skin.HasSetting(majan.roundedcorners)">Skin.Reset(majan.smoothcorners)</onclick>
 					<onclick condition="!Skin.HasSetting(majan.roundedcorners)">Skin.SetBool(majan.roundedcorners)</onclick>
 					<onclick condition="!Skin.HasSetting(majan.roundedcorners)">SetProperty(majan.refocus,9511,home)</onclick>
 					<onclick condition="!Skin.HasSetting(majan.roundedcorners)">ReloadSkin()</onclick>
-					<onleft condition="Skin.HasSetting(majan.roundedcorners)">Skin.Reset(majan.roundedcorners)</onleft>
-					<onleft condition="Skin.HasSetting(majan.roundedcorners)">SetProperty(majan.refocus,9511,home)</onleft>
-					<onleft condition="Skin.HasSetting(majan.roundedcorners)">ReloadSkin()</onleft>
-					<onclick condition="Skin.HasSetting(majan.roundedcorners)">Skin.Reset(majan.roundedcorners)</onclick>
-					<onclick condition="Skin.HasSetting(majan.roundedcorners)">SetProperty(majan.refocus,9511,home)</onclick>
-					<onclick condition="Skin.HasSetting(majan.roundedcorners)">ReloadSkin()</onclick>
+					<onright condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">Skin.SetBool(majan.roundedcorners)</onright>
+					<onright condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">Skin.SetBool(majan.smoothcorners)</onright>
+					<onright condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">SetProperty(majan.refocus,9511,home)</onright>
+					<onright condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">ReloadSkin()</onright>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">Skin.Reset(majan.smoothcorners)</onleft>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">Skin.Reset(majan.roundedcorners)</onleft>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">SetProperty(majan.refocus,9511,home)</onleft>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">ReloadSkin()</onleft>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">Skin.SetBool(majan.roundedcorners)</onclick>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">Skin.SetBool(majan.smoothcorners)</onclick>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">SetProperty(majan.refocus,9511,home)</onclick>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">ReloadSkin()</onclick>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">Skin.Reset(majan.smoothcorners)</onleft>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">Skin.SetBool(majan.roundedcorners)</onleft>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">SetProperty(majan.refocus,9511,home)</onleft>
+					<onleft condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">ReloadSkin()</onleft>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">Skin.Reset(majan.smoothcorners)</onclick>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">Skin.Reset(majan.roundedcorners)</onclick>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">SetProperty(majan.refocus,9511,home)</onclick>
+					<onclick condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">ReloadSkin()</onclick>
 				</control>
-				<include content="Dlg_SegOption"><param name="left" value="547"/><param name="width" value="112"/><param name="label" value="$LOCALIZE[31459]"/><param name="selected" value="!Skin.HasSetting(majan.roundedcorners)"/><param name="row" value="9511"/></include>
-				<include content="Dlg_SegOption"><param name="left" value="659"/><param name="width" value="201"/><param name="label" value="$LOCALIZE[31460]"/><param name="selected" value="Skin.HasSetting(majan.roundedcorners)"/><param name="row" value="9511"/></include>
-				<include content="Dlg_SegFrame"><param name="left" value="547"/><param name="width" value="313"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="498"/><param name="width" value="112"/><param name="label" value="$LOCALIZE[31459]"/><param name="selected" value="!Skin.HasSetting(majan.roundedcorners)"/><param name="row" value="9511"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="610"/><param name="width" value="130"/><param name="label" value="$LOCALIZE[31460]"/><param name="selected" value="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"/><param name="row" value="9511"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="740"/><param name="width" value="120"/><param name="label" value="$LOCALIZE[31127]"/><param name="selected" value="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"/><param name="row" value="9511"/></include>
+				<include content="Dlg_SegFrame"><param name="left" value="498"/><param name="width" value="362"/></include>
 			</control>
-			<!-- ====== Focus outline -->
+			<!-- ====== Focus -->
 			<control type="group">
 				<top>468</top>
 				<include content="Dlg_SkinRowChrome">
@@ -250,25 +267,51 @@
 				<control type="button" id="9512">
 					<include>Dlg_SkinRowButton</include>
 					<onup>9511</onup>
-					<ondown>9513</ondown>
+					<ondown>9518</ondown>
 					<onback>9550</onback>
 					<onright condition="$EXP[Dlg_OutlineThin]">Skin.SetString(majan.focusoutline,medium)</onright>
 					<onleft condition="$EXP[Dlg_OutlineThin]">SetFocus(9550)</onleft>
 					<onclick condition="$EXP[Dlg_OutlineThin]">Skin.SetString(majan.focusoutline,medium)</onclick>
-					<onright condition="$EXP[FocusOutlineMedium]">Skin.SetString(majan.focusoutline,off)</onright>
+					<onright condition="$EXP[FocusOutlineMedium]">Skin.SetString(majan.focusoutline,light)</onright>
 					<onleft condition="$EXP[FocusOutlineMedium]">Skin.SetString(majan.focusoutline,thin)</onleft>
-					<onclick condition="$EXP[FocusOutlineMedium]">Skin.SetString(majan.focusoutline,off)</onclick>
-					<onleft condition="$EXP[FocusOutlineOff]">Skin.SetString(majan.focusoutline,medium)</onleft>
+					<onclick condition="$EXP[FocusOutlineMedium]">Skin.SetString(majan.focusoutline,light)</onclick>
+					<onright condition="$EXP[IsLight]">Skin.SetString(majan.focusoutline,off)</onright>
+					<onleft condition="$EXP[IsLight]">Skin.SetString(majan.focusoutline,medium)</onleft>
+					<onclick condition="$EXP[IsLight]">Skin.SetString(majan.focusoutline,off)</onclick>
+					<onleft condition="$EXP[FocusOutlineOff]">Skin.SetString(majan.focusoutline,light)</onleft>
 					<onclick condition="$EXP[FocusOutlineOff]">Skin.SetString(majan.focusoutline,thin)</onclick>
 				</control>
-				<include content="Dlg_SegOption"><param name="left" value="576"/><param name="width" value="87"/><param name="label" value="$LOCALIZE[31070]"/><param name="selected" value="$EXP[Dlg_OutlineThin]"/><param name="row" value="9512"/></include>
-				<include content="Dlg_SegOption"><param name="left" value="663"/><param name="width" value="119"/><param name="label" value="$LOCALIZE[31071]"/><param name="selected" value="$EXP[FocusOutlineMedium]"/><param name="row" value="9512"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="486"/><param name="width" value="87"/><param name="label" value="$LOCALIZE[31070]"/><param name="selected" value="$EXP[Dlg_OutlineThin]"/><param name="row" value="9512"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="573"/><param name="width" value="119"/><param name="label" value="$LOCALIZE[31071]"/><param name="selected" value="$EXP[FocusOutlineMedium]"/><param name="row" value="9512"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="692"/><param name="width" value="90"/><param name="label" value="$LOCALIZE[31129]"/><param name="selected" value="$EXP[IsLight]"/><param name="row" value="9512"/></include>
 				<include content="Dlg_SegOption"><param name="left" value="782"/><param name="width" value="78"/><param name="label" value="$LOCALIZE[31072]"/><param name="selected" value="$EXP[FocusOutlineOff]"/><param name="row" value="9512"/></include>
-				<include content="Dlg_SegFrame"><param name="left" value="576"/><param name="width" value="284"/></include>
+				<include content="Dlg_SegFrame"><param name="left" value="486"/><param name="width" value="374"/></include>
+			</control>
+			<!-- ====== Dim the others -->
+			<control type="group">
+				<top>568</top>
+				<include content="Dlg_SkinRowChrome">
+					<param name="id" value="9518"/>
+					<param name="label" value="$LOCALIZE[31130]"/>
+					<param name="hint" value="$LOCALIZE[31131]"/>
+				</include>
+				<control type="button" id="9518">
+					<include>Dlg_SkinRowButton</include>
+					<onup>9512</onup>
+					<ondown>9513</ondown>
+					<onback>9550</onback>
+					<onright condition="!Skin.HasSetting(majan.dimothers)">Skin.SetBool(majan.dimothers)</onright>
+					<onleft condition="!Skin.HasSetting(majan.dimothers)">SetFocus(9550)</onleft>
+					<onleft condition="Skin.HasSetting(majan.dimothers)">Skin.Reset(majan.dimothers)</onleft>
+					<onclick>Skin.ToggleSetting(majan.dimothers)</onclick>
+				</control>
+				<include content="Dlg_SegOption"><param name="left" value="710"/><param name="width" value="78"/><param name="label" value="$LOCALIZE[31072]"/><param name="selected" value="!Skin.HasSetting(majan.dimothers)"/><param name="row" value="9518"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="788"/><param name="width" value="72"/><param name="label" value="$LOCALIZE[31486]"/><param name="selected" value="Skin.HasSetting(majan.dimothers)"/><param name="row" value="9518"/></include>
+				<include content="Dlg_SegFrame"><param name="left" value="710"/><param name="width" value="150"/></include>
 			</control>
 			<!-- ====== Artwork background -->
 			<control type="group">
-				<top>568</top>
+				<top>668</top>
 				<include content="Dlg_SkinRowChrome">
 					<param name="id" value="9513"/>
 					<param name="label" value="$LOCALIZE[31463]"/>
@@ -277,7 +320,7 @@
 				</include>
 				<control type="button" id="9513">
 					<include>Dlg_SkinRowButton</include>
-					<onup>9512</onup>
+					<onup>9518</onup>
 					<ondown>9514</ondown>
 					<onback>9550</onback>
 					<onright condition="$EXP[Dlg_ArtOff]">Skin.SetString(majan.artbackground,faint)</onright>
@@ -329,7 +372,7 @@
 			</control>
 			<!-- ====== Trailer button -->
 			<control type="group">
-				<top>668</top>
+				<top>768</top>
 				<include content="Dlg_SkinRowChrome">
 					<param name="id" value="9514"/>
 					<param name="label" value="$LOCALIZE[31468]"/>
@@ -352,7 +395,7 @@
 			</control>
 			<!-- ====== Watched indicators -->
 			<control type="group">
-				<top>768</top>
+				<top>868</top>
 				<include content="Dlg_SkinRowChrome">
 					<param name="id" value="9515"/>
 					<param name="label" value="$LOCALIZE[31470]"/>
@@ -361,7 +404,7 @@
 				<control type="button" id="9515">
 					<include>Dlg_SkinRowButton</include>
 					<onup>9514</onup>
-					<ondown>9516</ondown>
+					<ondown>9510</ondown>
 					<onback>9550</onback>
 					<onright condition="String.IsEqual(Skin.String(majan.watchedmarkers),unwatched)">Skin.SetString(majan.watchedmarkers,watched)</onright>
 					<onleft condition="String.IsEqual(Skin.String(majan.watchedmarkers),unwatched)">SetFocus(9550)</onleft>
@@ -380,29 +423,6 @@
 				<include content="Dlg_SegOption"><param name="left" value="709"/><param name="width" value="81"/><param name="label" value="$LOCALIZE[31080]"/><param name="selected" value="$EXP[Dlg_WatchedBoth]"/><param name="row" value="9515"/></include>
 				<include content="Dlg_SegOption"><param name="left" value="790"/><param name="width" value="70"/><param name="label" value="$LOCALIZE[31072]"/><param name="selected" value="String.IsEqual(Skin.String(majan.watchedmarkers),off)"/><param name="row" value="9515"/></include>
 				<include content="Dlg_SegFrame"><param name="left" value="441"/><param name="width" value="419"/></include>
-			</control>
-			<!-- ====== Offset bar position -->
-			<control type="group">
-				<top>868</top>
-				<include content="Dlg_SkinRowChrome">
-					<param name="id" value="9516"/>
-					<param name="label" value="$LOCALIZE[31472]"/>
-					<param name="hint" value="$LOCALIZE[31473]"/>
-				</include>
-				<control type="button" id="9516">
-					<include>Dlg_SkinRowButton</include>
-					<onup>9515</onup>
-					<ondown>9510</ondown>
-					<onback>9550</onback>
-					<onright condition="!$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,bottom)</onright>
-					<onleft condition="!$EXP[Dlg_OffsetBottom]">SetFocus(9550)</onleft>
-					<onclick condition="!$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,bottom)</onclick>
-					<onleft condition="$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,top)</onleft>
-					<onclick condition="$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,top)</onclick>
-				</control>
-				<include content="Dlg_SegOption"><param name="left" value="661"/><param name="width" value="83"/><param name="label" value="$LOCALIZE[31474]"/><param name="selected" value="!$EXP[Dlg_OffsetBottom]"/><param name="row" value="9516"/></include>
-				<include content="Dlg_SegOption"><param name="left" value="744"/><param name="width" value="116"/><param name="label" value="$LOCALIZE[31475]"/><param name="selected" value="$EXP[Dlg_OffsetBottom]"/><param name="row" value="9516"/></include>
-				<include content="Dlg_SegFrame"><param name="left" value="661"/><param name="width" value="199"/></include>
 			</control>
 			<include content="Majan_Rule"><param name="top" value="968"/><param name="left" value="0"/><param name="width" value="860"/></include>
 		</control>
@@ -492,7 +512,7 @@
 				<control type="button" id="9522">
 					<include>Dlg_SkinRowButton</include>
 					<onup>9523</onup>
-					<ondown>9520</ondown>
+					<ondown>9516</ondown>
 					<onback>9551</onback>
 					<onright condition="String.IsEqual(Skin.String(majan.osdhide),off)">Skin.SetString(majan.osdhide,3)</onright>
 					<onleft condition="String.IsEqual(Skin.String(majan.osdhide),off)">SetFocus(9551)</onleft>
@@ -512,9 +532,32 @@
 				<include content="Dlg_SegOption"><param name="left" value="781"/><param name="width" value="79"/><param name="label" value="10 s"/><param name="selected" value="String.IsEqual(Skin.String(majan.osdhide),10)"/><param name="row" value="9522"/></include>
 				<include content="Dlg_SegFrame"><param name="left" value="561"/><param name="width" value="299"/></include>
 			</control>
-			<!-- ====== custom: the user's own Xperience link (kept in the grid helper's settings, masked) -->
+			<!-- ====== Offset bar position -->
 			<control type="group">
 				<top>468</top>
+				<include content="Dlg_SkinRowChrome">
+					<param name="id" value="9516"/>
+					<param name="label" value="$LOCALIZE[31472]"/>
+					<param name="hint" value="$LOCALIZE[31473]"/>
+				</include>
+				<control type="button" id="9516">
+					<include>Dlg_SkinRowButton</include>
+					<onup>9522</onup>
+					<ondown>9520</ondown>
+					<onback>9551</onback>
+					<onright condition="!$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,bottom)</onright>
+					<onleft condition="!$EXP[Dlg_OffsetBottom]">SetFocus(9551)</onleft>
+					<onclick condition="!$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,bottom)</onclick>
+					<onleft condition="$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,top)</onleft>
+					<onclick condition="$EXP[Dlg_OffsetBottom]">Skin.SetString(majan.offsetbar,top)</onclick>
+				</control>
+				<include content="Dlg_SegOption"><param name="left" value="661"/><param name="width" value="83"/><param name="label" value="$LOCALIZE[31474]"/><param name="selected" value="!$EXP[Dlg_OffsetBottom]"/><param name="row" value="9516"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="744"/><param name="width" value="116"/><param name="label" value="$LOCALIZE[31475]"/><param name="selected" value="$EXP[Dlg_OffsetBottom]"/><param name="row" value="9516"/></include>
+				<include content="Dlg_SegFrame"><param name="left" value="661"/><param name="width" value="199"/></include>
+			</control>
+			<!-- ====== custom: the user's own Xperience link (kept in the grid helper's settings, masked) -->
+			<control type="group">
+				<top>568</top>
 				<include content="Dlg_SkinRowChrome">
 					<param name="id" value="9520"/>
 					<param name="label" value="$LOCALIZE[31476]"/>
@@ -522,7 +565,7 @@
 				</include>
 				<control type="button" id="9520">
 					<include>Dlg_SkinRowButton</include>
-					<onup>9522</onup>
+					<onup>9516</onup>
 					<ondown>9521</ondown>
 					<onback>9551</onback>
 					<onleft>SetFocus(9551)</onleft>
@@ -531,7 +574,7 @@
 				<include content="Dlg_SegOption"><param name="left" value="744"/><param name="width" value="116"/><param name="label" value="$VAR[Dlg_XperienceState]"/><param name="selected" value="true"/><param name="row" value="9520"/></include>
 				<include content="Dlg_SegFrame"><param name="left" value="744"/><param name="width" value="116"/></include>
 			</control>
-			<include content="Majan_Rule"><param name="top" value="568"/><param name="left" value="0"/><param name="width" value="860"/></include>
+			<include content="Majan_Rule"><param name="top" value="668"/><param name="left" value="0"/><param name="width" value="860"/></include>
 		</control>
 		<!-- ============================================================ performance -->
 		<control type="group">
@@ -1177,53 +1220,26 @@
 					<width>120</width>
 					<height>180</height>
 					<include content="Majan_Artwork">
+						<param name="mask_round" value="px/pic_120x180.png"/>
 						<param name="art" value="$INFO[Container(9590).ListItemAbsolute(0).Art(poster)]"/>
 						<param name="title" value="$INFO[Container(9590).ListItemAbsolute(0).Label]"/>
 					</include>
-					<include>Majan_FocusFrame</include>
-					<control type="image">
-						<right>0</right>
-						<top>0</top>
-						<width>marker_s</width>
-						<height>marker_s</height>
-						<texture colordiffuse="$VAR[ColorAccent]">markers/unwatched.png</texture>
-						<visible>$EXP[ShowUnwatchedMarkers] + !Skin.HasSetting(majan.roundedcorners)</visible>
-					</control>
-					<control type="image">
-						<right>8</right>
-						<top>8</top>
-						<width>marker_s</width>
-						<height>marker_s</height>
-						<texture colordiffuse="$VAR[ColorAccent]">markers/unwatched_round.png</texture>
-						<visible>$EXP[ShowUnwatchedMarkers] + Skin.HasSetting(majan.roundedcorners)</visible>
-					</control>
+					<include content="Majan_FocusFrame"><param name="mask" value="px/pic_120x180.png"/></include>
+					<include content="Majan_MarkUnwatched"><param name="visible" value="$EXP[ShowUnwatchedMarkers]"/></include>
 				</control>
-				<!-- second poster: watched tab -->
+				<!-- second poster: watched tab; darker with "Dim the others" -->
 				<control type="group">
+					<include content="Dim_Beside"><param name="when" value="true"/></include>
 					<left>176</left>
 					<top>60</top>
 					<width>96</width>
 					<height>144</height>
 					<include content="Majan_Artwork">
+						<param name="mask_round" value="px/pic_96x144.png"/>
 						<param name="art" value="$INFO[Container(9590).ListItemAbsolute(1).Art(poster)]"/>
 						<param name="title" value="$INFO[Container(9590).ListItemAbsolute(1).Label]"/>
 					</include>
-					<control type="image">
-						<right>0</right>
-						<top>0</top>
-						<width>marker_tab</width>
-						<height>marker_tab</height>
-						<texture>markers/watched.png</texture>
-						<visible>$EXP[ShowWatchedMarkers] + !Skin.HasSetting(majan.roundedcorners)</visible>
-					</control>
-					<control type="image">
-						<right>6</right>
-						<top>6</top>
-						<width>marker_tab</width>
-						<height>marker_tab</height>
-						<texture>markers/watched_round.png</texture>
-						<visible>$EXP[ShowWatchedMarkers] + Skin.HasSetting(majan.roundedcorners)</visible>
-					</control>
+					<include content="Majan_MarkWatched"><param name="visible" value="$EXP[ShowWatchedMarkers]"/></include>
 				</control>
 				<control type="label">
 					<left>24</left>

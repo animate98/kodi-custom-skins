@@ -94,7 +94,7 @@
 				<include content="Music_Cover">
 					<param name="art" value="$INFO[Player.Art(thumb)]"/>
 					<param name="title" value="$INFO[MusicPlayer.Album]"/>
-					<param name="mask_round" value="music/square_round8_560.png"/>
+					<param name="mask_round" value="px/pic_music_np_coverxmusic_np_cover.png"/>
 					<param name="fadetime" value="250"/>
 				</include>
 				<!-- no cover (and maybe no album name): a quiet music glyph instead of an empty square -->

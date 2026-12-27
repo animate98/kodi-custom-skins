@@ -27,6 +27,7 @@
 				<control type="group"><left>24</left><top>16</top><width>64</width><height>96</height>
 					<include content="VidView_ArtImage">
 						<param name="art" value="$INFO[Window(Home).Property(mj.m.poster)]"/>
+						<param name="mask" value="px/pic_64x96.png"/>
 					</include>
 				</control>
 				<control type="label"><left>108</left><top>28</top><width>428</width><height>36</height><font>title_28_semibold</font><textcolor>text_primary</textcolor><label>$INFO[Window(Home).Property(mj.m.title)]</label></control>

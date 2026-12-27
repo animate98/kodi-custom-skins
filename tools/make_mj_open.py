@@ -20,6 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "plugin.video.ppgrid")]
 from fit import width as text_width  # noqa: E402
+from mj_corners import PIECES, SIZES  # noqa: E402
 from make_mj_pages import ACCENT, XML, include, moves as cubic, variable  # noqa: E402
 
 TIME = 300
@@ -69,8 +70,8 @@ def shorter(cid, x, full, closed, indent):
     return moves(f"!{focus(cid)}", [("zoom", f'start="100,100" end="{max(closed, .1) * 100 / full:.3f},100" center="{x},0"')], TIME, indent)
 
 
-def frame(cid, w, h, room, at=-7):
-    return f"\t\t\t\t<control type=\"group\">\n{there(cid, True, 5)}{ring(cid, 'FocusFrameAlways', 16, ACCENT, at, w, h, room, 5)}\t\t\t\t</control>\n"
+def frame(cid, w, h, room, at=-7, size="Ctl"):
+    return f"\t\t\t\t<control type=\"group\">\n{there(cid, True, 5)}{ring(cid, f'FocusFrameAlways{size}', SIZES[size], ACCENT, at, w, h, room, 5)}\t\t\t\t</control>\n"
 
 
 def words(cid, body):
@@ -145,7 +146,7 @@ def box(cid, icon, w, acts, shown, slides, says):
         look = (f'\t\t\t\t{end(0)}\n\t\t\t\t<control type="group">\n{moves(f"!{focus(cid)}", [("slide", f"start={chr(34)}0,0{chr(34)} end={chr(34)}-{room},0{chr(34)}")], TIME, 5)}\t\t\t\t\t{end(room)}\n\t\t\t\t</control>\n'
                 f'\t\t\t\t<control type="group">\n{shorter(cid, BOX // 2, room, 0, 5)}\t\t\t\t\t<control type="image"><left>{BOX // 2}</left><width>{room}</width><height>{BOX}</height><texture colordiffuse="{ACCENT}">common/white.png</texture></control>\n\t\t\t\t</control>\n')
     else:
-        look = "".join(f"\t\t\t\t<control type=\"group\">\n{fade}{ring(cid, 'ButtonOutline', 10, ink, 0, w, BOX, room, 5)}\t\t\t\t</control>\n"
+        look = "".join(f"\t\t\t\t<control type=\"group\">\n{fade}{ring(cid, 'ButtonOutlineCtl', PIECES['ButtonOutlineCtl'][0], ink, 0, w, BOX, room, 5)}\t\t\t\t</control>\n"
                        for fade, ink in (("", "border_control"), (there(cid, True, 5), "text_primary")))
     return f'''			<control type="group">
 				<top>8</top><left>8</left><width>osd_box</width><height>osd_box</height>
@@ -201,7 +202,7 @@ def topbar():
 				<control type="group">
 {there(cid, True, 5)}					<control type="image"><width>topbar_icon</width><height>topbar_icon</height><texture colordiffuse="text_primary">{icon}</texture></control>
 				</control>
-{written(cid, ICON + 12, ICON, "credits_21_semibold", "text_primary", name, ICON + PAD_X, room)}{frame(cid, ICON + room, ICON, room, (-PAD_X, -PAD_Y))}				</control>
+{written(cid, ICON + 12, ICON, "credits_21_semibold", "text_primary", name, ICON + PAD_X, room)}{frame(cid, ICON + room, ICON, room, (-PAD_X, -PAD_Y), "Small")}				</control>
 			</control>
 	</include>
 '''
@@ -213,6 +214,6 @@ if __name__ == "__main__":
     text = f'<?xml version="1.0" encoding="UTF-8"?>\n{NOTE}\n<includes>\n'
     for k in range(len("Pause")):  # (written() goes letter by letter)
         text += variable(f"Open_Play{k}", ("Player.Paused | Player.Forwarding | Player.Rewinding", clear("Play", k) if k < 4 else ""), (None, clear("Pause", k)))
-    text += variable("Open_Fill", ("$EXP[IsRounded]", "px/rect_round8_osd_boxxosd_box.png"), (None, "common/white.png"))
+    text += variable("Open_Fill", ("$EXP[IsSmooth]", "smooth/px/rect_round8_osd_boxxosd_box.png"), ("$EXP[IsRounded]", "px/rect_round8_osd_boxxosd_box.png"), (None, "common/white.png"))
     (XML / "Includes_Open.xml").write_text(text + player() + topbar() + "</includes>\n")
     print("opening icons: Includes_Open.xml, the player's 13 and Home's 3")

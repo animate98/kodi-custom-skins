@@ -15,6 +15,7 @@
 	<include file="Includes_Settings.xml"/>
 	<include file="Includes_Views.xml"/>
 	<include file="Includes_Home.xml"/>
+	<include file="Includes_Light.xml"/>
 	<include file="Includes_Rows.xml"/>
 	<include file="Includes_OSD.xml"/>
 	<include file="Includes_Search.xml"/>

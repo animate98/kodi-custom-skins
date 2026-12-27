@@ -9,10 +9,20 @@
 	<expression name="HasTMDbHelper">System.AddonIsEnabled(plugin.video.themoviedb.helper)</expression>
 
 	<!-- Setting 2: corners -->
+	<!-- Smooth counts as Rounded too: what has no Smooth look of its own shows the Rounded one -->
+	<expression name="IsSmooth">Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)</expression>
 	<expression name="IsRounded">Skin.HasSetting(majan.roundedcorners)</expression>
 
 	<!-- Setting 3: focus outline (empty or thin = thin) -->
 	<expression name="FocusOutlineOff">String.IsEqual(Skin.String(majan.focusoutline),off)</expression>
+	<!-- the light on the picture in focus instead of a line (Includes_Light.xml); + dim: the ones beside it are darker -->
+	<expression name="IsDim">Skin.HasSetting(majan.dimothers)</expression>
+	<expression name="IsLight">String.IsEqual(Skin.String(majan.focusoutline),light)</expression>
+	<expression name="Dim_Page">[Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9321) | Control.HasFocus(9322) | Control.HasFocus(9323) | Control.HasFocus(9331) | Control.HasFocus(9332) | Control.HasFocus(9341) | Control.HasFocus(9342)]</expression>
+	<!-- Majan_FocusFrameAlways, by its size: only pictures get the light -->
+	<expression name="Frame_Pic">true</expression>
+	<expression name="Frame_Ctl">false</expression>
+	<expression name="Frame_Small">false</expression>
 	<expression name="FocusOutlineMedium">String.IsEqual(Skin.String(majan.focusoutline),medium)</expression>
 
 	<!-- Setting 4: artwork background (empty = faint). Forced off without TMDb Helper. Wired in M2 (T15). -->

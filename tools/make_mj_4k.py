@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_dl_4k as d  # noqa: E402
+import mj_corners as mc  # noqa: E402
 
 SKIN = Path(__file__).resolve().parent.parent / "skin.majan.custom"
 XML, MEDIA = SKIN / "1080i", SKIN / "media"
@@ -28,18 +29,21 @@ d.XML = XML
 
 # name: (margin, corner radius, stroke or None for filled, border) - upstream's _src/make_textures.py
 SHAPES = {"common/rect_square": (0, 0, None, 10), "common/rect_round8": (0, 8, None, 10),
+          "common/rect_round4": (0, 4, None, 10), "common/rect_outline_1_round4": (0, 4, 1, 10), "common/pic": (0, 8, None, 10),
           "common/rect_outline_1": (0, 0, 1, 10), "common/rect_outline_1_round8": (0, 8, 1, 10),
           "focus/outline_2": (1, 0, 2, 16), "focus/outline_3": (0, 0, 3, 16), "focus/inset_3_gap": (3, 0, 2, 16),
           "focus/outline_2_round": (1, 14, 2, 16), "focus/outline_3_round": (0, 15, 3, 16)}
 SHORT = {k.split("/")[1]: v for k, v in SHAPES.items()}
-VARS = {"FocusFrame": 16, "FocusFrameAlways": 16, "ButtonOutline": 10, "ButtonFill": 10}
+VARS = {name: piece for name, (piece, _values) in mc.PIECES.items()}     # their textures: Variables.xml, between the marks
 PANEL = "dialogs/panel_framed.png"
 RULES = {"dialogs/row_rule.png": "row_rule", "dialogs/row_rule_top.png": "row_rule_top"}
 # the includes that hold only textures, or the look of a key or row: they take w and h
 TEXTURES = ("Majan_Tex_ButtonPrimary", "Majan_Tex_ButtonPrimary_Round", "Majan_Tex_ButtonSecondary", "Majan_Tex_ButtonSecondary_Round",
             "Dlg_Tex_DialogButton_Square", "Dlg_Tex_DialogButton_Round", "Dlg_Tex_RowFocus_S2", "Dlg_Tex_RowFocus_S3", "Dlg_Tex_RowFocus_R2",
             "Dlg_Tex_RowFocus_R3", "Dlg_Tex_RowRule", "Dlg_Tex_RowRuleTop", "Dlg_Tex_Key_Square", "Dlg_Tex_Key_Round", "Music_Tex_OSDButton",
-            "Music_Tex_OSDButton_Round", "OSD_Tex_Box", "OSD_Tex_Box_Round")
+            "Music_Tex_OSDButton_Round", "OSD_Tex_Box", "OSD_Tex_Box_Round",
+            "Majan_Tex_ButtonPrimary_Smooth", "Majan_Tex_ButtonSecondary_Smooth", "Dlg_Tex_DialogButton_Smooth", "Dlg_Tex_RowFocus_Sm2",
+            "Dlg_Tex_RowFocus_Sm3", "Dlg_Tex_Key_Smooth", "Music_Tex_OSDButton_Smooth", "OSD_Tex_Box_Smooth")
 LOOKS = ("Dlg_Tex_DialogButton", "Dlg_Tex_RowFocus", "Majan_KeyboardKey", "Majan_KeyboardFunc")
 SIZED = TEXTURES + LOOKS
 REF = re.compile(r'<include(?: content="(\w+)")?( condition="[^"]*")?(?:/>|>(\w+)</include>)')
@@ -66,7 +70,7 @@ def known(rel):
 def pieces(rel, attrs):
     if rel.startswith("$VAR["):
         name = rel[5:-1]
-        b, tex, filled = VARS[name], (lambda p: f"$VAR[{name}_{p}]"), name == "ButtonFill"
+        b, tex, filled = VARS[name], (lambda p: f"$VAR[{name}_{p}]"), name.startswith("ButtonFill")
     else:
         short = rel[:-4].split("/")[1]
         b, tex, filled = SHORT[short][3], (lambda p: f"px/{short}_{p}.png"), SHORT[short][2] is None
@@ -115,14 +119,10 @@ def images(s, name, left):
 
 
 def variables(s):
-    """_c, _h and _v beside each border variable"""
-    for v in VARS:
-        if f'<variable name="{v}_c">' in s:
-            continue
-        m = re.search(rf'\t<variable name="{v}">.*?</variable>\n', s, re.S)
-        s = s[:m.end()] + "".join(re.sub(r"\w+/(\w+)\.png", rf"px/\1_{p}.png", m.group(0)).replace(f'"{v}"', f'"{v}_{p}"')
-                                  for p in "chv") + s[m.end():]
-    return s
+    """the frames' pieces in each corner style (mj_corners.py), between the marks"""
+    begin, end = "\t<!-- BEGIN mj_corners.py -->\n", "\t<!-- END mj_corners.py -->\n"
+    a, b = s.index(begin) + len(begin), s.index(end)
+    return s[:a] + mc.variables() + s[b:]
 
 
 # ---- 2. buttons
@@ -215,14 +215,21 @@ def pictures(skin):
     used, bad, made = skin.textures(), [], set()
     for rel, where in sorted(used.items()):
         out = MEDIA / rel
-        m = re.fullmatch(r"px/(\w+)_([chv])\.png", rel)
+        if rel.startswith("smooth/"):
+            if smooth(rel[7:], out, skin):
+                made.add(out)
+            else:
+                bad.append((rel, sorted(where)[:3]))
+            continue
+        m = re.fullmatch(r"px/(\w+?)(?:_p(\d+))?_([chv])\.png", rel)
         rule = re.fullmatch(r"px/(row_rule(?:_top)?)_(\w+)\.png", rel)
         x2 = rel.endswith("_2x.png") and rel[:-7] in SHAPES
         if m and m.group(1) in SHORT:
             margin, r, stroke, b = spec2(m.group(1))
+            b = int(m.group(2)) * 2 if m.group(2) else b
             whole = draw(b * 4, b * 4, margin, r, stroke)
             cut = {"c": lambda: (b, [x[:b] for x in whole[:b]]), "h": lambda: (8, [x[b:b + 8] for x in whole[:b]]),
-                   "v": lambda: (b, [x[:b] for x in whole[b:b + 8]])}[m.group(2)]()
+                   "v": lambda: (b, [x[:b] for x in whole[b:b + 8]])}[m.group(3)]()
             d.png(out, *cut)
             made.add(out)
         elif rule and size(skin, rule.group(2)):
@@ -241,10 +248,46 @@ def pictures(skin):
             d.png(out, b * 2 + 16, draw(b * 2 + 16, b * 2 + 16, margin, r, stroke))
         if not out.exists():
             bad.append((rel, sorted(where)[:3]))
-    gone = [p for p in (MEDIA / "px").glob("*.png") if p not in made]
+    gone = [p for folder in ("px", "smooth") for p in (MEDIA / folder).rglob("*.png") if p not in made]
     for p in gone:
         p.unlink()
     return len(made), len(gone), bad
+
+
+def smooth(rel, out, skin):
+    """the picture `rel` with the Smooth corner"""
+    m = re.fullmatch(r"px/(\w+?)_p(\d+)_([chv])\.png", rel)
+    if m and m.group(1) in ("outline_2_round", "outline_3_round"):
+        b = int(m.group(2)) * 2
+        margin, _r, stroke, _b = spec2(m.group(1))
+        r, ease = mc.AROUND[b // 2]
+        line = [255 if margin <= k < margin + stroke else 0 for k in range(b)]
+        d.png(out, *{"c": lambda: (b, mc.ring(b, r * 2, ease, mc.GAP * 2, stroke, margin)), "h": lambda: (8, [bytes([v]) * 8 for v in line]),
+                     "v": lambda: (b, [bytes(line)] * 8)}[m.group(3)]())
+        return True
+    if m and (m.group(1), int(m.group(2))) in mc.CORNER:
+        shape, b = m.group(1), int(m.group(2)) * 2
+        r, ease = mc.CORNER[shape, int(m.group(2))]
+        margin, _r, stroke, _b = spec2(shape)
+        whole = drawn(b * 4, b * 4, margin, r * 2, ease, stroke)
+        cut = {"c": (b, [x[:b] for x in whole[:b]]), "h": (8, [x[b:b + 8] for x in whole[:b]]), "v": (b, [x[:b] for x in whole[b:b + 8]])}[m.group(3)]
+        d.png(out, *cut)
+        return True
+    spec = parse(rel, skin)
+    if not spec:
+        return False
+    (margin, _r, stroke, _b), w, h = spec
+    if rel.startswith("px/pic_"):
+        d.png(out, w, mc.rrect(w, h, mc.picture(w // 2, h // 2) * 2, mc.SOFT))
+        return True
+    shape = next(k for k in sorted(mc.SIZED, key=len, reverse=True) if rel.startswith(f"px/{k}_"))
+    d.png(out, w, drawn(w, h, margin, mc.SIZED[shape] * 2, mc.EASE, stroke))
+    return True
+
+
+def drawn(w, h, margin, r, ease, stroke):
+    side = bytes(margin)
+    return [bytes(w)] * margin + [side + row + side for row in mc.rrect(w - 2 * margin, h - 2 * margin, r, ease, stroke)] + [bytes(w)] * margin
 
 
 def size(skin, word):

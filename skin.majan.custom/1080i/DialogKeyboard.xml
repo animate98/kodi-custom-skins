@@ -43,14 +43,14 @@
 				<top>468</top>
 				<width>page_width</width>
 				<height>76</height>
-				<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="border_control">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="border_control" flipx="true" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="border_control">$VAR[ButtonOutline_h]</texture></control>
-				<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutline_h]</texture></control>
-				<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="border_control">$VAR[ButtonOutline_v]</texture></control>
-				<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutline_v]</texture></control>
+				<control type="image"><left>0</left><top>0</top><width>24</width><height>24</height><texture colordiffuse="border_control">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><right>0</right><top>0</top><width>24</width><height>24</height><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><left>0</left><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><right>0</right><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="border_control" flipx="true" flipy="true">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><left>24</left><right>24</right><top>0</top><height>24</height><texture colordiffuse="border_control">$VAR[ButtonOutlineCtl_h]</texture></control>
+				<control type="image"><left>24</left><right>24</right><bottom>0</bottom><height>24</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutlineCtl_h]</texture></control>
+				<control type="image"><top>24</top><bottom>24</bottom><left>0</left><width>24</width><texture colordiffuse="border_control">$VAR[ButtonOutlineCtl_v]</texture></control>
+				<control type="image"><top>24</top><bottom>24</bottom><right>0</right><width>24</width><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutlineCtl_v]</texture></control>
 			</control>
 			<control type="edit" id="312">
 				<left>page_margin</left>

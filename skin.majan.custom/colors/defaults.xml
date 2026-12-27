@@ -12,7 +12,7 @@
     <!-- Surfaces -->
     <color name="bg">ff0b0b0b</color>                <!-- page background, Now Playing bar -->
     <color name="bg_raised">ff141414</color>         <!-- focused settings row / list row fill -->
-    <color name="bg_ghost">ff1d1d1d</color>          <!-- giant ghost index numerals (Hub "05") -->
+    <color name="bg_ghost">ff1d1d1d</color>          <!-- faint dividers, slider tracks -->
     <color name="ink">ff0b0b0b</color>               <!-- text/icons ON accent or bone fills -->
 
     <!-- Text -->
@@ -42,6 +42,8 @@
     <!-- Scrims and shadows (tint white gradient/scrim textures with these) -->
     <color name="scrim">ff0b0b0b</color>             <!-- gradient_*.png / scrim_*.png carry their own alpha -->
     <color name="scrim_tab">d90b0b0b</color>         <!-- 85%: count tab over posters (rounded mode) -->
+    <color name="tag_fill">cc000000</color>          <!-- 80% black: RESUME / UP NEXT on a card -->
+    <color name="tag_line">66ffffff</color>          <!-- 40% white: the thin line on its edge -->
     <color name="scrim_track">cc0b0b0b</color>       <!-- 80%: TV progress track over poster -->
     <color name="shadow">73000000</color>            <!-- 45%: common/shadow_soft.png -->
     <color name="focus_halo">b30b0b0b</color>        <!-- 70%: focus/halo.png behind the outline -->

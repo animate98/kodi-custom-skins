@@ -124,8 +124,8 @@ def page(head, poster, kicker, title, sub):
 \t\t<include content="Majan_TopBar"><param name="index_on" value="false"/><param name="title" value="{head}"/></include>
 \t\t<control type="group">
 \t\t\t<left>page_margin</left><top>content_top</top><width>vidview_hero_w</width><height>vidview_hero_h</height>
-\t\t\t<include content="VidView_ArtFallback"><param name="mask" value="masks/poster_round8_xl.png"/><param name="label_visible" value="false"/></include>
-\t\t\t<include content="VidView_ArtImage"><param name="art" value="{poster}"/><param name="mask" value="masks/poster_round8_xl.png"/><param name="fade" value="0"/></include>
+\t\t\t<include content="VidView_ArtFallback"><param name="mask" value="px/pic_520x780.png"/><param name="label_visible" value="false"/></include>
+\t\t\t<include content="VidView_ArtImage"><param name="art" value="{poster}"/><param name="mask" value="px/pic_520x780.png"/><param name="fade" value="0"/></include>
 \t\t</control>
 \t\t{label(COL, 168, WR, 22, "mono_15", ACCENT, kicker)}
 \t\t{label(COL, 196, WR, 74, "display_64", "text_primary", title)}
@@ -206,10 +206,10 @@ def upnext():
 \t\t\t<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
 \t\t\t{image(0, 0, 880, 264, "hairline_strong")}
 \t\t\t{image(1, 1, 878, 262, "bg")}
-\t\t\t{image(24, 24, 384, 216, "bg_raised")}
+\t\t\t<control type="group"><visible>!$EXP[IsSmooth]</visible>{image(24, 24, 384, 216, "bg_raised")}</control>
 \t\t\t<control type="group">
 \t\t\t\t<left>24</left><top>24</top><width>384</width><height>216</height>
-\t\t\t\t<include content="VidView_ArtImage"><param name="art" value="$INFO[Window.Property(tikiskins.thumb)]"/><param name="mask" value="masks/landscape_round8.png"/></include>
+\t\t\t\t<include content="VidView_ArtImage"><param name="art" value="$INFO[Window.Property(tikiskins.thumb)]"/><param name="mask" value="px/pic_384x216.png"/></include>
 \t\t\t</control>
 \t\t\t{label(440, 24, 408, 22, "mono_15", ACCENT, "$VAR[MJ_UpNext_Kicker]")}
 \t\t\t<control type="textbox"><left>440</left><top>50</top><width>408</width><height>76</height><font>title_28_bold</font><textcolor>text_primary</textcolor><label>$VAR[MJ_UpNext_Title]</label></control>

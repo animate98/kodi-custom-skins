@@ -44,7 +44,7 @@
 				<height>420</height>
 				<include content="Music_Cover">
 					<param name="title" value="$VAR[Music_InfoTitle]"/>
-					<param name="mask_round" value="masks/square_round8_large.png"/>
+					<param name="mask_round" value="px/pic_420x420.png"/>
 					<param name="fadetime">200</param>
 				</include>
 			</control>

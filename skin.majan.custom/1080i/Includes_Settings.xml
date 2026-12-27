@@ -457,14 +457,14 @@
 					<width>settings_cat_w</width>
 					<height>72</height>
 					<visible>Control.HasFocus($PARAM[id])</visible>
-					<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-					<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-					<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-					<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><left>22</left><right>22</right><top>0</top><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+					<control type="image"><left>22</left><right>22</right><bottom>0</bottom><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+					<control type="image"><top>22</top><bottom>22</bottom><left>0</left><width>22</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
+					<control type="image"><top>22</top><bottom>22</bottom><right>0</right><width>22</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
 				</control>
 				<control type="button" id="$PARAM[id]">
 					<left>0</left>
@@ -553,14 +553,14 @@
 					<top>-1</top>
 					<width>902</width>
 					<height>102</height>
-					<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-					<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-					<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-					<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><left>22</left><right>22</right><top>0</top><height>22</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+					<control type="image"><left>22</left><right>22</right><bottom>0</bottom><height>22</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+					<control type="image"><top>22</top><bottom>22</bottom><left>0</left><width>22</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
+					<control type="image"><top>22</top><bottom>22</bottom><right>0</right><width>22</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
 				</control>
 			</control>
 			<control type="label">
@@ -634,15 +634,15 @@
 					<width>$PARAM[width]</width>
 					<height>50</height>
 					<visible>[$PARAM[selected]] + !Control.HasFocus($PARAM[row])</visible>
-					<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="text_primary">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="text_primary" flipx="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="text_primary" flipy="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="text_primary" flipx="true" flipy="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="text_primary">$VAR[ButtonFill_h]</texture></control>
-					<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="text_primary" flipy="true">$VAR[ButtonFill_h]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="text_primary">$VAR[ButtonFill_v]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="text_primary" flipx="true">$VAR[ButtonFill_v]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>10</top><bottom>10</bottom><texture colordiffuse="text_primary">common/white.png</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>24</width><height>24</height><texture colordiffuse="text_primary">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>24</width><height>24</height><texture colordiffuse="text_primary" flipx="true">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="text_primary" flipy="true">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="text_primary" flipx="true" flipy="true">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><left>24</left><right>24</right><top>0</top><height>24</height><texture colordiffuse="text_primary">$VAR[ButtonFillCtl_h]</texture></control>
+					<control type="image"><left>24</left><right>24</right><bottom>0</bottom><height>24</height><texture colordiffuse="text_primary" flipy="true">$VAR[ButtonFillCtl_h]</texture></control>
+					<control type="image"><top>24</top><bottom>24</bottom><left>0</left><width>24</width><texture colordiffuse="text_primary">$VAR[ButtonFillCtl_v]</texture></control>
+					<control type="image"><top>24</top><bottom>24</bottom><right>0</right><width>24</width><texture colordiffuse="text_primary" flipx="true">$VAR[ButtonFillCtl_v]</texture></control>
+					<control type="image"><left>24</left><right>24</right><top>24</top><bottom>24</bottom><texture colordiffuse="text_primary">common/white.png</texture></control>
 				</control>
 				<control type="group">
 					<left>0</left>
@@ -650,15 +650,15 @@
 					<width>$PARAM[width]</width>
 					<height>50</height>
 					<visible>[$PARAM[selected]] + Control.HasFocus($PARAM[row])</visible>
-					<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[ButtonFill_h]</texture></control>
-					<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[ButtonFill_h]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[ButtonFill_v]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[ButtonFill_v]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>10</top><bottom>10</bottom><texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>24</width><height>24</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>24</width><height>24</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[ButtonFillCtl_c]</texture></control>
+					<control type="image"><left>24</left><right>24</right><top>0</top><height>24</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[ButtonFillCtl_h]</texture></control>
+					<control type="image"><left>24</left><right>24</right><bottom>0</bottom><height>24</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[ButtonFillCtl_h]</texture></control>
+					<control type="image"><top>24</top><bottom>24</bottom><left>0</left><width>24</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[ButtonFillCtl_v]</texture></control>
+					<control type="image"><top>24</top><bottom>24</bottom><right>0</right><width>24</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[ButtonFillCtl_v]</texture></control>
+					<control type="image"><left>24</left><right>24</right><top>24</top><bottom>24</bottom><texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture></control>
 				</control>
 				<control type="label">
 					<left>0</left>
@@ -692,14 +692,14 @@
 				<top>25</top>
 				<width>$PARAM[width]</width>
 				<height>50</height>
-				<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="border_control">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="border_control" flipx="true" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-				<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="border_control">$VAR[ButtonOutline_h]</texture></control>
-				<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutline_h]</texture></control>
-				<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="border_control">$VAR[ButtonOutline_v]</texture></control>
-				<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutline_v]</texture></control>
+				<control type="image"><left>0</left><top>0</top><width>24</width><height>24</height><texture colordiffuse="border_control">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><right>0</right><top>0</top><width>24</width><height>24</height><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><left>0</left><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><right>0</right><bottom>0</bottom><width>24</width><height>24</height><texture colordiffuse="border_control" flipx="true" flipy="true">$VAR[ButtonOutlineCtl_c]</texture></control>
+				<control type="image"><left>24</left><right>24</right><top>0</top><height>24</height><texture colordiffuse="border_control">$VAR[ButtonOutlineCtl_h]</texture></control>
+				<control type="image"><left>24</left><right>24</right><bottom>0</bottom><height>24</height><texture colordiffuse="border_control" flipy="true">$VAR[ButtonOutlineCtl_h]</texture></control>
+				<control type="image"><top>24</top><bottom>24</bottom><left>0</left><width>24</width><texture colordiffuse="border_control">$VAR[ButtonOutlineCtl_v]</texture></control>
+				<control type="image"><top>24</top><bottom>24</bottom><right>0</right><width>24</width><texture colordiffuse="border_control" flipx="true">$VAR[ButtonOutlineCtl_v]</texture></control>
 			</control>
 		</definition>
 	</include>
@@ -718,15 +718,15 @@
 					<top>0</top>
 					<width>36</width>
 					<height>36</height>
-					<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="$PARAM[color]">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="$PARAM[color]" flipx="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="$PARAM[color]" flipy="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="$PARAM[color]" flipx="true" flipy="true">$VAR[ButtonFill_c]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="$PARAM[color]">$VAR[ButtonFill_h]</texture></control>
-					<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="$PARAM[color]" flipy="true">$VAR[ButtonFill_h]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="$PARAM[color]">$VAR[ButtonFill_v]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="$PARAM[color]" flipx="true">$VAR[ButtonFill_v]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>10</top><bottom>10</bottom><texture colordiffuse="$PARAM[color]">common/white.png</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$PARAM[color]">$VAR[ButtonFillSmall_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>12</width><height>12</height><texture colordiffuse="$PARAM[color]" flipx="true">$VAR[ButtonFillSmall_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>12</width><height>12</height><texture colordiffuse="$PARAM[color]" flipy="true">$VAR[ButtonFillSmall_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>12</width><height>12</height><texture colordiffuse="$PARAM[color]" flipx="true" flipy="true">$VAR[ButtonFillSmall_c]</texture></control>
+					<control type="image"><left>12</left><right>12</right><top>0</top><height>12</height><texture colordiffuse="$PARAM[color]">$VAR[ButtonFillSmall_h]</texture></control>
+					<control type="image"><left>12</left><right>12</right><bottom>0</bottom><height>12</height><texture colordiffuse="$PARAM[color]" flipy="true">$VAR[ButtonFillSmall_h]</texture></control>
+					<control type="image"><top>12</top><bottom>12</bottom><left>0</left><width>12</width><texture colordiffuse="$PARAM[color]">$VAR[ButtonFillSmall_v]</texture></control>
+					<control type="image"><top>12</top><bottom>12</bottom><right>0</right><width>12</width><texture colordiffuse="$PARAM[color]" flipx="true">$VAR[ButtonFillSmall_v]</texture></control>
+					<control type="image"><left>12</left><right>12</right><top>12</top><bottom>12</bottom><texture colordiffuse="$PARAM[color]">common/white.png</texture></control>
 				</control>
 				<control type="group">
 					<left>focus_out</left>
@@ -734,14 +734,14 @@
 					<width>50</width>
 					<height>50</height>
 					<visible>$PARAM[selected]</visible>
-					<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="text_primary">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="text_primary" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="text_primary" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="text_primary" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-					<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="text_primary">$VAR[FocusFrameAlways_h]</texture></control>
-					<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="text_primary" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-					<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="text_primary">$VAR[FocusFrameAlways_v]</texture></control>
-					<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="text_primary" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>22</width><height>22</height><texture colordiffuse="text_primary">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>22</width><height>22</height><texture colordiffuse="text_primary" flipx="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="text_primary" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>22</width><height>22</height><texture colordiffuse="text_primary" flipx="true" flipy="true">$VAR[FocusFrameAlwaysSmall_c]</texture></control>
+					<control type="image"><left>22</left><right>22</right><top>0</top><height>22</height><texture colordiffuse="text_primary">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+					<control type="image"><left>22</left><right>22</right><bottom>0</bottom><height>22</height><texture colordiffuse="text_primary" flipy="true">$VAR[FocusFrameAlwaysSmall_h]</texture></control>
+					<control type="image"><top>22</top><bottom>22</bottom><left>0</left><width>22</width><texture colordiffuse="text_primary">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
+					<control type="image"><top>22</top><bottom>22</bottom><right>0</right><width>22</width><texture colordiffuse="text_primary" flipx="true">$VAR[FocusFrameAlwaysSmall_v]</texture></control>
 				</control>
 			</control>
 		</definition>
@@ -749,7 +749,7 @@
 
 	<!-- ============================================================ SkinSettings expressions -->
 	<expression name="Dlg_AccentSignal">String.IsEmpty(Skin.String(majan.accent)) | String.IsEqual(Skin.String(majan.accent),signal) | [!String.IsEqual(Skin.String(majan.accent),cobalt) + !String.IsEqual(Skin.String(majan.accent),mint) + !String.IsEqual(Skin.String(majan.accent),amber) + !String.IsEqual(Skin.String(majan.accent),rose) + !String.IsEqual(Skin.String(majan.accent),ice) + !String.IsEqual(Skin.String(majan.accent),bone)]</expression>
-	<expression name="Dlg_OutlineThin">!String.IsEqual(Skin.String(majan.focusoutline),medium) + !String.IsEqual(Skin.String(majan.focusoutline),off)</expression>
+	<expression name="Dlg_OutlineThin">!String.IsEqual(Skin.String(majan.focusoutline),medium) + !String.IsEqual(Skin.String(majan.focusoutline),off) + !$EXP[IsLight]</expression>
 	<expression name="Dlg_ArtOff">!System.AddonIsEnabled(plugin.video.themoviedb.helper) | String.IsEqual(Skin.String(majan.artbackground),off)</expression>
 	<expression name="Dlg_ArtFaint">System.AddonIsEnabled(plugin.video.themoviedb.helper) + [String.IsEmpty(Skin.String(majan.artbackground)) | String.IsEqual(Skin.String(majan.artbackground),faint)]</expression>
 	<expression name="Dlg_ArtSoft">System.AddonIsEnabled(plugin.video.themoviedb.helper) + String.IsEqual(Skin.String(majan.artbackground),soft)</expression>
@@ -773,9 +773,10 @@
 	</variable>
 	<variable name="Dlg_SkinPreviewCaption">
 		<value condition="Control.HasFocus(9510)">$VAR[AccentName]</value>
+		<value condition="Control.HasFocus(9511) + $EXP[IsSmooth]">$LOCALIZE[31128]</value>
 		<value condition="Control.HasFocus(9511) + Skin.HasSetting(majan.roundedcorners)">$LOCALIZE[31510]</value>
 		<value condition="Control.HasFocus(9511)">$LOCALIZE[31511]</value>
-		<value condition="Control.HasFocus(9512)">$VAR[LabelFocusOutline]</value>
+		<value condition="Control.HasFocus(9512) | Control.HasFocus(9518)">$VAR[LabelFocusOutline]</value>
 		<value condition="Control.HasFocus(9513)">$VAR[Dlg_ArtLabel]</value>
 		<value condition="Control.HasFocus(9515)">$VAR[LabelWatchedMarkers]</value>
 		<value>$VAR[Dlg_ArtLabel]</value>
@@ -809,6 +810,7 @@
 		<value condition="Control.HasFocus(9510)">$LOCALIZE[31526][CR][CR]$LOCALIZE[31527]</value>
 		<value condition="Control.HasFocus(9511)">$LOCALIZE[31528][CR][CR]$LOCALIZE[31529]</value>
 		<value condition="Control.HasFocus(9512)">$LOCALIZE[31530]</value>
+		<value condition="Control.HasFocus(9518)">$LOCALIZE[31132]</value>
 		<value condition="Control.HasFocus(9513) + !System.AddonIsEnabled(plugin.video.themoviedb.helper)">$LOCALIZE[31531]</value>
 		<value condition="Control.HasFocus(9513)">$LOCALIZE[31532][CR][CR]$LOCALIZE[31533]</value>
 		<value condition="Control.HasFocus(9514)">$LOCALIZE[31534]</value>

@@ -60,12 +60,13 @@ class Majan:
                 f'<param name="width" value="{w}"/><param name="label" value="{text}"/><param name="visible" value="{visible}"/>{n}</include>')
 
     def focus(self, x, y, w, h, visible="true"):
+        size = "Pic" if h > 200 else "Small"          # a poster, or a row
         return (f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
-                f'<include content="Majan_FocusFrameAlways"><param name="visible" value="{visible}"/></include></control>')
+                f'<include content="Majan_FocusFrameAlways"><param name="size" value="{size}"/><param name="visible" value="{visible}"/></include></control>')
 
     def art(self, x, y, w, h, src):
         return (f'<control type="group"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
-                f'<include content="Majan_Artwork"><param name="art" value="{src}"/><param name="title" value=""/></include></control>')
+                f'<include content="Majan_Artwork"><param name="mask_round" value="px/pic_{w}x{h}.png"/><param name="art" value="{src}"/><param name="title" value=""/></include></control>')
 
 
 class Plain(Majan):

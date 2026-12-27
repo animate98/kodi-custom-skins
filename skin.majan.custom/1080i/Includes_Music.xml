@@ -258,7 +258,7 @@
 	<include name="Music_Cover">
 		<param name="art">$INFO[ListItem.Art(thumb)]</param>
 		<param name="title">$INFO[ListItem.Label]</param>
-		<param name="mask_round">masks/square_round8.png</param>
+		<param name="mask_round">px/pic_music_tilexmusic_tile.png</param>
 		<param name="diffuse">white</param>
 		<param name="fadetime">160</param>
 		<param name="parent_icon">40</param>
@@ -280,6 +280,23 @@
 				<right>0</right>
 				<bottom>0</bottom>
 				<texture colordiffuse="bg_raised">common/white.png</texture>
+				<visible>!$EXP[IsRounded]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture diffuse="$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture diffuse="smooth/$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsSmooth]</visible>
 			</control>
 			<control type="textbox">
 				<left>16</left>
@@ -295,10 +312,20 @@
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<aspectratio>scale</aspectratio>
+				<aspectratio scalediffuse="false">scale</aspectratio>
 				<fadetime>$PARAM[fadetime]</fadetime>
 				<texture background="true" diffuse="$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-				<visible>Skin.HasSetting(majan.roundedcorners)</visible>
+				<visible>Skin.HasSetting(majan.roundedcorners) + !$EXP[IsSmooth]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<fadetime>$PARAM[fadetime]</fadetime>
+				<texture background="true" diffuse="smooth/$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
+				<visible>$EXP[IsSmooth]</visible>
 			</control>
 			<control type="image">
 				<left>0</left>
@@ -331,14 +358,14 @@
 					<top>0</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<control type="image"><left>0</left><top>0</top><width>10</width><height>10</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>10</width><height>10</height><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>10</width><height>10</height><texture colordiffuse="hairline_strong" flipx="true" flipy="true">$VAR[ButtonOutline_c]</texture></control>
-					<control type="image"><left>10</left><right>10</right><top>0</top><height>10</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutline_h]</texture></control>
-					<control type="image"><left>10</left><right>10</right><bottom>0</bottom><height>10</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutline_h]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><left>0</left><width>10</width><texture colordiffuse="hairline_strong">$VAR[ButtonOutline_v]</texture></control>
-					<control type="image"><top>10</top><bottom>10</bottom><right>0</right><width>10</width><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutline_v]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>34</width><height>34</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>34</width><height>34</height><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="hairline_strong" flipx="true" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
+					<control type="image"><left>34</left><right>34</right><top>0</top><height>34</height><texture colordiffuse="hairline_strong">$VAR[ButtonOutlinePic_h]</texture></control>
+					<control type="image"><left>34</left><right>34</right><bottom>0</bottom><height>34</height><texture colordiffuse="hairline_strong" flipy="true">$VAR[ButtonOutlinePic_h]</texture></control>
+					<control type="image"><top>34</top><bottom>34</bottom><left>0</left><width>34</width><texture colordiffuse="hairline_strong">$VAR[ButtonOutlinePic_v]</texture></control>
+					<control type="image"><top>34</top><bottom>34</bottom><right>0</right><width>34</width><texture colordiffuse="hairline_strong" flipx="true">$VAR[ButtonOutlinePic_v]</texture></control>
 				</control>
 				<control type="image">
 					<centerleft>50%</centerleft>
@@ -383,8 +410,17 @@
 					<right>0</right>
 					<bottom>0</bottom>
 					<include>Music_Anim_BackdropFade</include>
-					<texture diffuse="masks/square_round8_large.png">$PARAM[tex]</texture>
-					<visible>Skin.HasSetting(majan.roundedcorners)</visible>
+					<texture diffuse="px/pic_music_bigxmusic_big.png">$PARAM[tex]</texture>
+					<visible>Skin.HasSetting(majan.roundedcorners) + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<include>Music_Anim_BackdropFade</include>
+					<texture diffuse="smooth/px/pic_music_bigxmusic_big.png">$PARAM[tex]</texture>
+					<visible>$EXP[IsSmooth]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -441,7 +477,7 @@
 					<include content="Music_Cover">
 						<param name="art" value="$INFO[Player.Art(thumb)]"/>
 						<param name="title" value=""/>
-						<param name="mask_round" value="masks/square_round8.png"/>
+						<param name="mask_round" value="px/pic_60x60.png"/>
 					</include>
 				</control>
 				<control type="label">
@@ -717,7 +753,8 @@
 					<width>music_osd_btn</width>
 					<height>music_osd_btn</height>
 					<label></label>
-					<include content="Music_Tex_OSDButton_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
+					<include content="Music_Tex_OSDButton_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
+					<include content="Music_Tex_OSDButton_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
 					<include content="Music_Tex_OSDButton" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
 					<onclick condition="Player.Paused">$PARAM[onclick_paused]</onclick>
 					<onclick condition="!Player.Paused">$PARAM[onclick]</onclick>
@@ -748,6 +785,10 @@
 		<texturefocus colordiffuse="text_secondary">px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
 		<texturenofocus colordiffuse="border_control">px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
 	</definition></include>
+	<include name="Music_Tex_OSDButton_Smooth"><definition>
+		<texturefocus colordiffuse="text_secondary">smooth/px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturefocus>
+		<texturenofocus colordiffuse="border_control">smooth/px/rect_outline_1_round8_$PARAM[w]x$PARAM[h].png</texturenofocus>
+	</definition></include>
 
 	<!-- Caption + value OSD button (OSD.dc.html right group): mono caption over a 21 px value.
 	     params: id, width, caption, value, onclick, onclick2, visible, onleft, onright -->
@@ -768,7 +809,8 @@
 					<width>$PARAM[width]</width>
 					<height>music_osd_btn</height>
 					<label></label>
-					<include content="Music_Tex_OSDButton_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="music_osd_btn"/></include>
+					<include content="Music_Tex_OSDButton_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="music_osd_btn"/></include>
+					<include content="Music_Tex_OSDButton_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="music_osd_btn"/></include>
 					<include content="Music_Tex_OSDButton" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="music_osd_btn"/></include>
 					<onclick>$PARAM[onclick]</onclick>
 					<onclick>$PARAM[onclick2]</onclick>
@@ -1176,7 +1218,7 @@
 					<width>music_panel_art</width>
 					<height>music_panel_art</height>
 					<include content="Music_Cover">
-						<param name="mask_round" value="music/square_round8_560.png"/>
+						<param name="mask_round" value="px/pic_music_panel_artxmusic_panel_art.png"/>
 						<param name="parent_icon" value="96"/>
 						<param name="parent_caption" value="true"/>
 					</include>

@@ -44,9 +44,9 @@ ROWS_TOP, ROWS_UP = 1000, 300                   # the first row's rule: under th
 FOLD = 280                                      # ms
 SLIM = (96, 136, 88, 132)                       # the poster in the slim header
 ROW_H = 440                                     # a row of posters: its rule, the card in focus and its two lines
-GROW = 1.12                                     # the card in focus
+GROWN = {(168, 252): (184, 276), (320, 180): (356, 200)}      # the card in focus: larger by multiples of 4
 MOVE = 200                                      # ms, as a list scrolls
-ITEM_X, ITEM_Y = 16, 14                         # room for the focus frame in a list's first cell
+ITEM_X, ITEM_Y = 16, 12                         # room in a list's first cell: for the focus frame, and above for the shadow (12)
 HERE = " | ".join(f"Window.IsActive({w})" for w in (FILM, SHOW, PERSON, GRID))
 NAV = f"{HP}(mj.nav)"
 DEEPEST = 12                                    # pages the way back remembers
@@ -98,19 +98,23 @@ def fold(rows_on, box, slim):
 
 
 # ---- a row whose card in focus grows and whose neighbours make room ------------------------------------------------------
-def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, grow=GROW, up=False, when=""):
+INWARD = 80
+
+
+def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=False, when="", over="", lit="$EXP[Dim_Page]"):
     """the two layouts of such a list. body(focused, w, h) draws the card, labels(width) the lines below it. up: the card grows upward
-    and its lines stay (no room below).
+    and its lines stay (no room below). over: what keeps its size and its distance to the top right corner (tags): a group as large as
+    the small card, moving with that corner. lit: "Dim the others", when the cards are darker (Dim_Page: any row of a show's, film's or person's page has the focus; Expressions.xml).
     The cell in focus is wider by what its card grows, always: Kodi can't change that in steps. So the cards move instead:
     - the card in focus is drawn at its full size (sharp) and comes from the small one: with the row's focus (Conditional) or from
       the card beside it (Focus / Unfocus, only then: OnNext / OnPrevious);
     - from card to card, the one whose cell begins elsewhere now (the new one going right, the old one going left) starts where
       it stood, so the gaps stay as they are all the while;
     - the row without focus: the cards after the chosen one close up; as it gets the focus they make room."""
-    bw, bh = round(w * grow), round(h * grow)
+    bw, bh = big or GROWN[w, h]
     more, taller = bw - w, bh - h
     pitch = w + gap
-    small = round(w * 100 / bw, 3)
+    small = f"{round(w * 100 / bw, 3)},{round(h * 100 / bh, 3)}"
     after = f"Integer.IsGreater(ListItem.CurrentItem,Container({cid}).CurrentItem)"
     calm = f"!{REDUCE}"
     rest = f"!Control.HasFocus({cid})"
@@ -125,44 +129,72 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, grow=GROW, up=
         return "".join(f'\t\t\t\t\t\t\t\t<animation {kind} start="{x}" end="{y}" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="{cond} + {calm}">{on}</animation>\n'
                        for on, x, y in (("Focus", a, b), ("Unfocus", b, a)))
 
+    beside, turn = (f'\t\t\t\t\t\t\t\t<include content="Dim_{k}"><param name="id" value="{cid}"/><param name="when" value="{lit}"/></include>\n' for k in ("Beside", "Turn"))      # "Dim the others"
     aside = lambda on, way, sign: f'\t\t\t\t\t\t\t<animation effect="slide" start="{sign}{more},0" end="0,0" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="Container({cid}).{way} + {calm}">{on}</animation>\n'
     below = "" if up else by_focus(f'effect="slide" start="0,0" end="0,-{taller}"') + by_move('effect="slide"', f"0,-{taller}", "0,0")
-    return f'''					<itemlayout width="{pitch}" height="{height}"{when}>
-						<control type="group">
-{by_focus(f'effect="slide" start="0,0" end="-{more},0"', f"{rest} + {after}")}							<control type="group">
+    corner = f'effect="slide" start="0,0" end="-{more},{y - top}"'
+
+    def tags(x, at, wide, tall, move="", around=""):
+        return over and ((f'\t\t\t\t\t\t\t<control type="group">\n{around}' if around else "") + f'\t\t\t\t\t\t\t<control type="group">\n\t\t\t\t\t\t\t\t<left>{x}</left><top>{at}</top><width>{wide}</width><height>{tall}</height>\n'
+                         f'{move}{over}\t\t\t\t\t\t\t</control>\n' + ('\t\t\t\t\t\t\t</control>\n' if around else ""))
+    # Kodi cuts a card at the list's edge before it slides or shrinks it, so the cut would show at the right edge of the screen. The
+    # cards after the chosen one are therefore laid out further left, within the list, and slid to their place
+    card = f'''							<control type="group">
 								<left>{ITEM_X}</left><top>{y}</top><width>{w}</width><height>{h}</height>
-{body(False, w, h)}							</control>
+{beside}{body(False, w, h)}							</control>
 							<control type="group">
 								<left>{ITEM_X}</left><top>{y + h}</top>
 {labels(w)}							</control>
+{tags(ITEM_X, y, w, h, beside)}'''
+    return f'''					<itemlayout width="{pitch}" height="{height}"{when}>
+						<control type="group">
+{by_focus(f'effect="slide" start="0,0" end="-{more},0"', f"{rest} + {after}")}							<control type="group">
+								<visible>!{after}</visible>
+{card}							</control>
+							<control type="group">
+								<left>-{INWARD}</left>
+								<animation effect="slide" start="{INWARD},0" end="{INWARD},0" time="0" condition="true">Conditional</animation>
+								<visible>{after}</visible>
+{card}							</control>
 						</control>
 					</itemlayout>
 					<focusedlayout width="{pitch + more}" height="{height}"{when}>
 						<control type="group">
 {aside("Focus", "OnNext", "")}{aside("Unfocus", "OnPrevious", "-")}							<control type="group">
+{turn}							<control type="group">
 								<left>{ITEM_X}</left><top>{top}</top><width>{bw}</width><height>{bh}</height>
 {by_focus(f'effect="zoom" start="100" end="{small}" center="{centre}"')}{by_move(f'effect="zoom" center="{centre}"', small, 100)}{body(True, bw, bh)}							</control>
+							</control>
 							<control type="group">
 								<left>{ITEM_X}</left><top>{foot}</top>
 {below}{labels(bw)}							</control>
-						</control>
+{tags(ITEM_X, top, bw, bh, by_focus(corner) + by_move('effect="slide"', f"-{more},{y - top}", "0,0"), turn)}						</control>
 					</focusedlayout>
 '''
 
 
-def one_copy(on, w, h, grow=GROW):
+def one_copy(cid, on, w, h, big=None):
     """for Home_Art in a card that grows: small, it draws the picture of its large self (Kodi prepares one per size, and the card in
     focus had none for its first frame)"""
-    bw, bh = round(w * grow), round(h * grow)
-    return {} if on else dict(grown="true", gw=bw, gh=bh, gz=f"{round(w * 100 / bw, 3)},{round(h * 100 / bh, 3)}")
+    if on:                                          # its corners at its full size, and the others' while the row has no focus
+        sw, sh = next(small for small, large in [*GROWN.items(), ((320, 180), big)] if (w, h) == large)
+        return dict(mask_round=f"px/pic_{sw}x{sh}.png", big="true", mask_big=f"px/pic_{w}x{h}.png", small=f"!Control.HasFocus({cid})")
+    bw, bh = big or GROWN[w, h]
+    return dict(mask_round=f"px/pic_{w}x{h}.png", grown="true", gw=bw, gh=bh, gz=f"{round(w * 100 / bw, 3)},{round(h * 100 / bh, 3)}")
 
 
-def grow_row(cid, w, h, body, labels, path, nav, clicks, top=52, extra="", left=96, width=1920 - 96, target="videos"):
-    tall = round(h * GROW) + ITEM_Y + 74
+# A row's list is as wide as the screen: scrolled, its cards run off both edges. Its first card starts at the margin (offsetx).
+# Not wider: with room for one more card, a list would scroll a card later
+ROW_W = 1916
+
+
+def grow_row(cid, w, h, body, labels, path, nav, clicks, top=54, extra="", left=96, target="videos", over=""):
+    tall = GROWN[w, h][1] + ITEM_Y + 74
     return f'''				<control type="list" id="{cid}">
-					<left>{left - ITEM_X}</left>
+					<left>0</left>
+					<offsetx>{left - ITEM_X}</offsetx>
 					<top>{top}</top>
-					<width>{width + ITEM_X}</width>
+					<width>{ROW_W}</width>
 					<height>{tall}</height>
 					<orientation>horizontal</orientation>
 					<preloaditems>2</preloaditems>
@@ -170,14 +202,14 @@ def grow_row(cid, w, h, body, labels, path, nav, clicks, top=52, extra="", left=
 {nav}					<onleft>noop</onleft>
 					<onright>noop</onright>
 					<onup>ClearProperty(mj.to.f,home)</onup>
-{extra}{clicks}{grow_cells(cid, w, h, body, labels, tall)}					<content target="{target}" sortby="playlist" browse="never">{path}</content>
+{extra}{clicks}{grow_cells(cid, w, h, body, labels, tall, over=over)}					<content target="{target}" sortby="playlist" browse="never">{path}</content>
 				</control>
 '''
 
 
-def frame(cid):
-    """the focus frame: only ever on one card, also while the last one shrinks (Majan_FrameLetsGo)"""
-    return include("Majan_FocusFrameAlways", 8, visible=f"Control.HasFocus({cid})")
+def frame(cid, w, h):
+    """the focus frame: fades as the card grows and shrinks (Majan_FocusFades)"""
+    return include("Majan_FocusFrameAlways", 8, size="Pic", mask=f"px/pic_{w}x{h}.png", visible=f"Control.HasFocus({cid})")
 
 
 def lines(first, second):
@@ -188,34 +220,35 @@ def lines(first, second):
 
 NAMES = lines("$INFO[ListItem.Label]", "$INFO[ListItem.Label2]")
 PW, PH = 168, 252
+MARKS = "\t" * 8 + "<include>Majan_CornerMarks</include>\n"
 
 
 def people_row(cid, path, nav, back):
     def body(on, w, h):
-        return (include("Home_Art", 8, art="$INFO[ListItem.Art(thumb)]", title="", **one_copy(on, w, h))
+        return (include("Home_Art", 8, art="$INFO[ListItem.Art(thumb)]", title="", **one_copy(cid, on, w, h))
                 + f'								<control type="label"><width>{w}</width><height>{h}</height><align>center</align><aligny>center</aligny><font>display_64</font><textcolor>text_tertiary</textcolor><label>$INFO[ListItem.Property(initial)]</label><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control>\n'
-                + (frame(cid) if on else ""))
+                + (frame(cid, w, h) if on else ""))
     return grow_row(cid, PW, PH, body, NAMES, path, nav + back, "\t\t\t\t\t<include>Person_Open</include>\n")
 
 
 def poster_row(cid, path, nav, back, clicks=None, labels=None):
     def body(on, w, h):
         return (f'								<control type="group">\n									<visible>String.IsEmpty(ListItem.Property(terminus))</visible>\n'
-                + include("Home_Art", 9, art="$VAR[Home_PosterArt]", **one_copy(on, w, h)) + '									<include>Majan_WatchedMarkers</include>\n								</control>\n'
+                + include("Home_Art", 9, art="$VAR[Home_PosterArt]", **one_copy(cid, on, w, h)) + '									<include>Majan_ProgressMark</include>\n								</control>\n'
                 '								<control type="group">\n									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>\n									<include>Home_SeeAllTile</include>\n								</control>\n'
-                + (frame(cid) if on else ""))
+                + (frame(cid, w, h) if on else ""))
     clicks = clicks or "\t\t\t\t\t<include>Film_Open</include>\n\t\t\t\t\t<include>Show_Open</include>\n\t\t\t\t\t<include>Grid_Open</include>\n"
     wash = f'\t\t\t\t\t<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,{cid},home)</onfocus>\n'
-    return grow_row(cid, PW, PH, body, labels or lines("$VAR[Pages_Line1]", "$VAR[Pages_Line2]"), path, nav + back, clicks, extra=wash)
+    return grow_row(cid, PW, PH, body, labels or lines("$VAR[Pages_Line1]", "$VAR[Pages_Line2]"), path, nav + back, clicks, extra=wash, over=MARKS)
 
 
 def card_row(cid, path, nav, clicks):
     """episodes: landscape cards"""
     def body(on, w, h):
         bar = "\t" * 8
-        return (include("Home_Art", 8, art="$VAR[Home_CardArt]", mask_round="masks/landscape_round8.png", mask_square="masks/landscape_square.png", title="$VAR[Home_CardTitle]", **one_copy(on, w, h))
-                + f"{bar}<include>Majan_WatchedMarkers</include>\n" + (frame(cid) if on else ""))
-    return grow_row(cid, 320, 180, body, lines("$VAR[Home_CardTitle]", "$VAR[Home_CardCode]"), path, nav, clicks)
+        return (include("Home_Art", 8, art="$VAR[Home_CardArt]", mask_square="masks/landscape_square.png", title="$VAR[Home_CardTitle]", **one_copy(cid, on, w, h))
+                + f"{bar}<include>Majan_ProgressMark</include>\n" + (frame(cid, w, h) if on else ""))
+    return grow_row(cid, 320, 180, body, lines("$VAR[Home_CardTitle]", "$VAR[Home_CardCode]"), path, nav, clicks, over=MARKS)
 
 
 # ---- the rows of a page, one below the other -----------------------------------------------------------------------------
@@ -293,7 +326,7 @@ def plot(text, most, most_two):
         box = lambda label, when: f'					<control type="textbox"><width>vidview_col_w</width><height>{LINE * n}</height><font>body_26</font><textcolor>text_body</textcolor><label>{label}</label>{when}</control>\n'
         out += (f'				<control type="group">\n					<left>16</left><width>vidview_col_w</width><height>{LINE * n}</height>\n					<visible>{longer}{fits} + !String.IsEmpty({whole})</visible>\n'
                 + (box(one, "<visible>!Container(9051).HasNext</visible>") + box(two, "<visible>Container(9051).HasNext</visible>") if n >= most_two else box(one, ""))
-                + include("Majan_FocusFrameAlways", 5, visible="Control.HasFocus(9001)") + "				</control>\n")
+                + include("Majan_FocusFrameAlways", 5, size="Small", visible="Control.HasFocus(9001)") + "				</control>\n")
     return out
 
 
@@ -340,9 +373,9 @@ def picture(box, slim, art, title, rows_on, name="poster"):
     x, y, w, h = box
     return f'''			<control type="group">
 				<left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>
-{fold(rows_on, box, slim)}				<control type="image"><width>{w}</width><height>{h}</height><texture colordiffuse="bg_raised">common/white.png</texture></control>
+{fold(rows_on, box, slim)}				<control type="image"><width>{w}</width><height>{h}</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 				<control type="textbox"><left>24</left><top>24</top><width>{w - 48}</width><height>120</height><font>section_24</font><textcolor>text_secondary</textcolor><label>{title}</label><visible>String.IsEmpty({art[0]})</visible></control>
-{include("VidView_ArtImage", 4, art=art[1], mask="masks/poster_round8_xl.png", fade=120)}			</control>
+{include("VidView_ArtImage", 4, art=art[1], mask=f"px/pic_{w}x{h}.png", fade=120)}			</control>
 '''
 
 
@@ -713,7 +746,7 @@ def menu_window():
 				{side(132)}
 				<control type="image"><width>560</width><height>1</height><texture colordiffuse="hairline_strong">common/white.png</texture></control>
 				<control type="group"><left>24</left><top>16</top><width>64</width><height>96</height>
-{include("VidView_ArtImage", 5, art=f"$INFO[{m('poster')}]")}				</control>
+{include("VidView_ArtImage", 5, art=f"$INFO[{m('poster')}]", mask="px/pic_64x96.png")}				</control>
 				<control type="label"><left>108</left><top>28</top><width>428</width><height>36</height><font>title_28_semibold</font><textcolor>text_primary</textcolor><label>$INFO[{m('title')}]</label></control>
 				<control type="label"><left>108</left><top>68</top><width>428</width><height>28</height><font>card_21</font><textcolor>text_secondary</textcolor><label>$VAR[Menu_Line]</label></control>
 			</control>

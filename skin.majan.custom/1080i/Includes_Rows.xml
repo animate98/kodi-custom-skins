@@ -9,367 +9,367 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=tspot&amp;key=$INFO[Window(Home).Property(mj.key.tspot)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9120"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9120)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9120">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x1">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x1)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x1&amp;key=$INFO[Window(Home).Property(mj.key.x1)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9301"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9301)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9301">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x2">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x2)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x2&amp;key=$INFO[Window(Home).Property(mj.key.x2)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9302"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9302)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9302">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x3">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x3)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x3&amp;key=$INFO[Window(Home).Property(mj.key.x3)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9303"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9303)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9303">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x4">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x4)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x4&amp;key=$INFO[Window(Home).Property(mj.key.x4)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9304"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9304)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9304">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x5">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x5)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x5&amp;key=$INFO[Window(Home).Property(mj.key.x5)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9305"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9305)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9305">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x6">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x6)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x6&amp;key=$INFO[Window(Home).Property(mj.key.x6)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9306"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9306)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9306">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x7">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x7)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x7&amp;key=$INFO[Window(Home).Property(mj.key.x7)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9307"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9307)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9307">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x8">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x8)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x8&amp;key=$INFO[Window(Home).Property(mj.key.x8)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9308"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9308)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9308">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x9">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x9)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x9&amp;key=$INFO[Window(Home).Property(mj.key.x9)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9309"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9309)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9309">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x10">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x10)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x10&amp;key=$INFO[Window(Home).Property(mj.key.x10)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9310"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9310)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9310">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x11">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x11)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x11&amp;key=$INFO[Window(Home).Property(mj.key.x11)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9311"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9311)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9311">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x12">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x12)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x12&amp;key=$INFO[Window(Home).Property(mj.key.x12)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9312"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9312)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9312">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x13">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x13)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x13&amp;key=$INFO[Window(Home).Property(mj.key.x13)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9313"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9313)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9313">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x14">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x14)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x14&amp;key=$INFO[Window(Home).Property(mj.key.x14)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9314"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9314)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9314">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x15">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x15)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x15&amp;key=$INFO[Window(Home).Property(mj.key.x15)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9315"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9315)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9315">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x16">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x16)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x16&amp;key=$INFO[Window(Home).Property(mj.key.x16)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9316"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9316)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9316">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x17">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x17)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x17&amp;key=$INFO[Window(Home).Property(mj.key.x17)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9317"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9317)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9317">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x18">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x18)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x18&amp;key=$INFO[Window(Home).Property(mj.key.x18)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9318"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9318)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9318">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x19">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x19)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x19&amp;key=$INFO[Window(Home).Property(mj.key.x19)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9319"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9319)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9319">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x20">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x20)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x20&amp;key=$INFO[Window(Home).Property(mj.key.x20)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9320"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9320)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9320">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x21">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x21)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x21&amp;key=$INFO[Window(Home).Property(mj.key.x21)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9321"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9321)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9321">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x22">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x22)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x22&amp;key=$INFO[Window(Home).Property(mj.key.x22)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9322"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9322)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9322">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x23">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x23)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x23&amp;key=$INFO[Window(Home).Property(mj.key.x23)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9323"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9323)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9323">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_x24">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.x24)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=x24&amp;key=$INFO[Window(Home).Property(mj.key.x24)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9324"><value condition="ControlGroup(9119).HasFocus() + !Control.HasFocus(9324)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9324">ControlGroup(9119).HasFocus()</expression>
 	<variable name="Home_Path_m1">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m1)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m1&amp;key=$INFO[Window(Home).Property(mj.key.m1)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9411"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9411)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9411">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m2">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m2)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m2&amp;key=$INFO[Window(Home).Property(mj.key.m2)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9412"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9412)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9412">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m3">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m3)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m3&amp;key=$INFO[Window(Home).Property(mj.key.m3)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9413"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9413)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9413">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m4">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m4)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m4&amp;key=$INFO[Window(Home).Property(mj.key.m4)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9414"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9414)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9414">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m5">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m5)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m5&amp;key=$INFO[Window(Home).Property(mj.key.m5)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9415"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9415)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9415">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m6">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m6)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m6&amp;key=$INFO[Window(Home).Property(mj.key.m6)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9416"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9416)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9416">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m7">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m7)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m7&amp;key=$INFO[Window(Home).Property(mj.key.m7)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9417"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9417)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9417">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m8">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m8)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m8&amp;key=$INFO[Window(Home).Property(mj.key.m8)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9418"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9418)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9418">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m9">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m9)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m9&amp;key=$INFO[Window(Home).Property(mj.key.m9)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9419"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9419)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9419">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m10">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m10)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m10&amp;key=$INFO[Window(Home).Property(mj.key.m10)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9420"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9420)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9420">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m11">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m11)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m11&amp;key=$INFO[Window(Home).Property(mj.key.m11)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9421"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9421)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9421">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m12">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m12)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m12&amp;key=$INFO[Window(Home).Property(mj.key.m12)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9422"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9422)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9422">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m13">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m13)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m13&amp;key=$INFO[Window(Home).Property(mj.key.m13)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9423"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9423)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9423">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m14">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m14)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m14&amp;key=$INFO[Window(Home).Property(mj.key.m14)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9424"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9424)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9424">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m15">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m15)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m15&amp;key=$INFO[Window(Home).Property(mj.key.m15)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9425"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9425)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9425">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m16">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m16)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m16&amp;key=$INFO[Window(Home).Property(mj.key.m16)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9426"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9426)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9426">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m17">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m17)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m17&amp;key=$INFO[Window(Home).Property(mj.key.m17)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9427"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9427)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9427">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_m18">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.m18)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=m18&amp;key=$INFO[Window(Home).Property(mj.key.m18)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9428"><value condition="ControlGroup(9410).HasFocus() + !Control.HasFocus(9428)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9428">ControlGroup(9410).HasFocus()</expression>
 	<variable name="Home_Path_t1">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t1)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t1&amp;key=$INFO[Window(Home).Property(mj.key.t1)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9511"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9511)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9511">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t2">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t2)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t2&amp;key=$INFO[Window(Home).Property(mj.key.t2)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9512"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9512)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9512">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t3">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t3)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t3&amp;key=$INFO[Window(Home).Property(mj.key.t3)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9513"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9513)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9513">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t4">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t4)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t4&amp;key=$INFO[Window(Home).Property(mj.key.t4)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9514"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9514)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9514">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t5">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t5)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t5&amp;key=$INFO[Window(Home).Property(mj.key.t5)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9515"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9515)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9515">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t6">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t6)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t6&amp;key=$INFO[Window(Home).Property(mj.key.t6)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9516"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9516)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9516">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t7">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t7)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t7&amp;key=$INFO[Window(Home).Property(mj.key.t7)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9517"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9517)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9517">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t8">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t8)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t8&amp;key=$INFO[Window(Home).Property(mj.key.t8)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9518"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9518)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9518">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t9">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t9)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t9&amp;key=$INFO[Window(Home).Property(mj.key.t9)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9519"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9519)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9519">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t10">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t10)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t10&amp;key=$INFO[Window(Home).Property(mj.key.t10)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9520"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9520)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9520">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t11">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t11)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t11&amp;key=$INFO[Window(Home).Property(mj.key.t11)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9521"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9521)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9521">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t12">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t12)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t12&amp;key=$INFO[Window(Home).Property(mj.key.t12)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9522"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9522)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9522">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t13">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t13)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t13&amp;key=$INFO[Window(Home).Property(mj.key.t13)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9523"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9523)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9523">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t14">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t14)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t14&amp;key=$INFO[Window(Home).Property(mj.key.t14)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9524"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9524)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9524">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t15">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t15)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t15&amp;key=$INFO[Window(Home).Property(mj.key.t15)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9525"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9525)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9525">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t16">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t16)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t16&amp;key=$INFO[Window(Home).Property(mj.key.t16)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9526"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9526)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9526">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t17">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t17)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t17&amp;key=$INFO[Window(Home).Property(mj.key.t17)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9527"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9527)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9527">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_t18">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.t18)) + Integer.IsEqual(Container(9118).CurrentItem,2)">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=t18&amp;key=$INFO[Window(Home).Property(mj.key.t18)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9528"><value condition="ControlGroup(9510).HasFocus() + !Control.HasFocus(9528)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9528">ControlGroup(9510).HasFocus()</expression>
 	<variable name="Home_Path_f1">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f1))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f1&amp;key=$INFO[Window(Home).Property(mj.key.f1)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9611"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9611)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9611">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f2">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f2))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f2&amp;key=$INFO[Window(Home).Property(mj.key.f2)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9612"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9612)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9612">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f3">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f3))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f3&amp;key=$INFO[Window(Home).Property(mj.key.f3)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9613"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9613)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9613">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f4">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f4))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f4&amp;key=$INFO[Window(Home).Property(mj.key.f4)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9614"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9614)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9614">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f5">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f5))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f5&amp;key=$INFO[Window(Home).Property(mj.key.f5)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9615"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9615)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9615">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f6">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f6))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f6&amp;key=$INFO[Window(Home).Property(mj.key.f6)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9616"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9616)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9616">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f7">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f7))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f7&amp;key=$INFO[Window(Home).Property(mj.key.f7)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9617"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9617)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9617">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f8">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f8))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f8&amp;key=$INFO[Window(Home).Property(mj.key.f8)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9618"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9618)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9618">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f9">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f9))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f9&amp;key=$INFO[Window(Home).Property(mj.key.f9)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9619"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9619)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9619">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f10">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f10))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f10&amp;key=$INFO[Window(Home).Property(mj.key.f10)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9620"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9620)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9620">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f11">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f11))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f11&amp;key=$INFO[Window(Home).Property(mj.key.f11)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9621"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9621)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9621">ControlGroup(9610).HasFocus()</expression>
 	<variable name="Home_Path_f12">
 		<value condition="!String.IsEmpty(Window(Home).Property(mj.key.f12))">plugin://plugin.video.ppgrid/?mode=mj_row&amp;row=f12&amp;key=$INFO[Window(Home).Property(mj.key.f12)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
-	<variable name="Home_Dim_9622"><value condition="ControlGroup(9610).HasFocus() + !Control.HasFocus(9622)">dim_row</value><value>white</value></variable>
+	<expression name="Home_Dim_9622">ControlGroup(9610).HasFocus()</expression>
 	<include name="Home_RowsOnload">
 		<onload condition="!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | !Integer.IsEqual(Container(9118).CurrentItem,2)">ClearProperty(mj.busy,home)</onload>
 		<onload condition="!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | !Integer.IsEqual(Container(9118).CurrentItem,2)">ClearProperty(mj.key.spot,home)</onload>
@@ -515,49 +515,103 @@
 	</include>
 	<include name="Home_CardCells">
 		<definition>
-					<itemlayout width="344" height="296" condition="$PARAM[folders]">
+					<itemlayout width="344" height="300" condition="$PARAM[folders]">
 						<control type="group">
-								<animation effect="slide" start="0,0" end="-26,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-26,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-20,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-20,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
 							<control type="group">
-								<left>16</left><top>22</top><width>320</width><height>180</height>
+								<visible>!Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)</visible>
+							<control type="group">
+								<left>16</left><top>24</top><width>320</width><height>180</height>
+								<include content="Dim_Beside"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
 								<include content="Home_CardFace">
 									<param name="id" value="$PARAM[id]"/>
-									<param name="dim" value="Home_Dim_$PARAM[id]"/>
 									<param name="focused" value="false"/>
+									<param name="mask_round" value="px/pic_320x180.png"/>
 									<param name="grown" value="true"/>
-									<param name="gw" value="346"/>
-									<param name="gh" value="194"/>
-									<param name="gz" value="92.486,92.784"/>
+									<param name="gw" value="340"/>
+									<param name="gh" value="192"/>
+									<param name="gz" value="94.118,93.75"/>
 								</include>
 							</control>
 							<control type="group">
-								<left>16</left><top>202</top>
+								<left>16</left><top>204</top>
 								<control type="label"><top>10</top><width>320</width><height>26</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Home_CardTitle]</label><visible>!$EXP[Home_IsMoreItem]</visible></control>
 								<control type="label"><top>38</top><width>320</width><height>20</height><font>num_14</font><textcolor>text_secondary</textcolor><label>$VAR[Home_CardCode]</label></control>
 							</control>
-						</control>
-					</itemlayout>
-					<focusedlayout width="370" height="296" condition="$PARAM[folders]">
-						<control type="group">
-							<animation effect="slide" start="26,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="Container($PARAM[id]).OnNext + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
-							<animation effect="slide" start="-26,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="Container($PARAM[id]).OnPrevious + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 							<control type="group">
-								<left>16</left><top>8</top><width>346</width><height>194</height>
-								<animation effect="zoom" start="100" end="92.486" center="16,202" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="zoom" start="100" end="92.486" center="16,202" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="zoom" center="16,202" start="92.486" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
-								<animation effect="zoom" center="16,202" start="100" end="92.486" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+								<left>16</left><top>24</top><width>320</width><height>180</height>
+								<include content="Dim_Beside"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
+								<include>Home_CardTags</include>
+							</control>
+							</control>
+							<control type="group">
+								<left>-80</left>
+								<animation effect="slide" start="80,0" end="80,0" time="0" condition="true">Conditional</animation>
+								<visible>Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)</visible>
+							<control type="group">
+								<left>16</left><top>24</top><width>320</width><height>180</height>
+								<include content="Dim_Beside"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
 								<include content="Home_CardFace">
 									<param name="id" value="$PARAM[id]"/>
-									<param name="dim" value="Home_Dim_$PARAM[id]"/>
-									<param name="focused" value="true"/>
+									<param name="focused" value="false"/>
+									<param name="mask_round" value="px/pic_320x180.png"/>
+									<param name="grown" value="true"/>
+									<param name="gw" value="340"/>
+									<param name="gh" value="192"/>
+									<param name="gz" value="94.118,93.75"/>
 								</include>
 							</control>
 							<control type="group">
-								<left>16</left><top>202</top>
-								<control type="label"><top>10</top><width>346</width><height>26</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Home_CardTitle]</label><visible>!$EXP[Home_IsMoreItem]</visible></control>
-								<control type="label"><top>38</top><width>346</width><height>20</height><font>num_14</font><textcolor>text_secondary</textcolor><label>$VAR[Home_CardCode]</label></control>
+								<left>16</left><top>204</top>
+								<control type="label"><top>10</top><width>320</width><height>26</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Home_CardTitle]</label><visible>!$EXP[Home_IsMoreItem]</visible></control>
+								<control type="label"><top>38</top><width>320</width><height>20</height><font>num_14</font><textcolor>text_secondary</textcolor><label>$VAR[Home_CardCode]</label></control>
+							</control>
+							<control type="group">
+								<left>16</left><top>24</top><width>320</width><height>180</height>
+								<include content="Dim_Beside"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
+								<include>Home_CardTags</include>
+							</control>
+							</control>
+						</control>
+					</itemlayout>
+					<focusedlayout width="364" height="300" condition="$PARAM[folders]">
+						<control type="group">
+							<animation effect="slide" start="20,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="Container($PARAM[id]).OnNext + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
+							<animation effect="slide" start="-20,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="Container($PARAM[id]).OnPrevious + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+							<control type="group">
+								<include content="Dim_Turn"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
+							<control type="group">
+								<left>16</left><top>12</top><width>340</width><height>192</height>
+								<animation effect="zoom" start="100" end="94.118,93.75" center="16,204" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="zoom" start="100" end="94.118,93.75" center="16,204" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="zoom" center="16,204" start="94.118,93.75" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
+								<animation effect="zoom" center="16,204" start="100" end="94.118,93.75" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+								<include content="Home_CardFace">
+									<param name="id" value="$PARAM[id]"/>
+									<param name="focused" value="true"/>
+									<param name="mask_round" value="px/pic_320x180.png"/>
+									<param name="big" value="true"/>
+									<param name="mask_big" value="px/pic_340x192.png"/>
+									<param name="small" value="!Control.HasFocus($PARAM[id])"/>
+								</include>
+							</control>
+							</control>
+							<control type="group">
+								<left>16</left><top>204</top>
+								<control type="label"><top>10</top><width>340</width><height>26</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Home_CardTitle]</label><visible>!$EXP[Home_IsMoreItem]</visible></control>
+								<control type="label"><top>38</top><width>340</width><height>20</height><font>num_14</font><textcolor>text_secondary</textcolor><label>$VAR[Home_CardCode]</label></control>
+							</control>
+							<control type="group">
+								<include content="Dim_Turn"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
+							<control type="group">
+								<left>16</left><top>12</top><width>340</width><height>192</height>
+								<animation effect="slide" start="0,0" end="-20,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-20,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<animation effect="slide" start="-20,12" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
+								<animation effect="slide" start="0,0" end="-20,12" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+								<include>Home_CardTags</include>
+							</control>
 							</control>
 						</control>
 					</focusedlayout>
@@ -595,7 +649,7 @@
 			<control type="grouplist" id="9119">
 				<left>0</left>
 				<top>home_row_y</top>
-				<width>screen_w</width>
+				<width>home_column_w</width>
 				<height>912</height>
 				<orientation>vertical</orientation>
 				<itemgap>-572</itemgap>
@@ -1306,7 +1360,6 @@
 					<param name="id" value="9301"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9301).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1315,7 +1368,6 @@
 					<visible>!String.IsEmpty(Container(9301).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x1.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1329,7 +1381,6 @@
 					<param name="id" value="9302"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9302).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1338,7 +1389,6 @@
 					<visible>!String.IsEmpty(Container(9302).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x2.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1352,7 +1402,6 @@
 					<param name="id" value="9303"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9303).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1361,7 +1410,6 @@
 					<visible>!String.IsEmpty(Container(9303).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x3.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1375,7 +1423,6 @@
 					<param name="id" value="9304"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9304).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1384,7 +1431,6 @@
 					<visible>!String.IsEmpty(Container(9304).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x4.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1398,7 +1444,6 @@
 					<param name="id" value="9305"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9305).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1407,7 +1452,6 @@
 					<visible>!String.IsEmpty(Container(9305).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x5.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1421,7 +1465,6 @@
 					<param name="id" value="9306"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9306).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1430,7 +1473,6 @@
 					<visible>!String.IsEmpty(Container(9306).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x6.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1444,7 +1486,6 @@
 					<param name="id" value="9307"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9307).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1453,7 +1494,6 @@
 					<visible>!String.IsEmpty(Container(9307).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x7.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1467,7 +1507,6 @@
 					<param name="id" value="9308"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9308).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1476,7 +1515,6 @@
 					<visible>!String.IsEmpty(Container(9308).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x8.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1490,7 +1528,6 @@
 					<param name="id" value="9309"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9309).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1499,7 +1536,6 @@
 					<visible>!String.IsEmpty(Container(9309).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x9.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1513,7 +1549,6 @@
 					<param name="id" value="9310"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9310).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1522,7 +1557,6 @@
 					<visible>!String.IsEmpty(Container(9310).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x10.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1536,7 +1570,6 @@
 					<param name="id" value="9311"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9311).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1545,7 +1578,6 @@
 					<visible>!String.IsEmpty(Container(9311).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x11.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1559,7 +1591,6 @@
 					<param name="id" value="9312"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9312).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1568,7 +1599,6 @@
 					<visible>!String.IsEmpty(Container(9312).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x12.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1582,7 +1612,6 @@
 					<param name="id" value="9313"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9313).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1591,7 +1620,6 @@
 					<visible>!String.IsEmpty(Container(9313).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x13.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1605,7 +1633,6 @@
 					<param name="id" value="9314"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9314).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1614,7 +1641,6 @@
 					<visible>!String.IsEmpty(Container(9314).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x14.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1628,7 +1654,6 @@
 					<param name="id" value="9315"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9315).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1637,7 +1662,6 @@
 					<visible>!String.IsEmpty(Container(9315).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x15.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1651,7 +1675,6 @@
 					<param name="id" value="9316"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9316).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1660,7 +1683,6 @@
 					<visible>!String.IsEmpty(Container(9316).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x16.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1674,7 +1696,6 @@
 					<param name="id" value="9317"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9317).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1683,7 +1704,6 @@
 					<visible>!String.IsEmpty(Container(9317).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x17.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1697,7 +1717,6 @@
 					<param name="id" value="9318"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9318).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1706,7 +1725,6 @@
 					<visible>!String.IsEmpty(Container(9318).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x18.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1720,7 +1738,6 @@
 					<param name="id" value="9319"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9319).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1729,7 +1746,6 @@
 					<visible>!String.IsEmpty(Container(9319).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x19.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1743,7 +1759,6 @@
 					<param name="id" value="9320"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9320).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1752,7 +1767,6 @@
 					<visible>!String.IsEmpty(Container(9320).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x20.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1766,7 +1780,6 @@
 					<param name="id" value="9321"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9321).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1775,7 +1788,6 @@
 					<visible>!String.IsEmpty(Container(9321).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x21.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1789,7 +1801,6 @@
 					<param name="id" value="9322"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9322).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1798,7 +1809,6 @@
 					<visible>!String.IsEmpty(Container(9322).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x22.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1812,7 +1822,6 @@
 					<param name="id" value="9323"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9323).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1821,7 +1830,6 @@
 					<visible>!String.IsEmpty(Container(9323).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x23.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1835,7 +1843,6 @@
 					<param name="id" value="9324"/>
 					<param name="frame" value="false"/>
 					<param name="y" value="308"/>
-					<param name="title_w" value="page_width"/>
 					<param name="visible" value="String.IsEmpty(Container(9324).ListItem.Property(terminus))"/>
 				</include>
 				<control type="group">
@@ -1844,7 +1851,6 @@
 					<visible>!String.IsEmpty(Container(9324).ListItem.Property(terminus))</visible>
 					<include content="Home_InfoTitle">
 						<param name="title" value="$INFO[Window(Home).Property(mj.r.x24.title)]"/>
-						<param name="w" value="page_width"/>
 					</include>
 					<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font><textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>
 				</control>
@@ -1860,6 +1866,10 @@
 		<value condition="!String.IsEmpty(Container(9430).ListItem.Art(fanart))">$INFO[Container(9430).ListItem.Art(fanart)]</value>
 		<value condition="!String.IsEmpty(Container(9430).ListItem.Art(landscape))">$INFO[Container(9430).ListItem.Art(landscape)]</value>
 		<value>$INFO[Container(9430).ListItem.Art(poster)]</value>
+	</variable>
+	<variable name="SpotlightArrows_movies">
+		<value condition="Control.HasFocus(9440) | Control.HasFocus(9441) | Control.HasFocus(9442)">text_primary</value>
+		<value>$VAR[ColorCaption]</value>
 	</variable>
 	<variable name="SpotlightTitle_movies">
 		<value condition="!String.IsEmpty(Container(9430).ListItem.Property(shorttitle))">$INFO[Container(9430).ListItem.Property(shorttitle)]</value>
@@ -1894,7 +1904,7 @@
 			<left>88</left>  
 			<top>content_top</top>
 			<width>760</width>  
-			<height>592</height>  
+			<height>504</height>  
 			<orientation>vertical</orientation>
 			<itemgap>14</itemgap>
 			<usecontrolcoords>true</usecontrolcoords>
@@ -2029,59 +2039,57 @@
 					<param name="cast_w" value="374"/>
 				</include>
 			</control>
-			<control type="group">
-				<left>8</left>
-				<width>spot_text_w</width>
-				<height>62</height>
-				<control type="group">
-					<top>4</top>
-					<include content="Majan_ButtonPrimary">
-						<param name="id" value="9440"/>
-						<param name="cover" value="true"/>
+		</control>
+		<control type="group">
+			<left>page_margin</left>
+			<top>spot_buttons_y</top>
+			<width>spot_text_w</width>
+			<height>button_h</height>
+			<include content="Majan_ButtonPrimary">
+				<param name="id" value="9440"/>
+				<param name="cover" value="true"/>
 						<param name="cover_id" value="9430"/>
-						<param name="left" value="0"/>
-						<param name="width" value="button_w_play"/>
-						<param name="label" value="$LOCALIZE[208]"/>
-						<param name="onclick" value="RunPlugin($ESCINFO[Container(9430).ListItem.FilenameAndPath])"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9411"/>
-						<param name="onback" value="9000"/>
-						<param name="onright" value="9441"/>
-						<param name="onleft" value="Control.Move(9430,-1)"/>
-					</include>
-					<include content="Majan_ButtonSecondary">
-						<param name="id" value="9441"/>
-						<param name="left" value="button_x_details"/>
-						<param name="width" value="button_w_details"/>
-						<param name="label" value="$LOCALIZE[31105]"/>
-						<param name="onclick" value="SetFocus(9430)"/>
-						<param name="onclick2" value="Action(Select)"/>
-						<param name="focus_also" value="Control.HasFocus(9430)"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9411"/>
-						<param name="onback" value="9000"/>
-						<param name="onleft" value="9440"/>
-						<param name="onright" value="9442"/>
-						<param name="onright_if" value="!Control.IsVisible(9442)"/>
-						<param name="onright_then" value="Control.Move(9430,1)"/>
-					</include>
-					<include content="Majan_ButtonSecondary">
-						<param name="id" value="9442"/>
-						<param name="left" value="button_x_trailer"/>
-						<param name="width" value="button_w_trailer"/>
-						<param name="label" value="$LOCALIZE[20410]"/>
-						<param name="onclick" value="PlayMedia($ESCINFO[Container(9430).ListItem.Trailer],playlist_type_hint=1)"/>
-						<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9430).ListItem.Trailer)"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9411"/>
-						<param name="onback" value="9000"/>
-						<param name="onleft" value="9441"/>
-						<param name="onright_if" value="String.IsEmpty(Container(9430).ListItem(1).Trailer)"/>
-						<param name="onright_then" value="SetFocus(9441)"/>
-						<param name="onright" value="Control.Move(9430,1)"/>
-					</include>
-				</control>
-			</control>
+				<param name="left" value="0"/>
+				<param name="width" value="button_w_play"/>
+				<param name="label" value="$LOCALIZE[208]"/>
+				<param name="onclick" value="RunPlugin($ESCINFO[Container(9430).ListItem.FilenameAndPath])"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9411"/>
+				<param name="onback" value="9000"/>
+				<param name="onright" value="9441"/>
+				<param name="onleft" value="Control.Move(9430,-1)"/>
+			</include>
+			<include content="Majan_ButtonSecondary">
+				<param name="id" value="9441"/>
+				<param name="left" value="button_x_details"/>
+				<param name="width" value="button_w_details"/>
+				<param name="label" value="$LOCALIZE[31105]"/>
+				<param name="onclick" value="SetFocus(9430)"/>
+				<param name="onclick2" value="Action(Select)"/>
+				<param name="focus_also" value="Control.HasFocus(9430)"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9411"/>
+				<param name="onback" value="9000"/>
+				<param name="onleft" value="9440"/>
+				<param name="onright" value="9442"/>
+				<param name="onright_if" value="!Control.IsVisible(9442)"/>
+				<param name="onright_then" value="Control.Move(9430,1)"/>
+			</include>
+			<include content="Majan_ButtonSecondary">
+				<param name="id" value="9442"/>
+				<param name="left" value="button_x_trailer"/>
+				<param name="width" value="button_w_trailer"/>
+				<param name="label" value="$LOCALIZE[20410]"/>
+				<param name="onclick" value="PlayMedia($ESCINFO[Container(9430).ListItem.Trailer],playlist_type_hint=1)"/>
+				<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9430).ListItem.Trailer)"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9411"/>
+				<param name="onback" value="9000"/>
+				<param name="onleft" value="9441"/>
+				<param name="onright_if" value="String.IsEmpty(Container(9430).ListItem(1).Trailer)"/>
+				<param name="onright_then" value="SetFocus(9441)"/>
+				<param name="onright" value="Control.Move(9430,1)"/>
+			</include>
 		</control>
 		<control type="textbox">
 			<left>page_margin</left>
@@ -2171,6 +2179,23 @@
 				<width>spot_img_w</width>
 				<height>spot_img_h</height>
 				<texture colordiffuse="bg_raised">common/white.png</texture>
+				<visible>!$EXP[IsRounded]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>spot_img_w</width>
+				<height>spot_img_h</height>
+				<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>spot_img_w</width>
+				<height>spot_img_h</height>
+				<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsSmooth]</visible>
 			</control>
 			<control type="group">
 				<visible>!$EXP[Home_SpotlightNoWideArt_movies]</visible>
@@ -2179,10 +2204,20 @@
 					<top>0</top>
 					<width>spot_img_w</width>
 					<height>spot_img_h</height>
-					<aspectratio>scale</aspectratio>
+					<aspectratio scalediffuse="false">scale</aspectratio>
 					<fadetime>200</fadetime>
-					<texture background="true" diffuse="masks/landscape_round8_large.png">$VAR[SpotlightArt_movies]</texture>
-					<visible>$EXP[IsRounded]</visible>
+					<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_movies]</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_movies]</texture>
+					<visible>$EXP[IsSmooth]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -2203,8 +2238,16 @@
 					<top>0</top>
 					<width>spot_img_w</width>
 					<height>spot_img_h</height>
-					<texture diffuse="masks/landscape_round8_large.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsRounded]</visible>
+					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsSmooth]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -2266,15 +2309,33 @@
 			<textcolor>$VAR[ColorCaption]</textcolor>
 			<label>$LOCALIZE[31999]</label>
 		</control>
-		<control type="label">
+		<control type="grouplist">
 			<left>spot_img_x</left>
 			<top>722</top>
 			<width>spot_img_w</width>
 			<height>22</height>
+			<orientation>horizontal</orientation>
 			<align>right</align>
-			<font>mono_14</font>
-			<textcolor>$VAR[ColorCaption]</textcolor>
-			<label>$INFO[Container(9430).CurrentItem]$INFO[Container(9430).NumItems, / ,]</label>
+			<itemgap>8</itemgap>
+			<control type="image">
+				<width>20</width>
+				<height>20</height>
+				<texture colordiffuse="$VAR[SpotlightArrows_movies]" flipx="true">icons/chevron_right.png</texture>
+				<visible>Integer.IsGreater(Container(9430).NumItems,1)</visible>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>22</height>
+				<font>mono_14</font>
+				<textcolor>$VAR[SpotlightArrows_movies]</textcolor>
+				<label>$INFO[Container(9430).CurrentItem]$INFO[Container(9430).NumItems, / ,]</label>
+			</control>
+			<control type="image">
+				<width>20</width>
+				<height>20</height>
+				<texture colordiffuse="$VAR[SpotlightArrows_movies]">icons/chevron_right.png</texture>
+				<visible>Integer.IsGreater(Container(9430).NumItems,1)</visible>
+			</control>
 		</control>
 	</include>
 	<include name="Home_Spotlight_movies">
@@ -2449,10 +2510,10 @@
 			<control type="grouplist" id="9410">
 				<left>0</left>
 				<top>442</top>
-				<width>screen_w</width>
+				<width>home_column_w</width>
 				<height>638</height>
 				<orientation>vertical</orientation>
-				<itemgap>-394</itemgap>
+				<itemgap>-366</itemgap>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<control type="group">
 					<width>screen_w</width>
@@ -2471,6 +2532,7 @@
 							<param name="onup" value="9440"/>
 							<param name="ondown" value="9412"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 							<param name="rule" value="$EXP[Home_HubUp_movies]"/>
 						</include>
 					<control type="button">
@@ -2501,6 +2563,7 @@
 							<param name="onup" value="9411"/>
 							<param name="ondown" value="9413"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2530,6 +2593,7 @@
 							<param name="onup" value="9412"/>
 							<param name="ondown" value="9414"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2559,6 +2623,7 @@
 							<param name="onup" value="9413"/>
 							<param name="ondown" value="9415"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2588,6 +2653,7 @@
 							<param name="onup" value="9414"/>
 							<param name="ondown" value="9416"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2617,6 +2683,7 @@
 							<param name="onup" value="9415"/>
 							<param name="ondown" value="9417"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2646,6 +2713,7 @@
 							<param name="onup" value="9416"/>
 							<param name="ondown" value="9418"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2675,6 +2743,7 @@
 							<param name="onup" value="9417"/>
 							<param name="ondown" value="9419"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2704,6 +2773,7 @@
 							<param name="onup" value="9418"/>
 							<param name="ondown" value="9420"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2733,6 +2803,7 @@
 							<param name="onup" value="9419"/>
 							<param name="ondown" value="9421"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2762,6 +2833,7 @@
 							<param name="onup" value="9420"/>
 							<param name="ondown" value="9422"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2791,6 +2863,7 @@
 							<param name="onup" value="9421"/>
 							<param name="ondown" value="9423"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2820,6 +2893,7 @@
 							<param name="onup" value="9422"/>
 							<param name="ondown" value="9424"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2849,6 +2923,7 @@
 							<param name="onup" value="9423"/>
 							<param name="ondown" value="9425"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2878,6 +2953,7 @@
 							<param name="onup" value="9424"/>
 							<param name="ondown" value="9426"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2907,6 +2983,7 @@
 							<param name="onup" value="9425"/>
 							<param name="ondown" value="9427"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2936,6 +3013,7 @@
 							<param name="onup" value="9426"/>
 							<param name="ondown" value="9428"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2965,6 +3043,7 @@
 							<param name="onup" value="9427"/>
 							<param name="ondown" value="noop"/>
 							<param name="customdown" value="true"/>
+							<param name="top_id" value="9411"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -2990,6 +3069,10 @@
 		<value condition="!String.IsEmpty(Container(9530).ListItem.Art(fanart))">$INFO[Container(9530).ListItem.Art(fanart)]</value>
 		<value condition="!String.IsEmpty(Container(9530).ListItem.Art(landscape))">$INFO[Container(9530).ListItem.Art(landscape)]</value>
 		<value>$INFO[Container(9530).ListItem.Art(poster)]</value>
+	</variable>
+	<variable name="SpotlightArrows_tv">
+		<value condition="Control.HasFocus(9540) | Control.HasFocus(9541) | Control.HasFocus(9542)">text_primary</value>
+		<value>$VAR[ColorCaption]</value>
 	</variable>
 	<variable name="SpotlightTitle_tv">
 		<value condition="!String.IsEmpty(Container(9530).ListItem.Property(shorttitle))">$INFO[Container(9530).ListItem.Property(shorttitle)]</value>
@@ -3024,7 +3107,7 @@
 			<left>88</left>  
 			<top>content_top</top>
 			<width>760</width>  
-			<height>592</height>  
+			<height>504</height>  
 			<orientation>vertical</orientation>
 			<itemgap>14</itemgap>
 			<usecontrolcoords>true</usecontrolcoords>
@@ -3159,59 +3242,59 @@
 					<param name="cast_w" value="374"/>
 				</include>
 			</control>
-			<control type="group">
-				<left>8</left>
-				<width>spot_text_w</width>
-				<height>62</height>
-				<control type="group">
-					<top>4</top>
-					<include content="Majan_ButtonPrimary">
-						<param name="id" value="9540"/>
-						<param name="icon" value="icons/osd_episodes.png"/>
-						<param name="left" value="0"/>
-						<param name="width" value="button_w_episodes"/>
-						<param name="label" value="$LOCALIZE[20360]"/>
-						<param name="onclick" value="SetFocus(9530)"/>
-						<param name="onclick2" value="Action(Select)"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9511"/>
-						<param name="onback" value="9000"/>
-						<param name="onright" value="9541"/>
-						<param name="onleft" value="Control.Move(9530,-1)"/>
-					</include>
-					<include content="Majan_ButtonSecondary">
-						<param name="id" value="9541"/>
-						<param name="left" value="button_x_details_tv"/>
-						<param name="width" value="button_w_details"/>
-						<param name="label" value="$LOCALIZE[31105]"/>
-						<param name="onclick" value="SetFocus(9530)"/>
-						<param name="onclick2" value="Action(Select)"/>
-						<param name="focus_also" value="Control.HasFocus(9530)"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9511"/>
-						<param name="onback" value="9000"/>
-						<param name="onleft" value="9540"/>
-						<param name="onright" value="9542"/>
-						<param name="onright_if" value="!Control.IsVisible(9542)"/>
-						<param name="onright_then" value="Control.Move(9530,1)"/>
-					</include>
-					<include content="Majan_ButtonSecondary">
-						<param name="id" value="9542"/>
-						<param name="left" value="button_x_trailer_tv"/>
-						<param name="width" value="button_w_trailer"/>
-						<param name="label" value="$LOCALIZE[20410]"/>
-						<param name="onclick" value="PlayMedia($ESCINFO[Container(9530).ListItem.Trailer],playlist_type_hint=1)"/>
-						<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9530).ListItem.Trailer)"/>
-						<param name="onup" value="9000"/>
-						<param name="ondown" value="9511"/>
-						<param name="onback" value="9000"/>
-						<param name="onleft" value="9541"/>
-						<param name="onright_if" value="String.IsEmpty(Container(9530).ListItem(1).Trailer)"/>
-						<param name="onright_then" value="SetFocus(9541)"/>
-						<param name="onright" value="Control.Move(9530,1)"/>
-					</include>
-				</control>
-			</control>
+		</control>
+		<control type="group">
+			<left>page_margin</left>
+			<top>spot_buttons_y</top>
+			<width>spot_text_w</width>
+			<height>button_h</height>
+			<include content="Majan_ButtonPrimary">
+				<param name="id" value="9540"/>
+				<param name="icon" value="icons/osd_episodes.png"/>
+				<param name="left" value="0"/>
+				<param name="width" value="button_w_episodes"/>
+				<param name="label" value="$LOCALIZE[20360]"/>
+				<param name="onclick" value="SetProperty(mj.show.eps,$INFO[Container(9530).ListItem.UniqueID(tmdb)],home)"/>
+						<param name="onclick2" value="SetFocus(9530)"/>
+						<param name="onclick3" value="Action(Select)"/>
+						<param name="focus_also" value="Control.HasFocus(9530) + String.IsEqual(Window(Home).Property(mj.show.eps),Container(9530).ListItem.UniqueID(tmdb))"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9511"/>
+				<param name="onback" value="9000"/>
+				<param name="onright" value="9541"/>
+				<param name="onleft" value="Control.Move(9530,-1)"/>
+			</include>
+			<include content="Majan_ButtonSecondary">
+				<param name="id" value="9541"/>
+				<param name="left" value="button_x_details_tv"/>
+				<param name="width" value="button_w_details"/>
+				<param name="label" value="$LOCALIZE[31105]"/>
+				<param name="onclick" value="SetFocus(9530)"/>
+				<param name="onclick2" value="Action(Select)"/>
+				<param name="focus_also" value="Control.HasFocus(9530) + !String.IsEqual(Window(Home).Property(mj.show.eps),Container(9530).ListItem.UniqueID(tmdb))"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9511"/>
+				<param name="onback" value="9000"/>
+				<param name="onleft" value="9540"/>
+				<param name="onright" value="9542"/>
+				<param name="onright_if" value="!Control.IsVisible(9542)"/>
+				<param name="onright_then" value="Control.Move(9530,1)"/>
+			</include>
+			<include content="Majan_ButtonSecondary">
+				<param name="id" value="9542"/>
+				<param name="left" value="button_x_trailer_tv"/>
+				<param name="width" value="button_w_trailer"/>
+				<param name="label" value="$LOCALIZE[20410]"/>
+				<param name="onclick" value="PlayMedia($ESCINFO[Container(9530).ListItem.Trailer],playlist_type_hint=1)"/>
+				<param name="visible" value="$EXP[ShowTrailerButton] + !String.IsEmpty(Container(9530).ListItem.Trailer)"/>
+				<param name="onup" value="9000"/>
+				<param name="ondown" value="9511"/>
+				<param name="onback" value="9000"/>
+				<param name="onleft" value="9541"/>
+				<param name="onright_if" value="String.IsEmpty(Container(9530).ListItem(1).Trailer)"/>
+				<param name="onright_then" value="SetFocus(9541)"/>
+				<param name="onright" value="Control.Move(9530,1)"/>
+			</include>
 		</control>
 		<control type="textbox">
 			<left>page_margin</left>
@@ -3301,6 +3384,23 @@
 				<width>spot_img_w</width>
 				<height>spot_img_h</height>
 				<texture colordiffuse="bg_raised">common/white.png</texture>
+				<visible>!$EXP[IsRounded]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>spot_img_w</width>
+				<height>spot_img_h</height>
+				<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>spot_img_w</width>
+				<height>spot_img_h</height>
+				<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$EXP[IsSmooth]</visible>
 			</control>
 			<control type="group">
 				<visible>!$EXP[Home_SpotlightNoWideArt_tv]</visible>
@@ -3309,10 +3409,20 @@
 					<top>0</top>
 					<width>spot_img_w</width>
 					<height>spot_img_h</height>
-					<aspectratio>scale</aspectratio>
+					<aspectratio scalediffuse="false">scale</aspectratio>
 					<fadetime>200</fadetime>
-					<texture background="true" diffuse="masks/landscape_round8_large.png">$VAR[SpotlightArt_tv]</texture>
-					<visible>$EXP[IsRounded]</visible>
+					<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_tv]</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_tv]</texture>
+					<visible>$EXP[IsSmooth]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -3333,8 +3443,16 @@
 					<top>0</top>
 					<width>spot_img_w</width>
 					<height>spot_img_h</height>
-					<texture diffuse="masks/landscape_round8_large.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsRounded]</visible>
+					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					<visible>$EXP[IsSmooth]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -3396,15 +3514,33 @@
 			<textcolor>$VAR[ColorCaption]</textcolor>
 			<label>$LOCALIZE[31999]</label>
 		</control>
-		<control type="label">
+		<control type="grouplist">
 			<left>spot_img_x</left>
 			<top>722</top>
 			<width>spot_img_w</width>
 			<height>22</height>
+			<orientation>horizontal</orientation>
 			<align>right</align>
-			<font>mono_14</font>
-			<textcolor>$VAR[ColorCaption]</textcolor>
-			<label>$INFO[Container(9530).CurrentItem]$INFO[Container(9530).NumItems, / ,]</label>
+			<itemgap>8</itemgap>
+			<control type="image">
+				<width>20</width>
+				<height>20</height>
+				<texture colordiffuse="$VAR[SpotlightArrows_tv]" flipx="true">icons/chevron_right.png</texture>
+				<visible>Integer.IsGreater(Container(9530).NumItems,1)</visible>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>22</height>
+				<font>mono_14</font>
+				<textcolor>$VAR[SpotlightArrows_tv]</textcolor>
+				<label>$INFO[Container(9530).CurrentItem]$INFO[Container(9530).NumItems, / ,]</label>
+			</control>
+			<control type="image">
+				<width>20</width>
+				<height>20</height>
+				<texture colordiffuse="$VAR[SpotlightArrows_tv]">icons/chevron_right.png</texture>
+				<visible>Integer.IsGreater(Container(9530).NumItems,1)</visible>
+			</control>
 		</control>
 	</include>
 	<include name="Home_Spotlight_tv">
@@ -3444,6 +3580,7 @@
 			<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9530,home)</onfocus>
 			<onclick condition="!$EXP[Film_Is] + !$EXP[Show_IsShow]">Action(Info)</onclick>
 			<onclick condition="$EXP[Film_Is] | $EXP[Show_IsShow]">SetProperty(mj.home.back,9541,home)</onclick>
+			<onclick condition="$EXP[Show_IsShow] + String.IsEqual(Window(Home).Property(mj.show.eps),Container(9530).ListItem.UniqueID(tmdb))">SetProperty(mj.home.back,9540,home)</onclick>
 			<include>Film_Open</include>
 			<include>Show_Open</include>
 			<itemlayout width="1" height="1"/>
@@ -3579,7 +3716,7 @@
 			<control type="grouplist" id="9510">
 				<left>0</left>
 				<top>442</top>
-				<width>screen_w</width>
+				<width>home_column_w</width>
 				<height>638</height>
 				<orientation>vertical</orientation>
 				<itemgap>-366</itemgap>
@@ -3601,6 +3738,7 @@
 							<param name="onup" value="9540"/>
 							<param name="ondown" value="9512"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 							<param name="rule" value="$EXP[Home_HubUp_tv]"/>
 						</include>
 					<control type="button">
@@ -3631,6 +3769,7 @@
 							<param name="onup" value="9511"/>
 							<param name="ondown" value="9513"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3660,6 +3799,7 @@
 							<param name="onup" value="9512"/>
 							<param name="ondown" value="9514"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3689,6 +3829,7 @@
 							<param name="onup" value="9513"/>
 							<param name="ondown" value="9515"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3718,6 +3859,7 @@
 							<param name="onup" value="9514"/>
 							<param name="ondown" value="9516"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3747,6 +3889,7 @@
 							<param name="onup" value="9515"/>
 							<param name="ondown" value="9517"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3776,6 +3919,7 @@
 							<param name="onup" value="9516"/>
 							<param name="ondown" value="9518"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3805,6 +3949,7 @@
 							<param name="onup" value="9517"/>
 							<param name="ondown" value="9519"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3834,6 +3979,7 @@
 							<param name="onup" value="9518"/>
 							<param name="ondown" value="9520"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3863,6 +4009,7 @@
 							<param name="onup" value="9519"/>
 							<param name="ondown" value="9521"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3892,6 +4039,7 @@
 							<param name="onup" value="9520"/>
 							<param name="ondown" value="9522"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3921,6 +4069,7 @@
 							<param name="onup" value="9521"/>
 							<param name="ondown" value="9523"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3950,6 +4099,7 @@
 							<param name="onup" value="9522"/>
 							<param name="ondown" value="9524"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -3979,6 +4129,7 @@
 							<param name="onup" value="9523"/>
 							<param name="ondown" value="9525"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4008,6 +4159,7 @@
 							<param name="onup" value="9524"/>
 							<param name="ondown" value="9526"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4037,6 +4189,7 @@
 							<param name="onup" value="9525"/>
 							<param name="ondown" value="9527"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4066,6 +4219,7 @@
 							<param name="onup" value="9526"/>
 							<param name="ondown" value="9528"/>
 							<param name="customdown" value="false"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4095,6 +4249,7 @@
 							<param name="onup" value="9527"/>
 							<param name="ondown" value="noop"/>
 							<param name="customdown" value="true"/>
+							<param name="top_id" value="9511"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4188,10 +4343,10 @@
 			<control type="grouplist" id="9610">
 				<left>0</left>
 				<top>442</top>
-				<width>screen_w</width>
+				<width>home_column_w</width>
 				<height>638</height>
 				<orientation>vertical</orientation>
-				<itemgap>-394</itemgap>
+				<itemgap>-366</itemgap>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<control type="group">
 					<width>screen_w</width>
@@ -4210,6 +4365,7 @@
 							<param name="onup" value="noop"/>
 							<param name="ondown" value="9612"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4239,6 +4395,7 @@
 							<param name="onup" value="9611"/>
 							<param name="ondown" value="9613"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4268,6 +4425,7 @@
 							<param name="onup" value="9612"/>
 							<param name="ondown" value="9614"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4297,6 +4455,7 @@
 							<param name="onup" value="9613"/>
 							<param name="ondown" value="9615"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4326,6 +4485,7 @@
 							<param name="onup" value="9614"/>
 							<param name="ondown" value="9616"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4355,6 +4515,7 @@
 							<param name="onup" value="9615"/>
 							<param name="ondown" value="9617"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4384,6 +4545,7 @@
 							<param name="onup" value="9616"/>
 							<param name="ondown" value="9618"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4413,6 +4575,7 @@
 							<param name="onup" value="9617"/>
 							<param name="ondown" value="9619"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4442,6 +4605,7 @@
 							<param name="onup" value="9618"/>
 							<param name="ondown" value="9620"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4471,6 +4635,7 @@
 							<param name="onup" value="9619"/>
 							<param name="ondown" value="9621"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4500,6 +4665,7 @@
 							<param name="onup" value="9620"/>
 							<param name="ondown" value="9622"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>
@@ -4529,6 +4695,7 @@
 							<param name="onup" value="9621"/>
 							<param name="ondown" value="noop"/>
 							<param name="home" value="false"/>
+							<param name="top_id" value="9611"/>
 						</include>
 					<control type="button">
 						<left>offscreen</left>

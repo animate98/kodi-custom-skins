@@ -85,8 +85,9 @@
 							<top>0</top>
 							<width>160</width>
 							<height>240</height>
+							<include content="Dim_Beside"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
 							<include content="VidView_ArtFallback">
-								<param name="mask" value="masks/poster_round8.png"/>
+								<param name="mask" value="px/pic_160x240.png"/>
 								<param name="label_visible" value="String.IsEmpty(ListItem.Art(poster)) + !$EXP[VidView_IsNameNode]"/>
 							</include>
 							<control type="group">
@@ -111,29 +112,31 @@
 								</control>
 							</control>
 							<include content="VidView_ArtImage">
-								<param name="mask" value="masks/poster_round8.png"/>
+								<param name="mask" value="px/pic_160x240.png"/>
 								<param name="color" value="$VAR[Wall_ArtDim]"/>
 								<param name="fade" value="0"/>
 							</include>
 							<include content="VidView_ArtImage">
 								<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-								<param name="mask" value="masks/poster_round8.png"/>
+								<param name="mask" value="px/pic_160x240.png"/>
 								<param name="color" value="$VAR[Wall_ArtDim]"/>
 								<param name="visible" value="$EXP[VidView_IsNameNode] + $EXP[VidView_HasOwnThumb]"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_Markers"/>
+							<include>VidView_Markers</include>
 							<include>VidView_TVMarkers</include>
 						</control>
 					</itemlayout>
 					<focusedlayout width="176" height="256" condition="String.IsEqual(Skin.String(majan.wall.size),small) + !Skin.HasSetting(majan.wall.nogap)">
 						<control type="group">
+							<include content="Dim_Turn"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
+						<control type="group">
 							<left>0</left>
 							<top>0</top>
 							<width>160</width>
 							<height>240</height>
-							<!-- border off: 1.08 zoom + the dark halo (the focused item is drawn last, over its neighbours) -->
-							<animation type="Focus" reversible="true" condition="Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)">
+							<!-- 1.08 zoom; border off: the dark halo (the focused item is drawn last, over its neighbours) -->
+							<animation type="Focus" reversible="true" condition="!Skin.HasSetting(majan.reducemotion)">
 								<effect type="zoom" start="100" end="108" center="auto" time="150" tween="cubic" easing="out"/>
 							</animation>
 							<control type="image">
@@ -142,10 +145,10 @@
 								<right>-32</right>
 								<bottom>-32</bottom>
 								<texture border="32" colordiffuse="focus_halo">focus/halo.png</texture>
-								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)</visible>
+								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion) + !$EXP[IsLight]</visible>
 							</control>
 							<include content="VidView_ArtFallback">
-								<param name="mask" value="masks/poster_round8.png"/>
+								<param name="mask" value="px/pic_160x240.png"/>
 								<param name="label_visible" value="String.IsEmpty(ListItem.Art(poster)) + !$EXP[VidView_IsNameNode]"/>
 							</include>
 							<control type="group">
@@ -170,18 +173,18 @@
 								</control>
 							</control>
 							<include content="VidView_ArtImage">
-								<param name="mask" value="masks/poster_round8.png"/>
+								<param name="mask" value="px/pic_160x240.png"/>
 								<param name="color" value="white"/>
 								<param name="fade" value="0"/>
 							</include>
 							<include content="VidView_ArtImage">
 								<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-								<param name="mask" value="masks/poster_round8.png"/>
+								<param name="mask" value="px/pic_160x240.png"/>
 								<param name="color" value="white"/>
 								<param name="visible" value="$EXP[VidView_IsNameNode] + $EXP[VidView_HasOwnThumb]"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_Markers"/>
+							<include>VidView_Markers</include>
 							<include>VidView_TVMarkers</include>
 							<control type="group">
 								<left>focus_out</left>
@@ -189,15 +192,18 @@
 								<right>focus_out</right>
 								<bottom>focus_out</bottom>
 								<visible>Control.HasFocus(506) + [!Skin.HasSetting(majan.wall.noborder) | Skin.HasSetting(majan.reducemotion)]</visible>
-								<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-								<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-								<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-								<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+								<include content="Majan_FocusFades"><param name="quick" value="true"/></include>
+								<control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><right>0</right><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><left>0</left><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><right>0</right><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><left>44</left><right>44</right><top>0</top><height>44</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_h]</texture></control>
+								<control type="image"><left>44</left><right>44</right><bottom>0</bottom><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysPic_h]</texture></control>
+								<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_v]</texture></control>
+								<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 							</control>
+							<include content="Majan_FocusLight"><param name="mask" value="px/pic_160x240.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
+						</control>
 						</control>
 					</focusedlayout>
 
@@ -207,6 +213,7 @@
 							<top>0</top>
 							<width>160</width>
 							<height>240</height>
+							<include content="Dim_Beside"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
 							<include content="VidView_ParentTile"/>
 							<control type="group">
 								<visible>!ListItem.IsParentFolder</visible>
@@ -259,10 +266,7 @@
 								<param name="aspect" value="scale"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_MarkersSquare">
-								<param name="marker" value="marker_s"/>
-								<param name="tab" value="marker_tab"/>
-							</include>
+							<include>VidView_MarkersSquare</include>
 							<control type="progress">
 								<left>0</left>
 								<right>0</right>
@@ -288,12 +292,14 @@
 					</itemlayout>
 					<focusedlayout width="160" height="240" condition="String.IsEqual(Skin.String(majan.wall.size),small) + Skin.HasSetting(majan.wall.nogap)">
 						<control type="group">
+							<include content="Dim_Turn"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
+						<control type="group">
 							<left>0</left>
 							<top>0</top>
 							<width>160</width>
 							<height>240</height>
-							<!-- border off: 1.08 zoom + the dark halo (the focused item is drawn last, over its neighbours) -->
-							<animation type="Focus" reversible="true" condition="Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)">
+							<!-- 1.08 zoom; border off: the dark halo (the focused item is drawn last, over its neighbours) -->
+							<animation type="Focus" reversible="true" condition="!Skin.HasSetting(majan.reducemotion)">
 								<effect type="zoom" start="100" end="108" center="auto" time="150" tween="cubic" easing="out"/>
 							</animation>
 							<control type="image">
@@ -302,7 +308,7 @@
 								<right>-32</right>
 								<bottom>-32</bottom>
 								<texture border="32" colordiffuse="focus_halo">focus/halo.png</texture>
-								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)</visible>
+								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion) + !$EXP[IsLight]</visible>
 							</control>
 							<include content="VidView_ParentTile"/>
 							<control type="group">
@@ -356,10 +362,7 @@
 								<param name="aspect" value="scale"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_MarkersSquare">
-								<param name="marker" value="marker_s"/>
-								<param name="tab" value="marker_tab"/>
-							</include>
+							<include>VidView_MarkersSquare</include>
 							<control type="progress">
 								<left>0</left>
 								<right>0</right>
@@ -383,6 +386,7 @@
 							</control>
 							<control type="group">
 								<visible>Control.HasFocus(506) + [!Skin.HasSetting(majan.wall.noborder) | Skin.HasSetting(majan.reducemotion)]</visible>
+								<include content="Majan_FocusFades"><param name="quick" value="true"/></include>
 								<control type="group">
 									<left>0</left>
 									<top>0</top>
@@ -412,6 +416,8 @@
 									<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="bg" flipx="true">px/inset_3_gap_v.png</texture></control>
 								</control>
 							</control>
+							<include content="Majan_FocusLight"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
+						</control>
 						</control>
 					</focusedlayout>
 
@@ -421,8 +427,9 @@
 							<top>0</top>
 							<width>226</width>
 							<height>339</height>
+							<include content="Dim_Beside"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
 							<include content="VidView_ArtFallback">
-								<param name="mask" value="masks/poster_round8_wall.png"/>
+								<param name="mask" value="px/pic_226x339.png"/>
 								<param name="label_visible" value="String.IsEmpty(ListItem.Art(poster)) + !$EXP[VidView_IsNameNode]"/>
 							</include>
 							<control type="group">
@@ -447,29 +454,31 @@
 								</control>
 							</control>
 							<include content="VidView_ArtImage">
-								<param name="mask" value="masks/poster_round8_wall.png"/>
+								<param name="mask" value="px/pic_226x339.png"/>
 								<param name="color" value="$VAR[Wall_ArtDim]"/>
 								<param name="fade" value="0"/>
 							</include>
 							<include content="VidView_ArtImage">
 								<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-								<param name="mask" value="masks/poster_round8_wall.png"/>
+								<param name="mask" value="px/pic_226x339.png"/>
 								<param name="color" value="$VAR[Wall_ArtDim]"/>
 								<param name="visible" value="$EXP[VidView_IsNameNode] + $EXP[VidView_HasOwnThumb]"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_Markers"/>
+							<include>VidView_Markers</include>
 							<include>VidView_TVMarkers</include>
 						</control>
 					</itemlayout>
 					<focusedlayout width="242" height="355" condition="!String.IsEqual(Skin.String(majan.wall.size),small) + !String.IsEqual(Skin.String(majan.wall.size),large) + !Skin.HasSetting(majan.wall.nogap)">
 						<control type="group">
+							<include content="Dim_Turn"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
+						<control type="group">
 							<left>0</left>
 							<top>0</top>
 							<width>226</width>
 							<height>339</height>
-							<!-- border off: 1.08 zoom + the dark halo (the focused item is drawn last, over its neighbours) -->
-							<animation type="Focus" reversible="true" condition="Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)">
+							<!-- 1.08 zoom; border off: the dark halo (the focused item is drawn last, over its neighbours) -->
+							<animation type="Focus" reversible="true" condition="!Skin.HasSetting(majan.reducemotion)">
 								<effect type="zoom" start="100" end="108" center="auto" time="150" tween="cubic" easing="out"/>
 							</animation>
 							<control type="image">
@@ -478,10 +487,10 @@
 								<right>-32</right>
 								<bottom>-32</bottom>
 								<texture border="32" colordiffuse="focus_halo">focus/halo.png</texture>
-								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)</visible>
+								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion) + !$EXP[IsLight]</visible>
 							</control>
 							<include content="VidView_ArtFallback">
-								<param name="mask" value="masks/poster_round8_wall.png"/>
+								<param name="mask" value="px/pic_226x339.png"/>
 								<param name="label_visible" value="String.IsEmpty(ListItem.Art(poster)) + !$EXP[VidView_IsNameNode]"/>
 							</include>
 							<control type="group">
@@ -506,18 +515,18 @@
 								</control>
 							</control>
 							<include content="VidView_ArtImage">
-								<param name="mask" value="masks/poster_round8_wall.png"/>
+								<param name="mask" value="px/pic_226x339.png"/>
 								<param name="color" value="white"/>
 								<param name="fade" value="0"/>
 							</include>
 							<include content="VidView_ArtImage">
 								<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-								<param name="mask" value="masks/poster_round8_wall.png"/>
+								<param name="mask" value="px/pic_226x339.png"/>
 								<param name="color" value="white"/>
 								<param name="visible" value="$EXP[VidView_IsNameNode] + $EXP[VidView_HasOwnThumb]"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_Markers"/>
+							<include>VidView_Markers</include>
 							<include>VidView_TVMarkers</include>
 							<control type="group">
 								<left>focus_out</left>
@@ -525,15 +534,18 @@
 								<right>focus_out</right>
 								<bottom>focus_out</bottom>
 								<visible>Control.HasFocus(506) + [!Skin.HasSetting(majan.wall.noborder) | Skin.HasSetting(majan.reducemotion)]</visible>
-								<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-								<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-								<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-								<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+								<include content="Majan_FocusFades"><param name="quick" value="true"/></include>
+								<control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><right>0</right><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><left>0</left><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><right>0</right><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><left>44</left><right>44</right><top>0</top><height>44</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_h]</texture></control>
+								<control type="image"><left>44</left><right>44</right><bottom>0</bottom><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysPic_h]</texture></control>
+								<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_v]</texture></control>
+								<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 							</control>
+							<include content="Majan_FocusLight"><param name="mask" value="px/pic_226x339.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
+						</control>
 						</control>
 					</focusedlayout>
 
@@ -543,6 +555,7 @@
 							<top>0</top>
 							<width>240</width>
 							<height>360</height>
+							<include content="Dim_Beside"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
 							<include content="VidView_ParentTile"/>
 							<control type="group">
 								<visible>!ListItem.IsParentFolder</visible>
@@ -595,10 +608,7 @@
 								<param name="aspect" value="scale"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_MarkersSquare">
-								<param name="marker" value="marker_s"/>
-								<param name="tab" value="marker_tab"/>
-							</include>
+							<include>VidView_MarkersSquare</include>
 							<control type="progress">
 								<left>0</left>
 								<right>0</right>
@@ -624,12 +634,14 @@
 					</itemlayout>
 					<focusedlayout width="240" height="360" condition="!String.IsEqual(Skin.String(majan.wall.size),small) + !String.IsEqual(Skin.String(majan.wall.size),large) + Skin.HasSetting(majan.wall.nogap)">
 						<control type="group">
+							<include content="Dim_Turn"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
+						<control type="group">
 							<left>0</left>
 							<top>0</top>
 							<width>240</width>
 							<height>360</height>
-							<!-- border off: 1.08 zoom + the dark halo (the focused item is drawn last, over its neighbours) -->
-							<animation type="Focus" reversible="true" condition="Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)">
+							<!-- 1.08 zoom; border off: the dark halo (the focused item is drawn last, over its neighbours) -->
+							<animation type="Focus" reversible="true" condition="!Skin.HasSetting(majan.reducemotion)">
 								<effect type="zoom" start="100" end="108" center="auto" time="150" tween="cubic" easing="out"/>
 							</animation>
 							<control type="image">
@@ -638,7 +650,7 @@
 								<right>-32</right>
 								<bottom>-32</bottom>
 								<texture border="32" colordiffuse="focus_halo">focus/halo.png</texture>
-								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)</visible>
+								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion) + !$EXP[IsLight]</visible>
 							</control>
 							<include content="VidView_ParentTile"/>
 							<control type="group">
@@ -692,10 +704,7 @@
 								<param name="aspect" value="scale"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_MarkersSquare">
-								<param name="marker" value="marker_s"/>
-								<param name="tab" value="marker_tab"/>
-							</include>
+							<include>VidView_MarkersSquare</include>
 							<control type="progress">
 								<left>0</left>
 								<right>0</right>
@@ -719,6 +728,7 @@
 							</control>
 							<control type="group">
 								<visible>Control.HasFocus(506) + [!Skin.HasSetting(majan.wall.noborder) | Skin.HasSetting(majan.reducemotion)]</visible>
+								<include content="Majan_FocusFades"><param name="quick" value="true"/></include>
 								<control type="group">
 									<left>0</left>
 									<top>0</top>
@@ -748,6 +758,8 @@
 									<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="bg" flipx="true">px/inset_3_gap_v.png</texture></control>
 								</control>
 							</control>
+							<include content="Majan_FocusLight"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
+						</control>
 						</control>
 					</focusedlayout>
 
@@ -757,8 +769,9 @@
 							<top>0</top>
 							<width>300</width>
 							<height>450</height>
+							<include content="Dim_Beside"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
 							<include content="VidView_ArtFallback">
-								<param name="mask" value="masks/poster_round8_large.png"/>
+								<param name="mask" value="px/pic_300x450.png"/>
 								<param name="label_visible" value="String.IsEmpty(ListItem.Art(poster)) + !$EXP[VidView_IsNameNode]"/>
 							</include>
 							<control type="group">
@@ -783,29 +796,31 @@
 								</control>
 							</control>
 							<include content="VidView_ArtImage">
-								<param name="mask" value="masks/poster_round8_large.png"/>
+								<param name="mask" value="px/pic_300x450.png"/>
 								<param name="color" value="$VAR[Wall_ArtDim]"/>
 								<param name="fade" value="0"/>
 							</include>
 							<include content="VidView_ArtImage">
 								<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-								<param name="mask" value="masks/poster_round8_large.png"/>
+								<param name="mask" value="px/pic_300x450.png"/>
 								<param name="color" value="$VAR[Wall_ArtDim]"/>
 								<param name="visible" value="$EXP[VidView_IsNameNode] + $EXP[VidView_HasOwnThumb]"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_Markers"/>
+							<include>VidView_Markers</include>
 							<include>VidView_TVMarkers</include>
 						</control>
 					</itemlayout>
 					<focusedlayout width="324" height="474" condition="String.IsEqual(Skin.String(majan.wall.size),large) + !Skin.HasSetting(majan.wall.nogap)">
 						<control type="group">
+							<include content="Dim_Turn"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
+						<control type="group">
 							<left>0</left>
 							<top>0</top>
 							<width>300</width>
 							<height>450</height>
-							<!-- border off: 1.08 zoom + the dark halo (the focused item is drawn last, over its neighbours) -->
-							<animation type="Focus" reversible="true" condition="Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)">
+							<!-- 1.08 zoom; border off: the dark halo (the focused item is drawn last, over its neighbours) -->
+							<animation type="Focus" reversible="true" condition="!Skin.HasSetting(majan.reducemotion)">
 								<effect type="zoom" start="100" end="108" center="auto" time="150" tween="cubic" easing="out"/>
 							</animation>
 							<control type="image">
@@ -814,10 +829,10 @@
 								<right>-32</right>
 								<bottom>-32</bottom>
 								<texture border="32" colordiffuse="focus_halo">focus/halo.png</texture>
-								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)</visible>
+								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion) + !$EXP[IsLight]</visible>
 							</control>
 							<include content="VidView_ArtFallback">
-								<param name="mask" value="masks/poster_round8_large.png"/>
+								<param name="mask" value="px/pic_300x450.png"/>
 								<param name="label_visible" value="String.IsEmpty(ListItem.Art(poster)) + !$EXP[VidView_IsNameNode]"/>
 							</include>
 							<control type="group">
@@ -842,18 +857,18 @@
 								</control>
 							</control>
 							<include content="VidView_ArtImage">
-								<param name="mask" value="masks/poster_round8_large.png"/>
+								<param name="mask" value="px/pic_300x450.png"/>
 								<param name="color" value="white"/>
 								<param name="fade" value="0"/>
 							</include>
 							<include content="VidView_ArtImage">
 								<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-								<param name="mask" value="masks/poster_round8_large.png"/>
+								<param name="mask" value="px/pic_300x450.png"/>
 								<param name="color" value="white"/>
 								<param name="visible" value="$EXP[VidView_IsNameNode] + $EXP[VidView_HasOwnThumb]"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_Markers"/>
+							<include>VidView_Markers</include>
 							<include>VidView_TVMarkers</include>
 							<control type="group">
 								<left>focus_out</left>
@@ -861,15 +876,18 @@
 								<right>focus_out</right>
 								<bottom>focus_out</bottom>
 								<visible>Control.HasFocus(506) + [!Skin.HasSetting(majan.wall.noborder) | Skin.HasSetting(majan.reducemotion)]</visible>
-								<control type="image"><left>0</left><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><right>0</right><top>0</top><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><left>0</left><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><right>0</right><bottom>0</bottom><width>16</width><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways_c]</texture></control>
-								<control type="image"><left>16</left><right>16</right><top>0</top><height>16</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_h]</texture></control>
-								<control type="image"><left>16</left><right>16</right><bottom>0</bottom><height>16</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways_h]</texture></control>
-								<control type="image"><top>16</top><bottom>16</bottom><left>0</left><width>16</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways_v]</texture></control>
-								<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways_v]</texture></control>
+								<include content="Majan_FocusFades"><param name="quick" value="true"/></include>
+								<control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><right>0</right><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><left>0</left><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><right>0</right><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
+								<control type="image"><left>44</left><right>44</right><top>0</top><height>44</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_h]</texture></control>
+								<control type="image"><left>44</left><right>44</right><bottom>0</bottom><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlwaysPic_h]</texture></control>
+								<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_v]</texture></control>
+								<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 							</control>
+							<include content="Majan_FocusLight"><param name="mask" value="px/pic_300x450.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
+						</control>
 						</control>
 					</focusedlayout>
 
@@ -879,6 +897,7 @@
 							<top>0</top>
 							<width>320</width>
 							<height>480</height>
+							<include content="Dim_Beside"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
 							<include content="VidView_ParentTile"/>
 							<control type="group">
 								<visible>!ListItem.IsParentFolder</visible>
@@ -931,10 +950,7 @@
 								<param name="aspect" value="scale"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_MarkersSquare">
-								<param name="marker" value="marker_s"/>
-								<param name="tab" value="marker_tab"/>
-							</include>
+							<include>VidView_MarkersSquare</include>
 							<control type="progress">
 								<left>0</left>
 								<right>0</right>
@@ -960,12 +976,14 @@
 					</itemlayout>
 					<focusedlayout width="320" height="480" condition="String.IsEqual(Skin.String(majan.wall.size),large) + Skin.HasSetting(majan.wall.nogap)">
 						<control type="group">
+							<include content="Dim_Turn"><param name="id" value="506"/><param name="when" value="Control.HasFocus(506)"/></include>
+						<control type="group">
 							<left>0</left>
 							<top>0</top>
 							<width>320</width>
 							<height>480</height>
-							<!-- border off: 1.08 zoom + the dark halo (the focused item is drawn last, over its neighbours) -->
-							<animation type="Focus" reversible="true" condition="Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)">
+							<!-- 1.08 zoom; border off: the dark halo (the focused item is drawn last, over its neighbours) -->
+							<animation type="Focus" reversible="true" condition="!Skin.HasSetting(majan.reducemotion)">
 								<effect type="zoom" start="100" end="108" center="auto" time="150" tween="cubic" easing="out"/>
 							</animation>
 							<control type="image">
@@ -974,7 +992,7 @@
 								<right>-32</right>
 								<bottom>-32</bottom>
 								<texture border="32" colordiffuse="focus_halo">focus/halo.png</texture>
-								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion)</visible>
+								<visible>Control.HasFocus(506) + Skin.HasSetting(majan.wall.noborder) + !Skin.HasSetting(majan.reducemotion) + !$EXP[IsLight]</visible>
 							</control>
 							<include content="VidView_ParentTile"/>
 							<control type="group">
@@ -1028,10 +1046,7 @@
 								<param name="aspect" value="scale"/>
 								<param name="fade" value="0"/>
 							</include>
-							<include content="VidView_MarkersSquare">
-								<param name="marker" value="marker_s"/>
-								<param name="tab" value="marker_tab"/>
-							</include>
+							<include>VidView_MarkersSquare</include>
 							<control type="progress">
 								<left>0</left>
 								<right>0</right>
@@ -1055,6 +1070,7 @@
 							</control>
 							<control type="group">
 								<visible>Control.HasFocus(506) + [!Skin.HasSetting(majan.wall.noborder) | Skin.HasSetting(majan.reducemotion)]</visible>
+								<include content="Majan_FocusFades"><param name="quick" value="true"/></include>
 								<control type="group">
 									<left>0</left>
 									<top>0</top>
@@ -1084,6 +1100,8 @@
 									<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="bg" flipx="true">px/inset_3_gap_v.png</texture></control>
 								</control>
 							</control>
+							<include content="Majan_FocusLight"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
+						</control>
 						</control>
 					</focusedlayout>
 				</control>

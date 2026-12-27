@@ -250,7 +250,8 @@
 					<width>$PARAM[width]</width>
 					<height>button_h</height>
 					<label></label>
-					<include content="Majan_Tex_ButtonPrimary_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
+					<include content="Majan_Tex_ButtonPrimary_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
+					<include content="Majan_Tex_ButtonPrimary_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<include content="Majan_Tex_ButtonPrimary" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<onclick>ClearProperty(sd.pov.back,home)</onclick>  <!-- custom: the loading page may show again after Back -->
 					<onclick condition="![$PARAM[cond]]">$PARAM[else]</onclick>
@@ -359,7 +360,8 @@
 					<focusedcolor>text_primary</focusedcolor>
 					<align>center</align>
 					<textoffsetx>0</textoffsetx>
-					<include content="Majan_Tex_ButtonSecondary_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
+					<include content="Majan_Tex_ButtonSecondary_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
+					<include content="Majan_Tex_ButtonSecondary_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<include content="Majan_Tex_ButtonSecondary" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="$PARAM[width]"/><param name="h" value="button_h"/></include>
 					<onclick>$PARAM[onclick]</onclick>
 					<onclick>$PARAM[onclick2]</onclick>
@@ -439,13 +441,13 @@
 			<width>vidview_hero_w</width>
 			<height>vidview_hero_h</height>
 			<include content="VidView_ArtFallback">
-				<param name="mask" value="masks/poster_round8_xl.png"/>
+				<param name="mask" value="px/pic_vidview_hero_wxvidview_hero_h.png"/>
 				<param name="label" value="$VAR[VidInfo_Title]"/>
 				<param name="label_visible" value="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb))"/>
 			</include>
 			<include content="VidView_ArtImage">
 				<param name="art" value="$VAR[VidInfo_Poster]"/>
-				<param name="mask" value="masks/poster_round8_xl.png"/>
+				<param name="mask" value="px/pic_vidview_hero_wxvidview_hero_h.png"/>
 				<param name="fade" value="120"/>
 			</include>
 		</control>
@@ -920,13 +922,16 @@
 				<height>poster_m_h</height>
 				<include condition="$PARAM[focused]">Anim_FocusZoom</include>
 				<include content="VidView_ArtFallback">
+					<param name="mask" value="px/pic_poster_m_wxposter_m_h.png"/>
 					<param name="label_visible" value="false"/>
 				</include>
 				<include content="VidView_ArtImage">
+					<param name="mask" value="px/pic_poster_m_wxposter_m_h.png"/>
 					<param name="art" value="$VAR[VidInfo_CastArt]"/>
 				</include>
 				<include>VidView_Markers</include>
 				<include content="VidView_PosterFocus" condition="$PARAM[focused]">
+					<param name="mask" value="px/pic_poster_m_wxposter_m_h.png"/>
 					<param name="id" value="$PARAM[id]"/>
 				</include>
 			</control>

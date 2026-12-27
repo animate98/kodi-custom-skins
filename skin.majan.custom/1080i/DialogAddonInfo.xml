@@ -176,6 +176,23 @@
 						<width>400</width>
 						<height>225</height>
 						<texture colordiffuse="bg_raised">common/white.png</texture>
+						<visible>!$EXP[IsRounded]</visible>
+					</control>
+					<control type="image">
+						<left>8</left>
+						<top>8</top>
+						<width>400</width>
+						<height>225</height>
+						<texture diffuse="px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+					</control>
+					<control type="image">
+						<left>8</left>
+						<top>8</top>
+						<width>400</width>
+						<height>225</height>
+						<texture diffuse="smooth/px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						<visible>$EXP[IsSmooth]</visible>
 					</control>
 					<control type="image">
 						<left>8</left>
@@ -184,6 +201,16 @@
 						<height>225</height>
 						<aspectratio>scale</aspectratio>
 						<texture background="true">$INFO[ListItem.Icon]</texture>
+						<visible>!$EXP[IsSmooth]</visible>
+					</control>
+					<control type="image">
+						<left>8</left>
+						<top>8</top>
+						<width>400</width>
+						<height>225</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture diffuse="smooth/px/pic_400x225.png" background="true">$INFO[ListItem.Icon]</texture>
+						<visible>$EXP[IsSmooth]</visible>
 					</control>
 				</itemlayout>
 				<focusedlayout width="424" height="240">
@@ -193,6 +220,23 @@
 						<width>400</width>
 						<height>225</height>
 						<texture colordiffuse="bg_raised">common/white.png</texture>
+						<visible>!$EXP[IsRounded]</visible>
+					</control>
+					<control type="image">
+						<left>8</left>
+						<top>8</top>
+						<width>400</width>
+						<height>225</height>
+						<texture diffuse="px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
+					</control>
+					<control type="image">
+						<left>8</left>
+						<top>8</top>
+						<width>400</width>
+						<height>225</height>
+						<texture diffuse="smooth/px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						<visible>$EXP[IsSmooth]</visible>
 					</control>
 					<control type="image">
 						<left>8</left>
@@ -201,6 +245,16 @@
 						<height>225</height>
 						<aspectratio>scale</aspectratio>
 						<texture background="true">$INFO[ListItem.Icon]</texture>
+						<visible>!$EXP[IsSmooth]</visible>
+					</control>
+					<control type="image">
+						<left>8</left>
+						<top>8</top>
+						<width>400</width>
+						<height>225</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture diffuse="smooth/px/pic_400x225.png" background="true">$INFO[ListItem.Icon]</texture>
+						<visible>$EXP[IsSmooth]</visible>
 					</control>
 					<control type="group">
 						<left>8</left>
@@ -208,7 +262,7 @@
 						<width>400</width>
 						<height>225</height>
 						<visible>Control.HasFocus(50)</visible>
-						<include>Majan_FocusFrameAlways</include>
+						<include content="Majan_FocusFrameAlways"><param name="mask" value="px/pic_400x225.png"/><param name="size" value="Pic"/></include>
 					</control>
 				</focusedlayout>
 			</control>

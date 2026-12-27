@@ -89,7 +89,8 @@
 						<width>music_osd_btn</width>
 						<height>music_osd_btn</height>
 						<label></label>
-						<include content="Majan_Tex_ButtonPrimary_Round" condition="Skin.HasSetting(majan.roundedcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
+						<include content="Majan_Tex_ButtonPrimary_Round" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
+						<include content="Majan_Tex_ButtonPrimary_Smooth" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
 						<include content="Majan_Tex_ButtonPrimary" condition="!Skin.HasSetting(majan.roundedcorners)"><param name="w" value="music_osd_btn"/><param name="h" value="music_osd_btn"/></include>
 						<onclick>PlayerControl(Play)</onclick>
 						<onup>87</onup>

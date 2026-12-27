@@ -49,95 +49,175 @@
 
 	<!-- ==================================================================== textures -->
 
-	<!-- Focus frame (setting 3 x setting 2). Empty when the outline is Off. 40x40, border 16,
-	     placed at item rect +7px each side (constant focus_out). -->
-	<variable name="FocusFrame">
+	<!-- The focus frame (item rect +7px on each side: focus_out), the fill and the outline of a button, in the three corner styles:
+	     eight pieces each. FocusFrame is empty when the outline is Off. Pic / Ctl / Small: how much room a corner has. -->
+	<!-- BEGIN mj_corners.py -->
+	<variable name="FocusFrameAlwaysPic_c">
+		<value condition="$EXP[IsLight]"></value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p44_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p44_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p44_c.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p44_c.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p44_c.png</value>
+		<value>px/outline_2_p44_c.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysPic_h">
+		<value condition="$EXP[IsLight]"></value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p44_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p44_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p44_h.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p44_h.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p44_h.png</value>
+		<value>px/outline_2_p44_h.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysPic_v">
+		<value condition="$EXP[IsLight]"></value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p44_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p44_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p44_v.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p44_v.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p44_v.png</value>
+		<value>px/outline_2_p44_v.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysCtl_c">
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p32_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p32_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p32_c.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p32_c.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p32_c.png</value>
+		<value>px/outline_2_p32_c.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysCtl_h">
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p32_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p32_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p32_h.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p32_h.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p32_h.png</value>
+		<value>px/outline_2_p32_h.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysCtl_v">
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p32_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p32_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p32_v.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p32_v.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p32_v.png</value>
+		<value>px/outline_2_p32_v.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysSmall_c">
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p22_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p22_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p22_c.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p22_c.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p22_c.png</value>
+		<value>px/outline_2_p22_c.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysSmall_h">
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p22_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p22_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p22_h.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p22_h.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p22_h.png</value>
+		<value>px/outline_2_p22_h.png</value>
+	</variable>
+	<variable name="FocusFrameAlwaysSmall_v">
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p22_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p22_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p22_v.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p22_v.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p22_v.png</value>
+		<value>px/outline_2_p22_v.png</value>
+	</variable>
+	<variable name="FocusFramePic_c">
 		<value condition="$EXP[FocusOutlineOff]"></value>
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">focus/outline_3_round.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">focus/outline_3.png</value>
-		<value condition="$EXP[IsRounded]">focus/outline_2_round.png</value>
-		<value>focus/outline_2.png</value>
+		<value condition="$EXP[IsLight]"></value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p44_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p44_c.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p44_c.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p44_c.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p44_c.png</value>
+		<value>px/outline_2_p44_c.png</value>
 	</variable>
-	<variable name="FocusFrame_c">
+	<variable name="FocusFramePic_h">
 		<value condition="$EXP[FocusOutlineOff]"></value>
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_c.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_c.png</value>
-		<value condition="$EXP[IsRounded]">px/outline_2_round_c.png</value>
-		<value>px/outline_2_c.png</value>
+		<value condition="$EXP[IsLight]"></value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p44_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p44_h.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p44_h.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p44_h.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p44_h.png</value>
+		<value>px/outline_2_p44_h.png</value>
 	</variable>
-	<variable name="FocusFrame_h">
+	<variable name="FocusFramePic_v">
 		<value condition="$EXP[FocusOutlineOff]"></value>
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_h.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_h.png</value>
-		<value condition="$EXP[IsRounded]">px/outline_2_round_h.png</value>
-		<value>px/outline_2_h.png</value>
+		<value condition="$EXP[IsLight]"></value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsSmooth]">smooth/px/outline_3_round_p44_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_p44_v.png</value>
+		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_p44_v.png</value>
+		<value condition="$EXP[IsSmooth]">smooth/px/outline_2_round_p44_v.png</value>
+		<value condition="$EXP[IsRounded]">px/outline_2_round_p44_v.png</value>
+		<value>px/outline_2_p44_v.png</value>
 	</variable>
-	<variable name="FocusFrame_v">
-		<value condition="$EXP[FocusOutlineOff]"></value>
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_v.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_v.png</value>
-		<value condition="$EXP[IsRounded]">px/outline_2_round_v.png</value>
-		<value>px/outline_2_v.png</value>
+	<variable name="ButtonOutlinePic_c">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_outline_1_round8_p34_c.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_p34_c.png</value>
+		<value>px/rect_outline_1_p34_c.png</value>
 	</variable>
-	<!-- Frames for controls that must ALWAYS show focus (buttons, dialogs): never empty -->
-	<variable name="FocusFrameAlways">
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">focus/outline_3_round.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">focus/outline_3.png</value>
-		<value condition="$EXP[IsRounded]">focus/outline_2_round.png</value>
-		<value>focus/outline_2.png</value>
+	<variable name="ButtonOutlinePic_h">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_outline_1_round8_p34_h.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_p34_h.png</value>
+		<value>px/rect_outline_1_p34_h.png</value>
 	</variable>
-	<variable name="FocusFrameAlways_c">
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_c.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_c.png</value>
-		<value condition="$EXP[IsRounded]">px/outline_2_round_c.png</value>
-		<value>px/outline_2_c.png</value>
+	<variable name="ButtonOutlinePic_v">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_outline_1_round8_p34_v.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_p34_v.png</value>
+		<value>px/rect_outline_1_p34_v.png</value>
 	</variable>
-	<variable name="FocusFrameAlways_h">
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_h.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_h.png</value>
-		<value condition="$EXP[IsRounded]">px/outline_2_round_h.png</value>
-		<value>px/outline_2_h.png</value>
+	<variable name="ButtonOutlineCtl_c">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_outline_1_round8_p24_c.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_p24_c.png</value>
+		<value>px/rect_outline_1_p24_c.png</value>
 	</variable>
-	<variable name="FocusFrameAlways_v">
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">px/outline_3_round_v.png</value>
-		<value condition="$EXP[FocusOutlineMedium]">px/outline_3_v.png</value>
-		<value condition="$EXP[IsRounded]">px/outline_2_round_v.png</value>
-		<value>px/outline_2_v.png</value>
+	<variable name="ButtonOutlineCtl_h">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_outline_1_round8_p24_h.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_p24_h.png</value>
+		<value>px/rect_outline_1_p24_h.png</value>
 	</variable>
-
-	<!-- Button fill / outline (32x32, border 10) -->
-	<variable name="ButtonFill">
-		<value condition="$EXP[IsRounded]">common/rect_round8.png</value>
-		<value>common/rect_square.png</value>
+	<variable name="ButtonOutlineCtl_v">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_outline_1_round8_p24_v.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_p24_v.png</value>
+		<value>px/rect_outline_1_p24_v.png</value>
 	</variable>
-	<variable name="ButtonFill_c">
-		<value condition="$EXP[IsRounded]">px/rect_round8_c.png</value>
-		<value>px/rect_square_c.png</value>
+	<variable name="ButtonFillCtl_c">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_round8_p24_c.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_round8_p24_c.png</value>
+		<value>px/rect_square_p24_c.png</value>
 	</variable>
-	<variable name="ButtonFill_h">
-		<value condition="$EXP[IsRounded]">px/rect_round8_h.png</value>
-		<value>px/rect_square_h.png</value>
+	<variable name="ButtonFillCtl_h">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_round8_p24_h.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_round8_p24_h.png</value>
+		<value>px/rect_square_p24_h.png</value>
 	</variable>
-	<variable name="ButtonFill_v">
-		<value condition="$EXP[IsRounded]">px/rect_round8_v.png</value>
-		<value>px/rect_square_v.png</value>
+	<variable name="ButtonFillCtl_v">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_round8_p24_v.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_round8_p24_v.png</value>
+		<value>px/rect_square_p24_v.png</value>
 	</variable>
-	<variable name="ButtonOutline">
-		<value condition="$EXP[IsRounded]">common/rect_outline_1_round8.png</value>
-		<value>common/rect_outline_1.png</value>
+	<variable name="ButtonFillSmall_c">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_round8_p12_c.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_round8_p12_c.png</value>
+		<value>px/rect_square_p12_c.png</value>
 	</variable>
-	<variable name="ButtonOutline_c">
-		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_c.png</value>
-		<value>px/rect_outline_1_c.png</value>
+	<variable name="ButtonFillSmall_h">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_round8_p12_h.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_round8_p12_h.png</value>
+		<value>px/rect_square_p12_h.png</value>
 	</variable>
-	<variable name="ButtonOutline_h">
-		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_h.png</value>
-		<value>px/rect_outline_1_h.png</value>
+	<variable name="ButtonFillSmall_v">
+		<value condition="$EXP[IsSmooth]">smooth/px/rect_round8_p12_v.png</value>
+		<value condition="$EXP[IsRounded]">px/rect_round8_p12_v.png</value>
+		<value>px/rect_square_p12_v.png</value>
 	</variable>
-	<variable name="ButtonOutline_v">
-		<value condition="$EXP[IsRounded]">px/rect_outline_1_round8_v.png</value>
-		<value>px/rect_outline_1_v.png</value>
-	</variable>
+	<!-- END mj_corners.py -->
 
 	<!-- ====================================================================== labels -->
 
@@ -155,6 +235,10 @@
 		<value>$INFO[Container(9101).ListItem.Art(poster)]</value>
 	</variable>
 	<!-- the spotlight's title at its smallest size, cut to two lines by the grid helper (majan.py: two_lines) -->
+	<variable name="SpotlightArrows">
+		<value condition="Control.HasFocus(9110) | Control.HasFocus(9111) | Control.HasFocus(9112)">text_primary</value>
+		<value>$VAR[ColorCaption]</value>
+	</variable>
 	<variable name="SpotlightTitle">
 		<value condition="!String.IsEmpty(Container(9101).ListItem.Property(shorttitle))">$INFO[Container(9101).ListItem.Property(shorttitle)]</value>
 		<value>$INFO[Container(9101).ListItem.Title]</value>
@@ -193,6 +277,7 @@
 	<!-- ============================================================ skin settings -->
 	<variable name="LabelFocusOutline">
 		<value condition="String.IsEqual(Skin.String(majan.focusoutline),medium)">$LOCALIZE[31071]</value>
+		<value condition="$EXP[IsLight]">$LOCALIZE[31129]</value>
 		<value condition="String.IsEqual(Skin.String(majan.focusoutline),off)">$LOCALIZE[31072]</value>
 		<value>$LOCALIZE[31070]</value>
 	</variable>

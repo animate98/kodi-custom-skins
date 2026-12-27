@@ -64,6 +64,7 @@
 				<height>294</height>
 				<visible>[!String.IsEmpty(Player.Art(poster)) | !String.IsEmpty(Player.Art(tvshow.poster))]</visible>
 				<include content="Majan_Artwork">
+					<param name="mask_round" value="px/pic_196x294.png"/>
 					<param name="art" value="$VAR[OSDInfo_Poster]"/>
 					<param name="title" value="$INFO[VideoPlayer.Title]"/>
 				</include>
