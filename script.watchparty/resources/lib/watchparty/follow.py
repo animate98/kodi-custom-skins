@@ -85,12 +85,12 @@ class Follow:
             self.last = last
             return
         elif paused != last[1] or jumped:                   # this box's remote
-            if self.gesture(pos, paused, moved, t, paused != last[1]):
+            if self.gesture(pos, paused, t, paused != last[1]):
                 return
         self.maybe = 0.0
         self.obey(pos, paused, at, t)
 
-    def gesture(self, pos, paused, moved, t, toggled):
+    def gesture(self, pos, paused, t, toggled):
         self.maybe = 0.0
         if self.room.can_control:
             self.log("follow: this box %s" % ("paused" if toggled and paused else "played" if toggled else "moved"))

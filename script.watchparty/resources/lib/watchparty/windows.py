@@ -3,7 +3,6 @@ controls and properties they share), otherwise the plain ones in resources/skins
 import xbmcgui
 
 BACK = (9, 10, 92, 216, 247, 257, 275, 61467, 61448)
-STOPPED = 13
 
 
 class Base(xbmcgui.WindowXMLDialog):

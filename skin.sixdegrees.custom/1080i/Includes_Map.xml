@@ -1796,7 +1796,6 @@
 	<expression name="Map_Done_up">String.IsEqual(Window(Home).Property(sd.loaded.up),Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_Done_right">String.IsEqual(Window(Home).Property(sd.loaded.right),Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_Done_down">String.IsEqual(Window(Home).Property(sd.loaded.down),Window(Home).Property(sixdegrees.c.tmdb))</expression>
-	<expression name="Map_Done_left">String.IsEqual(Window(Home).Property(sd.loaded.left),Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_LineOn_up">$EXP[Map_Ready] + Integer.IsGreater(Container(611).NumItems,0) + !Container(611).IsUpdating + String.IsEqual(Window(Home).Property(sd.loaded.up),Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_LineOn_right">$EXP[Map_Ready] + Integer.IsGreater(Container(612).NumItems,0) + !Container(612).IsUpdating + String.IsEqual(Window(Home).Property(sd.loaded.right),Window(Home).Property(sixdegrees.c.tmdb)) + $EXP[Map_Done_up]</expression>
 	<expression name="Map_LineOn_down">$EXP[Map_Ready] + Integer.IsGreater(Container(613).NumItems,0) + !Container(613).IsUpdating + String.IsEqual(Window(Home).Property(sd.loaded.down),Window(Home).Property(sixdegrees.c.tmdb)) + $EXP[Map_Done_up] + $EXP[Map_Done_right]</expression>

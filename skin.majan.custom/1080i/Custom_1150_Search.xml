@@ -301,8 +301,8 @@
 			<itemlayout width="288" height="76">
 				<control type="group">
 					<left>12</left><top>8</top><width>264</width><height>60</height>
-					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 					<control type="group"><width>40</width><height>60</height>
+						<include condition="!$EXP[IsRounded]">VidView_ArtFallbackSquare</include>
 						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="mask" value="px/pic_40x60.png"/></include>
 					</control>
 					<control type="label"><left>56</left><top>3</top><width>208</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
@@ -312,8 +312,8 @@
 			<focusedlayout width="288" height="76">
 				<control type="group">
 					<left>12</left><top>8</top><width>264</width><height>60</height>
-					<control type="image"><width>40</width><height>60</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 					<control type="group"><width>40</width><height>60</height>
+						<include condition="!$EXP[IsRounded]">VidView_ArtFallbackSquare</include>
 						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="mask" value="px/pic_40x60.png"/></include>
 						<include content="Majan_FocusFrameAlways"><param name="size" value="Small"/><param name="visible" value="Control.HasFocus(9103)"/></include>
 					</control>

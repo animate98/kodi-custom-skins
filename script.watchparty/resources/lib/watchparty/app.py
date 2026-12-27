@@ -190,7 +190,7 @@ class App(xbmc.Monitor):
                 "status": s.get("problem") or (self.t(32012) if code else self.t(32013))}
 
     def choose_profile(self):
-        got, why = self.busy(self.session.profiles)
+        got, _ = self.busy(self.session.profiles)
         if not got:
             return
         at = 0
@@ -324,7 +324,7 @@ class App(xbmc.Monitor):
         text = xbmcgui.Dialog().input(self.t(32022)).strip()
         if not text:
             return None
-        found, why = self.busy(lambda: titles.search(text))
+        found, _ = self.busy(lambda: titles.search(text))
         if not found:
             self.toast(self.t(32069 if found is not None else 32060))
             return None

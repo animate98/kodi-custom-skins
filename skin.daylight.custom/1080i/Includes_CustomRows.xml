@@ -89,8 +89,6 @@
 		<value condition="!String.IsEmpty(ListItem.DBType) + !String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
 		<value condition="!String.IsEmpty(ListItem.DBType) + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 	</variable>
-	<!-- item is a menu folder (no media type): skins print its label on the card -->
-	<expression name="CustomRow_ItemIsMenu">String.IsEmpty(ListItem.DBType)</expression>
 
 	<!-- favourites offered in the picker: Kodi's own list, labels joined with | (up to 30) -->
 	<variable name="CustomRows_FavList">

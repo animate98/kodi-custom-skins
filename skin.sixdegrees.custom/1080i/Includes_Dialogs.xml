@@ -18,7 +18,6 @@
 	<constant name="dlg_panel_in_w">576</constant>        <!-- 720 - 2 x 72 -->
 	<constant name="dlg_panel_top">64</constant>
 	<constant name="dlg_track_row_h">58</constant>
-	<constant name="dlg_osd_row_h">76</constant>
 	<constant name="dlg_row_pad">16</constant>            <!-- text inset inside a list row -->
 	<constant name="dlg_check">22</constant>              <!-- current-item check -->
 	<constant name="dlg_check_gutter">56</constant>       <!-- label x when a check column precedes it -->

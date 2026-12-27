@@ -35,7 +35,6 @@
     <color name="m_chip">b31f2933</color>
     <color name="m_chiptext">ffffffff</color>
     <color name="m_panel">f2ffffff</color>
-    <color name="m_dimart">ffd5dbe1</color>
 
     <!-- ======================================================= Afternoon -->
     <color name="a_ground">fff5f2ec</color>
@@ -63,7 +62,6 @@
     <color name="a_chip">b322201c</color>
     <color name="a_chiptext">ffffffff</color>
     <color name="a_panel">f2fffdf9</color>
-    <color name="a_dimart">ffdcd6cc</color>
 
     <!-- ======================================================= Evening -->
     <color name="e_ground">ff2a2220</color>
@@ -91,7 +89,6 @@
     <color name="e_chip">61000000</color>
     <color name="e_chiptext">fff6e9df</color>
     <color name="e_panel">f03a2e2a</color>
-    <color name="e_dimart">ff9a9a9a</color>
 
     <!-- ======================================================= Night (dimmer, lower contrast) -->
     <color name="n_ground">ff0e1424</color>
@@ -119,13 +116,9 @@
     <color name="n_chip">61000000</color>
     <color name="n_chiptext">ffb9c3d6</color>
     <color name="n_panel">f0151d31</color>
-    <color name="n_dimart">ff6e6e6e</color>
 
     <!-- ======================================================= fixed -->
     <color name="white">ffffffff</color>
     <color name="black">ff000000</color>
     <color name="clear">00ffffff</color>
-    <color name="bg">ff000000</color>                <!-- window clear colour; DL_Background draws the mood ground -->
-    <color name="chip">61000000</color>              <!-- caption chip over artwork (all moods) -->
-    <color name="chiptext">fff4f1ec</color>
 </colors>

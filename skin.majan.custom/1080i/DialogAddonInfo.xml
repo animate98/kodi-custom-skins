@@ -170,92 +170,102 @@
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<preloaditems>1</preloaditems>
 				<itemlayout width="424" height="240">
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<texture colordiffuse="bg_raised">common/white.png</texture>
-						<visible>!$EXP[IsRounded]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
-						<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="smooth/px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
-						<visible>$EXP[IsSmooth]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[ListItem.Icon]</texture>
-						<visible>!$EXP[IsSmooth]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture diffuse="smooth/px/pic_400x225.png" background="true">$INFO[ListItem.Icon]</texture>
-						<visible>$EXP[IsSmooth]</visible>
-					</control>
+					<include content="When" condition="!$EXP[IsRounded]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<texture colordiffuse="bg_raised">common/white.png</texture>
+						</control>
+					</include>
+					<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<texture diffuse="px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						</control>
+					</include>
+					<include content="When" condition="$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<texture diffuse="smooth/px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						</control>
+					</include>
+					<include content="When" condition="!$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true">$INFO[ListItem.Icon]</texture>
+						</control>
+					</include>
+					<include content="When" condition="$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="smooth/px/pic_400x225.png" background="true">$INFO[ListItem.Icon]</texture>
+						</control>
+					</include>
 				</itemlayout>
 				<focusedlayout width="424" height="240">
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<texture colordiffuse="bg_raised">common/white.png</texture>
-						<visible>!$EXP[IsRounded]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
-						<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="smooth/px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
-						<visible>$EXP[IsSmooth]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[ListItem.Icon]</texture>
-						<visible>!$EXP[IsSmooth]</visible>
-					</control>
-					<control type="image">
-						<left>8</left>
-						<top>8</top>
-						<width>400</width>
-						<height>225</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture diffuse="smooth/px/pic_400x225.png" background="true">$INFO[ListItem.Icon]</texture>
-						<visible>$EXP[IsSmooth]</visible>
-					</control>
+					<include content="When" condition="!$EXP[IsRounded]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<texture colordiffuse="bg_raised">common/white.png</texture>
+						</control>
+					</include>
+					<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<texture diffuse="px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						</control>
+					</include>
+					<include content="When" condition="$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<texture diffuse="smooth/px/pic_400x225.png" colordiffuse="bg_raised">common/white.png</texture>
+						</control>
+					</include>
+					<include content="When" condition="!$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true">$INFO[ListItem.Icon]</texture>
+						</control>
+					</include>
+					<include content="When" condition="$EXP[IsSmooth]">
+						<control type="image">
+							<left>8</left>
+							<top>8</top>
+							<width>400</width>
+							<height>225</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="smooth/px/pic_400x225.png" background="true">$INFO[ListItem.Icon]</texture>
+						</control>
+					</include>
 					<control type="group">
 						<left>8</left>
 						<top>8</top>

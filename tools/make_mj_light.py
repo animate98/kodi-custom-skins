@@ -136,11 +136,12 @@ def pieces(kind, b, colour, indent):
 
 def sheens():
     """over the whole card, in its shape. square: a picture that is square in every corner style"""
-    img = lambda mask, when: (f'\t\t\t<control type="image">\n\t\t\t\t<left>0</left>\n\t\t\t\t<top>0</top>\n\t\t\t\t<right>0</right>\n\t\t\t\t<bottom>0</bottom>\n'
-                              f'\t\t\t\t<texture{mask} colordiffuse="white">light/sheen.png</texture>\n{when and f"{chr(9) * 4}<visible>{when}</visible>{chr(10)}"}\t\t\t</control>\n')
+    img = lambda mask: (f'\t\t\t<control type="image">\n\t\t\t\t<left>0</left>\n\t\t\t\t<top>0</top>\n\t\t\t\t<right>0</right>\n\t\t\t\t<bottom>0</bottom>\n'
+                        f'\t\t\t\t<texture{mask} colordiffuse="white">light/sheen.png</texture>\n\t\t\t</control>\n')
+    when = lambda cond, body: f'\t\t\t<include content="When" condition="{cond}">\n{body}\t\t\t</include>\n'
     inc = lambda name, body: f'\t<include name="{name}">\n\t\t<definition>\n{body}\t\t</definition>\n\t</include>\n'
-    return (inc("Majan_FocusSheen_", img("", "!$EXP[IsRounded]") + img(' diffuse="$PARAM[mask]"', "$EXP[IsRounded] + !$EXP[IsSmooth]") + img(' diffuse="smooth/$PARAM[mask]"', "$EXP[IsSmooth]"))
-            + inc("Majan_FocusSheen_square_", img("", "")))
+    return (inc("Majan_FocusSheen_", when("!$EXP[IsRounded]", img("")) + when("$EXP[IsRounded] + !$EXP[IsSmooth]", img(' diffuse="$PARAM[mask]"')) + when("$EXP[IsSmooth]", img(' diffuse="smooth/$PARAM[mask]"')))
+            + inc("Majan_FocusSheen_square_", img("")))
 
 
 def variables():
@@ -177,17 +178,21 @@ def sizes(texts):
     return out
 
 
-def both(kind, effect, start, end, time, cond, extra=""):
-    """an animation, and the same at once with Reduce motion"""
-    return "".join(f'\t\t\t<animation effect="{effect}" start="{start}" end="{end}" time="{t}" tween="cubic" easing="out" {extra} condition="{cond} + {c}">{kind}</animation>\n'
-                   for t, c in ((time, CALM), (0, CALM[1:])))
+def either(line, time):
+    """line(time), and with Reduce motion the same at once: only the one in use is built (When, Includes_Common.xml)"""
+    return "".join(f'\t\t\t<include content="When" condition="{c}">\n{line(t)}\t\t\t</include>\n' for t, c in ((time, CALM), (0, CALM[1:])))
+
+
+def moves(*each):
+    """animations: (kind, effect, start, end, time, condition, more)"""
+    return either(lambda t: "".join(f'\t\t\t\t<animation effect="{effect}" start="{a}" end="{b}" time="{t and time}" tween="cubic" easing="out" {more} condition="{cond}">{kind}</animation>\n'
+                                    for kind, effect, a, b, time, cond, more in each), 1)
 
 
 def fades(time, kinds):
     """in with the focus, out without it; with Reduce motion at once"""
     way = {"Focus": (0, 100), "Visible": (0, 100), "Unfocus": (100, 0), "Hidden": (100, 0)}
-    return "".join(f'\t\t<animation effect="fade" start="{a}" end="{b}" time="{t}" tween="cubic" easing="out" reversible="false" condition="{c}">{kind}</animation>\n'
-                   for kind in kinds for a, b in (way[kind],) for t, c in ((time, CALM), (0, CALM[1:])))
+    return either(lambda t: "".join(f'\t\t\t\t<animation effect="fade" start="{way[k][0]}" end="{way[k][1]}" time="{t}" tween="cubic" easing="out" reversible="false">{k}</animation>\n' for k in kinds), time)
 
 
 def includes(texts):
@@ -213,11 +218,13 @@ def includes(texts):
 	<include name="Majan_FocusFadesRow">
 {fades(200, ("Focus", "Unfocus", "Visible", "Hidden"))}	</include>
 	<include name="Majan_FocusFadesQuick">
-		<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="true" condition="{CALM}">Focus</animation>
+		<include content="When" condition="{CALM}">
+			<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="true">Focus</animation>
+		</include>
 {fades(150, ("Visible", "Hidden"))}	</include>
 
 {sheens()}	<!-- the light on a card, in a group as large as the card; last in it. params: mask (the card's picture mask, px/pic_<w>x<h>.png),
-	     visible, shape ("square_": a picture that is square in every corner style, no mask) -->
+	     visible, shape ("square_": a picture that is square in every corner style, no mask). Include it with condition="$EXP[IsLight]" -->
 	<include name="Majan_FocusLight">
 		<param name="visible">true</param>
 		<param name="shape"></param>
@@ -229,26 +236,28 @@ def includes(texts):
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<visible>$EXP[IsLight]</visible>    <!-- a group of its own: another choice in the settings is no reason to fade -->
+				<visible>$PARAM[visible]</visible>
+				<include content="Majan_FocusFades"><param name="quick" value="$PARAM[quick]"/></include>
 				<control type="group">
-					<visible>$PARAM[visible]</visible>
-					<include content="Majan_FocusFades"><param name="quick" value="$PARAM[quick]"/></include>
-					<control type="group">
-						<left>-{OUT}</left>
-						<top>-{OUT}</top>
-						<right>-{OUT}</right>
-						<bottom>-{OUT}</bottom>
-{pieces("shade_", B + OUT, "black", chr(9) * 6)}					</control>
-					<include content="Majan_FocusSheen_$PARAM[shape]"><param name="mask" value="$PARAM[mask]"/></include>
-{pieces("", B, "white", chr(9) * 5)}				</control>
-			</control>
+					<left>-{OUT}</left>
+					<top>-{OUT}</top>
+					<right>-{OUT}</right>
+					<bottom>-{OUT}</bottom>
+{pieces("shade_", B + OUT, "black", chr(9) * 5)}				</control>
+				<include content="Majan_FocusSheen_$PARAM[shape]"><param name="mask" value="$PARAM[mask]"/></include>
+{pieces("", B, "white", chr(9) * 4)}			</control>
 		</definition>
 	</include>
 
 	<!-- "Dim the others": every card but the one in focus is darker. In the group of a card (the picture, not its lines). An animation, as
 	     Kodi looks at its condition all the time; a colour ($VAR) in a list only changes when the card is made anew.
-	     params: when (something on the page, or in the list, has the focus) -->
+	     params: when (something on the page, or in the list, has the focus). Dim_BesideLive: where the setting itself is changed (SkinSettings.xml) -->
 	<include name="Dim_Beside">
+		<definition>
+			<include content="Dim_BesideLive" condition="$EXP[IsDim]"><param name="when" value="$PARAM[when]"/></include>
+		</definition>
+	</include>
+	<include name="Dim_BesideLive">
 		<definition>
 			<animation effect="fadediffuse" start="white" end="{DIM}" time="0" condition="{dim}">Conditional</animation>
 			<include content="Moments_Dim"><param name="when" value="$PARAM[when]"/></include>
@@ -259,7 +268,12 @@ def includes(texts):
 	     params: id, when -->
 	<include name="Dim_Turn">
 		<definition>
-{both("Conditional", "fadediffuse", "white", DIM, 200, f"{dim} + !{inside}", 'reversible="true"')}{both("Focus", "fadediffuse", DIM, "white", 200, f"{dim} + {moved}", 'reversible="false"')}{both("Unfocus", "fadediffuse", "white", DIM, 200, f"{dim} + {moved}", 'reversible="false"')}		</definition>
+			<include content="Dim_TurnOn" condition="$EXP[IsDim]"><param name="id" value="$PARAM[id]"/><param name="when" value="$PARAM[when]"/></include>
+		</definition>
+	</include>
+	<include name="Dim_TurnOn">
+		<definition>
+{moves(("Conditional", "fadediffuse", "white", DIM, 200, f"{dim} + !{inside}", 'reversible="true"'), ("Focus", "fadediffuse", DIM, "white", 200, f"{dim} + {moved}", 'reversible="false"'), ("Unfocus", "fadediffuse", "white", DIM, 200, f"{dim} + {moved}", 'reversible="false"'))}		</definition>
 	</include>
 
 	<!-- Home_PosterItem, whatever Focus is set to: in focus drawn at its full size, so its corners keep their radius. While the row has no focus
@@ -274,8 +288,8 @@ def includes(texts):
 				<include content="Dim_Beside"><param name="when" value="$EXP[$PARAM[dim]]"/></include>
 				<include content="Home_PosterFace">
 					<param name="art" value="$PARAM[art]"/>
+					<param name="size" value="$PARAM[w]x$PARAM[h]"/>
 					<param name="mask_round" value="px/pic_$PARAM[w]x$PARAM[h].png"/>
-					<param name="mask_square" value="$PARAM[mask_square]"/>
 					<param name="mid" value="true"/>
 					<param name="gx" value="light_w0_$PARAM[w]"/>
 					<param name="gy" value="light_h0_$PARAM[h]"/>
@@ -290,7 +304,7 @@ def includes(texts):
 	</include>
 	<include name="Home_PosterMarks">
 		<control type="group">
-			<visible>!$EXP[Home_IsMoreItem] + !$EXP[Home_IsWordItem]</visible>
+			<visible>!$EXP[Home_IsMoreItem]</visible>
 			<include>Majan_CornerMarks</include>
 		</control>
 	</include>
@@ -308,10 +322,10 @@ def includes(texts):
 					<centertop>50%</centertop>
 					<width>light_$PARAM[w]</width>
 					<height>light_$PARAM[h]</height>
-{both("Conditional", "zoom", "100", "light_z_$PARAM[w]", 200, f"!{inside}", 'center="auto" reversible="true"')}{both("Focus", "zoom", zoom, "100", 200, moved, 'center="auto" reversible="false"')}{both("Unfocus", "zoom", "100", zoom, 200, moved, 'center="auto" reversible="false"')}					<include content="Home_PosterFace">
+{moves(("Conditional", "zoom", "100", "light_z_$PARAM[w]", 200, f"!{inside}", 'center="auto" reversible="true"'), ("Focus", "zoom", zoom, "100", 200, moved, 'center="auto" reversible="false"'), ("Unfocus", "zoom", "100", zoom, 200, moved, 'center="auto" reversible="false"'))}					<include content="Home_PosterFace">
 						<param name="art" value="$PARAM[art]"/>
 						<param name="mask_round" value="px/pic_$PARAM[w]x$PARAM[h].png"/>
-						<param name="mask_square" value="$PARAM[mask_square]"/>
+							<param name="size" value="light_$PARAM[w]xlight_$PARAM[h]"/>
 						<param name="big" value="true"/>
 						<param name="mask_big" value="px/pic_light_$PARAM[w]xlight_$PARAM[h].png"/>
 						<param name="small" value="!{inside}"/>
@@ -324,7 +338,7 @@ def includes(texts):
 					<centertop>50%</centertop>
 					<width>light_$PARAM[w]</width>
 					<height>light_$PARAM[h]</height>
-{both("Conditional", "slide", "0,0", corner, 200, f"!{inside}", 'reversible="true"')}{both("Focus", "slide", corner, "0,0", 200, moved, 'reversible="false"')}{both("Unfocus", "slide", "0,0", corner, 200, moved, 'reversible="false"')}					<include>Home_PosterMarks</include>
+{moves(("Conditional", "slide", "0,0", corner, 200, f"!{inside}", 'reversible="true"'), ("Focus", "slide", corner, "0,0", 200, moved, 'reversible="false"'), ("Unfocus", "slide", "0,0", corner, 200, moved, 'reversible="false"'))}					<include>Home_PosterMarks</include>
 				</control>
 			</control>
 			</control>

@@ -60,7 +60,6 @@ def either(parts):
 def panel(k):
     me, nxt, prv = PANELS[k], (k + 1) % 3, (k + 2) % 3
     at = f"Container({me}).CurrentItem"
-    last = f"Integer.IsEqual({at},Container({me}).NumItems)"
     low = f"Integer.IsGreater({at},{COLS})"                                 # in the second row
     # (Kodi checks every condition before it runs the first action, so these all see the page that is being left)
     fwd, back = f"!String.IsEmpty({P(f'next.{k}')}) + {ready(nxt)}", f"!String.IsEmpty({P(f'prev.{k}')}) + {ready(prv)}"

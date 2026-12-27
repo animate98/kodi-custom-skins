@@ -282,8 +282,11 @@ def hub(name, group, page, menu, tv):
     return out + rows_page + "\t\t</control>\n\t</include>\n"
 
 
-# the spotlight's list, the first to load, has its key but nothing in it: Kodi has loaded Home again
-LOST = f"[!String.IsEmpty({P('key.spot')}) + Integer.IsEqual(Container(9101).NumItems,0)]"
+# a tab's first list has its key but nothing in it: Kodi has loaded Home again (n = 0: a tab without anything for its hero)
+LOST = f"[!String.IsEmpty({P('key.spot')}) + Integer.IsEqual(Container(9101).NumItems,0)]" + "".join(
+    f" | [!String.IsEmpty({P(f'key.{row}')}) + !String.IsEqual({P(f'n.{row}')},0) + Integer.IsEqual(Container({HEROES[sec][0]}).NumItems,0)]"
+    for sec, row in (("movies", "mspot"), ("tv", "tspot")))
+LOST = f"[{LOST}]"
 
 
 def afresh(tag, given=""):
@@ -422,7 +425,7 @@ def cards():
     """Continue watching and the folders on Home: the card in focus grows (upward: the row stands at the bottom of the screen), those
     beside it make room"""
     cid = "$PARAM[id]"
-    face = lambda on, w, h: g.include("Home_CardFace", 8, id=cid, focused="true" if on else "false", **g.one_copy(cid, on, w, h, (340, 192)))
+    face = lambda on, w, h: g.include("Home_CardFace", 8, id=cid, size=f"{w}x{h}", focused="true" if on else "false", **g.one_copy(cid, on, w, h, (340, 192)))
     line = lambda top, h, font, ink, text, extra="": lambda w: (f'\t\t\t\t\t\t\t\t<control type="label"><top>{top}</top><width>{w}</width><height>{h}</height><font>{font}</font>'
                                                                f'<textcolor>{ink}</textcolor><label>{text}</label>{extra}</control>\n')
     one, two = (line(10, 26, "card_21_bold", "text_primary", "$VAR[Home_CardTitle]", "<visible>!$EXP[Home_IsMoreItem]</visible>"),

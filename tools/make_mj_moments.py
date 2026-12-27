@@ -48,7 +48,7 @@ def fly():
     curtain = lambda ms: ('\t\t\t<control type="image">\n\t\t\t\t<width>screen_w</width><height>screen_h</height>\n\t\t\t\t<texture colordiffuse="bg">common/white.png</texture>\n'
                           + f"\t\t\t\t<visible>{ON} + !String.IsEmpty({HP('mj.fly')})</visible>\n"
                           + "\t\t\t\t" + there([("fade", 100, 0, ms, 0, "")]) + "\t\t\t</control>\n")
-    face = lambda mask: f'<include content="Moments_Face"><param name="art" value="$INFO[{HP("mj.fly.art")}]"/><param name="mask" value="{mask}"/></include>\n'
+    face = lambda mask: f'<include content="VidView_ArtImage"><param name="art" value="$INFO[{HP("mj.fly.art")}]"/><param name="mask" value="{mask}"/></include>\n'
     x, y, w, h = PAGE
     slides = zooms = under = stands = ""
     for kind, (rx, ry, rw, rh, pitch, count) in ROWS.items():
@@ -65,15 +65,7 @@ def fly():
         stands += (f'\t\t\t\t<control type="group">\n\t\t\t\t\t<left>{rx}</left><top>{ry}</top><width>{rw}</width><height>{rh}</height>\n\t\t\t\t\t<visible>{kind_is(kind)}</visible>\n'
                    + "".join(f'\t\t\t\t\t<animation effect="slide" start="0,0" end="{pitch * n},0" time="0" condition="String.IsEqual({HP("mj.fly")},{kind}{n})">Conditional</animation>\n' for n in range(1, count))
                    + "\t\t\t\t\t" + face(f"px/pic_{rw}x{rh}.png") + "\t\t\t\t</control>\n")
-    return f'''	<!-- a poster in every corner style, as large as the group it is in -->
-	<include name="Moments_Face">
-		<definition>
-			<control type="image"><left>0</left><top>0</top><right>0</right><bottom>0</bottom><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="$PARAM[mask]">$PARAM[art]</texture><visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible></control>
-			<control type="image"><left>0</left><top>0</top><right>0</right><bottom>0</bottom><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="smooth/$PARAM[mask]">$PARAM[art]</texture><visible>$EXP[IsSmooth]</visible></control>
-			<control type="image"><left>0</left><top>0</top><right>0</right><bottom>0</bottom><aspectratio>scale</aspectratio><texture background="true">$PARAM[art]</texture><visible>!$EXP[IsRounded]</visible></control>
-		</definition>
-	</include>
-	<!-- the page's own coming and going (Anim_WindowOpenClose), but while a poster travels. params: open, close, wait -->
+    return f'''	<!-- the page's own coming and going (Anim_WindowOpenClose), but while a poster travels. params: open, close, wait -->
 	<include name="Moments_Window">
 		<param name="wait">{TRAVEL}</param>
 		<definition>

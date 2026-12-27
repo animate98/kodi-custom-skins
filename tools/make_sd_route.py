@@ -219,7 +219,6 @@ def bar():
 
 def buttons():
     acts = []
-    reset = ['<onclick>SetProperty(sd.rwin,1,home)</onclick>']
     # Left (older): select k+1, scrolling the window when it passes the oldest shown
     for k in range(1, 9):
         s = f"String.IsEqual({SEL},{k})"

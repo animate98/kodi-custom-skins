@@ -88,7 +88,7 @@ def width(text, size):
 def clip(text, box, lines, size):
     """text as it fits in a box of so many lines; "" for none"""
     text = (text or "").replace("\r", "").replace("\xa0", " ").strip()
-    room, out, done = box * SPARE, [], True
+    room, out = box * SPARE, []
     for part in text.split("\n"):
         row = ""
         for word in part.split():

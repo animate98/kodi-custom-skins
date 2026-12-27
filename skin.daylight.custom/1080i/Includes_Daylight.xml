@@ -12,7 +12,6 @@
 	<expression name="DL_IsNight">String.IsEqual(Skin.String(daylight.mood),night) | [$EXP[DL_MoodAuto] + System.Time(22:00,06:00)]</expression>
 	<expression name="DL_IsEvening">String.IsEqual(Skin.String(daylight.mood),evening) | [$EXP[DL_MoodAuto] + System.Time(17:00,22:00)]</expression>
 	<expression name="DL_IsAfternoon">String.IsEqual(Skin.String(daylight.mood),afternoon) | [$EXP[DL_MoodAuto] + System.Time(11:00,17:00)]</expression>
-	<expression name="DL_IsMorning">String.IsEqual(Skin.String(daylight.mood),morning) | [$EXP[DL_MoodAuto] + System.Time(06:00,11:00)]</expression>
 	<variable name="DL_MoodName">
 		<value condition="$EXP[DL_IsNight]">Night</value>
 		<value condition="$EXP[DL_IsEvening]">Evening</value>
@@ -23,8 +22,6 @@
 		<value condition="$EXP[DL_MoodAuto]">$VAR[DL_MoodName] now ($INFO[System.Time])</value>
 		<value>Kept all day</value>
 	</variable>
-	<expression name="DL_IsDark">$EXP[DL_IsNight] | $EXP[DL_IsEvening]</expression>
-	<expression name="DL_IsLight">!$EXP[DL_IsNight] + !$EXP[DL_IsEvening]</expression>
 	<variable name="DL_MoodIcon">
 		<value condition="$EXP[DL_IsNight]">daylight/icons/moon.png</value>
 		<value condition="$EXP[DL_IsEvening]">daylight/icons/sunset.png</value>
@@ -1257,8 +1254,6 @@
 		<value>From the weather add-on set in Kodi</value>
 	</variable>
 	<expression name="DL_Rain">$EXP[DL_HasWeather] + [Integer.IsEqual(Weather.FanartCode,1) | Integer.IsEqual(Weather.FanartCode,2) | Integer.IsEqual(Weather.FanartCode,3) | Integer.IsEqual(Weather.FanartCode,4) | Integer.IsEqual(Weather.FanartCode,6) | Integer.IsEqual(Weather.FanartCode,8) | Integer.IsEqual(Weather.FanartCode,9) | Integer.IsEqual(Weather.FanartCode,10) | Integer.IsEqual(Weather.FanartCode,11) | Integer.IsEqual(Weather.FanartCode,12) | Integer.IsEqual(Weather.FanartCode,17) | Integer.IsEqual(Weather.FanartCode,18) | Integer.IsEqual(Weather.FanartCode,35) | Integer.IsEqual(Weather.FanartCode,37) | Integer.IsEqual(Weather.FanartCode,38) | Integer.IsEqual(Weather.FanartCode,39) | Integer.IsEqual(Weather.FanartCode,40) | Integer.IsEqual(Weather.FanartCode,45) | Integer.IsEqual(Weather.FanartCode,47) | String.Contains(Weather.Conditions,ain) | String.Contains(Weather.Conditions,hower) | String.Contains(Weather.Conditions,rizzle) | String.Contains(Weather.Conditions,hunder)]</expression>
-	<expression name="DL_Snow">$EXP[DL_HasWeather] + [Integer.IsEqual(Weather.FanartCode,5) | Integer.IsEqual(Weather.FanartCode,7) | Integer.IsEqual(Weather.FanartCode,13) | Integer.IsEqual(Weather.FanartCode,14) | Integer.IsEqual(Weather.FanartCode,15) | Integer.IsEqual(Weather.FanartCode,16) | Integer.IsEqual(Weather.FanartCode,41) | Integer.IsEqual(Weather.FanartCode,42) | Integer.IsEqual(Weather.FanartCode,43) | Integer.IsEqual(Weather.FanartCode,46) | String.Contains(Weather.Conditions,now) | String.Contains(Weather.Conditions,leet)]</expression>
-	<expression name="DL_WeatherRow">!Skin.HasSetting(daylight.noweather) + [$EXP[DL_Rain] | $EXP[DL_Snow]]</expression>
 	<expression name="DL_RainOverlay">!Skin.HasSetting(daylight.noweather) + !Skin.HasSetting(daylight.reducemotion) + $EXP[DL_Rain]</expression>
 	<variable name="DL_WeatherWord">
 		<value condition="String.IsEqual(Weather.FanartCode,0)">tornado</value>

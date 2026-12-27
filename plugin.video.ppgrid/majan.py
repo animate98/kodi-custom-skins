@@ -207,8 +207,10 @@ def number(sec):
 
 
 # ---- one after another -------------------------------------------------------------------------------------------------
-def begin(row):
+def begin(row, key):
     count[0] = 0
+    if key != get(f"key.{row}"):
+        return
     if row in FIRST and get(f"new.{FIRST[row]}"):       # (set by the skin: a new day, or a page just opened)
         put(f"new.{FIRST[row]}", "")
         publish(FIRST[row])
@@ -225,7 +227,12 @@ def begin(row):
     put(f"next.{sec}", next((r for r in after if used(r) and not (get(f"n.{r}") and get(f"key.{r}"))), ""))
 
 
-def done(row):
+def done(row, key):
+    now = get(f"key.{row}")
+    if key != now:                              # Home was loaded again meanwhile: the queue belongs to the row's next request
+        if not now and get("busy") == row:      # (there is none yet: only the page it was on has gone)
+            put("busy", "")
+        return
     sec = section(row)
     put(f"n.{row}", str(count[0]))
     number(sec)

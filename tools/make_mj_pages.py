@@ -172,7 +172,7 @@ def grow_cells(cid, w, h, body, labels, height, gap=24, y=ITEM_Y, big=None, up=F
     centre = f"{ITEM_X},{y + h if up else y}"
 
     def by_focus(effect, cond=rest):            # the row has no focus: effect holds; it comes: undone
-        return "".join(f'\t\t\t\t\t\t\t\t<animation {effect} time="{t}" tween="cubic" easing="out" reversible="true" condition="{cond} + {m}{REDUCE}">Conditional</animation>\n' for t, m in ((MOVE, "!"), (0, "")))
+        return "".join(f'\t\t\t\t\t\t\t\t<include content="When" condition="{m}{REDUCE}"><animation {effect} time="{t}" tween="cubic" easing="out" reversible="true" condition="{cond}">Conditional</animation></include>\n' for t, m in ((MOVE, "!"), (0, "")))
 
     def by_move(kind, a, b, cond=moved):        # from card to card
         return "".join(f'\t\t\t\t\t\t\t\t<animation {kind} start="{x}" end="{y}" time="{MOVE}" tween="cubic" easing="out" reversible="false" condition="{cond} + {calm}">{on}</animation>\n'
@@ -290,7 +290,7 @@ def poster_row(cid, path, nav, back, clicks=None, labels=None):
     def body(on, w, h):
         return (f'								<control type="group">\n									<visible>String.IsEmpty(ListItem.Property(terminus))</visible>\n'
                 + include("Home_Art", 9, art="$VAR[Home_PosterArt]", **one_copy(cid, on, w, h)) + '									<include>Majan_ProgressMark</include>\n								</control>\n'
-                '								<control type="group">\n									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>\n									<include>Home_SeeAllTile</include>\n								</control>\n'
+                '								<control type="group">\n									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>\n									<include content="Home_SeeAllTile"><param name="size" value="' + f"{w}x{h}" + '"/></include>\n								</control>\n'
                 + (frame(cid, w, h) if on else ""))
     clicks = clicks or "\t\t\t\t\t<include>Film_Open</include>\n\t\t\t\t\t<include>Show_Open</include>\n\t\t\t\t\t<include>Grid_Open</include>\n"
     wash = f'\t\t\t\t\t<onfocus condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,{cid},home)</onfocus>\n'
@@ -301,7 +301,7 @@ def card_row(cid, path, nav, clicks):
     """episodes: landscape cards"""
     def body(on, w, h):
         bar = "\t" * 8
-        return (include("Home_Art", 8, art="$VAR[Home_CardArt]", mask_square="masks/landscape_square.png", title="$VAR[Home_CardTitle]", **one_copy(cid, on, w, h))
+        return (include("Home_Art", 8, art="$VAR[Home_CardArt]", title="$VAR[Home_CardTitle]", **one_copy(cid, on, w, h))
                 + f"{bar}<include>Majan_ProgressMark</include>\n" + (frame(cid, w, h) if on else ""))
     return grow_row(cid, 320, 180, body, lines("$VAR[Home_CardTitle]", "$VAR[Home_CardCode]"), path, nav, clicks, over=MARKS)
 
@@ -446,7 +446,7 @@ def picture(box, slim, art, title, rows_on, name="poster", fly=None):
 """)
     return f'''			<control type="group">
 				<left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>
-{fold(rows_on, box, slim)}{FOLDED}				<control type="image"><width>{w}</width><height>{h}</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
+{fold(rows_on, box, slim)}{FOLDED}				<include condition="!$EXP[IsRounded]">VidView_ArtFallbackSquare</include>
 				<control type="textbox"><left>24</left><top>24</top><width>{w - 48}</width><height>120</height><font>section_24</font><textcolor>text_secondary</textcolor><label>{title}</label><visible>String.IsEmpty({art[0]})</visible></control>
 {include("VidView_ArtImage", 4, art=art[1], mask=f"px/pic_{w}x{h}.png", fade=120)}			</control>
 '''
@@ -649,7 +649,6 @@ def may_load(stamp):
 
 
 def film():
-    kind = f"$VAR[Film_Media]"
     base = f"{HELPER}?tmdb_id=$INFO[{f('tmdb')}]&amp;stamp=$INFO[{STAMP}]"
     rows = [Row(9321, "Cast and crew", "", ROW_H, lambda nav, back: people_row(9321, "$VAR[Film_PathPeople]", nav, back), f"!String.IsEqual({HP}(mj.n.fc),0)"),
             Row(9322, f"$INFO[{f('series')},, films]", f"$INFO[{f('seriesseen')}]", ROW_H, lambda nav, back: poster_row(9322, "$VAR[Film_PathSeries]", nav, back), f"Integer.IsGreater({HP}(mj.n.fs),0)"),
@@ -905,7 +904,6 @@ def includes(film_vars, person_vars):
     pov = "String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEmpty(ListItem.Property(open))"
     out = f'''	<!-- a film or an episode of POV's: it has a page here (Custom_1163_Film.xml). Everything else keeps Kodi's info page -->
 	<expression name="Film_Is">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + {pov} + [!String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb))]</expression>
-	<expression name="Nav_In">{HERE}</expression>
 	<include name="Nav_Back">
 		<!-- (nothing before it: Kodi's own Back. Not Action(PreviousMenu) here: Search or a folder would get the same Back as well) -->
 		<onback condition="!String.IsEmpty({NAV})">{BACK_CID}</onback>

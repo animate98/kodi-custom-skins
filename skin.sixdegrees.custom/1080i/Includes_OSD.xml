@@ -16,15 +16,8 @@
 	<!-- ============================================================= constants -->
 	<constant name="osd_box">72</constant>
 	<constant name="osd_box_f">88</constant>              <!-- osd_box + 16: button row height incl. focus-frame room -->                <!-- transport box (OSD.dc.html) -->
-	<constant name="osd_box_gap">14</constant>
 	<constant name="osd_box_icon">28</constant>
 	<constant name="osd_box_icon_pos">22</constant>       <!-- (72 - 28) / 2 -->
-	<constant name="osd_title_top">652</constant>         <!-- OSD title block -->
-	<constant name="osd_track_top">806</constant>         <!-- OSD progress track -->
-	<constant name="osd_buttons_top">900</constant>       <!-- OSD control row -->
-	<constant name="osd_bubble_w">120</constant>
-	<constant name="osd_bubble_h">30</constant>
-	<constant name="osd_bubble_left">36</constant>        <!-- page margin - half the bubble -->
 
 	<!-- =========================================================== expressions -->
 	<!-- A playback dialog covers the OSD: hide the OSD chrome underneath (Tracks/AVSettings/
@@ -74,6 +67,11 @@
 		<value condition="Player.HasAudio + !Player.HasVideo">$INFO[MusicPlayer.Title]</value>
 		<value condition="!String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]</value>
 		<value>$INFO[Player.Title]</value>
+	</variable>
+	<variable name="OSD_ShortTitle">
+		<value condition="VideoPlayer.Content(episodes)">$VAR[OSD_Title]$VAR[OSD_EpisodeCode,  ·  ,]</value>
+		<value condition="Player.HasAudio + !Player.HasVideo">$INFO[MusicPlayer.Title]$INFO[MusicPlayer.Artist,  ·  ,]</value>
+		<value>$VAR[OSD_Title]</value>
 	</variable>
 	<!-- S02E04 with zero padding (VideoPlayer.Season/Episode are bare numbers) -->
 	<variable name="OSD_EpisodeCode">
@@ -146,6 +144,16 @@
 		<value condition="String.StartsWith(VideoPlayer.AudioCodec,pcm) | String.IsEqual(VideoPlayer.AudioCodec,lpcm)">PCM</value>
 		<value>$INFO[VideoPlayer.AudioCodec]</value>
 	</variable>
+	<variable name="OSD_AudioChannels">
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,8)">7.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,7)">6.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,6)">5.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,5)">4.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,4)">4.0</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,3)">2.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,2)">2.0</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,1)">1.0</value>
+	</variable>
 	<variable name="OSD_FlagAudio">
 		<value>$VAR[OSD_AudioCodec]$VAR[OSD_AudioChannels, ,]</value>
 	</variable>
@@ -156,11 +164,6 @@
 		<value condition="VideoPlayer.SubtitlesEnabled">On</value>
 		<value condition="VideoPlayer.HasSubtitles">Off</value>
 		<value>None</value>
-	</variable>
-	<variable name="OSD_AudioValue">
-		<value condition="!String.IsEmpty(VideoPlayer.AudioCodec)">[UPPERCASE]$VAR[OSD_FlagAudio][/UPPERCASE]</value>
-		<value condition="!String.IsEmpty(VideoPlayer.AudioLanguage)">$INFO[VideoPlayer.AudioLanguage]</value>
-		<value>Streams</value>
 	</variable>
 	<variable name="OSD_PlayIcon">
 		<value condition="Player.Paused | Player.Forwarding | Player.Rewinding">icons/play.png</value>

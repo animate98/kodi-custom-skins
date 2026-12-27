@@ -463,13 +463,7 @@
 			<right>0</right>
 			<bottom>0</bottom>
 			<visible>!ListItem.IsParentFolder</visible>
-			<include content="VidView_ArtFallbackRound" condition="Skin.HasSetting(majan.roundedcorners) + !Skin.HasSetting(majan.smoothcorners)">
-				<param name="mask" value="$PARAM[mask]"/>
-			</include>
-			<include content="VidView_ArtFallbackRound" condition="Skin.HasSetting(majan.roundedcorners) + Skin.HasSetting(majan.smoothcorners)">
-				<param name="mask" value="smooth/$PARAM[mask]"/>
-			</include>
-			<include condition="!Skin.HasSetting(majan.roundedcorners)">VidView_ArtFallbackSquare</include>
+			<include content="Majan_Fill"><param name="mask" value="$PARAM[mask]"/></include>
 			<control type="label">
 				<left>12</left>
 				<right>12</right>
@@ -485,8 +479,16 @@
 			</control>
 		</definition>
 	</include>
+	<!-- the raised block in the corner style in use, as large as its group. param: mask -->
+	<include name="Majan_Fill">
+		<definition>
+			<include content="VidView_ArtFallbackRound" condition="$EXP[IsRounded] + !$EXP[IsSmooth]"><param name="mask" value="$PARAM[mask]"/></include>
+			<include content="VidView_ArtFallbackRound" condition="$EXP[IsSmooth]"><param name="mask" value="smooth/$PARAM[mask]"/></include>
+			<include condition="!$EXP[IsRounded]">VidView_ArtFallbackSquare</include>
+		</definition>
+	</include>
 	<include name="VidView_ArtFallbackRound">
-		<param name="mask">px/pic_poster_m_wxposter_m_h.png</param>
+		<param name="visible">true</param>
 		<definition>
 			<control type="image">
 				<left>0</left>
@@ -494,6 +496,7 @@
 				<right>0</right>
 				<bottom>0</bottom>
 				<texture diffuse="$PARAM[mask]" colordiffuse="bg_raised">common/white.png</texture>
+				<visible>$PARAM[visible]</visible>
 			</control>
 		</definition>
 	</include>
@@ -590,29 +593,10 @@
 
 	<!-- Movies / episodes / sets (DESIGN 7.3). Inside the art group -->
 	<include name="VidView_Markers">
-			<include content="Majan_MarkUnwatched"><param name="visible" value="$EXP[ShowUnwatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched]] | [String.IsEqual(ListItem.DBType,set) + !$EXP[VidView_SetDone]]]"/></include>
-			<include content="Majan_MarkWatched"><param name="visible" value="$EXP[ShowWatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]] | $EXP[VidView_SetDone]]"/></include>
+			<include content="Majan_MarkUnwatched" condition="$EXP[ShowUnwatchedMarkers]"><param name="visible" value="[[$EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched]] | [String.IsEqual(ListItem.DBType,set) + !$EXP[VidView_SetDone]]]"/></include>
+			<include content="Majan_MarkWatched" condition="$EXP[ShowWatchedMarkers]"><param name="visible" value="[[$EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]] | $EXP[VidView_SetDone]]"/></include>
 			<!-- in progress: 4px accent bar on the bottom edge -->
-			<control type="progress">
-				<left>0</left>
-				<right>0</right>
-				<bottom>0</bottom>
-				<height>progress_h</height>
-				<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-				<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-				<info>ListItem.PercentPlayed</info>
-				<visible>[$EXP[ShowUnwatchedMarkers] + ListItem.IsResumable + !$EXP[VidView_IsFolderType]] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="progress">
-				<left>16</left>
-				<right>16</right>
-				<bottom>12</bottom>
-				<height>progress_h</height>
-				<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-				<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-				<info>ListItem.PercentPlayed</info>
-				<visible>[$EXP[ShowUnwatchedMarkers] + ListItem.IsResumable + !$EXP[VidView_IsFolderType]] + $EXP[IsSmooth]</visible>
-			</control>
+			<include content="Majan_ProgressLine"><param name="info" value="ListItem.PercentPlayed"/><param name="visible" value="$EXP[ShowUnwatchedMarkers] + ListItem.IsResumable + !$EXP[VidView_IsFolderType]"/></include>
 	</include>
 	<!-- the poster wall: its posters are square whatever Corners says -->
 	<include name="VidView_MarkersSquare">
@@ -639,27 +623,8 @@
 	<include name="VidView_TVMarkers">
 		<include condition="Skin.HasSetting(majan.roundedcorners)">VidView_TVMarkersRound</include>
 		<include condition="!Skin.HasSetting(majan.roundedcorners)">VidView_TVMarkersSquare</include>
-		<include content="Majan_MarkWatched"><param name="visible" value="$EXP[ShowWatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVDone]"/></include>
-		<control type="progress">
-			<left>0</left>
-			<right>0</right>
-			<bottom>0</bottom>
-			<height>progress_h</height>
-			<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-			<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-			<info>ListItem.Property(WatchedEpisodePercent)</info>
-			<visible>[$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVStarted]] + !$EXP[IsSmooth]</visible>
-		</control>
-		<control type="progress">
-			<left>16</left>
-			<right>16</right>
-			<bottom>12</bottom>
-			<height>progress_h</height>
-			<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-			<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-			<info>ListItem.Property(WatchedEpisodePercent)</info>
-			<visible>[$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVStarted]] + $EXP[IsSmooth]</visible>
-		</control>
+		<include content="Majan_MarkWatched" condition="$EXP[ShowWatchedMarkers]"><param name="visible" value="$EXP[VidView_IsTVType] + $EXP[VidView_TVDone]"/></include>
+		<include content="Majan_ProgressLine"><param name="info" value="ListItem.Property(WatchedEpisodePercent)"/><param name="visible" value="$EXP[ShowUnwatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVStarted]"/></include>
 	</include>
 	<include name="VidView_TVMarkersSquare">
 		<control type="group">
@@ -1862,26 +1827,7 @@
 					<param name="mask" value="px/pic_vidview_next_wxvidview_next_h.png"/>
 				</include>
 				<include>VidView_NextUpTag</include>
-				<control type="progress">
-					<left>0</left>
-					<right>0</right>
-					<bottom>0</bottom>
-					<height>progress_h</height>
-					<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-					<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-					<info>ListItem.Property(WatchedEpisodePercent)</info>
-					<visible>[$EXP[ShowUnwatchedMarkers] + String.IsEqual(ListItem.DBType,tvshow) + $EXP[VidView_TVStarted]] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="progress">
-					<left>16</left>
-					<right>16</right>
-					<bottom>12</bottom>
-					<height>progress_h</height>
-					<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-					<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-					<info>ListItem.Property(WatchedEpisodePercent)</info>
-					<visible>[$EXP[ShowUnwatchedMarkers] + String.IsEqual(ListItem.DBType,tvshow) + $EXP[VidView_TVStarted]] + $EXP[IsSmooth]</visible>
-				</control>
+				<include content="Majan_ProgressLine"><param name="info" value="ListItem.Property(WatchedEpisodePercent)"/><param name="visible" value="$EXP[ShowUnwatchedMarkers] + String.IsEqual(ListItem.DBType,tvshow) + $EXP[VidView_TVStarted]"/></include>
 				<include content="VidView_PosterFocus" condition="$PARAM[focused]">
 					<param name="mask" value="px/pic_vidview_next_wxvidview_next_h.png"/>
 					<param name="id" value="9310"/>
@@ -2392,10 +2338,6 @@
 	<variable name="Subs_ResultCount">
 		<value condition="Integer.IsEqual(Container(120).NumItems,1)">$LOCALIZE[31442]</value>
 		<value>$INFO[Container(120).NumItems,, $LOCALIZE[31443]]</value>
-	</variable>
-	<variable name="Home_MoviesCountWord">
-		<value condition="Integer.IsEqual(Window(Home).Property(Movies.Count),1)">  ·  1 $LOCALIZE[31115]</value>
-		<value>$INFO[Window(Home).Property(Movies.Count),  ·  , $LOCALIZE[31114]]</value>
 	</variable>
 	<variable name="VidInfo_SetFilmsUC">
 		<value condition="Integer.IsEqual(ListItem.Property(Total),1)"> · $LOCALIZE[31444]</value>

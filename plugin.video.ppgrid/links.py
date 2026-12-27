@@ -39,7 +39,7 @@ def details(tmdb, tv):
     return cache_object(fn, f"sd_station_{kind}_{tmdb}_{lang}", [tmdb, lang], expiration=168) or {}
 
 
-def person_item(who, line, credit, pos, noun=""):
+def person_item(who, line, credit, pos):
     li = xbmcgui.ListItem(who["name"], line)
     if who.get("profile_path"):
         face = FACE.format(who["profile_path"])
@@ -73,7 +73,7 @@ def crew_and_cast(tmdb, tv, title):
     for c in credits.get("cast") or []:
         role = (c.get("character") or "").strip()
         add(c, role, f"{role} in {title}" if role and not NOT_ROLES.search(role) else f"In {title}")
-    return [person_item(*r[:3], n) for n, r in enumerate(rows)]
+    return [person_item(*r, n) for n, r in enumerate(rows)]
 
 
 def numbered(items):

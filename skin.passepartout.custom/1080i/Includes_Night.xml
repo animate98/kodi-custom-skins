@@ -9,10 +9,6 @@
 		<value condition="Skin.HasSetting(pp.night)">n_card</value>
 		<value>card</value>
 	</variable>
-	<variable name="C_card_edge">
-		<value condition="Skin.HasSetting(pp.night)">n_card_edge</value>
-		<value>card_edge</value>
-	</variable>
 	<variable name="C_card_lift">
 		<value condition="Skin.HasSetting(pp.night)">n_card_lift</value>
 		<value>card_lift</value>
@@ -88,10 +84,6 @@
 	<variable name="C_veil_video">
 		<value condition="Skin.HasSetting(pp.night)">n_veil_video</value>
 		<value>veil_video</value>
-	</variable>
-	<variable name="C_video_dim">
-		<value condition="Skin.HasSetting(pp.night)">n_video_dim</value>
-		<value>video_dim</value>
 	</variable>
 	<variable name="C_shade">
 		<value condition="Skin.HasSetting(pp.night)">n_shade</value>

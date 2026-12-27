@@ -3,7 +3,6 @@
 <includes>
 	<!-- a film or an episode of POV's: it has a page here (Custom_1163_Film.xml). Everything else keeps Kodi's info page -->
 	<expression name="Film_Is">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEmpty(ListItem.Property(open)) + [!String.IsEmpty(ListItem.UniqueID(tmdb)) | !String.IsEmpty(ListItem.Property(tmdb))]</expression>
-	<expression name="Nav_In">Window.IsActive(1163) | Window.IsActive(1159) | Window.IsActive(1164) | Window.IsActive(1160)</expression>
 	<include name="Nav_Back">
 		<!-- (nothing before it: Kodi's own Back. Not Action(PreviousMenu) here: Search or a folder would get the same Back as well) -->
 		<onback condition="!String.IsEmpty(Window(Home).Property(mj.nav))">9209</onback>

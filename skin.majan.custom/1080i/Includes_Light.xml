@@ -102,49 +102,62 @@
 		</definition>
 	</include>
 	<include name="Majan_FocusFadesRow">
-		<animation effect="fade" start="0" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(majan.reducemotion)">Focus</animation>
-		<animation effect="fade" start="0" end="100" time="0" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(majan.reducemotion)">Focus</animation>
-		<animation effect="fade" start="100" end="0" time="200" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
-		<animation effect="fade" start="100" end="0" time="0" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
-		<animation effect="fade" start="0" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(majan.reducemotion)">Visible</animation>
-		<animation effect="fade" start="0" end="100" time="0" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(majan.reducemotion)">Visible</animation>
-		<animation effect="fade" start="100" end="0" time="200" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(majan.reducemotion)">Hidden</animation>
-		<animation effect="fade" start="100" end="0" time="0" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(majan.reducemotion)">Hidden</animation>
+			<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+				<animation effect="fade" start="0" end="100" time="200" tween="cubic" easing="out" reversible="false">Focus</animation>
+				<animation effect="fade" start="100" end="0" time="200" tween="cubic" easing="out" reversible="false">Unfocus</animation>
+				<animation effect="fade" start="0" end="100" time="200" tween="cubic" easing="out" reversible="false">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="200" tween="cubic" easing="out" reversible="false">Hidden</animation>
+			</include>
+			<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+				<animation effect="fade" start="0" end="100" time="0" tween="cubic" easing="out" reversible="false">Focus</animation>
+				<animation effect="fade" start="100" end="0" time="0" tween="cubic" easing="out" reversible="false">Unfocus</animation>
+				<animation effect="fade" start="0" end="100" time="0" tween="cubic" easing="out" reversible="false">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="0" tween="cubic" easing="out" reversible="false">Hidden</animation>
+			</include>
 	</include>
 	<include name="Majan_FocusFadesQuick">
-		<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="true" condition="!Skin.HasSetting(majan.reducemotion)">Focus</animation>
-		<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(majan.reducemotion)">Visible</animation>
-		<animation effect="fade" start="0" end="100" time="0" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(majan.reducemotion)">Visible</animation>
-		<animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(majan.reducemotion)">Hidden</animation>
-		<animation effect="fade" start="100" end="0" time="0" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(majan.reducemotion)">Hidden</animation>
+		<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+			<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="true">Focus</animation>
+		</include>
+			<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out" reversible="false">Hidden</animation>
+			</include>
+			<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+				<animation effect="fade" start="0" end="100" time="0" tween="cubic" easing="out" reversible="false">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="0" tween="cubic" easing="out" reversible="false">Hidden</animation>
+			</include>
 	</include>
 
 	<include name="Majan_FocusSheen_">
 		<definition>
+			<include content="When" condition="!$EXP[IsRounded]">
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
 				<texture colordiffuse="white">light/sheen.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
 			</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
 				<texture diffuse="$PARAM[mask]" colordiffuse="white">light/sheen.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
 			</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
 				<texture diffuse="smooth/$PARAM[mask]" colordiffuse="white">light/sheen.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
 			</control>
+			</include>
 		</definition>
 	</include>
 	<include name="Majan_FocusSheen_square_">
@@ -159,7 +172,7 @@
 		</definition>
 	</include>
 	<!-- the light on a card, in a group as large as the card; last in it. params: mask (the card's picture mask, px/pic_<w>x<h>.png),
-	     visible, shape ("square_": a picture that is square in every corner style, no mask) -->
+	     visible, shape ("square_": a picture that is square in every corner style, no mask). Include it with condition="$EXP[IsLight]" -->
 	<include name="Majan_FocusLight">
 		<param name="visible">true</param>
 		<param name="shape"></param>
@@ -171,42 +184,44 @@
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<visible>$EXP[IsLight]</visible>    <!-- a group of its own: another choice in the settings is no reason to fade -->
+				<visible>$PARAM[visible]</visible>
+				<include content="Majan_FocusFades"><param name="quick" value="$PARAM[quick]"/></include>
 				<control type="group">
-					<visible>$PARAM[visible]</visible>
-					<include content="Majan_FocusFades"><param name="quick" value="$PARAM[quick]"/></include>
-					<control type="group">
-						<left>-12</left>
-						<top>-12</top>
-						<right>-12</right>
-						<bottom>-12</bottom>
-						<control type="image"><left>0</left><top>0</top><width>56</width><height>56</height><texture colordiffuse="black">$VAR[Light_$PARAM[shape]shade_top]</texture></control>
-						<control type="image"><right>0</right><top>0</top><width>56</width><height>56</height><texture colordiffuse="black" flipx="true">$VAR[Light_$PARAM[shape]shade_top]</texture></control>
-						<control type="image"><left>56</left><right>56</right><top>0</top><height>56</height><texture colordiffuse="black">light/shade_top.png</texture></control>
-						<control type="image"><left>0</left><bottom>0</bottom><width>56</width><height>56</height><texture colordiffuse="black" flipy="true">$VAR[Light_$PARAM[shape]shade_foot]</texture></control>
-						<control type="image"><right>0</right><bottom>0</bottom><width>56</width><height>56</height><texture colordiffuse="black" flipx="true" flipy="true">$VAR[Light_$PARAM[shape]shade_foot]</texture></control>
-						<control type="image"><left>56</left><right>56</right><bottom>0</bottom><height>56</height><texture colordiffuse="black" flipy="true">light/shade_foot.png</texture></control>
-						<control type="image"><top>56</top><bottom>56</bottom><left>0</left><width>56</width><texture colordiffuse="black">light/shade_side.png</texture></control>
-						<control type="image"><top>56</top><bottom>56</bottom><right>0</right><width>56</width><texture colordiffuse="black" flipx="true">light/shade_side.png</texture></control>
-					</control>
-					<include content="Majan_FocusSheen_$PARAM[shape]"><param name="mask" value="$PARAM[mask]"/></include>
-					<control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="white">$VAR[Light_$PARAM[shape]top]</texture></control>
-					<control type="image"><right>0</right><top>0</top><width>44</width><height>44</height><texture colordiffuse="white" flipx="true">$VAR[Light_$PARAM[shape]top]</texture></control>
-					<control type="image"><left>44</left><right>44</right><top>0</top><height>44</height><texture colordiffuse="white">light/top.png</texture></control>
-					<control type="image"><left>0</left><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="white" flipy="true">$VAR[Light_$PARAM[shape]foot]</texture></control>
-					<control type="image"><right>0</right><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="white" flipx="true" flipy="true">$VAR[Light_$PARAM[shape]foot]</texture></control>
-					<control type="image"><left>44</left><right>44</right><bottom>0</bottom><height>44</height><texture colordiffuse="white" flipy="true">light/foot.png</texture></control>
-					<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="white">light/side.png</texture></control>
-					<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="white" flipx="true">light/side.png</texture></control>
+					<left>-12</left>
+					<top>-12</top>
+					<right>-12</right>
+					<bottom>-12</bottom>
+					<control type="image"><left>0</left><top>0</top><width>56</width><height>56</height><texture colordiffuse="black">$VAR[Light_$PARAM[shape]shade_top]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>56</width><height>56</height><texture colordiffuse="black" flipx="true">$VAR[Light_$PARAM[shape]shade_top]</texture></control>
+					<control type="image"><left>56</left><right>56</right><top>0</top><height>56</height><texture colordiffuse="black">light/shade_top.png</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>56</width><height>56</height><texture colordiffuse="black" flipy="true">$VAR[Light_$PARAM[shape]shade_foot]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>56</width><height>56</height><texture colordiffuse="black" flipx="true" flipy="true">$VAR[Light_$PARAM[shape]shade_foot]</texture></control>
+					<control type="image"><left>56</left><right>56</right><bottom>0</bottom><height>56</height><texture colordiffuse="black" flipy="true">light/shade_foot.png</texture></control>
+					<control type="image"><top>56</top><bottom>56</bottom><left>0</left><width>56</width><texture colordiffuse="black">light/shade_side.png</texture></control>
+					<control type="image"><top>56</top><bottom>56</bottom><right>0</right><width>56</width><texture colordiffuse="black" flipx="true">light/shade_side.png</texture></control>
 				</control>
+				<include content="Majan_FocusSheen_$PARAM[shape]"><param name="mask" value="$PARAM[mask]"/></include>
+				<control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="white">$VAR[Light_$PARAM[shape]top]</texture></control>
+				<control type="image"><right>0</right><top>0</top><width>44</width><height>44</height><texture colordiffuse="white" flipx="true">$VAR[Light_$PARAM[shape]top]</texture></control>
+				<control type="image"><left>44</left><right>44</right><top>0</top><height>44</height><texture colordiffuse="white">light/top.png</texture></control>
+				<control type="image"><left>0</left><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="white" flipy="true">$VAR[Light_$PARAM[shape]foot]</texture></control>
+				<control type="image"><right>0</right><bottom>0</bottom><width>44</width><height>44</height><texture colordiffuse="white" flipx="true" flipy="true">$VAR[Light_$PARAM[shape]foot]</texture></control>
+				<control type="image"><left>44</left><right>44</right><bottom>0</bottom><height>44</height><texture colordiffuse="white" flipy="true">light/foot.png</texture></control>
+				<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="white">light/side.png</texture></control>
+				<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="white" flipx="true">light/side.png</texture></control>
 			</control>
 		</definition>
 	</include>
 
 	<!-- "Dim the others": every card but the one in focus is darker. In the group of a card (the picture, not its lines). An animation, as
 	     Kodi looks at its condition all the time; a colour ($VAR) in a list only changes when the card is made anew.
-	     params: when (something on the page, or in the list, has the focus) -->
+	     params: when (something on the page, or in the list, has the focus). Dim_BesideLive: where the setting itself is changed (SkinSettings.xml) -->
 	<include name="Dim_Beside">
+		<definition>
+			<include content="Dim_BesideLive" condition="$EXP[IsDim]"><param name="when" value="$PARAM[when]"/></include>
+		</definition>
+	</include>
+	<include name="Dim_BesideLive">
 		<definition>
 			<animation effect="fadediffuse" start="white" end="dim_row" time="0" condition="$EXP[IsDim] + [$PARAM[when]]">Conditional</animation>
 			<include content="Moments_Dim"><param name="when" value="$PARAM[when]"/></include>
@@ -217,12 +232,21 @@
 	     params: id, when -->
 	<include name="Dim_Turn">
 		<definition>
-			<animation effect="fadediffuse" start="white" end="dim_row" time="200" tween="cubic" easing="out" reversible="true" condition="$EXP[IsDim] + [$PARAM[when]] + !Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-			<animation effect="fadediffuse" start="white" end="dim_row" time="0" tween="cubic" easing="out" reversible="true" condition="$EXP[IsDim] + [$PARAM[when]] + !Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-			<animation effect="fadediffuse" start="dim_row" end="white" time="200" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
-			<animation effect="fadediffuse" start="dim_row" end="white" time="0" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + Skin.HasSetting(majan.reducemotion)">Focus</animation>
-			<animation effect="fadediffuse" start="white" end="dim_row" time="200" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
-			<animation effect="fadediffuse" start="white" end="dim_row" time="0" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+			<include content="Dim_TurnOn" condition="$EXP[IsDim]"><param name="id" value="$PARAM[id]"/><param name="when" value="$PARAM[when]"/></include>
+		</definition>
+	</include>
+	<include name="Dim_TurnOn">
+		<definition>
+			<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+				<animation effect="fadediffuse" start="white" end="dim_row" time="200" tween="cubic" easing="out" reversible="true" condition="$EXP[IsDim] + [$PARAM[when]] + !Control.HasFocus($PARAM[id])">Conditional</animation>
+				<animation effect="fadediffuse" start="dim_row" end="white" time="200" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Focus</animation>
+				<animation effect="fadediffuse" start="white" end="dim_row" time="200" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Unfocus</animation>
+			</include>
+			<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+				<animation effect="fadediffuse" start="white" end="dim_row" time="0" tween="cubic" easing="out" reversible="true" condition="$EXP[IsDim] + [$PARAM[when]] + !Control.HasFocus($PARAM[id])">Conditional</animation>
+				<animation effect="fadediffuse" start="dim_row" end="white" time="0" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Focus</animation>
+				<animation effect="fadediffuse" start="white" end="dim_row" time="0" tween="cubic" easing="out" reversible="false" condition="$EXP[IsDim] + [$PARAM[when]] + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Unfocus</animation>
+			</include>
 		</definition>
 	</include>
 
@@ -238,8 +262,8 @@
 				<include content="Dim_Beside"><param name="when" value="$EXP[$PARAM[dim]]"/></include>
 				<include content="Home_PosterFace">
 					<param name="art" value="$PARAM[art]"/>
+					<param name="size" value="$PARAM[w]x$PARAM[h]"/>
 					<param name="mask_round" value="px/pic_$PARAM[w]x$PARAM[h].png"/>
-					<param name="mask_square" value="$PARAM[mask_square]"/>
 					<param name="mid" value="true"/>
 					<param name="gx" value="light_w0_$PARAM[w]"/>
 					<param name="gy" value="light_h0_$PARAM[h]"/>
@@ -254,7 +278,7 @@
 	</include>
 	<include name="Home_PosterMarks">
 		<control type="group">
-			<visible>!$EXP[Home_IsMoreItem] + !$EXP[Home_IsWordItem]</visible>
+			<visible>!$EXP[Home_IsMoreItem]</visible>
 			<include>Majan_CornerMarks</include>
 		</control>
 	</include>
@@ -272,16 +296,20 @@
 					<centertop>50%</centertop>
 					<width>light_$PARAM[w]</width>
 					<height>light_$PARAM[h]</height>
-			<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="200" tween="cubic" easing="out" center="auto" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-			<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="0" tween="cubic" easing="out" center="auto" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-			<animation effect="zoom" start="light_z_$PARAM[w]" end="100" time="200" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
-			<animation effect="zoom" start="light_z_$PARAM[w]" end="100" time="0" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + Skin.HasSetting(majan.reducemotion)">Focus</animation>
-			<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="200" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
-			<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="0" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+			<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+				<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="200" tween="cubic" easing="out" center="auto" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+				<animation effect="zoom" start="light_z_$PARAM[w]" end="100" time="200" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Focus</animation>
+				<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="200" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Unfocus</animation>
+			</include>
+			<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+				<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="0" tween="cubic" easing="out" center="auto" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+				<animation effect="zoom" start="light_z_$PARAM[w]" end="100" time="0" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Focus</animation>
+				<animation effect="zoom" start="100" end="light_z_$PARAM[w]" time="0" tween="cubic" easing="out" center="auto" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Unfocus</animation>
+			</include>
 					<include content="Home_PosterFace">
 						<param name="art" value="$PARAM[art]"/>
 						<param name="mask_round" value="px/pic_$PARAM[w]x$PARAM[h].png"/>
-						<param name="mask_square" value="$PARAM[mask_square]"/>
+							<param name="size" value="light_$PARAM[w]xlight_$PARAM[h]"/>
 						<param name="big" value="true"/>
 						<param name="mask_big" value="px/pic_light_$PARAM[w]xlight_$PARAM[h].png"/>
 						<param name="small" value="!Control.HasFocus($PARAM[id])"/>
@@ -294,12 +322,16 @@
 					<centertop>50%</centertop>
 					<width>light_$PARAM[w]</width>
 					<height>light_$PARAM[h]</height>
-			<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-			<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-			<animation effect="slide" start="light_left_$PARAM[w],light_down_$PARAM[h]" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
-			<animation effect="slide" start="light_left_$PARAM[w],light_down_$PARAM[h]" end="0,0" time="0" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + Skin.HasSetting(majan.reducemotion)">Focus</animation>
-			<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
-			<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="0" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
+			<include content="When" condition="!Skin.HasSetting(majan.reducemotion)">
+				<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+				<animation effect="slide" start="light_left_$PARAM[w],light_down_$PARAM[h]" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Focus</animation>
+				<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Unfocus</animation>
+			</include>
+			<include content="When" condition="Skin.HasSetting(majan.reducemotion)">
+				<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+				<animation effect="slide" start="light_left_$PARAM[w],light_down_$PARAM[h]" end="0,0" time="0" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Focus</animation>
+				<animation effect="slide" start="0,0" end="light_left_$PARAM[w],light_down_$PARAM[h]" time="0" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]">Unfocus</animation>
+			</include>
 					<include>Home_PosterMarks</include>
 				</control>
 			</control>

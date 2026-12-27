@@ -106,7 +106,6 @@ GRAPH_X, GRAPH_R, GRAPH_BOTTOM, GRAPH_H = 624, 1824, 344, 112
 PITCH, BAR_W = (GRAPH_R - GRAPH_X) // BARS, 12
 COLS, COL_W, ROW_H, TOP = (96, 684, 1272), 552, 36, 394
 ST = "Window(Home).Property(sd.st.{})".format
-WARN = "accent_amber"
 
 
 def st(k, pre="", post=""):

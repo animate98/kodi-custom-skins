@@ -19,8 +19,6 @@
 	<constant name="dlg_panel_top">64</constant>
 	<constant name="dlg_track_row_h">64</constant>
 	<constant name="dlg_osd_row_h">76</constant>
-	<constant name="dlg_row_pad">24</constant>
-	<constant name="dlg_check">10</constant>
 	<constant name="dlg_check_gutter">48</constant>
 	<constant name="dlg_btn_h">60</constant>
 

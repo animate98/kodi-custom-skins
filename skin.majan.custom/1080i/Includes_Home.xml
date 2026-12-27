@@ -35,7 +35,6 @@
 	<constant name="home_hub_row1_y">466</constant>
 	<constant name="home_hub_row2_y">710</constant>       <!-- 466 + 210 + 34 -->
 	<constant name="home_hub_row3_y">954</constant>
-	<constant name="home_hub_tv_row2_y">738</constant>    <!-- 466 + 238 card + 34 -->
 	<constant name="home_hub_label_w">200</constant>
 	<constant name="home_hub_list_x">308</constant>       <!-- items start at 328 (96 + 200 + 32), minus 16 pad and home_list_o -->
 	<constant name="home_list_o">4</constant>             <!-- offset: room for the shadow left of the first card; with home_item_x no more than the gap, or the card before it shows -->
@@ -73,7 +72,6 @@
 	<!-- Kodi's own "More..." item (added when a limited row is cut short): a folder with no library id.
 	     Styled as the "See all" tile; selecting it opens the full source path. -->
 	<expression name="Home_IsMoreItem">!String.IsEmpty(ListItem.Property(terminus))</expression>  <!-- custom: the grid helper's own last item (majan.py finish) -->
-	<expression name="Home_IsWordItem">!String.IsEmpty(ListItem.Property(word))</expression>  <!-- custom: a genre, a year, a network -->
 	<expression name="Home_HasNextUpHelper">System.AddonIsEnabled(script.embuary.helper)</expression>
 	<expression name="Home_MusicBar">Player.HasAudio + !Player.HasVideo</expression>
 	<!-- 1.0.14: spotlight title size tier (probes 9103 / 9104 in Home_SpotlightText) -->
@@ -878,7 +876,7 @@
 
 	<!-- ============================================================== artwork -->
 	<!-- Item artwork with opaque dimming (colordiffuse multiply, never alpha) and corner mask.
-	     params: art, diffuse (colour name/var), mask_round, mask_square, title (fallback label) -->
+	     params: art, diffuse (colour name/var), mask_round, title (fallback label) -->
 	<include name="Home_ArtGrown">
 		<definition>
 			<left>0</left>
@@ -905,34 +903,14 @@
 	     with the card). small: when it is drawn at the others' size -->
 	<include name="Home_ArtBig">
 		<definition>
-			<control type="group">
-				<visible>![$PARAM[small]]</visible>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="$PARAM[mask]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="smooth/$PARAM[mask]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-			</control>
+			<include content="VidView_ArtImageRound" condition="$EXP[IsRounded] + !$EXP[IsSmooth]"><param name="mask" value="$PARAM[mask]"/><param name="visible" value="![$PARAM[small]]"/><param name="art" value="$PARAM[art]"/><param name="color" value="$PARAM[diffuse]"/><param name="aspect" value="scale"/><param name="fade" value="0"/></include>
+			<include content="VidView_ArtImageRound" condition="$EXP[IsSmooth]"><param name="mask" value="smooth/$PARAM[mask]"/><param name="visible" value="![$PARAM[small]]"/><param name="art" value="$PARAM[art]"/><param name="color" value="$PARAM[diffuse]"/><param name="aspect" value="scale"/><param name="fade" value="0"/></include>
 		</definition>
 	</include>
 
 	<include name="Home_Art">
 		<param name="diffuse">white</param>
 		<param name="mask_round">px/pic_poster_m_wxposter_m_h.png</param>
-		<param name="mask_square">masks/poster_square.png</param>
 		<param name="title">$INFO[ListItem.Label]</param>
 		<param name="big">false</param>
 		<param name="mask_big">px/pic_poster_m_wxposter_m_h.png</param>
@@ -946,30 +924,9 @@
 		<param name="gh">0</param>
 		<param name="gz">100</param>
 		<definition>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture colordiffuse="bg_raised">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture diffuse="$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth] + $PARAM[small]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture diffuse="smooth/$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsSmooth] + $PARAM[small]</visible>
-			</control>
+			<include content="VidView_ArtFallbackRound" condition="$EXP[IsRounded] + !$EXP[IsSmooth]"><param name="mask" value="$PARAM[mask_round]"/><param name="visible" value="$PARAM[small]"/></include>
+			<include content="VidView_ArtFallbackRound" condition="$EXP[IsSmooth]"><param name="mask" value="smooth/$PARAM[mask_round]"/><param name="visible" value="$PARAM[small]"/></include>
+			<include condition="!$EXP[IsRounded]">VidView_ArtFallbackSquare</include>
 			<control type="textbox">
 				<left>12</left>
 				<right>12</right>
@@ -995,107 +952,64 @@
 					<param name="gh" value="$PARAM[gh]"/>
 					<param name="gz" value="$PARAM[gz]"/>
 				</include>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth] + $PARAM[small]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="smooth/$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-					<visible>$EXP[IsSmooth] + $PARAM[small]</visible>
-				</control>
+				<include content="VidView_ArtImageRound" condition="$EXP[IsRounded] + !$EXP[IsSmooth]"><param name="mask" value="$PARAM[mask_round]"/><param name="visible" value="$PARAM[small]"/><param name="art" value="$PARAM[art]"/><param name="color" value="$PARAM[diffuse]"/><param name="aspect" value="scale"/><param name="fade" value="0"/></include>
+				<include content="VidView_ArtImageRound" condition="$EXP[IsSmooth]"><param name="mask" value="smooth/$PARAM[mask_round]"/><param name="visible" value="$PARAM[small]"/><param name="art" value="$PARAM[art]"/><param name="color" value="$PARAM[diffuse]"/><param name="aspect" value="scale"/><param name="fade" value="0"/></include>
 				<include content="Home_ArtBig" condition="$PARAM[big]">
 					<param name="art" value="$PARAM[art]"/>
 					<param name="diffuse" value="$PARAM[diffuse]"/>
 					<param name="mask" value="$PARAM[mask_big]"/>
 					<param name="small" value="$PARAM[small]"/>
 				</include>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<aspectratio>scale</aspectratio>
-					<texture background="true" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
+				<include content="VidView_ArtImageSquare" condition="!$EXP[IsRounded]"><param name="visible" value="true"/><param name="art" value="$PARAM[art]"/><param name="color" value="$PARAM[diffuse]"/><param name="aspect" value="scale"/><param name="fade" value="0"/></include>
 			</control>
 		</definition>
 	</include>
 
-	<!-- "See all" tile (static last item of every row). params: diffuse -->
+	<!-- "See all" tile (the helper's last item of a row), as large as the group it is in. Its outline is one picture of that size: every card of
+	     a row carries this tile, and Kodi goes through all of its parts at each frame. params: size (<width>x<height>) -->
 	<include name="Home_SeeAllTile">
-		<param name="diffuse">white</param>
-		<param name="word">false</param>
 		<definition>
-			<control type="group">
+			<include content="Home_TileOutline" condition="!$EXP[IsRounded]"><param name="shape" value="px/rect_outline_1_$PARAM[size].png"/></include>
+			<include content="Home_TileOutline" condition="$EXP[IsRounded] + !$EXP[IsSmooth]"><param name="shape" value="px/rect_outline_1_pic_$PARAM[size].png"/></include>
+			<include content="Home_TileOutline" condition="$EXP[IsSmooth]"><param name="shape" value="smooth/px/rect_outline_1_pic_$PARAM[size].png"/></include>
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<centertop>42%</centertop>
+				<width>26</width>
+				<height>26</height>
+				<texture colordiffuse="text_secondary">$VAR[Home_TileIcon]</texture>
+			</control>
+			<control type="label">
+				<left>0</left>
+				<right>0</right>
+				<centertop>58%</centertop>
+				<height>20</height>
+				<align>center</align>
+				<font>mono_13</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[Home_TileName]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="Home_TileOutline">
+		<definition>
+			<control type="image">
 				<left>0</left>
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<control type="image"><left>0</left><top>0</top><width>34</width><height>34</height><texture colordiffuse="border_button">$VAR[ButtonOutlinePic_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>34</width><height>34</height><texture colordiffuse="border_button" flipx="true">$VAR[ButtonOutlinePic_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="border_button" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>34</width><height>34</height><texture colordiffuse="border_button" flipx="true" flipy="true">$VAR[ButtonOutlinePic_c]</texture></control>
-				<control type="image"><left>34</left><right>34</right><top>0</top><height>34</height><texture colordiffuse="border_button">$VAR[ButtonOutlinePic_h]</texture></control>
-				<control type="image"><left>34</left><right>34</right><bottom>0</bottom><height>34</height><texture colordiffuse="border_button" flipy="true">$VAR[ButtonOutlinePic_h]</texture></control>
-				<control type="image"><top>34</top><bottom>34</bottom><left>0</left><width>34</width><texture colordiffuse="border_button">$VAR[ButtonOutlinePic_v]</texture></control>
-				<control type="image"><top>34</top><bottom>34</bottom><right>0</right><width>34</width><texture colordiffuse="border_button" flipx="true">$VAR[ButtonOutlinePic_v]</texture></control>
-			</control>
-			<control type="group">
-				<visible>!$PARAM[word]</visible>
-				<control type="image">
-					<centerleft>50%</centerleft>
-					<centertop>42%</centertop>
-					<width>26</width>
-					<height>26</height>
-					<texture colordiffuse="text_secondary">$VAR[Home_TileIcon]</texture>
-				</control>
-				<control type="label">
-					<left>0</left>
-					<right>0</right>
-					<centertop>58%</centertop>
-					<height>20</height>
-					<align>center</align>
-					<font>mono_13</font>
-					<textcolor>text_secondary</textcolor>
-					<label>$VAR[Home_TileName]</label>
-				</control>
-			</control>
-			<!-- custom: a genre, a year, a network -->
-			<control type="label">
-				<left>10</left>
-				<right>10</right>
-				<top>0</top>
-				<bottom>0</bottom>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>card_21_bold</font>
-				<textcolor>text_primary</textcolor>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$INFO[ListItem.Label]</label>
-				<visible>$PARAM[word]</visible>
+				<texture colordiffuse="border_button">$PARAM[shape]</texture>
 			</control>
 		</definition>
 	</include>
 
-	<!-- Unfocused / focused item for poster rows. params: id, w, h, dim, mask_round, mask_square, art -->
+	<!-- Unfocused / focused item for poster rows. params: id, w, h, dim, mask_round, art -->
 	<include name="Home_PosterItem">
 		<param name="art">$VAR[Home_PosterArt]</param>
-		<param name="mask_square">masks/poster_square.png</param>
 		<param name="focused">false</param>
 		<definition>
-			<include content="Home_PosterSmall" condition="!$PARAM[focused]"><param name="id" value="$PARAM[id]"/><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/><param name="dim" value="$PARAM[dim]"/><param name="art" value="$PARAM[art]"/><param name="mask_square" value="$PARAM[mask_square]"/></include>
-			<include content="Home_PosterBig" condition="$PARAM[focused]"><param name="id" value="$PARAM[id]"/><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/><param name="dim" value="$PARAM[dim]"/><param name="art" value="$PARAM[art]"/><param name="mask_square" value="$PARAM[mask_square]"/></include>
+			<include content="Home_PosterSmall" condition="!$PARAM[focused]"><param name="id" value="$PARAM[id]"/><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/><param name="dim" value="$PARAM[dim]"/><param name="art" value="$PARAM[art]"/></include>
+			<include content="Home_PosterBig" condition="$PARAM[focused]"><param name="id" value="$PARAM[id]"/><param name="w" value="$PARAM[w]"/><param name="h" value="$PARAM[h]"/><param name="dim" value="$PARAM[dim]"/><param name="art" value="$PARAM[art]"/></include>
 		</definition>
 	</include>
 	<!-- the poster itself, as large as the group it is in: the picture and its marks, or a tile -->
@@ -1112,11 +1026,10 @@
 		<param name="gz">100</param>
 		<definition>
 			<control type="group">
-				<visible>!$EXP[Home_IsMoreItem] + !$EXP[Home_IsWordItem]</visible>
+				<visible>!$EXP[Home_IsMoreItem]</visible>
 				<include content="Home_Art">
 					<param name="art" value="$PARAM[art]"/>
 					<param name="mask_round" value="$PARAM[mask_round]"/>
-					<param name="mask_square" value="$PARAM[mask_square]"/>
 					<param name="big" value="$PARAM[big]"/>
 					<param name="mask_big" value="$PARAM[mask_big]"/>
 					<param name="small" value="$PARAM[small]"/>
@@ -1132,11 +1045,7 @@
 			</control>
 			<control type="group">
 				<visible>$EXP[Home_IsMoreItem]</visible>
-				<include>Home_SeeAllTile</include>
-			</control>
-			<control type="group">
-				<visible>$EXP[Home_IsWordItem]</visible>
-				<include content="Home_SeeAllTile"><param name="word" value="true"/></include>
+				<include content="Home_SeeAllTile"><param name="size" value="$PARAM[size]"/></include>
 			</control>
 		</definition>
 	</include>
@@ -1152,42 +1061,48 @@
 				<width>$PARAM[w]</width>
 				<height>26</height>
 				<visible>$PARAM[visible]</visible>
-				<control type="image">
-					<width>$PARAM[w]</width>
-					<height>26</height>
-					<texture colordiffuse="tag_fill">common/white.png</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
-				<control type="image">
-					<width>$PARAM[w]</width>
-					<height>26</height>
-					<texture colordiffuse="tag_line">px/rect_outline_1_$PARAM[w]x26.png</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
-				<control type="image">
-					<width>$PARAM[w]</width>
-					<height>26</height>
-					<texture colordiffuse="tag_fill">px/rect_round4_$PARAM[w]x26.png</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<width>$PARAM[w]</width>
-					<height>26</height>
-					<texture colordiffuse="tag_line">px/rect_outline_1_round4_$PARAM[w]x26.png</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<width>$PARAM[w]</width>
-					<height>26</height>
-					<texture colordiffuse="tag_fill">smooth/px/rect_round4_$PARAM[w]x26.png</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<width>$PARAM[w]</width>
-					<height>26</height>
-					<texture colordiffuse="tag_line">smooth/px/rect_outline_1_round4_$PARAM[w]x26.png</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<width>$PARAM[w]</width>
+						<height>26</height>
+						<texture colordiffuse="tag_fill">common/white.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<width>$PARAM[w]</width>
+						<height>26</height>
+						<texture colordiffuse="tag_line">px/rect_outline_1_$PARAM[w]x26.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<width>$PARAM[w]</width>
+						<height>26</height>
+						<texture colordiffuse="tag_fill">px/rect_round4_$PARAM[w]x26.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<width>$PARAM[w]</width>
+						<height>26</height>
+						<texture colordiffuse="tag_line">px/rect_outline_1_round4_$PARAM[w]x26.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<width>$PARAM[w]</width>
+						<height>26</height>
+						<texture colordiffuse="tag_fill">smooth/px/rect_round4_$PARAM[w]x26.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<width>$PARAM[w]</width>
+						<height>26</height>
+						<texture colordiffuse="tag_line">smooth/px/rect_outline_1_round4_$PARAM[w]x26.png</texture>
+					</control>
+				</include>
 				<control type="label">
 					<width>$PARAM[w]</width>
 					<height>26</height>
@@ -1223,6 +1138,7 @@
 		</control>
 	</include>
 	<include name="Home_CardFace">
+		<param name="size">320x180</param>    <!-- of the group it is in -->
 		<param name="focused">false</param>
 		<param name="big">false</param>
 		<param name="mask_round">px/pic_320x180.png</param>
@@ -1241,7 +1157,6 @@
 							<param name="big" value="$PARAM[big]"/>
 							<param name="mask_big" value="$PARAM[mask_big]"/>
 							<param name="small" value="$PARAM[small]"/>
-							<param name="mask_square" value="masks/landscape_square.png"/>
 							<param name="title" value="$VAR[Home_CardTitle]"/>
 							<param name="grown" value="$PARAM[grown]"/>
 							<param name="gw" value="$PARAM[gw]"/>
@@ -1249,50 +1164,12 @@
 							<param name="gz" value="$PARAM[gz]"/>
 						</include>
 						<!-- show progress (fallback show cards) -->
-						<control type="progress">
-							<left>0</left>
-							<right>0</right>
-							<bottom>0</bottom>
-							<height>progress_h</height>
-							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-							<info>ListItem.Property(WatchedEpisodePercent)</info>
-							<visible>[String.IsEqual(ListItem.DBType,tvshow) + $EXP[ShowUnwatchedMarkers]] + !$EXP[IsSmooth]</visible>
-						</control>
-						<control type="progress">
-							<left>16</left>
-							<right>16</right>
-							<bottom>12</bottom>
-							<height>progress_h</height>
-							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-							<info>ListItem.Property(WatchedEpisodePercent)</info>
-							<visible>[String.IsEqual(ListItem.DBType,tvshow) + $EXP[ShowUnwatchedMarkers]] + $EXP[IsSmooth]</visible>
-						</control>
-						<control type="progress">
-							<left>0</left>
-							<right>0</right>
-							<bottom>0</bottom>
-							<height>progress_h</height>
-							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-							<info>ListItem.PercentPlayed</info>
-							<visible>[!String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)] + !$EXP[IsSmooth]</visible>
-						</control>
-						<control type="progress">
-							<left>16</left>
-							<right>16</right>
-							<bottom>12</bottom>
-							<height>progress_h</height>
-							<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-							<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-							<info>ListItem.PercentPlayed</info>
-							<visible>[!String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)] + $EXP[IsSmooth]</visible>
-						</control>
+						<include content="Majan_ProgressLine"><param name="info" value="ListItem.Property(WatchedEpisodePercent)"/><param name="visible" value="String.IsEqual(ListItem.DBType,tvshow) + $EXP[ShowUnwatchedMarkers]"/></include>
+						<include content="Majan_ProgressLine"><param name="info" value="ListItem.PercentPlayed"/><param name="visible" value="!String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.PercentPlayed,0)"/></include>
 					</control>
 					<control type="group">
 						<visible>$EXP[Home_IsMoreItem]</visible>
-						<include>Home_SeeAllTile</include>
+						<include content="Home_SeeAllTile"><param name="size" value="$PARAM[size]"/></include>
 					</control>
 					<include content="Majan_FocusFrame" condition="$PARAM[focused]">
 						<param name="mask" value="$PARAM[mask_big]"/>
@@ -1482,7 +1359,7 @@
 	</include>
 
 	<!-- Poster / cover row of a hub. params: id, top, index, label, sub, path, sortby, limit, target,
-	     onup, ondown, empty, kind_w, kind_h, pitch, mask_round, mask_square, art, extra_anim -->
+	     onup, ondown, empty, kind_w, kind_h, pitch, mask_round, art, extra_anim -->
 	<include name="Home_HubPosterRow">
 		<param name="sortby">none</param>
 		<param name="sortorder">descending</param>
@@ -1494,7 +1371,6 @@
 		<param name="h">home_poster_s_h</param>
 		<param name="pitch">home_poster_s_pitch</param>
 		<param name="art">$VAR[Home_PosterArt]</param>
-		<param name="mask_square">masks/poster_square.png</param>
 		<param name="delay">0</param>
 		<param name="rule">true</param>
 		<definition>
@@ -1537,7 +1413,6 @@
 							<param name="h" value="$PARAM[h]"/>
 							<param name="dim" value="Home_Dim_$PARAM[id]"/>
 							<param name="art" value="$PARAM[art]"/>
-							<param name="mask_square" value="$PARAM[mask_square]"/>
 						</include>
 					</itemlayout>
 					<focusedlayout width="$PARAM[pitch]" height="258">
@@ -1547,7 +1422,6 @@
 							<param name="h" value="$PARAM[h]"/>
 							<param name="dim" value="Home_Dim_$PARAM[id]"/>
 							<param name="art" value="$PARAM[art]"/>
-							<param name="mask_square" value="$PARAM[mask_square]"/>
 							<param name="focused" value="true"/>
 						</include>
 					</focusedlayout>
@@ -2053,7 +1927,6 @@
 					<param name="h" value="home_cover_w"/>
 					<param name="pitch" value="home_cover_pitch"/>
 					<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-					<param name="mask_square" value="masks/square_square.png"/>
 					<param name="onup" value="9004"/>
 					<param name="ondown" value="9232"/>
 					<param name="empty" value="$LOCALIZE[31571]"/>
@@ -2074,7 +1947,6 @@
 					<param name="h" value="home_cover_w"/>
 					<param name="pitch" value="home_cover_pitch"/>
 					<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-					<param name="mask_square" value="masks/square_square.png"/>
 					<param name="onup" value="9231"/>
 					<param name="ondown" value="9233"/>
 					<param name="delay" value="50"/>
@@ -2092,7 +1964,6 @@
 					<param name="h" value="home_cover_w"/>
 					<param name="pitch" value="home_cover_pitch"/>
 					<param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-					<param name="mask_square" value="masks/square_square.png"/>
 					<param name="onup" value="9232"/>
 					<param name="ondown" value="noop"/>
 					<param name="customdown" value="true"/>
@@ -2170,63 +2041,69 @@
 			<top>content_top</top>
 			<width>spot_img_w</width>
 			<height>spot_img_h</height>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture colordiffuse="bg_raised">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="When" condition="!$EXP[IsRounded]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
 			<!-- wide art -->
 			<control type="group">
 				<visible>!$EXP[Home_SpotlightNoWideArt]</visible>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt]</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt]</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true">$VAR[SpotlightArt]</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt]</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt]</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true">$VAR[SpotlightArt]</texture>
+					</control>
+				</include>
 			</control>
 			<!-- the title in its own lettering (the helper's art clearlogo), bottom left: 24 from the edges, at most 35 % of the picture's
 			     width (336) and 25 % of its height (135), whichever comes first. Skin settings > Home and player -->
@@ -2234,30 +2111,33 @@
 				<visible>!Skin.HasSetting(majan.hidelogo) + !$EXP[Home_SpotlightNoWideArt] + !String.IsEmpty(Container(9101).ListItem.Art(clearlogo))</visible>
 				<include>Anim_FadeVisible</include>
 				<!-- a soft shade under it, so that a white title reads on a bright picture -->
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
 				<control type="image">
 					<left>24</left>
 					<bottom>24</bottom>

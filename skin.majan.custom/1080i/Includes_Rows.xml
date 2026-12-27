@@ -1074,145 +1074,145 @@
 	</variable>
 	<expression name="Home_Dim_9622">ControlGroup(9610).HasFocus()</expression>
 	<include name="Home_RowsOnload">
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.busy,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.spot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.spot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.mspot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.mspot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.tspot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.tspot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.cont,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.cont,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x2,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x2,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x3,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x3,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x4,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x4,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x5,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x5,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x6,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x6,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x7,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x7,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x8,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x8,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x9,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x9,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x10,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x10,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x11,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x11,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x12,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x12,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x13,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x13,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x14,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x14,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x15,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x15,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x16,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x16,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x17,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x17,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x18,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x18,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x19,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x19,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x20,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x20,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x21,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x21,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x22,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x22,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x23,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x23,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.x24,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.x24,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m2,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m2,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m3,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m3,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m4,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m4,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m5,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m5,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m6,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m6,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m7,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m7,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m8,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m8,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m9,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m9,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m10,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m10,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m11,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m11,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m12,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m12,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m13,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m13,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m14,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m14,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m15,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m15,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m16,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m16,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m17,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m17,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.m18,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.m18,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t2,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t2,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t3,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t3,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t4,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t4,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t5,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t5,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t6,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t6,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t7,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t7,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t8,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t8,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t9,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t9,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t10,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t10,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t11,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t11,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t12,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t12,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t13,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t13,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t14,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t14,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t15,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t15,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t16,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t16,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t17,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t17,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.key.t18,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">ClearProperty(mj.n.t18,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">SetProperty(mj.new.home,1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">SetProperty(mj.next.home,spot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">SetProperty(mj.new.movies,1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]] + String.IsEmpty(Window(Home).Property(mj.r.m1.title))">SetProperty(mj.r.m1.title,$LOCALIZE[31952],home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">SetProperty(mj.next.movies,mspot,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">SetProperty(mj.new.tv,1,home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]] + String.IsEmpty(Window(Home).Property(mj.r.t1.title))">SetProperty(mj.r.t1.title,$LOCALIZE[31952],home)</onload>
-		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]]">SetProperty(mj.next.tv,tspot,home)</onload>
-		<onload condition="String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + ![!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] + !String.IsEmpty(Window(Home).Property(mj.played)) + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEqual(Window(Home).Property(mj.n.cont),0)">ClearProperty(mj.n.cont,home)</onload>
-		<onload condition="String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + ![!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] + !String.IsEmpty(Window(Home).Property(mj.played)) + !String.IsEmpty(Window(Home).Property(mj.key.cont))">SetProperty(mj.next.home,cont,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.busy,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.spot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.spot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.mspot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.mspot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.tspot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.tspot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.cont,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.cont,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x2,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x2,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x3,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x3,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x4,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x4,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x5,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x5,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x6,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x6,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x7,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x7,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x8,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x8,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x9,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x9,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x10,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x10,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x11,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x11,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x12,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x12,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x13,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x13,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x14,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x14,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x15,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x15,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x16,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x16,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x17,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x17,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x18,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x18,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x19,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x19,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x20,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x20,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x21,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x21,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x22,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x22,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x23,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x23,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.x24,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.x24,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m2,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m2,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m3,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m3,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m4,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m4,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m5,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m5,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m6,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m6,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m7,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m7,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m8,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m8,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m9,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m9,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m10,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m10,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m11,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m11,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m12,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m12,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m13,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m13,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m14,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m14,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m15,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m15,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m16,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m16,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m17,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m17,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.m18,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.m18,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t2,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t2,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t3,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t3,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t4,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t4,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t5,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t5,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t6,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t6,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t7,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t7,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t8,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t8,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t9,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t9,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t10,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t10,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t11,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t11,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t12,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t12,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t13,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t13,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t14,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t14,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t15,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t15,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t16,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t16,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t17,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t17,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.key.t18,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">ClearProperty(mj.n.t18,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">SetProperty(mj.new.home,1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">SetProperty(mj.next.home,spot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">SetProperty(mj.new.movies,1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]] + String.IsEmpty(Window(Home).Property(mj.r.m1.title))">SetProperty(mj.r.m1.title,$LOCALIZE[31952],home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">SetProperty(mj.next.movies,mspot,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">SetProperty(mj.new.tv,1,home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]] + String.IsEmpty(Window(Home).Property(mj.r.t1.title))">SetProperty(mj.r.t1.title,$LOCALIZE[31952],home)</onload>
+		<onload condition="[!String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) | [[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]]">SetProperty(mj.next.tv,tspot,home)</onload>
+		<onload condition="String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + ![[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]] + !String.IsEmpty(Window(Home).Property(mj.played)) + !String.IsEmpty(Window(Home).Property(mj.key.cont)) + String.IsEqual(Window(Home).Property(mj.n.cont),0)">ClearProperty(mj.n.cont,home)</onload>
+		<onload condition="String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + ![[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]] + !String.IsEmpty(Window(Home).Property(mj.played)) + !String.IsEmpty(Window(Home).Property(mj.key.cont))">SetProperty(mj.next.home,cont,home)</onload>
 		<onload>ClearProperty(mj.played,home)</onload>
 		<onload>SetProperty(mj.day,$INFO[System.Date(yyyy-mm-dd)],home)</onload>
 	</include>
@@ -1227,6 +1227,7 @@
 								<include content="Dim_Beside"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
 								<include content="Home_CardFace">
 									<param name="id" value="$PARAM[id]"/>
+									<param name="size" value="320x180"/>
 									<param name="focused" value="false"/>
 									<param name="mask_round" value="px/pic_320x180.png"/>
 									<param name="grown" value="true"/>
@@ -1249,14 +1250,15 @@
 							<control type="group">
 								<left>-80</left>
 								<animation effect="slide" start="80,0" end="80,0" time="0" condition="true">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-20,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-20,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-20,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-20,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation></include>
 								<visible>Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)</visible>
 							<control type="group">
 								<left>16</left><top>24</top><width>320</width><height>180</height>
 								<include content="Dim_Beside"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
 								<include content="Home_CardFace">
 									<param name="id" value="$PARAM[id]"/>
+									<param name="size" value="320x180"/>
 									<param name="focused" value="false"/>
 									<param name="mask_round" value="px/pic_320x180.png"/>
 									<param name="grown" value="true"/>
@@ -1286,12 +1288,13 @@
 								<include content="Dim_Turn"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>340</width><height>192</height>
-								<animation effect="zoom" start="100" end="94.118,93.75" center="16,204" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="zoom" start="100" end="94.118,93.75" center="16,204" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="94.118,93.75" center="16,204" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="94.118,93.75" center="16,204" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation></include>
 								<animation effect="zoom" center="16,204" start="94.118,93.75" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="zoom" center="16,204" start="100" end="94.118,93.75" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<include content="Home_CardFace">
 									<param name="id" value="$PARAM[id]"/>
+									<param name="size" value="340x192"/>
 									<param name="focused" value="true"/>
 									<param name="mask_round" value="px/pic_320x180.png"/>
 									<param name="big" value="true"/>
@@ -1309,8 +1312,8 @@
 								<include content="Dim_Turn"><param name="id" value="$PARAM[id]"/><param name="when" value="$EXP[Home_Dim_$PARAM[id]]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>340</width><height>192</height>
-								<animation effect="slide" start="0,0" end="-20,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-20,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id]) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-20,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-20,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus($PARAM[id])">Conditional</animation></include>
 								<animation effect="slide" start="-20,12" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="-20,12" time="200" tween="cubic" easing="out" reversible="false" condition="[Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<include>Home_CardTags</include>
@@ -1538,7 +1541,7 @@
 	</variable>
 	<expression name="Home_RowsUp">ControlGroup(9119).HasFocus() + !Control.HasFocus(9120) + ![Control.HasFocus(9301) + String.IsEqual(Window(Home).Property(mj.n.cont),0) + String.IsEqual(Window(Home).Property(mj.r.x1.kind),folders)]</expression>
 	<!-- Home opens again and a row is to have the focus: not the menu item first (that hides the rows for a moment) -->
-	<expression name="Home_BackToRow">!String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2) + ![!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)]</expression>
+	<expression name="Home_BackToRow">!String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(mj.day),System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2) + ![[!String.IsEmpty(Window(Home).Property(mj.key.spot)) + Integer.IsEqual(Container(9101).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.mspot)) + !String.IsEqual(Window(Home).Property(mj.n.mspot),0) + Integer.IsEqual(Container(9430).NumItems,0)] | [!String.IsEmpty(Window(Home).Property(mj.key.tspot)) + !String.IsEqual(Window(Home).Property(mj.n.tspot),0) + Integer.IsEqual(Container(9530).NumItems,0)]]</expression>
 	<include name="Home_Rows">
 		<control type="group">
 			<control type="grouplist" id="9119">
@@ -3093,90 +3096,99 @@
 			<top>content_top</top>
 			<width>spot_img_w</width>
 			<height>spot_img_h</height>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture colordiffuse="bg_raised">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="When" condition="!$EXP[IsRounded]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
 			<control type="group">
 				<visible>!$EXP[Home_SpotlightNoWideArt_movies]</visible>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_movies]</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_movies]</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true">$VAR[SpotlightArt_movies]</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_movies]</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_movies]</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true">$VAR[SpotlightArt_movies]</texture>
+					</control>
+				</include>
 			</control>
 			<control type="group">
 				<visible>!Skin.HasSetting(majan.hidelogo) + !$EXP[Home_SpotlightNoWideArt_movies] + !String.IsEmpty(Container(9430).ListItem.Art(clearlogo))</visible>
 				<include>Anim_FadeVisible</include>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
 				<control type="image">
 					<left>24</left>
 					<bottom>24</bottom>
@@ -4325,90 +4337,99 @@
 			<top>content_top</top>
 			<width>spot_img_w</width>
 			<height>spot_img_h</height>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture colordiffuse="bg_raised">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>spot_img_w</width>
-				<height>spot_img_h</height>
-				<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="When" condition="!$EXP[IsRounded]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>spot_img_w</width>
+					<height>spot_img_h</height>
+					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
 			<control type="group">
 				<visible>!$EXP[Home_SpotlightNoWideArt_tv]</visible>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_tv]</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_tv]</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true">$VAR[SpotlightArt_tv]</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_tv]</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="smooth/px/pic_spot_img_wxspot_img_h.png">$VAR[SpotlightArt_tv]</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true">$VAR[SpotlightArt_tv]</texture>
+					</control>
+				</include>
 			</control>
 			<control type="group">
 				<visible>!Skin.HasSetting(majan.hidelogo) + !$EXP[Home_SpotlightNoWideArt_tv] + !String.IsEmpty(Container(9530).ListItem.Art(clearlogo))</visible>
 				<include>Anim_FadeVisible</include>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>spot_img_w</width>
-					<height>spot_img_h</height>
-					<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
-					<visible>!$EXP[IsRounded]</visible>
-				</control>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture diffuse="px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture diffuse="smooth/px/pic_spot_img_wxspot_img_h.png" colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>spot_img_w</width>
+						<height>spot_img_h</height>
+						<texture colordiffuse="dim_video">common/gradient_bottom.png</texture>
+					</control>
+				</include>
 				<control type="image">
 					<left>24</left>
 					<bottom>24</bottom>

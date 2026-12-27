@@ -20,7 +20,6 @@
 	<constant name="misc_nav2_top">186</constant>          <!-- second sub-nav row (PVR options) -->
 	<constant name="misc_pvr_top">250</constant>           <!-- PVR content below two nav rows -->
 	<constant name="misc_pvr_list_h">792</constant>        <!-- 12 rows x 66 -->
-	<constant name="misc_col_x">560</constant>             <!-- content column next to a 380px left menu -->
 	<constant name="misc_col_w">1264</constant>            <!-- 1824 - 560 -->
 	<constant name="misc_menu_w">400</constant>            <!-- left option menu width -->
 

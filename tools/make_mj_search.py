@@ -55,7 +55,7 @@ PAST = 56                                               # a row ends past the sc
 PW, PH, PITCH = 144, 216, 164                           # seven posters, column edge to margin
 ITEM_X, PAD, SIDE = 16, 24, 4                           # Home_PosterItem's place in its cell (home_item_x, home_list_pad), home_list_o
 ITEM_H = PAD + PH + 68
-SORT_Y, SORT_H = 236, 40                                # subnav_h
+SORT_Y = 236
 ROWS = [(9101, "$LOCALIZE[342]", "movies", 292), (9102, "$LOCALIZE[20343]", "tvshows", 648)]
 PEOPLE, PEOPLE_Y, PEOPLE_H = 9103, 288, 84             # the people it finds: a row of names above the films, only when there are any
 FACE_W, FACE_H, CHIP_W = 40, 60, 288
@@ -241,8 +241,8 @@ def people():
 ''' if on else ""
         return f'''				<control type="group">
 					<left>12</left><top>8</top><width>{CHIP_W - 24}</width><height>{FACE_H}</height>
-					<control type="image"><width>{FACE_W}</width><height>{FACE_H}</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 					<control type="group"><width>{FACE_W}</width><height>{FACE_H}</height>
+						<include condition="!$EXP[IsRounded]">VidView_ArtFallbackSquare</include>
 						<include content="VidView_ArtImage"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="mask" value="px/pic_{FACE_W}x{FACE_H}.png"/></include>
 {ring}					</control>
 					<control type="label"><left>{FACE_W + 16}</left><top>3</top><width>{CHIP_W - 24 - FACE_W - 16}</width><height>28</height><font>card_21_bold</font><textcolor>{ink}</textcolor><label>$INFO[ListItem.Label]</label></control>

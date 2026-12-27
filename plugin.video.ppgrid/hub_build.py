@@ -88,7 +88,7 @@ def variables(cols):
     return out
 
 
-def tile(on, colour):
+def tile(on):
     m = "sd/tile_fill_352x198_2x.png"
     frame = (f'\n\t\t\t\t\t<control type="image"><left>{PAD - 8}</left><top>{16}</top><width>{TILE_W + 16}</width><height>{TILE_H + 16}</height>'
              f'<texture colordiffuse="$VAR[C_ink]">sd/tile_o4_368x214_2x.png</texture><visible>$EXP[Hub_InList]</visible></control>') if on else ""
@@ -263,7 +263,7 @@ def lists(cols):
             onclick, layout_off, layout_on = play(), continue_tile(False), continue_tile(True)
             content = "\t\t\t<content target=\"videos\">$VAR[Hub_ContinuePath]</content>"
         else:
-            onclick, layout_off, layout_on = open_folder(), tile(False, c["colour"]), tile(True, c["colour"])
+            onclick, layout_off, layout_on = open_folder(), tile(False), tile(True)
             content = "\t\t\t<content>\n" + "\n".join(
                 row_items(c, n) if c.get("row") else [item(c, f) for f in c["folders"]]) + "\n\t\t\t</content>"
         out.append(f'''\t\t<control type="list" id="{me}">

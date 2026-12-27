@@ -68,5 +68,4 @@
     <color name="dim_dialog">cc0b0b0b</color>
     <!-- integration (round 1): video dim behind OSD side panels (55%), soft row divider -->
     <color name="dim_video">8c0b0b0b</color>
-    <color name="hairline_soft">ff1c1c1c</color>
 </colors>

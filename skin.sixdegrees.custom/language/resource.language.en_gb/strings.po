@@ -32,16 +32,8 @@ msgctxt "#31015"
 msgid "Muted"
 msgstr ""
 
-msgctxt "#31016"
-msgid "Buffering"
-msgstr ""
-
 msgctxt "#31017"
 msgid "Now playing"
-msgstr ""
-
-msgctxt "#31018"
-msgid "Next:"
 msgstr ""
 
 msgctxt "#31019"
@@ -64,14 +56,6 @@ msgctxt "#31024"
 msgid "Six Degrees"
 msgstr ""
 
-msgctxt "#31025"
-msgid "Skin settings holds Six Degrees' own options. To switch skins: Interface > Skin > Skin."
-msgstr ""
-
-msgctxt "#31030"
-msgid "Ends"
-msgstr ""
-
 msgctxt "#31040"
 msgid "Symbols"
 msgstr ""
@@ -92,216 +76,20 @@ msgctxt "#31044"
 msgid "Delete"
 msgstr ""
 
-msgctxt "#31045"
-msgid "01  Appearance"
-msgstr ""
-
-msgctxt "#31046"
-msgid "02  Home"
-msgstr ""
-
-msgctxt "#31047"
-msgid "03  Performance"
-msgstr ""
-
-msgctxt "#31048"
-msgid "M1 settings stub. Every option is stored as a skin setting; resetting returns all to defaults. Corner changes reload the skin."
-msgstr ""
-
-msgctxt "#31050"
-msgid "Accent colour"
-msgstr ""
-
-msgctxt "#31051"
-msgid "Slightly rounded corners"
-msgstr ""
-
-msgctxt "#31052"
-msgid "Focus outline"
-msgstr ""
-
-msgctxt "#31053"
-msgid "Artwork background"
-msgstr ""
-
 msgctxt "#31054"
 msgid "Trailer button"
-msgstr ""
-
-msgctxt "#31055"
-msgid "Watched indicators"
-msgstr ""
-
-msgctxt "#31056"
-msgid "Spotlight rotation"
-msgstr ""
-
-msgctxt "#31057"
-msgid "Newest row on Home"
 msgstr ""
 
 msgctxt "#31058"
 msgid "Reduce motion"
 msgstr ""
 
-msgctxt "#31059"
-msgid "Reset all skin settings"
-msgstr ""
-
-msgctxt "#31060"
-msgid "Signal"
-msgstr ""
-
-msgctxt "#31061"
-msgid "Cobalt"
-msgstr ""
-
-msgctxt "#31062"
-msgid "Mint"
-msgstr ""
-
-msgctxt "#31063"
-msgid "Amber"
-msgstr ""
-
-msgctxt "#31064"
-msgid "Rose"
-msgstr ""
-
-msgctxt "#31065"
-msgid "Ice"
-msgstr ""
-
-msgctxt "#31066"
-msgid "Bone"
-msgstr ""
-
-msgctxt "#31070"
-msgid "Thin"
-msgstr ""
-
-msgctxt "#31071"
-msgid "Medium"
-msgstr ""
-
 msgctxt "#31072"
 msgid "Off"
 msgstr ""
 
-msgctxt "#31075"
-msgid "Faint"
-msgstr ""
-
-msgctxt "#31076"
-msgid "Soft"
-msgstr ""
-
-msgctxt "#31077"
-msgid "Visible"
-msgstr ""
-
-msgctxt "#31080"
-msgid "Both"
-msgstr ""
-
 msgctxt "#31081"
 msgid "Unwatched only"
-msgstr ""
-
-msgctxt "#31082"
-msgid "Watched only"
-msgstr ""
-
-msgctxt "#31085"
-msgid "Date added"
-msgstr ""
-
-msgctxt "#31086"
-msgid "Release date"
-msgstr ""
-
-msgctxt "#31087"
-msgid "Both rows"
-msgstr ""
-
-msgctxt "#31100"
-msgid "Spotlight / unwatched / top rated"
-msgstr ""
-
-msgctxt "#31101"
-msgid "Year"
-msgstr ""
-
-msgctxt "#31102"
-msgid "Runtime"
-msgstr ""
-
-msgctxt "#31103"
-msgid "Rating"
-msgstr ""
-
-msgctxt "#31104"
-msgid "Rated"
-msgstr ""
-
-msgctxt "#31105"
-msgid "Details"
-msgstr ""
-
-msgctxt "#31106"
-msgid "Fig. 01: random pick, unwatched, rated 7.5+"
-msgstr ""
-
-msgctxt "#31107"
-msgid "No unwatched films rated 7.5+ yet"
-msgstr ""
-
-msgctxt "#31110"
-msgid "Newest additions"
-msgstr ""
-
-msgctxt "#31111"
-msgid "Sorted by date added ↓"
-msgstr ""
-
-msgctxt "#31112"
-msgid "Newest releases"
-msgstr ""
-
-msgctxt "#31113"
-msgid "Sorted by release date ↓"
-msgstr ""
-
-msgctxt "#31114"
-msgid "films"
-msgstr ""
-
-msgctxt "#31120"
-msgid "Seek  ◀ ▶"
-msgstr ""
-
-msgctxt "#31121"
-msgid "Previous"
-msgstr ""
-
-msgctxt "#31122"
-msgid "Rewind"
-msgstr ""
-
-msgctxt "#31123"
-msgid "Play / pause"
-msgstr ""
-
-msgctxt "#31124"
-msgid "Stop"
-msgstr ""
-
-msgctxt "#31125"
-msgid "Forward"
-msgstr ""
-
-msgctxt "#31126"
-msgid "Next"
 msgstr ""
 
 msgctxt "#31127"
@@ -310,10 +98,6 @@ msgstr ""
 
 msgctxt "#31128"
 msgid "Audio"
-msgstr ""
-
-msgctxt "#31129"
-msgid "Video settings"
 msgstr ""
 
 msgctxt "#31203"
@@ -376,10 +160,6 @@ msgctxt "#31217"
 msgid "Jump through the guide  ·  Back to close"
 msgstr ""
 
-msgctxt "#31218"
-msgid "PLAYER  ·  PROCESS INFO"
-msgstr ""
-
 msgctxt "#31219"
 msgid "OK OR BACK CLOSES"
 msgstr ""
@@ -422,14 +202,6 @@ msgstr ""
 
 msgctxt "#31229"
 msgid "Nothing to choose"
-msgstr ""
-
-msgctxt "#31230"
-msgid "Movies"
-msgstr ""
-
-msgctxt "#31231"
-msgid "Series"
 msgstr ""
 
 msgctxt "#31232"
@@ -508,24 +280,8 @@ msgctxt "#31250"
 msgid "BACK"
 msgstr ""
 
-msgctxt "#31251"
-msgid "Right"
-msgstr ""
-
-msgctxt "#31252"
-msgid "Down"
-msgstr ""
-
-msgctxt "#31253"
-msgid "Left"
-msgstr ""
-
 msgctxt "#31254"
 msgid "also on another line"
-msgstr ""
-
-msgctxt "#31255"
-msgid "No station here is on another line"
 msgstr ""
 
 msgctxt "#31256"
@@ -542,30 +298,6 @@ msgstr ""
 
 msgctxt "#31259"
 msgid "SYNC"
-msgstr ""
-
-msgctxt "#31260"
-msgid "No matches"
-msgstr ""
-
-msgctxt "#31261"
-msgid "Searching"
-msgstr ""
-
-msgctxt "#31262"
-msgid "Search POV / films"
-msgstr ""
-
-msgctxt "#31263"
-msgid "Type a title"
-msgstr ""
-
-msgctxt "#31264"
-msgid "OK to type  ·  Down for results  ·  Back to close"
-msgstr ""
-
-msgctxt "#31265"
-msgid "Films and shows match on title, albums on album name, artists on name. Library only."
 msgstr ""
 
 msgctxt "#31266"
@@ -880,26 +612,6 @@ msgctxt "#31349"
 msgid "Video"
 msgstr ""
 
-msgctxt "#31350"
-msgid "Settings"
-msgstr ""
-
-msgctxt "#31351"
-msgid "Station"
-msgstr ""
-
-msgctxt "#31352"
-msgid "Info"
-msgstr ""
-
-msgctxt "#31353"
-msgid "Player"
-msgstr ""
-
-msgctxt "#31354"
-msgid "Stats"
-msgstr ""
-
 msgctxt "#31355"
 msgid "Presets"
 msgstr ""
@@ -947,28 +659,3 @@ msgstr ""
 msgctxt "#31647"
 msgid "The Search word at the top right of Home. The gear always stays, so you can always come back here."
 msgstr ""
-
-msgctxt "#31940"
-msgid "Custom rows"
-msgstr ""
-
-msgctxt "#31950"
-msgid "Add up to three rows of your own to Home: a folder of an add-on (for example JellyCon's Continue Watching), a smart playlist, a library node or a favourite that opens a folder. A row shows only when it has something in it.[CR][CR]OK opens the row's options: choose what it shows, rename it or clear it."
-msgstr ""
-
-msgctxt "#31955"
-msgid "Add-on · playlist · library · favourite"
-msgstr ""
-
-msgctxt "#31980"
-msgid "Custom menu items"
-msgstr ""
-
-msgctxt "#31984"
-msgid "Put up to three add-ons, favourites or library folders on the main menu, after the skin's own items. An item shows only while its add-on is installed.[CR][CR]OK opens the item's options: choose what it opens, rename it or clear it."
-msgstr ""
-
-msgctxt "#31985"
-msgid "Add-on · favourite · library · folder"
-msgstr ""
-

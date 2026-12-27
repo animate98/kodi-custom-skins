@@ -21,6 +21,7 @@ import re
 import time
 import urllib.request
 
+import xbmc
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
@@ -141,10 +142,6 @@ def xp_ids(typ, cat, page):
 from hub_rules import folder_service, native  # noqa: E402  (the TMDb / Trakt mapping; streaming services)
 
 
-def available(typ, cat):
-    return bool(native(typ, cat)) or bool(xp_base())
-
-
 def native_ids(how, page):
     from indexers import tmdb_api
     from caches.main_cache import cache_object
@@ -181,23 +178,19 @@ def native_ids(how, page):
 
 
 def ids_for(typ, cat, page):
-    """the page's ids: Xperience when it is set up, else TMDb / Trakt (native)"""
-    how = native(typ, cat)
-    ids = []
-    if xp_base():       # every list as Xperience has it; TMDb / Trakt only when it doesn't answer (or without a link)
+    """the page's ids, every list as Xperience has it; TMDb / Trakt (native) without a link or when it doesn't answer.
+    -> (how, ids): how = ("pov", ...) when POV has to build the list itself"""
+    if xp_base():
         ids = xp_ids(typ, cat, page)
         if ids or page > 1:
             return None, ids
+    how = native(typ, cat)
     if how and how[0] != "pov":
         try:
-            ids = native_ids(how, page)
+            return how, native_ids(how, page)
         except Exception:
-            ids = []
-    if not ids and not how:
-        ids = xp_ids(typ, cat, page)
-    elif not ids and how and how[0] != "pov" and page == 1:
-        ids = xp_ids(typ, cat, page)
-    return how, ids
+            pass
+    return how, []
 
 
 # ---- the personal folders -----------------------------------------------------------------------------------------
@@ -276,7 +269,6 @@ def service_logo(svc):
         # Kodi without Pillow (Android, Windows, macOS...): the grid shows Xperience's white logo instead, tinted
         if not HOME.getProperty("sd.logo.nopil"):
             HOME.setProperty("sd.logo.nopil", "1")
-            import xbmc
             xbmc.log("Grid helper: no Pillow here, the streaming folders use Xperience's logos", xbmc.LOGINFO)
         return ""
     try:
@@ -297,7 +289,6 @@ def service_logo(svc):
             _fit(src.copy(), ground).save(f"{base}_{name}.png")
         return base
     except Exception as e:
-        import xbmc
         xbmc.log(f"Grid helper: no logo for {svc} ({e})", xbmc.LOGWARNING)
         return ""
 
@@ -422,7 +413,6 @@ def _trakt_entries():
             if when >= since and w.get("show", {}).get("ids", {}).get("trakt") not in hidden_ids:
                 entries.append((when, "next", w))
     except Exception as e:
-        import xbmc
         xbmc.log(f"Grid helper: no Next Up ({e})", xbmc.LOGWARNING)
     return entries
 
@@ -438,7 +428,6 @@ def continue_items(limit=20):
     POV clears their paused entry when it marks them watched (80 %).
     [(path, ListItem, False)] with the backdrop / the episode's still and the tile's properties."""
     import mdbl
-    import xbmcgui
     from indexers import tmdb_api
     from modules import settings
     lang = settings.get_language()
@@ -451,59 +440,42 @@ def continue_items(limit=20):
     out, seen = [], set()
     for when, how, d in entries:
         try:
-            if how == "paused" and d.get("type") == "movie":
-                tmdb = d["movie"]["ids"].get("tmdb")
-                if not tmdb or ("m", tmdb) in seen:
-                    continue
-                seen.add(("m", tmdb))
+            film, nextup = how == "paused" and d.get("type") == "movie", how == "next"
+            if not (film or nextup or d.get("type") == "episode"):
+                continue
+            about = d["movie" if film else "show"]
+            tmdb = about["ids"].get("tmdb")
+            if not tmdb or (film, tmdb) in seen:
+                continue
+            if film:
                 meta = tmdb_api.movie_details(tmdb, lang) or {}
-                title = meta.get("title") or d["movie"].get("title", "")
-                runtime = meta.get("runtime") or d["movie"].get("runtime")
+                title, runtime, still = meta.get("title"), meta.get("runtime") or about.get("runtime"), ""
                 path = f"plugin://plugin.video.pov/?mode=play_media&mediatype=movie&tmdb_id={tmdb}"
-                props = {"kind": "movie", "sxe": "", "eptitle": "", "year": str(d["movie"].get("year") or (meta.get("release_date") or "")[:4])}
-                progress, still = float(d.get("progress") or 0), ""
-            elif how == "paused" and d.get("type") == "episode":
-                tmdb = d["show"]["ids"].get("tmdb")
-                if not tmdb or ("s", tmdb) in seen:
-                    continue
-                ep = d["episode"]
+                props = {"kind": "movie", "sxe": "", "eptitle": "", "year": str(about.get("year") or (meta.get("release_date") or "")[:4])}
+            else:
+                if not nextup:
+                    ep = d["episode"]
+                elif "watched" in d:    # MDBList: worked out from the episodes watched
+                    found = mdbl.next_episode(tmdb, d["watched"], lang)
+                    ep = {"season": found[0], "number": found[1]["episode_number"], "title": found[1].get("name")} if found else {}
+                else:   # Trakt's progress for the show (its next aired, unwatched episode), cached until you watch more
+                    trakt = about["ids"]["trakt"]
+                    ep = (_trakt_cached(f"/shows/{trakt}/progress/watched",
+                                        {"hidden": "false", "specials": "false", "count_specials": "false"},
+                                        f"sd_trakt_progress_{trakt}_{when}", 168) or {}).get("next_episode") or {}
                 s, e = ep.get("season"), ep.get("number")
-                if not s:
+                if not s or nextup and not e:
                     continue
-                seen.add(("s", tmdb))
                 meta = tmdb_api.tvshow_details(tmdb, lang) or {}
-                runtime = ep.get("runtime") or (meta.get("episode_run_time") or [0])[0] or 0
-                title = meta.get("name") or d["show"].get("title", "")
+                title, still = meta.get("name"), _episode_still(tmdb, s, e, lang)
+                runtime = 0 if nextup else ep.get("runtime") or (meta.get("episode_run_time") or [0])[0] or 0
                 path = f"plugin://plugin.video.pov/?mode=play_media&mediatype=episode&tmdb_id={tmdb}&season={s}&episode={e}"
                 props = {"kind": "episode", "sxe": f"S{s} E{e}", "eptitle": ep.get("title") or "", "year": ""}
-                progress, still = float(d.get("progress") or 0), _episode_still(tmdb, s, e, lang)
-            elif how == "next":
-                ids = d["show"]["ids"]
-                tmdb = ids.get("tmdb")
-                if not tmdb or ("s", tmdb) in seen:
-                    continue
-                if "watched" in d:      # MDBList: worked out from the episodes watched
-                    found = mdbl.next_episode(tmdb, d["watched"], lang)
-                    nxt = {"season": found[0], "number": found[1]["episode_number"], "title": found[1].get("name")} if found else {}
-                else:   # Trakt's progress for the show (its next aired, unwatched episode), cached until you watch more
-                    prog = _trakt_cached(f"/shows/{ids['trakt']}/progress/watched",
-                                         {"hidden": "false", "specials": "false", "count_specials": "false"},
-                                         f"sd_trakt_progress_{ids['trakt']}_{when}", 168) or {}
-                    nxt = prog.get("next_episode") or {}
-                s, e = nxt.get("season"), nxt.get("number")
-                if not s or not e:
-                    continue
-                seen.add(("s", tmdb))
-                meta = tmdb_api.tvshow_details(tmdb, lang) or {}
-                runtime = 0
-                title = meta.get("name") or d["show"].get("title", "")
-                path = f"plugin://plugin.video.pov/?mode=play_media&mediatype=episode&tmdb_id={tmdb}&season={s}&episode={e}"
-                props = {"kind": "episode", "sxe": f"S{s} E{e}", "eptitle": nxt.get("title") or "", "year": ""}
-                progress, still = 0.0, _episode_still(tmdb, s, e, lang)
-            else:
-                continue
+            title = title or about.get("title", "")
+            progress = 0.0 if nextup else float(d.get("progress") or 0)
         except Exception:
             continue
+        seen.add((film, tmdb))
         backdrop, poster = meta.get("backdrop_path"), meta.get("poster_path")
         if still:
             art = f"https://image.tmdb.org/t/p/w780{still}"
@@ -511,7 +483,6 @@ def continue_items(limit=20):
             art = f"https://image.tmdb.org/t/p/w780{backdrop}" if backdrop else (f"https://image.tmdb.org/t/p/w500{poster}" if poster else "")
         li = xbmcgui.ListItem(title)
         li.setArt({"thumb": art, "icon": art, "fanart": f"https://image.tmdb.org/t/p/w1280{backdrop}" if backdrop else ""})
-        nextup = how == "next"
         left = "Next Up" if nextup else minutes_left(runtime, progress)
         details = "  ·  ".join(x for x in (props["sxe"], props["eptitle"], "next episode" if nextup else left) if x)
         props["poster"] = f"https://image.tmdb.org/t/p/w500{poster}" if poster else ""

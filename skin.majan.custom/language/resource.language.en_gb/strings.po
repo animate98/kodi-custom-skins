@@ -156,14 +156,6 @@ msgctxt "#31107"
 msgid "No films to show. Check the box's internet connection."
 msgstr ""
 
-msgctxt "#31110"
-msgid "Just released"
-msgstr ""
-
-msgctxt "#31111"
-msgid "Out to watch at home in the last month"
-msgstr ""
-
 msgctxt "#31112"
 msgid "Newest releases"
 msgstr ""
@@ -174,10 +166,6 @@ msgstr ""
 
 msgctxt "#31114"
 msgid "films"
-msgstr ""
-
-msgctxt "#31115"
-msgid "film"
 msgstr ""
 
 msgctxt "#31321"
@@ -628,10 +616,6 @@ msgctxt "#31508"
 msgid "Faint (30%)"
 msgstr ""
 
-msgctxt "#31509"
-msgid "Preview"
-msgstr ""
-
 msgctxt "#31510"
 msgid "Preview  ·  Rounded"
 msgstr ""
@@ -776,34 +760,6 @@ msgctxt "#31545"
 msgid "By release year ↓"
 msgstr ""
 
-msgctxt "#31546"
-msgid "1 title"
-msgstr ""
-
-msgctxt "#31547"
-msgid "titles"
-msgstr ""
-
-msgctxt "#31548"
-msgid "Unwatched, rated 7+"
-msgstr ""
-
-msgctxt "#31549"
-msgid "Your next episodes"
-msgstr ""
-
-msgctxt "#31550"
-msgid "Shows in progress"
-msgstr ""
-
-msgctxt "#31551"
-msgid "Random pick from"
-msgstr ""
-
-msgctxt "#31552"
-msgid "unwatched, rated 7.5+"
-msgstr ""
-
 msgctxt "#31553"
 msgid "Unwatched, rated 7+, new picks each day"
 msgstr ""
@@ -826,46 +782,6 @@ msgstr ""
 
 msgctxt "#31558"
 msgid "episode watched"
-msgstr ""
-
-msgctxt "#31559"
-msgid "Recently added"
-msgstr ""
-
-msgctxt "#31560"
-msgid "Top rated, unwatched"
-msgstr ""
-
-msgctxt "#31561"
-msgid "Popular today"
-msgstr ""
-
-msgctxt "#31562"
-msgid "Nothing to show. Check the internet connection."
-msgstr ""
-
-msgctxt "#31563"
-msgid "In the last month"
-msgstr ""
-
-msgctxt "#31564"
-msgid "Nothing to show. Check the internet connection."
-msgstr ""
-
-msgctxt "#31565"
-msgid "Trending shows"
-msgstr ""
-
-msgctxt "#31566"
-msgid "Nothing in progress. Start a show and its next episode lands here."
-msgstr ""
-
-msgctxt "#31567"
-msgid "Popular today"
-msgstr ""
-
-msgctxt "#31568"
-msgid "Nothing to show. Check the internet connection."
 msgstr ""
 
 msgctxt "#31569"
@@ -1620,56 +1536,12 @@ msgctxt "#31756"
 msgid "Director"
 msgstr ""
 
-msgctxt "#31757"
-msgid "SOURCE"
-msgstr ""
-
-msgctxt "#31758"
-msgid "DYNAMIC RANGE"
-msgstr ""
-
-msgctxt "#31759"
-msgid "VIDEO CODEC"
-msgstr ""
-
-msgctxt "#31760"
-msgid "DECODER"
-msgstr ""
-
-msgctxt "#31761"
-msgid "PIXEL FORMAT"
-msgstr ""
-
-msgctxt "#31762"
-msgid "DEINTERLACE"
-msgstr ""
-
-msgctxt "#31763"
-msgid "DISPLAY"
-msgstr ""
-
-msgctxt "#31764"
-msgid "AUDIO STREAM"
-msgstr ""
-
-msgctxt "#31765"
-msgid "AUDIO OUTPUT"
-msgstr ""
-
 msgctxt "#31766"
 msgid "SUBTITLES"
 msgstr ""
 
-msgctxt "#31767"
-msgid "GUI"
-msgstr ""
-
 msgctxt "#31768"
 msgid "CPU"
-msgstr ""
-
-msgctxt "#31769"
-msgid "MEMORY"
 msgstr ""
 
 msgctxt "#31770"
@@ -1916,10 +1788,6 @@ msgctxt "#31215"
 msgid "Jump through the guide  ·  Back to close"
 msgstr ""
 
-msgctxt "#31216"
-msgid "PLAYER  ·  PROCESS INFO"
-msgstr ""
-
 msgctxt "#31217"
 msgid "OK OR BACK CLOSES"
 msgstr ""
@@ -1972,10 +1840,6 @@ msgctxt "#31229"
 msgid "See all"
 msgstr ""
 
-msgctxt "#31230"
-msgid "Nothing here yet"
-msgstr ""
-
 msgctxt "#31231"
 msgid "PVR & Live TV settings"
 msgstr ""
@@ -1986,10 +1850,6 @@ msgstr ""
 
 msgctxt "#31233"
 msgid "SYNC"
-msgstr ""
-
-msgctxt "#31234"
-msgid "No matches"
 msgstr ""
 
 msgctxt "#31235"
@@ -2396,10 +2256,6 @@ msgctxt "#31956"
 msgid "The add-on of this favourite isn't installed"
 msgstr ""
 
-msgctxt "#31957"
-msgid "Rows of your own on Home: an add-on folder, a playlist, a library node or a favourite. OK opens the row's options."
-msgstr ""
-
 msgctxt "#31980"
 msgid "Your own menu items"
 msgstr ""
@@ -2454,10 +2310,6 @@ msgstr ""
 
 msgctxt "#31993"
 msgid "Shortcut"
-msgstr ""
-
-msgctxt "#31994"
-msgid "Your own items on the main menu: an add-on, a favourite, a library node or a folder. OK opens the item's options."
 msgstr ""
 
 msgctxt "#31995"

@@ -7,6 +7,7 @@ that fails for good still marks its list as done (sd.loaded.<tag>), so the lines
 """
 import os
 import sys
+from importlib.machinery import SourceFileLoader
 from urllib.parse import parse_qsl
 
 import xbmc
@@ -57,8 +58,7 @@ def add_libraries():
 
 def main():
     addon, path = getattr(xbmcaddon, "_sd_real", xbmcaddon.Addon), os.path.join(HERE, "grid.py")   # (grid.py patches it)
-    with open(path, encoding="utf-8") as f:
-        code = compile(f.read(), path, "exec")
+    code = SourceFileLoader("grid", path).get_code("grid")      # (compiled once, kept in __pycache__)
     for attempt in (1, 2, 3):
         wait_for_pov()
         xbmcaddon.Addon = addon
@@ -87,7 +87,6 @@ def fail(_e):
         xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)
     except Exception:
         pass
-
 
 
 if "mode=mj_pick" in sys.argv[2]:       # Majan's "Pick one for me": nothing of POV's

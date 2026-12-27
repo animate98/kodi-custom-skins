@@ -21,18 +21,7 @@
 -->
 <includes>
 	<!-- ================================================================== constants -->
-	<constant name="vidview_nav_left">600</constant>          <!-- header filter bar: right-aligned box 600..1540 -->
-	<constant name="vidview_nav_w">940</constant>
-	<constant name="vidview_nav_top">45</constant>  <!-- centre 65 = the header date's centre (SD_Clock) -->
-	<constant name="vidview_col_x">680</constant>             <!-- Showcase / info text column -->
 	<constant name="vidview_col_w">1144</constant>
-	<constant name="vidview_fact_w">228</constant>            <!-- 1144 / 5 -->
-	<constant name="vidview_fact_h">96</constant>
-	<constant name="vidview_hero_w">520</constant>
-	<constant name="vidview_hero_h">780</constant>
-	<constant name="vidview_strip_w">100</constant>           <!-- Showcase browse strip -->
-	<constant name="vidview_strip_h">150</constant>
-	<constant name="vidview_strip_pitch">116</constant>
 	<constant name="vidview_big_w">330</constant>             <!-- Big Poster -->
 	<constant name="vidview_big_h">495</constant>
 	<constant name="vidview_big_pitch">354</constant>
@@ -42,7 +31,6 @@
 	<constant name="vidview_wall_h">237</constant>
 	<constant name="vidview_wall_pitch_x">174</constant>
 	<constant name="vidview_wall_pitch_y">253</constant>
-	<constant name="vidview_wall_top">540</constant>
 	<constant name="vidview_next_w">320</constant>            <!-- Next up cards -->
 	<constant name="vidview_next_h">180</constant>
 	<constant name="vidview_next_pitch">344</constant>

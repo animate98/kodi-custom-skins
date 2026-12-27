@@ -15,7 +15,6 @@ Without a link, or when Xperience can't be reached, Home stays as it is.
 Majan Custom reads layout.json itself (majan.py): it is kept without Six Degrees too, and Majan's rows start afresh when
 Home opens next.
 """
-import hashlib
 import json
 import os
 import re

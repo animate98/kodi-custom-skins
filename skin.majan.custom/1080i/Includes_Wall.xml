@@ -202,7 +202,7 @@
 								<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 								<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 							</control>
-							<include content="Majan_FocusLight"><param name="mask" value="px/pic_160x240.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
+							<include content="Majan_FocusLight" condition="$EXP[IsLight]"><param name="mask" value="px/pic_160x240.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
 						</control>
 						</control>
 					</focusedlayout>
@@ -416,7 +416,7 @@
 									<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="bg" flipx="true">px/inset_3_gap_v.png</texture></control>
 								</control>
 							</control>
-							<include content="Majan_FocusLight"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
+							<include content="Majan_FocusLight" condition="$EXP[IsLight]"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
 						</control>
 						</control>
 					</focusedlayout>
@@ -544,7 +544,7 @@
 								<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 								<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 							</control>
-							<include content="Majan_FocusLight"><param name="mask" value="px/pic_226x339.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
+							<include content="Majan_FocusLight" condition="$EXP[IsLight]"><param name="mask" value="px/pic_226x339.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
 						</control>
 						</control>
 					</focusedlayout>
@@ -758,7 +758,7 @@
 									<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="bg" flipx="true">px/inset_3_gap_v.png</texture></control>
 								</control>
 							</control>
-							<include content="Majan_FocusLight"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
+							<include content="Majan_FocusLight" condition="$EXP[IsLight]"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
 						</control>
 						</control>
 					</focusedlayout>
@@ -886,7 +886,7 @@
 								<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 								<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 							</control>
-							<include content="Majan_FocusLight"><param name="mask" value="px/pic_300x450.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
+							<include content="Majan_FocusLight" condition="$EXP[IsLight]"><param name="mask" value="px/pic_300x450.png"/><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/></include>
 						</control>
 						</control>
 					</focusedlayout>
@@ -1100,7 +1100,7 @@
 									<control type="image"><top>16</top><bottom>16</bottom><right>0</right><width>16</width><texture colordiffuse="bg" flipx="true">px/inset_3_gap_v.png</texture></control>
 								</control>
 							</control>
-							<include content="Majan_FocusLight"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
+							<include content="Majan_FocusLight" condition="$EXP[IsLight]"><param name="quick" value="true"/><param name="visible" value="Control.HasFocus(506)"/><param name="shape" value="square_"/></include>
 						</control>
 						</control>
 					</focusedlayout>

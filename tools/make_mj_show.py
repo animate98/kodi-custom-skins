@@ -201,9 +201,6 @@ def includes(variables):
 	<variable name="Show_Sub">
 		<value condition="$EXP[PartyPick]">$LOCALIZE[31817]</value>
 	</variable>
-	<variable name="Show_Watched">
-		<value condition="Integer.IsGreater({S}.Property(TotalEpisodes),0)">$INFO[{S}.Property(WatchedEpisodes)] $LOCALIZE[31419] $INFO[{S}.Property(TotalEpisodes)] $LOCALIZE[31412]</value>
-	</variable>
 	<variable name="Show_Start">
 		<value condition="$EXP[PartyPick]">$LOCALIZE[31818]</value>
 		<value condition="!String.IsEmpty({P('next.label')})">$INFO[{P('next.label')}]</value>

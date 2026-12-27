@@ -3,8 +3,6 @@
 # runs; one a POV update no longer has is skipped and logged. An update replaces router.py, so the grid
 # helper's service checks for the line every few seconds (service.py), the helper on every call (grid.py), and deploy.sh.
 # The first time, it also undoes the line edits the skin's old scripts/pov_patch.py made (OLD_EDITS), where present.
-import os
-
 try:
     import xbmcvfs
     POV = xbmcvfs.translatePath("special://home/addons/plugin.video.pov/resources/lib/")

@@ -536,7 +536,6 @@ def media():
     except ImportError:
         print("no Pillow: textures not redrawn")
         return
-    import math
     sd = SKIN / "media" / "sd"
 
     def ease(t):

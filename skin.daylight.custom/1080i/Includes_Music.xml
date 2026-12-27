@@ -18,50 +18,13 @@
 -->
 <includes>
 	<!-- ============================================================ constants -->
-	<!-- Albums grid (view 504): 7 columns, cover 219, column gap 32, row gap 30 (Music.dc.html).
-	     The panel is padded 14 px on every side of each cell so the focus frame (+7) and the
-	     5 % zoom (+6) are not clipped by the container. -->
-	<constant name="music_tile">219</constant>
-	<constant name="music_cell_w">251</constant>          <!-- 219 + 32 -->
-	<constant name="music_cell_h">310</constant>          <!-- 219 + 12 + 25 + 3 + 21 + 30 -->
-	<constant name="music_pad">14</constant>
-	<constant name="music_grid_left">82</constant>        <!-- 96 - 14 -->
-	<constant name="music_grid_top">146</constant>        <!-- 160 - 14 -->
-	<constant name="music_grid_w">1757</constant>         <!-- 7 x 251 -->
-	<constant name="music_grid_h">838</constant>          <!-- clip at y 984 (top of the now-playing bar) -->
-	<!-- Big Album (view 505): 380 squares, gap 28, focus slot 2 at x 504, top 230 (MusicStage.dc.html).
-	     Item content is offset (20, 130) inside the container so the focused item's soft shadow,
-	     zoom and frame fit; the container's left edge (76) hides the item before slot 1. -->
-	<constant name="music_big">380</constant>
-	<constant name="music_big_pitch">408</constant>       <!-- 380 + 28 -->
-	<constant name="music_big_left">76</constant>
-	<constant name="music_big_top">100</constant>
-	<constant name="music_big_w">1844</constant>
-	<constant name="music_big_h">668</constant>
-	<constant name="music_big_pad_x">20</constant>
-	<constant name="music_big_pad_y">130</constant>
-	<constant name="music_details_x">504</constant>
-	<constant name="music_details_y">662</constant>
 	<!-- Lists / panels -->
 	<constant name="music_list_top">160</constant>
-	<constant name="music_list_h">792</constant>          <!-- 12 rows of 66, ends at 952 -->
 	<constant name="music_panel_x">1264</constant>
 	<constant name="music_panel_art">560</constant>
-	<!-- Header tabs (inside the 120 px top bar, Music.dc.html) -->
-	<constant name="music_tab_top">47</constant>  <!-- centre 65 = the header date's centre (DL_Clock) -->
-	<constant name="music_tab_h">36</constant>
 	<!-- Now-playing bar (DESIGN 7.9) -->
 	<constant name="music_np_top">984</constant>
 	<constant name="music_np_h">96</constant>
-	<!-- Now playing window / OSD (OSD.dc.html geometry) -->
-	<constant name="music_np_cover">560</constant>
-	<constant name="music_np_text_x">720</constant>
-	<constant name="music_np_text_w">1104</constant>
-	<constant name="music_progress_y">806</constant>
-	<constant name="music_osd_y">900</constant>
-	<constant name="music_osd_btn">72</constant>
-	<constant name="music_osd_btn_f">88</constant>
-	<constant name="music_osd_y_f">892</constant>
 
 	<!-- ========================================================== expressions -->
 	<expression name="Music_IsPlaying">Player.HasAudio</expression>
@@ -70,15 +33,10 @@
 	<expression name="Music_TabGenres">String.StartsWith(Container.FolderPath,musicdb://genres/)</expression>
 	<expression name="Music_TabSongs">String.StartsWith(Container.FolderPath,musicdb://songs/)</expression>
 	<expression name="Music_TabAlbums">String.StartsWith(Container.FolderPath,musicdb://albums/) | String.StartsWith(Container.FolderPath,musicdb://recentlyaddedalbums/) | String.StartsWith(Container.FolderPath,musicdb://compilations/) | [Container.Content(albums) + !String.StartsWith(Container.FolderPath,musicdb://artists/) + !String.StartsWith(Container.FolderPath,musicdb://genres/)]</expression>
-	<!-- At a tab root (used to hide the folder caption in the page header) -->
-	<expression name="Music_AtTabRoot">String.IsEqual(Container.FolderPath,musicdb://albums/) | String.IsEqual(Container.FolderPath,musicdb://artists/) | String.IsEqual(Container.FolderPath,musicdb://songs/) | String.IsEqual(Container.FolderPath,musicdb://genres/)</expression>
 	<!-- Soft / Visible artwork background: add the focus halo behind the frame (DESIGN 7.2) -->
-	<expression name="Music_ArtStrong">$EXP[ArtBackgroundOn] + [String.IsEqual(Skin.String(daylight.artbackground),soft) | String.IsEqual(Skin.String(daylight.artbackground),visible)]</expression>
 	<expression name="Music_InfoIsAlbum">String.IsEqual(ListItem.DBType,album)</expression>
 	<expression name="Music_InfoIsArtist">String.IsEqual(ListItem.DBType,artist)</expression>
 	<expression name="Music_InfoIsSong">String.IsEqual(ListItem.DBType,song)</expression>
-	<!-- Now playing: the cover blur exists and belongs to the track that is playing now -->
-	<expression name="Music_PlayerBlurReady">!String.IsEmpty(Window(Home).Property(TMDbHelper.DaylightPlayer.BlurImage)) + String.IsEqual(Window(Home).Property(daylight.np.blursrc),Player.Art(thumb))</expression>
 
 	<!-- ============================================================ variables -->
 

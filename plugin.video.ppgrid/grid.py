@@ -23,12 +23,14 @@ year + genre); Home's lines and the See all station carry kind=movies|tvshows.
 import re
 import sys
 
-import xbmcaddon
 import xbmc
+import xbmcaddon
+import xbmcgui
 import xbmcplugin
 import xbmcvfs
 
 POV = "plugin.video.pov"
+HOME = xbmcgui.Window(10000)
 
 # POV's code asks Kodi "which add-on am I?" through xbmcaddon.Addon(); here that would be this helper
 # (Kodi keeps this add-on's Python between calls - reuselanguageinvoker - so every patch below is put on the original,
@@ -104,7 +106,6 @@ def add_items(handle, item_list):
         item_list = majan.finish(PARAMS.get("row", ""), item_list)
     xbmcplugin.addDirectoryItems(handle, item_list)
     if home and PARAMS.get("seeall") == "1" and item_list:
-        import xbmcgui
         more = xbmcgui.ListItem("See all")
         more.setProperties({"terminus": "yes", "kind": kind})
         xbmcplugin.addDirectoryItem(handle, "plugin://plugin.video.ppgrid/?mode=noop", more, False)
@@ -142,14 +143,17 @@ def series_items(menu):
     return (getattr(menu, "build_tvshow_results", None) or menu.worker)()
 
 
-def build_ids(handle, ids, extra=None):
-    """POV's own film (or series) items for these TMDb ids, in this order"""
+def pov_items(ids):
+    """POV's own films (or series) for these TMDb ids, in this order, not yet in a directory"""
     if is_tv():
         from menus.tvshows import Menu
-        items = series_items(Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": pov_list(ids)}))
-    else:
-        from menus.movies import Menu
-        items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
+        return series_items(Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": pov_list(ids)}))
+    from menus.movies import Menu
+    return Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
+
+
+def build_ids(handle, ids, extra=None):
+    items = pov_items(ids)
     if extra:
         for _u, li, _f in items:
             extra(li)
@@ -159,6 +163,12 @@ def build_ids(handle, ids, extra=None):
 def end(handle):
     xbmcplugin.setContent(handle, "tvshows" if is_tv() else "movies")
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+
+
+def loaded(params, stamp="1"):
+    """the list with this tag is in: the skin may load the next one"""
+    if params.get("tag"):
+        HOME.setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", str(stamp)))
 
 
 def sd_station(handle, params):
@@ -186,9 +196,7 @@ def sd_station(handle, params):
         props.update({"genre.0": genres[0]["name"], "genre.0.id": str(genres[0]["id"])})
     build_ids(handle, [tmdb_id], lambda li: [li.setProperty(k, v) for k, v in props.items()])
     end(handle)
-    if params.get("tag"):
-        import xbmcgui
-        xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", str(tmdb_id)))
+    loaded(params, tmdb_id)
 
 
 def is_out(date):
@@ -237,9 +245,7 @@ def sd_line(handle, params):
     if ids:
         build_ids(handle, ids[:LINE_MAX])
     end(handle)
-    if params.get("tag"):
-        import xbmcgui
-        xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", exclude))
+    loaded(params, exclude)
 
 
 def surprise(count=20, out_only=False, further=0):
@@ -265,9 +271,7 @@ def surprise(count=20, out_only=False, further=0):
 def sd_surprise(handle, params):
     build_ids(handle, surprise(int(params.get("count", 6))))
     end(handle)
-    if params.get("tag"):
-        import xbmcgui
-        xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", "1"))
+    loaded(params)
 
 
 def build_typed(handle, typed):
@@ -303,23 +307,25 @@ def build_typed(handle, typed):
     add_items(handle, order)
 
 
-def sd_cat(handle, params):
-    """one page of a Home collection's catalog (hub.py: native TMDb / Trakt, else Xperience)"""
+def catalog(handle, typ, cat, page):
+    """one page of a Home collection's catalog (hub.py: Xperience, else TMDb / Trakt) into the directory; True when POV built and ended it itself"""
     import hub
-    typ, cat = params.get("t", "movie"), params.get("c", "")
-    page = int(params.get("new_page", "1") or 1)
-    PARAMS["media"] = "tvshows" if typ == "series" else "movies"
     how, ids = hub.ids_for(typ, cat, page)
     if how and how[0] == "pov":
         module = __import__("menus.tvshows" if how[1] == "build_tvshow_list" else "menus.movies", fromlist=["Menu"])
-        p = {"mode": how[1], "action": how[2]}
-        if page > 1:
-            p["new_page"] = str(page)
-        module.Menu(p).run()
-        return
+        module.Menu(dict({"mode": how[1], "action": how[2]}, **({"new_page": str(page)} if page > 1 else {}))).run()
+        return True
     if ids:
         build_typed(handle, ids)
-    end(handle)
+    PARAMS["more"] = len(ids or []) >= hub.PAGE
+    return False
+
+
+def sd_cat(handle, params):
+    typ = params.get("t", "movie")
+    PARAMS["media"] = "tvshows" if typ == "series" else "movies"
+    if not catalog(handle, typ, params.get("c", ""), int(params.get("new_page", "1") or 1)):
+        end(handle)
 
 
 def sd_search(handle, params):
@@ -327,8 +333,7 @@ def sd_search(handle, params):
         search(handle, params)
     finally:
         if params.get("tell"):
-            import xbmcgui
-            xbmcgui.Window(10000).setProperty(params["tell"], f"query={params.get('query', '')}&sort={params.get('sort', '')}")
+            HOME.setProperty(params["tell"], f"query={params.get('query', '')}&sort={params.get('sort', '')}")
 
 
 def search(handle, params):
@@ -368,7 +373,6 @@ def sd_hub(handle, params):
 def sd_continue(handle, params):
     """Home's Continue Watching line: what is paused and Next Up, from POV's MDBList or Trakt (hub.continue_items); marks sd.loaded.continue"""
     import hub
-    import xbmcgui
     try:
         items = hub.continue_items()
     except Exception:
@@ -376,7 +380,7 @@ def sd_continue(handle, params):
     xbmcplugin.addDirectoryItems(handle, items)
     xbmcplugin.setContent(handle, "videos")
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
-    xbmcgui.Window(10000).setProperty("sd.loaded.continue", params.get("s", "1"))
+    HOME.setProperty("sd.loaded.continue", params.get("s", "1"))
 
 
 def sd_series(handle, params):
@@ -415,9 +419,7 @@ def sd_episodes(handle, params):
 
 def sd_go(handle, params):
     """OK on a title in one of Home's rows (id=<movie|series>.<tt... or tmdb:...>): a film's map, a series' page"""
-    import xbmcgui
     from indexers import tmdb_api
-    H = xbmcgui.Window(10000)
     typ, _, i = params.get("id", "").partition(".")
     tv = typ == "series"
     if i.startswith("tmdb:"):
@@ -433,15 +435,15 @@ def sd_go(handle, params):
         fanart = d.get("backdrop_path")
         for k, v in {"tmdb": tmdb, "title": d.get("name", ""), "logo": "", "nseasons": str(d.get("number_of_seasons") or ""),
                      "fanart": f"https://image.tmdb.org/t/p/w1280{fanart}" if fanart else ""}.items():
-            H.setProperty(f"sd.series.{k}", v)
+            HOME.setProperty(f"sd.series.{k}", v)
         for k in ("away", "nextkey.s", "nextkey.e"):
-            H.clearProperty(f"sd.series.{k}")
+            HOME.clearProperty(f"sd.series.{k}")
         xbmc.executebuiltin("ActivateWindow(1161)")
         return
     d = tmdb_api.movie_details(tmdb, "en-US") or {}
     for r in range(1, 9):
         for f in ("dbid", "title", "year", "poster", "dir", "genre", "tmdb", "file", "col"):
-            H.clearProperty(f"sixdegrees.r{r}.{f}")
+            HOME.clearProperty(f"sixdegrees.r{r}.{f}")
     crew = (d.get("credits") or {}).get("crew") or []
     poster = d.get("poster_path")
     for k, v in {"dbid": "", "title": d.get("title", ""), "year": (d.get("release_date") or "")[:4], "tmdb": tmdb,
@@ -449,10 +451,10 @@ def sd_go(handle, params):
                  "dir": next((c["name"] for c in crew if c.get("job") == "Director"), ""),
                  "genre": next((g["name"] for g in d.get("genres") or []), ""), "col": "route",
                  "file": f"plugin://plugin.video.pov/?mode=play_media&mediatype=movie&tmdb_id={tmdb}"}.items():
-        H.setProperty(f"sixdegrees.c.{k}", v)
-    H.setProperty("sixdegrees.kind", "movies")
-    H.setProperty("sixdegrees.media", "movies")
-    H.setProperty("sixdegrees.from", "start")
+        HOME.setProperty(f"sixdegrees.c.{k}", v)
+    HOME.setProperty("sixdegrees.kind", "movies")
+    HOME.setProperty("sixdegrees.media", "movies")
+    HOME.setProperty("sixdegrees.from", "start")
     # (sixdegrees.flip, the map's poster slot, is set by the tile's own onclick: $VAR works only in the skin)
     xbmc.executebuiltin("ActivateWindow(1160)")
 
@@ -471,18 +473,13 @@ def dl_row(handle, params):
     """one of Daylight Custom's Home rows (daylight.py): hero, a, b (Continue watching), c; when it is done, the next row's
     key is set, so the skin loads them one at a time (Kodi 22 RC)"""
     import daylight
-    import xbmcgui
     row, key = params.get("row", "hero"), params.get("key", "")
     try:
         if row == "b":
             xbmcplugin.addDirectoryItems(handle, daylight.watching())
         else:
             ids, count = daylight.films(row, key)
-            items = []
-            if ids:
-                from menus.movies import Menu
-                items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
-            items = [i for i in items if not i[1].getVideoInfoTag().getPlayCount()]
+            items = [i for i in (pov_items(ids) if ids else []) if not i[1].getVideoInfoTag().getPlayCount()]
             longest = daylight.limit(row, key) * 60
             if longest:
                 items = [i for i in items if i[1].getVideoInfoTag().getDuration() <= longest]
@@ -495,16 +492,7 @@ def dl_row(handle, params):
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
     after = {"hero": "a", "a": "b", "b": "c"}.get(row)
     if after:
-        xbmcgui.Window(10000).setProperty(f"dl.key.{after}", key.partition("~")[0])
-
-
-def pov_items(ids):
-    """POV's own items for these TMDb ids, not yet in a directory"""
-    if is_tv():
-        from menus.tvshows import Menu
-        return series_items(Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": pov_list(ids)}))
-    from menus.movies import Menu
-    return Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
+        HOME.setProperty(f"dl.key.{after}", key.partition("~")[0])
 
 
 def mj_row(handle, params):
@@ -513,10 +501,10 @@ def mj_row(handle, params):
     import fit
     import majan
     import moments
-    row = params.get("row", "spot")
+    row, key = params.get("row", "spot"), params.get("key", "")
     content = "movies"
     try:
-        majan.begin(row)
+        majan.begin(row, key)
         how = majan.spec(row)
         PARAMS["media"] = "tvshows" if majan.get(f"r.{row}.tv") else "movies"
         if row in majan.HEROES:
@@ -553,8 +541,8 @@ def mj_row(handle, params):
                 moments.glows(items)
             xbmcplugin.addDirectoryItems(handle, items)
         elif "c" in how:
-            if mj_cat(handle, how["t"], how["c"], 1):
-                majan.done(row)
+            if catalog(handle, how["t"], how["c"], 1):
+                majan.done(row, key)
                 return
             content = "tvshows" if is_tv() else "movies"
         elif how.get("mode", "").startswith("navigator."):
@@ -562,27 +550,13 @@ def mj_row(handle, params):
         elif how.get("mode"):
             module = {"build_movie_list": "menus.movies", "build_tvshow_list": "menus.tvshows"}.get(how["mode"], "menus.episodes")
             getattr(__import__(module, fromlist=["Menu"]), "Menu")(how).run()       # (it ends the directory itself)
-            majan.done(row)
+            majan.done(row, key)
             return
     except Exception as e:
         xbmc.log(f"Grid helper: Majan's row {row} ({type(e).__name__}: {e})", xbmc.LOGWARNING)
     xbmcplugin.setContent(handle, content)
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
-    majan.done(row)
-
-
-def mj_cat(handle, typ, cat, page):
-    """a page of an Xperience list into the directory; True when POV built and ended it itself"""
-    import hub
-    how, ids = hub.ids_for(typ, cat, page)
-    if how and how[0] == "pov":
-        module = __import__("menus.tvshows" if how[1] == "build_tvshow_list" else "menus.movies", fromlist=["Menu"])
-        module.Menu(dict({"mode": how[1], "action": how[2]}, **({"new_page": str(page)} if page > 1 else {}))).run()
-        return True
-    if ids:
-        build_typed(handle, ids)
-    PARAMS["more"] = len(ids or []) >= hub.PAGE
-    return False
+    majan.done(row, key)
 
 
 def mj_page(handle, params):
@@ -679,10 +653,9 @@ def mj_list(handle, params):
     from urllib.parse import urlencode
     page = int(params.get("new_page", "1") or 1)
     kodi_utils.add_dir = _add_dir                   # (POV's own Next page, when POV builds it)
-    if mj_cat(handle, params.get("t", "movie"), params.get("c", ""), page):
+    if catalog(handle, params.get("t", "movie"), params.get("c", ""), page):
         return
     if PARAMS.get("more"):
-        import xbmcgui
         li = xbmcgui.ListItem(f"Next page ({page + 1})")
         icon = kodi_utils.media_path("item_next.png")
         li.setArt({"icon": icon, "poster": icon, "thumb": icon})
@@ -738,7 +711,6 @@ def mj_mark(_handle, params):
         setattr(kodi_utils, name, lambda *a, **k: None)
     what, typ = params.get("what"), params.get("type")
     if typ in ("season", "tvshow") and what != "clear":         # many episodes at once: only after a yes (No has the focus)
-        import xbmcgui
         whole = "this whole season" if typ == "season" else "this whole show"
         if not xbmcgui.Dialog().yesno(params.get("title", "").strip('"') or f"Mark as {what}", f"Mark {whole} as {what}?", nolabel="No", yeslabel="Mark all"):
             return
@@ -812,7 +784,6 @@ def mj_person(handle, params):
         links.put(f"p.seen.{tag}", links.seen_line(ids, is_tv()))
         items = links.numbered(pov_items(ids[:links.ROW])) if ids else []
         if len(ids) > links.ROW:
-            import xbmcgui
             li = xbmcgui.ListItem("See all")
             li.setProperties({"terminus": "yes", "i": str(len(items))})
             majan.person_list(li, params["person"], data.get("name") or "", is_tv())
@@ -825,16 +796,10 @@ def mj_person(handle, params):
     series.mark(params)
 
 
-SD_ROUTES = {"dl_row": dl_row, "mj_row": mj_row, "mj_list": mj_list, "mj_page": mj_page, "mj_title": mj_title, "mj_show": mj_show, "mj_mark": mj_mark, "mj_people": mj_people, "mj_related": mj_related,
-             "mj_person": mj_person, "sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
-             "sd_hub": sd_hub, "sd_xp_check": sd_xp_check, "sd_go": sd_go,
-             "sd_continue": sd_continue, "sd_search": sd_search,
-             "sd_series": sd_series, "sd_seasons": sd_seasons, "sd_episodes": sd_episodes}
-
-ROUTES = {
-    "build_movie_list": ("menus.movies", "Menu"),
-    "build_tvshow_list": ("menus.tvshows", "Menu"),
-}
+OURS = {f.__name__: f for f in (
+    dl_row, mj_row, mj_list, mj_page, mj_title, mj_show, mj_mark, mj_people, mj_related, mj_person,
+    sd_station, sd_line, sd_surprise, sd_cat, sd_hub, sd_xp_check, sd_go, sd_continue, sd_search, sd_series, sd_seasons, sd_episodes)}
+POVS = {"build_movie_list": "menus.movies", "build_tvshow_list": "menus.tvshows"}
 
 params = dict(parse_qsl(sys.argv[2][1:]))
 PARAMS.update(params)
@@ -848,17 +813,13 @@ if is_tv():
     patch_tv()
 if params.get("query"):   # Six Degrees Custom's search passes its URL-encoded query in JSON quotes
     params["query"] = params["query"].strip().strip('"')
-route = ROUTES.get(params.get("mode"))
-if params.get("mode") in SD_ROUTES:
+mode = params.get("mode")
+if mode in OURS:
     if params.get("tag"):       # a list of a page (Majan's make_mj_pages.py): another page waits for it
-        import xbmcgui
-        xbmcgui.Window(10000).setProperty("mj.pbusy", "1")
-    SD_ROUTES[params["mode"]](int(sys.argv[1]), params)
-elif route:
-    module = __import__(route[0], fromlist=[route[1]])
-    getattr(module, route[1])(params).run()
-    if params.get("tag"):   # Six Degrees Custom's Home loads its lists one at a time (see sd_line)
-        import xbmcgui
-        xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", "1"))
+        HOME.setProperty("mj.pbusy", "1")
+    OURS[mode](int(sys.argv[1]), params)
+elif mode in POVS:
+    __import__(POVS[mode], fromlist=["Menu"]).Menu(params).run()
+    loaded(params)          # Six Degrees Custom's Home loads its lists one at a time (see sd_line)
 else:
     xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)

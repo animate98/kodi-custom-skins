@@ -39,8 +39,8 @@ EASE, SOFT = .5, .6                                 # smoothing: buttons, boxes,
 CORNER = {("rect_outline_1_round8", 34): (20, SOFT), ("rect_outline_1_round8", 24): (16, EASE), ("rect_round8", 24): (16, EASE), ("rect_round8", 12): (8, EASE)}
 # Smooth's focus frames, by piece: the shape they go around. They are drawn as the parallel of its curve
 AROUND = {44: (20, SOFT), 32: (16, EASE), 22: (8, EASE)}
-# pictures drawn at one size. The outlines lie on a row's own edge: 16 at their inner edge
-SIZED = {"rect_round8": 16, "rect_outline_1_round8": 16, "rect_round4": 12, "rect_outline_1_round4": 12, "outline_2_round": 18, "outline_3_round": 19}
+# pictures drawn at one size. The outlines lie on a row's own edge: 16 at their inner edge ("pic": in a picture's place, with its corner)
+SIZED = {"rect_round8": 16, "rect_outline_1_round8": 16, "rect_outline_1_pic": 20, "rect_round4": 12, "rect_outline_1_round4": 12, "outline_2_round": 18, "outline_3_round": 19}
 
 
 def picture(w, h):

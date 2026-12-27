@@ -322,7 +322,7 @@
 								</control>
 								<control type="group">
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
-									<include>Home_SeeAllTile</include>
+									<include content="Home_SeeAllTile"><param name="size" value="168x252"/></include>
 								</control>
 							</control>
 							<control type="group">
@@ -339,8 +339,8 @@
 							<control type="group">
 								<left>-80</left>
 								<animation effect="slide" start="80,0" end="80,0" time="0" condition="true">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
 								<visible>Integer.IsGreater(ListItem.CurrentItem,Container(9310).CurrentItem)</visible>
 							<control type="group">
 								<left>16</left><top>12</top><width>168</width><height>252</height>
@@ -359,7 +359,7 @@
 								</control>
 								<control type="group">
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
-									<include>Home_SeeAllTile</include>
+									<include content="Home_SeeAllTile"><param name="size" value="168x252"/></include>
 								</control>
 							</control>
 							<control type="group">
@@ -383,8 +383,8 @@
 								<include content="Dim_Turn"><param name="id" value="9310"/><param name="when" value="$EXP[Dim_Page]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>184</width><height>276</height>
-								<animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
 								<animation effect="zoom" center="16,12" start="91.304,91.304" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9310).OnNext | Container(9310).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="zoom" center="16,12" start="100" end="91.304,91.304" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9310).OnNext | Container(9310).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<control type="group">
@@ -400,7 +400,7 @@
 								</control>
 								<control type="group">
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
-									<include>Home_SeeAllTile</include>
+									<include content="Home_SeeAllTile"><param name="size" value="184x276"/></include>
 								</control>
 								<include content="Majan_FocusFrameAlways">
 									<param name="size" value="Pic"/>
@@ -411,8 +411,8 @@
 							</control>
 							<control type="group">
 								<left>16</left><top>288</top>
-								<animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="0,-24" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-24" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
 								<animation effect="slide" start="0,-24" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9310).OnNext | Container(9310).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9310).OnNext | Container(9310).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<control type="label"><left>0</left><top>12</top><width>184</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
@@ -422,8 +422,8 @@
 								<include content="Dim_Turn"><param name="id" value="9310"/><param name="when" value="$EXP[Dim_Page]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>184</width><height>276</height>
-								<animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9310)">Conditional</animation></include>
 								<animation effect="slide" start="-16,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9310).OnNext | Container(9310).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9310).OnNext | Container(9310).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<include>Majan_CornerMarks</include>
@@ -486,7 +486,6 @@
 								<include content="Dim_Beside"><param name="id" value="9320"/><param name="when" value="$EXP[Dim_Page]"/></include>
 								<include content="Home_Art">
 									<param name="art" value="$VAR[Home_CardArt]"/>
-									<param name="mask_square" value="masks/landscape_square.png"/>
 									<param name="title" value="$VAR[Home_CardTitle]"/>
 									<param name="mask_round" value="px/pic_320x180.png"/>
 									<param name="grown" value="true"/>
@@ -510,15 +509,14 @@
 							<control type="group">
 								<left>-80</left>
 								<animation effect="slide" start="80,0" end="80,0" time="0" condition="true">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-36,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-36,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-36,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-36,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
 								<visible>Integer.IsGreater(ListItem.CurrentItem,Container(9320).CurrentItem)</visible>
 							<control type="group">
 								<left>16</left><top>12</top><width>320</width><height>180</height>
 								<include content="Dim_Beside"><param name="id" value="9320"/><param name="when" value="$EXP[Dim_Page]"/></include>
 								<include content="Home_Art">
 									<param name="art" value="$VAR[Home_CardArt]"/>
-									<param name="mask_square" value="masks/landscape_square.png"/>
 									<param name="title" value="$VAR[Home_CardTitle]"/>
 									<param name="mask_round" value="px/pic_320x180.png"/>
 									<param name="grown" value="true"/>
@@ -549,13 +547,12 @@
 								<include content="Dim_Turn"><param name="id" value="9320"/><param name="when" value="$EXP[Dim_Page]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>356</width><height>200</height>
-								<animation effect="zoom" start="100" end="89.888,90.0" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="zoom" start="100" end="89.888,90.0" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="89.888,90.0" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="89.888,90.0" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
 								<animation effect="zoom" center="16,12" start="89.888,90.0" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9320).OnNext | Container(9320).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="zoom" center="16,12" start="100" end="89.888,90.0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9320).OnNext | Container(9320).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<include content="Home_Art">
 									<param name="art" value="$VAR[Home_CardArt]"/>
-									<param name="mask_square" value="masks/landscape_square.png"/>
 									<param name="title" value="$VAR[Home_CardTitle]"/>
 									<param name="mask_round" value="px/pic_320x180.png"/>
 									<param name="big" value="true"/>
@@ -572,8 +569,8 @@
 							</control>
 							<control type="group">
 								<left>16</left><top>212</top>
-								<animation effect="slide" start="0,0" end="0,-20" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="0,-20" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-20" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-20" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
 								<animation effect="slide" start="0,-20" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9320).OnNext | Container(9320).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="0,-20" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9320).OnNext | Container(9320).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<control type="label"><left>0</left><top>12</top><width>356</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Home_CardTitle]</label></control>
@@ -583,8 +580,8 @@
 								<include content="Dim_Turn"><param name="id" value="9320"/><param name="when" value="$EXP[Dim_Page]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>356</width><height>200</height>
-								<animation effect="slide" start="0,0" end="-36,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-36,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-36,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-36,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9320)">Conditional</animation></include>
 								<animation effect="slide" start="-36,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9320).OnNext | Container(9320).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="-36,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9320).OnNext | Container(9320).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<include>Majan_CornerMarks</include>
@@ -661,8 +658,8 @@
 							<control type="group">
 								<left>-80</left>
 								<animation effect="slide" start="80,0" end="80,0" time="0" condition="true">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341)">Conditional</animation></include>
 								<visible>Integer.IsGreater(ListItem.CurrentItem,Container(9341).CurrentItem)</visible>
 							<control type="group">
 								<left>16</left><top>12</top><width>168</width><height>252</height>
@@ -694,8 +691,8 @@
 								<include content="Dim_Turn"><param name="id" value="9341"/><param name="when" value="$EXP[Dim_Page]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>184</width><height>276</height>
-								<animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341)">Conditional</animation></include>
 								<animation effect="zoom" center="16,12" start="91.304,91.304" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9341).OnNext | Container(9341).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="zoom" center="16,12" start="100" end="91.304,91.304" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9341).OnNext | Container(9341).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<include content="Home_Art">
@@ -716,8 +713,8 @@
 							</control>
 							<control type="group">
 								<left>16</left><top>288</top>
-								<animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="0,-24" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-24" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9341)">Conditional</animation></include>
 								<animation effect="slide" start="0,-24" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9341).OnNext | Container(9341).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9341).OnNext | Container(9341).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<control type="label"><left>0</left><top>12</top><width>184</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
@@ -779,7 +776,7 @@
 								</control>
 								<control type="group">
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
-									<include>Home_SeeAllTile</include>
+									<include content="Home_SeeAllTile"><param name="size" value="168x252"/></include>
 								</control>
 							</control>
 							<control type="group">
@@ -796,8 +793,8 @@
 							<control type="group">
 								<left>-80</left>
 								<animation effect="slide" start="80,0" end="80,0" time="0" condition="true">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
 								<visible>Integer.IsGreater(ListItem.CurrentItem,Container(9342).CurrentItem)</visible>
 							<control type="group">
 								<left>16</left><top>12</top><width>168</width><height>252</height>
@@ -816,7 +813,7 @@
 								</control>
 								<control type="group">
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
-									<include>Home_SeeAllTile</include>
+									<include content="Home_SeeAllTile"><param name="size" value="168x252"/></include>
 								</control>
 							</control>
 							<control type="group">
@@ -840,8 +837,8 @@
 								<include content="Dim_Turn"><param name="id" value="9342"/><param name="when" value="$EXP[Dim_Page]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>184</width><height>276</height>
-								<animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="zoom" start="100" end="91.304,91.304" center="16,12" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
 								<animation effect="zoom" center="16,12" start="91.304,91.304" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9342).OnNext | Container(9342).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="zoom" center="16,12" start="100" end="91.304,91.304" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9342).OnNext | Container(9342).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<control type="group">
@@ -857,7 +854,7 @@
 								</control>
 								<control type="group">
 									<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
-									<include>Home_SeeAllTile</include>
+									<include content="Home_SeeAllTile"><param name="size" value="184x276"/></include>
 								</control>
 								<include content="Majan_FocusFrameAlways">
 									<param name="size" value="Pic"/>
@@ -868,8 +865,8 @@
 							</control>
 							<control type="group">
 								<left>16</left><top>288</top>
-								<animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="0,-24" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="0,-24" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
 								<animation effect="slide" start="0,-24" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9342).OnNext | Container(9342).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="0,-24" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9342).OnNext | Container(9342).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<control type="label"><left>0</left><top>12</top><width>184</width><height>28</height><font>card_21_bold</font><textcolor>text_primary</textcolor><label>$VAR[Pages_Line1]</label></control>
@@ -879,8 +876,8 @@
 								<include content="Dim_Turn"><param name="id" value="9342"/><param name="when" value="$EXP[Dim_Page]"/></include>
 							<control type="group">
 								<left>16</left><top>12</top><width>184</width><height>276</height>
-								<animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + !Skin.HasSetting(majan.reducemotion)">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342) + Skin.HasSetting(majan.reducemotion)">Conditional</animation>
+								<include content="When" condition="!Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
+								<include content="When" condition="Skin.HasSetting(majan.reducemotion)"><animation effect="slide" start="0,0" end="-16,0" time="0" tween="cubic" easing="out" reversible="true" condition="!Control.HasFocus(9342)">Conditional</animation></include>
 								<animation effect="slide" start="-16,0" end="0,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9342).OnNext | Container(9342).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Focus</animation>
 								<animation effect="slide" start="0,0" end="-16,0" time="200" tween="cubic" easing="out" reversible="false" condition="[Container(9342).OnNext | Container(9342).OnPrevious] + !Skin.HasSetting(majan.reducemotion)">Unfocus</animation>
 								<include>Majan_CornerMarks</include>
@@ -980,7 +977,7 @@
 					<include content="Moments_Turn">
 						<param name="away" value="[!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + String.IsEmpty(Window(Home).Property(mj.fly.there))] | [!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + Window.Next(home) + ![Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)]]"/>
 					</include>
-				<control type="image"><width>520</width><height>780</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
+				<include condition="!$EXP[IsRounded]">VidView_ArtFallbackSquare</include>
 				<control type="textbox"><left>24</left><top>24</top><width>472</width><height>120</height><font>section_24</font><textcolor>text_secondary</textcolor><label>$VAR[Show_Title]</label><visible>String.IsEmpty(Window(Home).Property(mj.show.poster))</visible></control>
 				<include content="VidView_ArtImage">
 					<param name="art" value="$VAR[Show_Poster]"/>

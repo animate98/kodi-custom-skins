@@ -6,6 +6,14 @@
 <includes>
 	<!-- ============================================================ page -->
 
+	<!-- what only one setting shows is only built with that setting: Kodi goes through every control of every card at each frame, the hidden
+	     ones too. Around it, with the condition on the include. (Kodi builds a window again once such a setting has changed) -->
+	<include name="When">
+		<definition>
+			<nested/>
+		</definition>
+	</include>
+
 	<!-- Flat page background (bg). Use as the first control of every full-screen window. -->
 	<include name="Majan_Background">
 		<control type="image">
@@ -163,6 +171,15 @@
 		<param name="visible">true</param>
 		<param name="quick">false</param>
 		<definition>
+			<include content="Majan_FocusLine" condition="!$EXP[FocusOutlineOff] + !$EXP[IsLight]"><param name="visible" value="$PARAM[visible]"/><param name="quick" value="$PARAM[quick]"/></include>
+			<!-- Outline Off + Reduce motion: no zoom marks the item either, so keep the thin frame
+			     (as VidView_PosterFocus does): music grid, Big album view, Home poster rows, Search. -->
+			<include content="Majan_FocusLineKept" condition="$EXP[FocusOutlineOff] + $EXP[ReduceMotion]"><param name="visible" value="$PARAM[visible]"/><param name="quick" value="$PARAM[quick]"/></include>
+			<include content="Majan_FocusLight" condition="$EXP[IsLight]"><param name="mask" value="$PARAM[mask]"/><param name="visible" value="$PARAM[visible]"/><param name="quick" value="$PARAM[quick]"/></include>
+		</definition>
+	</include>
+	<include name="Majan_FocusLine">
+		<definition>
 			<control type="group">
 				<left>focus_out</left>
 				<top>focus_out</top>
@@ -179,14 +196,16 @@
 				<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFramePic_v]</texture></control>
 				<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFramePic_v]</texture></control>
 			</control>
-			<!-- Outline Off + Reduce motion: no zoom marks the item either, so keep the thin frame
-			     (as VidView_PosterFocus does): music grid, Big album view, Home poster rows, Search. -->
+		</definition>
+	</include>
+	<include name="Majan_FocusLineKept">
+		<definition>
 			<control type="group">
 				<left>focus_out</left>
 				<top>focus_out</top>
 				<right>focus_out</right>
 				<bottom>focus_out</bottom>
-				<visible>[$PARAM[visible]] + $EXP[FocusOutlineOff] + $EXP[ReduceMotion]</visible>
+				<visible>$PARAM[visible]</visible>
 				<include content="Majan_FocusFades"><param name="quick" value="$PARAM[quick]"/></include>
 				<control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_c]</texture></control>
 				<control type="image"><right>0</right><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_c]</texture></control>
@@ -197,7 +216,6 @@
 				<control type="image"><top>44</top><bottom>44</bottom><left>0</left><width>44</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 				<control type="image"><top>44</top><bottom>44</bottom><right>0</right><width>44</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlwaysPic_v]</texture></control>
 			</control>
-			<include content="Majan_FocusLight"><param name="mask" value="$PARAM[mask]"/><param name="visible" value="$PARAM[visible]"/><param name="quick" value="$PARAM[quick]"/></include>
 		</definition>
 	</include>
 	<!-- Same, but never hidden by the "Off" setting (buttons, menus, dialogs) -->
@@ -206,62 +224,40 @@
 		<param name="size">Ctl</param>
 		<param name="visible">true</param>
 		<definition>
-			<control type="group">
-				<left>focus_out</left>
-				<top>focus_out</top>
-				<right>focus_out</right>
-				<bottom>focus_out</bottom>
-				<visible>$PARAM[visible]</visible>
-				<include condition="$EXP[Frame_$PARAM[size]]">Majan_FocusFades</include>
-				<include condition="!$EXP[Frame_$PARAM[size]]">Majan_FrameLetsGo</include>
-				<control type="image"><left>0</left><top>0</top><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
-				<control type="image"><right>0</right><top>0</top><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
-				<control type="image"><left>0</left><bottom>0</bottom><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
-				<control type="image"><right>0</right><bottom>0</bottom><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
-				<control type="image"><left>frame_$PARAM[size]</left><right>frame_$PARAM[size]</right><top>0</top><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways$PARAM[size]_h]</texture></control>
-				<control type="image"><left>frame_$PARAM[size]</left><right>frame_$PARAM[size]</right><bottom>0</bottom><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways$PARAM[size]_h]</texture></control>
-				<control type="image"><top>frame_$PARAM[size]</top><bottom>frame_$PARAM[size]</bottom><left>0</left><width>frame_$PARAM[size]</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways$PARAM[size]_v]</texture></control>
-				<control type="image"><top>frame_$PARAM[size]</top><bottom>frame_$PARAM[size]</bottom><right>0</right><width>frame_$PARAM[size]</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways$PARAM[size]_v]</texture></control>
-			</control>
-			<include content="Majan_FocusLight" condition="$EXP[Frame_$PARAM[size]]"><param name="mask" value="$PARAM[mask]"/><param name="visible" value="$PARAM[visible]"/></include>
+			<include content="When" condition="![$EXP[Frame_$PARAM[size]] + $EXP[IsLight]]">
+				<control type="group">
+					<left>focus_out</left>
+					<top>focus_out</top>
+					<right>focus_out</right>
+					<bottom>focus_out</bottom>
+					<visible>$PARAM[visible]</visible>
+					<include condition="$EXP[Frame_$PARAM[size]]">Majan_FocusFades</include>
+					<include condition="!$EXP[Frame_$PARAM[size]]">Majan_FrameLetsGo</include>
+					<control type="image"><left>0</left><top>0</top><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
+					<control type="image"><right>0</right><top>0</top><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
+					<control type="image"><left>0</left><bottom>0</bottom><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
+					<control type="image"><right>0</right><bottom>0</bottom><width>frame_$PARAM[size]</width><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipx="true" flipy="true">$VAR[FocusFrameAlways$PARAM[size]_c]</texture></control>
+					<control type="image"><left>frame_$PARAM[size]</left><right>frame_$PARAM[size]</right><top>0</top><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways$PARAM[size]_h]</texture></control>
+					<control type="image"><left>frame_$PARAM[size]</left><right>frame_$PARAM[size]</right><bottom>0</bottom><height>frame_$PARAM[size]</height><texture colordiffuse="$VAR[ColorAccent]" flipy="true">$VAR[FocusFrameAlways$PARAM[size]_h]</texture></control>
+					<control type="image"><top>frame_$PARAM[size]</top><bottom>frame_$PARAM[size]</bottom><left>0</left><width>frame_$PARAM[size]</width><texture colordiffuse="$VAR[ColorAccent]">$VAR[FocusFrameAlways$PARAM[size]_v]</texture></control>
+					<control type="image"><top>frame_$PARAM[size]</top><bottom>frame_$PARAM[size]</bottom><right>0</right><width>frame_$PARAM[size]</width><texture colordiffuse="$VAR[ColorAccent]" flipx="true">$VAR[FocusFrameAlways$PARAM[size]_v]</texture></control>
+				</control>
+			</include>
+			<include content="Majan_FocusLight" condition="$EXP[Frame_$PARAM[size]] + $EXP[IsLight]"><param name="mask" value="$PARAM[mask]"/><param name="visible" value="$PARAM[visible]"/></include>
 		</definition>
 	</include>
 
 	<!-- ========================================================== posters -->
 	<!-- Poster/cover image with corner mask chosen at window load (DESIGN 7.1; changing the
 	     corners setting runs ReloadSkin()). Sits inside a group of the poster size.
-	     params: art (infolabel), mask_round, mask_square, title (fallback label) -->
+	     params: art (infolabel), mask_round, title (fallback label) -->
 	<include name="Majan_Artwork">
 		<param name="art">$INFO[ListItem.Art(poster)]</param>
 		<param name="mask_round">px/pic_poster_m_wxposter_m_h.png</param>
-		<param name="mask_square">masks/poster_square.png</param>
 		<param name="title">$INFO[ListItem.Label]</param>
 		<definition>
 			<!-- fallback: raised block + title, covered by the artwork when it loads -->
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture colordiffuse="bg_raised">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture diffuse="$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture diffuse="smooth/$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="Majan_Fill"><param name="mask" value="$PARAM[mask_round]"/></include>
 			<control type="label">
 				<left>12</left>
 				<right>12</right>
@@ -271,33 +267,7 @@
 				<textcolor>text_secondary</textcolor>
 				<label>$PARAM[title]</label>
 			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="$PARAM[mask_round]">$PARAM[art]</texture>
-				<visible>Skin.HasSetting(majan.roundedcorners) + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="smooth/$PARAM[mask_round]">$PARAM[art]</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio>scale</aspectratio>
-				<texture background="true">$PARAM[art]</texture>
-				<visible>!Skin.HasSetting(majan.roundedcorners)</visible>
-			</control>
+			<include content="VidView_ArtImage"><param name="art" value="$PARAM[art]"/><param name="mask" value="$PARAM[mask_round]"/></include>
 		</definition>
 	</include>
 
@@ -308,54 +278,60 @@
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
-			<control type="image">
-				<right>0</right>
-				<top>0</top>
-				<width>24</width>
-				<height>24</height>
-				<texture colordiffuse="bg">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<right>4</right>
-				<top>4</top>
-				<width>24</width>
-				<height>24</height>
-				<texture colordiffuse="scrim_tab">px/rect_round4_24x24.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<right>8</right>
-				<top>8</top>
-				<width>24</width>
-				<height>24</height>
-				<texture colordiffuse="scrim_tab">smooth/px/rect_round4_24x24.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<right>4</right>
-				<top>4</top>
-				<width>16</width>
-				<height>16</height>
-				<texture colordiffuse="text_primary">markers/check.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<right>8</right>
-				<top>8</top>
-				<width>16</width>
-				<height>16</height>
-				<texture colordiffuse="text_primary">markers/check.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<right>12</right>
-				<top>12</top>
-				<width>16</width>
-				<height>16</height>
-				<texture colordiffuse="text_primary">markers/check.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="When" condition="!$EXP[IsRounded]">
+				<control type="image">
+					<right>0</right>
+					<top>0</top>
+					<width>24</width>
+					<height>24</height>
+					<texture colordiffuse="bg">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<right>4</right>
+					<top>4</top>
+					<width>24</width>
+					<height>24</height>
+					<texture colordiffuse="scrim_tab">px/rect_round4_24x24.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<right>8</right>
+					<top>8</top>
+					<width>24</width>
+					<height>24</height>
+					<texture colordiffuse="scrim_tab">smooth/px/rect_round4_24x24.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="!$EXP[IsRounded]">
+				<control type="image">
+					<right>4</right>
+					<top>4</top>
+					<width>16</width>
+					<height>16</height>
+					<texture colordiffuse="text_primary">markers/check.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<right>8</right>
+					<top>8</top>
+					<width>16</width>
+					<height>16</height>
+					<texture colordiffuse="text_primary">markers/check.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<right>12</right>
+					<top>12</top>
+					<width>16</width>
+					<height>16</height>
+					<texture colordiffuse="text_primary">markers/check.png</texture>
+				</control>
+			</include>
 			</control>
 		</definition>
 	</include>
@@ -363,60 +339,65 @@
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
-			<control type="image">
-				<right>0</right>
-				<top>0</top>
-				<width>12</width>
-				<height>12</height>
-				<texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<right>4</right>
-				<top>4</top>
-				<width>12</width>
-				<height>12</height>
-				<texture colordiffuse="$VAR[ColorAccent]">px/rect_round4_12x12.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<right>12</right>
-				<top>12</top>
-				<width>16</width>
-				<height>16</height>
-				<texture colordiffuse="$VAR[ColorAccent]">smooth/px/rect_round4_16x16.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="When" condition="!$EXP[IsRounded]">
+				<control type="image">
+					<right>0</right>
+					<top>0</top>
+					<width>12</width>
+					<height>12</height>
+					<texture colordiffuse="$VAR[ColorAccent]">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<right>4</right>
+					<top>4</top>
+					<width>12</width>
+					<height>12</height>
+					<texture colordiffuse="$VAR[ColorAccent]">px/rect_round4_12x12.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<right>12</right>
+					<top>12</top>
+					<width>16</width>
+					<height>16</height>
+					<texture colordiffuse="$VAR[ColorAccent]">smooth/px/rect_round4_16x16.png</texture>
+				</control>
+			</include>
 			</control>
 		</definition>
 	</include>
 	<!-- a film's or an episode's. On a card that grows they stand outside what is zoomed, and move with its corner -->
 	<include name="Majan_CornerMarks">
-		<include content="Majan_MarkUnwatched"><param name="visible" value="$EXP[ShowUnwatchedMarkers] + $EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched]"/></include>
-		<include content="Majan_MarkWatched"><param name="visible" value="$EXP[ShowWatchedMarkers] + $EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]"/></include>
+		<include content="Majan_MarkUnwatched" condition="$EXP[ShowUnwatchedMarkers]"><param name="visible" value="$EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched]"/></include>
+		<include content="Majan_MarkWatched" condition="$EXP[ShowWatchedMarkers]"><param name="visible" value="$EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]"/></include>
 	</include>
 	<include name="Majan_ProgressMark">
 		<!-- in progress: accent bar on the bottom edge -->
-		<control type="progress">
-			<left>0</left>
-			<right>0</right>
-			<bottom>0</bottom>
-			<height>progress_h</height>
-			<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-			<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-			<info>ListItem.PercentPlayed</info>
-			<visible>[ListItem.IsResumable] + !$EXP[IsSmooth]</visible>
-		</control>
-		<control type="progress">
-			<left>16</left>
-			<right>16</right>
-			<bottom>12</bottom>
-			<height>progress_h</height>
-			<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
-			<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
-			<info>ListItem.PercentPlayed</info>
-			<visible>[ListItem.IsResumable] + $EXP[IsSmooth]</visible>
-		</control>
+		<include content="Majan_ProgressLine"><param name="info" value="ListItem.PercentPlayed"/><param name="visible" value="ListItem.IsResumable"/></include>
+	</include>
+	<!-- the line that shows how far something was watched, on the picture's bottom edge; Smooth: clear of its corners. params: info, visible -->
+	<include name="Majan_ProgressLine">
+		<definition>
+			<include content="Majan_ProgressLineAt" condition="!$EXP[IsSmooth]"><param name="side" value="0"/><param name="foot" value="0"/><param name="info" value="$PARAM[info]"/><param name="visible" value="$PARAM[visible]"/></include>
+			<include content="Majan_ProgressLineAt" condition="$EXP[IsSmooth]"><param name="side" value="16"/><param name="foot" value="12"/><param name="info" value="$PARAM[info]"/><param name="visible" value="$PARAM[visible]"/></include>
+		</definition>
+	</include>
+	<include name="Majan_ProgressLineAt">
+		<definition>
+			<control type="progress">
+				<left>$PARAM[side]</left>
+				<right>$PARAM[side]</right>
+				<bottom>$PARAM[foot]</bottom>
+				<height>progress_h</height>
+				<texturebg colordiffuse="scrim_track">common/white.png</texturebg>
+				<midtexture colordiffuse="$VAR[ColorAccent]">common/white.png</midtexture>
+				<info>$PARAM[info]</info>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
 	</include>
 
 	<!-- ========================================================== buttons -->

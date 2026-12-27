@@ -22,8 +22,6 @@
 	     The panel is padded 14 px on every side of each cell so the focus frame (+7) and the
 	     5 % zoom (+6) are not clipped by the container. -->
 	<constant name="music_tile">219</constant>
-	<constant name="music_cell_w">251</constant>          <!-- 219 + 32 -->
-	<constant name="music_cell_h">310</constant>          <!-- 219 + 12 + 25 + 3 + 21 + 30 -->
 	<constant name="music_pad">14</constant>
 	<constant name="music_grid_left">82</constant>        <!-- 96 - 14 -->
 	<constant name="music_grid_top">146</constant>        <!-- 160 - 14 -->
@@ -33,7 +31,6 @@
 	     Item content is offset (20, 130) inside the container so the focused item's soft shadow,
 	     zoom and frame fit; the container's left edge (76) hides the item before slot 1. -->
 	<constant name="music_big">380</constant>
-	<constant name="music_big_pitch">408</constant>       <!-- 380 + 28 -->
 	<constant name="music_big_left">76</constant>
 	<constant name="music_big_top">100</constant>
 	<constant name="music_big_w">1844</constant>
@@ -58,15 +55,6 @@
 	<!-- Now-playing bar (DESIGN 7.9) -->
 	<constant name="music_np_top">984</constant>
 	<constant name="music_np_h">96</constant>
-	<!-- Now playing window / OSD (OSD.dc.html geometry) -->
-	<constant name="music_np_cover">560</constant>
-	<constant name="music_np_text_x">720</constant>
-	<constant name="music_np_text_w">1104</constant>
-	<constant name="music_progress_y">806</constant>
-	<constant name="music_osd_y">900</constant>
-	<constant name="music_osd_btn">72</constant>
-	<constant name="music_osd_btn_f">88</constant>
-	<constant name="music_osd_y_f">892</constant>
 
 	<!-- ========================================================== expressions -->
 	<expression name="Music_IsPlaying">Player.HasAudio</expression>

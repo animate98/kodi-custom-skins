@@ -139,7 +139,7 @@ def view_all_card(left, top, w, h, font, focused):
 
 
 def row(i):
-    title, action, _ = ROWS[i]
+    title = ROWS[i][0]
     tags = nav_up(i) + nav_down(i)
     return f"""\t\t<!-- {i}: {X(title)} -->
 \t\t<control type="fixedlist" id="{rid(i)}">
@@ -200,31 +200,9 @@ def row(i):
 
 
 def names():
-    """Top right: previous (faded), current, next (faded) list names."""
-    def var(name, pick):
-        vals = [f'\t\t<value condition="{cur_is(i)}">{X(pick(i))}</value>' for i in range(N) if pick(i) is not None]
-        return f'\t<variable name="{name}">\n' + "\n".join(vals) + "\n\t</variable>"
-    cur = var("PovRows_Cur", lambda i: ROWS[i][0])
-    # previous / next name where Up / Down really go: an empty may-be-empty row is skipped
-    pv, nx = [], []
-    for i in range(N):
-        if i == 0:
-            pv.append(f'\t\t<value condition="{cur_is(0)}">The exhibition</value>')
-        else:
-            j = i - 1
-            if ROWS[j][2]:
-                alt = ROWS[j - 1][0] if j > 0 else "The exhibition"
-                pv.append(f'\t\t<value condition="{cur_is(i)} + {loaded(j)}">{X(ROWS[j][0])}</value>')
-                pv.append(f'\t\t<value condition="{cur_is(i)}">{X(alt)}</value>')
-            else:
-                pv.append(f'\t\t<value condition="{cur_is(i)}">{X(ROWS[j][0])}</value>')
-        if i < N - 1:
-            j = i + 1
-            cond = f"{cur_is(i)} + {loaded(j)}" if ROWS[j][2] else cur_is(i)
-            nx.append(f'\t\t<value condition="{cond}">{X(ROWS[j][0])}</value>')
-    prev = '\t<variable name="PovRows_Prev">\n' + "\n".join(pv) + "\n\t</variable>"
-    nxt = '\t<variable name="PovRows_Next">\n' + "\n".join(nx) + "\n\t</variable>"
-    return "\n".join((prev, cur, nxt))
+    """The current list's name."""
+    return ('\t<variable name="PovRows_Cur">\n'
+            + "".join(f'\t\t<value condition="{cur_is(i)}">{X(ROWS[i][0])}</value>\n' for i in range(N)) + "\t</variable>")
 
 
 WHEEL_X, WHEEL_Y, WHEEL_W = 1080, 184, 720   # the current name's box: right edge at 1800, centre y 212

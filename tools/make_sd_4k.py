@@ -195,26 +195,6 @@ def redraw(rel, im, k):
     return None
 
 
-def nine_slice(im, w, h, border):
-    """Kodi's border drawing at 1x: corners as they are, edges stretched, centre stretched"""
-    l, t, r, b = border
-    W, H = im.size
-    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    xs = [(0, l, 0, l), (l, W - r, l, w - r), (W - r, W, w - r, w)]
-    ys = [(0, t, 0, t), (t, H - b, t, h - b), (H - b, H, h - b, h)]
-    for sx0, sx1, dx0, dx1 in xs:
-        for sy0, sy1, dy0, dy1 in ys:
-            if sx1 <= sx0 or sy1 <= sy0 or dx1 <= dx0 or dy1 <= dy0:
-                continue
-            out.paste(im.crop((sx0, sy0, sx1, sy1)).resize((dx1 - dx0, dy1 - dy0), Image.BICUBIC), (dx0, dy0))
-    return out
-
-
-def parse_border(s):
-    v = [int(x) for x in s.split(",")]
-    return (v[0],) * 4 if len(v) == 1 else tuple(v)
-
-
 CONTROL = re.compile(r'<control type="(?:image|button|radiobutton|togglebutton|progress)"(?:(?!</control>).)*?</control>', re.S)
 TEX = re.compile(r'<(texture\w*)([^>]*)>([^<$]*\.png)</\1>')
 
@@ -649,15 +629,12 @@ def corner_kits(files):
     print(f"big panels drawn from corner kits: {n} new; {len(made)} corner pieces")
 
 
-def prune_per_size(files):
-    """per-size and 2x textures nothing points at any more (a kit took over, a size changed) - generated, so gone"""
+def list_unused(files):
+    """per-size and 2x textures nothing seems to point at any more: only listed, never deleted here"""
     text = "".join(f.read_text() for f in files)
-    gone = 0
     for p in (MEDIA / "sd").glob("*.png"):
         if re.search(r"_\d+x\d+_2x\.png$|^kit_r", p.name) and f"sd/{p.name}" not in text:
-            p.unlink()
-            gone += 1
-    print(f"unused generated textures removed: {gone}")
+            print("  looks unused:", p.relative_to(MEDIA))
 
 
 def main():
@@ -734,7 +711,7 @@ def main():
             r = min(w, h) / 2
         rrect(w, h, r, stroke, 2).save(MEDIA / out)
     print(f"per-size textures: {len(made)}")
-    prune_per_size(files)
+    list_unused(files)
     soft_report({f: f.read_text() for f in files})
 
 

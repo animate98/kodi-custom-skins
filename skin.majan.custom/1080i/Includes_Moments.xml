@@ -43,14 +43,6 @@
 			</control>
 		</definition>
 	</include>
-	<!-- a poster in every corner style, as large as the group it is in -->
-	<include name="Moments_Face">
-		<definition>
-			<control type="image"><left>0</left><top>0</top><right>0</right><bottom>0</bottom><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="$PARAM[mask]">$PARAM[art]</texture><visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible></control>
-			<control type="image"><left>0</left><top>0</top><right>0</right><bottom>0</bottom><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="smooth/$PARAM[mask]">$PARAM[art]</texture><visible>$EXP[IsSmooth]</visible></control>
-			<control type="image"><left>0</left><top>0</top><right>0</right><bottom>0</bottom><aspectratio>scale</aspectratio><texture background="true">$PARAM[art]</texture><visible>!$EXP[IsRounded]</visible></control>
-		</definition>
-	</include>
 	<!-- the page's own coming and going (Anim_WindowOpenClose), but while a poster travels. params: open, close, wait -->
 	<include name="Moments_Window">
 		<param name="wait">360</param>
@@ -87,7 +79,7 @@
 					<animation effect="slide" start="0,0" end="1344,0" time="0" condition="String.IsEqual(Window(Home).Property(mj.fly),h7)">Conditional</animation>
 					<animation effect="slide" start="0,0" end="1536,0" time="0" condition="String.IsEqual(Window(Home).Property(mj.fly),h8)">Conditional</animation>
 					<animation effect="slide" start="0,0" end="1728,0" time="0" condition="String.IsEqual(Window(Home).Property(mj.fly),h9)">Conditional</animation>
-					<include content="Moments_Face"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_184x276.png"/></include>
+					<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_184x276.png"/></include>
 				</control>
 				<control type="group">
 					<left>320</left><top>454</top><width>156</width><height>234</height>
@@ -101,7 +93,7 @@
 					<animation effect="slide" start="0,0" end="1148,0" time="0" condition="String.IsEqual(Window(Home).Property(mj.fly),r7)">Conditional</animation>
 					<animation effect="slide" start="0,0" end="1312,0" time="0" condition="String.IsEqual(Window(Home).Property(mj.fly),r8)">Conditional</animation>
 					<animation effect="slide" start="0,0" end="1476,0" time="0" condition="String.IsEqual(Window(Home).Property(mj.fly),r9)">Conditional</animation>
-					<include content="Moments_Face"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_156x234.png"/></include>
+					<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_156x234.png"/></include>
 				</control>
 			</control>
 		</definition>
@@ -156,20 +148,20 @@
 				<width>184</width><height>276</height>
 				<visible>$PARAM[mine] + String.StartsWith(Window(Home).Property(mj.fly),h)</visible>
 				<animation effect="zoom" start="100" end="282.609,282.609" center="0,0" time="0" condition="true">Conditional</animation>
-				<include content="Moments_Face"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_184x276.png"/></include>
+				<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_184x276.png"/></include>
 				<control type="group">
 					<include content="Moments_Turn"><param name="away" value="$PARAM[away]"/></include>
-					<include content="Moments_Face"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_520x780.png"/></include>
+					<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_520x780.png"/></include>
 				</control>
 			</control>
 			<control type="group">
 				<width>156</width><height>234</height>
 				<visible>$PARAM[mine] + String.StartsWith(Window(Home).Property(mj.fly),r)</visible>
 				<animation effect="zoom" start="100" end="333.333,333.333" center="0,0" time="0" condition="true">Conditional</animation>
-				<include content="Moments_Face"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_156x234.png"/></include>
+				<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_156x234.png"/></include>
 				<control type="group">
 					<include content="Moments_Turn"><param name="away" value="$PARAM[away]"/></include>
-					<include content="Moments_Face"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_520x780.png"/></include>
+					<include content="VidView_ArtImage"><param name="art" value="$INFO[Window(Home).Property(mj.fly.art)]"/><param name="mask" value="px/pic_520x780.png"/></include>
 				</control>
 			</control>
 		</definition>

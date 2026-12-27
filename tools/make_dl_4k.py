@@ -581,6 +581,7 @@ class Skin:
                 given.update({p.get("name"): sub(p.get("value") if p.get("value") is not None else p.text) for p in e.findall("param")})
                 body = d.find("definition")
                 self.walk(d if body is None else body, given, out, where, depth + 1)
+                self.walk([k for k in e if k.tag != "param"], params, out, where, depth)       # what stands inside it (<nested/>)
             else:
                 if "texture" in e.tag:
                     for t in (sub(e.text), sub(e.get("diffuse"))):
@@ -636,10 +637,8 @@ def draw(skin):
             png(MEDIA / rel, w * 2, rrect(w * 2, h * 2, r * 2, stroke and stroke * 2))
         if not (MEDIA / rel).exists():
             bad.append((rel, sorted(where)[:3]))
-    gone = [p for p in (MEDIA / "daylight/px").glob("*.png") if p not in made]
-    for p in gone:
-        p.unlink()
-    return len(made), len(gone), bad
+    unused = [p for p in (MEDIA / "daylight/px").glob("*.png") if p not in made]
+    return len(made), unused, bad
 
 
 def main():
@@ -674,9 +673,11 @@ def main():
             (XML / f).write_text(s)
     fixed_pictures()
     panels()
-    made, gone, bad = draw(Skin())
+    made, unused, bad = draw(Skin())
     print(f"changed now: {images} shapes at 2x, {buttons} buttons sized, {chips} rows of text pills; {fonts} 2x fonts")
-    print(f"{made} button sizes drawn, {gone} no longer used removed")
+    print(f"{made} button sizes drawn, {len(unused)} look unused (kept)")
+    for p in unused:
+        print("  looks unused:", p.relative_to(MEDIA))
     for x in sorted(set(left)):
         print("  still 1x:", x)
     for rel, where in bad:

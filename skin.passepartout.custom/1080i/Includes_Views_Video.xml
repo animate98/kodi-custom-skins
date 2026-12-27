@@ -25,11 +25,9 @@
 	<expression name="VidView_IsTVRoot">Container.Content(tvshows) + String.StartsWith(Container.FolderPath,videodb://tvshows/titles)</expression>
 	<expression name="VidView_IsInProgressTV">String.StartsWith(Container.FolderPath,videodb://inprogresstvshows)</expression>
 	<expression name="VidView_IsLibraryVideo">Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(musicvideos)</expression>
-	<expression name="VidView_IsTVType">String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)</expression>
 	<!-- genre / year / people / studio / country / tag nodes (0.9.18: the wall and the print room take them) -->
 	<expression name="VidView_IsNameNode">Container.Content(genres) | Container.Content(years) | Container.Content(actors) | Container.Content(directors) | Container.Content(studios) | Container.Content(countries) | Container.Content(tags)</expression>
 	<expression name="VidView_HasOwnThumb">!String.IsEmpty(ListItem.Art(thumb)) + !String.StartsWith(ListItem.Art(thumb),Default) + !String.Contains(ListItem.Art(thumb),/Default)</expression>
-	<expression name="VidView_HangView">Control.IsVisible(500) | Control.IsVisible(502) | Control.IsVisible(503)</expression>
 
 	<!-- ================================================================== header -->
 	<variable name="VidView_Section">

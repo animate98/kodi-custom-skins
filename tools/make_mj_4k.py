@@ -29,7 +29,7 @@ d.XML = XML
 
 # name: (margin, corner radius, stroke or None for filled, border) - upstream's _src/make_textures.py
 SHAPES = {"common/rect_square": (0, 0, None, 10), "common/rect_round8": (0, 8, None, 10),
-          "common/rect_round4": (0, 4, None, 10), "common/rect_outline_1_round4": (0, 4, 1, 10), "common/pic": (0, 8, None, 10),
+          "common/rect_outline_1_pic": (0, 8, 1, 10), "common/rect_round4": (0, 4, None, 10), "common/rect_outline_1_round4": (0, 4, 1, 10), "common/pic": (0, 8, None, 10),
           "common/rect_outline_1": (0, 0, 1, 10), "common/rect_outline_1_round8": (0, 8, 1, 10),
           "focus/outline_2": (1, 0, 2, 16), "focus/outline_3": (0, 0, 3, 16), "focus/inset_3_gap": (3, 0, 2, 16),
           "focus/outline_2_round": (1, 14, 2, 16), "focus/outline_3_round": (0, 15, 3, 16)}
@@ -248,10 +248,8 @@ def pictures(skin):
             d.png(out, b * 2 + 16, draw(b * 2 + 16, b * 2 + 16, margin, r, stroke))
         if not out.exists():
             bad.append((rel, sorted(where)[:3]))
-    gone = [p for folder in ("px", "smooth") for p in (MEDIA / folder).rglob("*.png") if p not in made]
-    for p in gone:
-        p.unlink()
-    return len(made), len(gone), bad
+    unused = [p for folder in ("px", "smooth") for p in (MEDIA / folder).rglob("*.png") if p not in made]
+    return len(made), unused, bad
 
 
 def smooth(rel, out, skin):
@@ -281,7 +279,7 @@ def smooth(rel, out, skin):
         d.png(out, w, mc.rrect(w, h, mc.picture(w // 2, h // 2) * 2, mc.SOFT))
         return True
     shape = next(k for k in sorted(mc.SIZED, key=len, reverse=True) if rel.startswith(f"px/{k}_"))
-    d.png(out, w, drawn(w, h, margin, mc.SIZED[shape] * 2, mc.EASE, stroke))
+    d.png(out, w, drawn(w, h, margin, mc.SIZED[shape] * 2, mc.SOFT if shape.endswith("_pic") else mc.EASE, stroke))
     return True
 
 
@@ -333,8 +331,10 @@ def main():
         ET.fromstring(s.encode())
         if s != before[f]:
             (XML / f).write_text(s)
-    made, gone, bad = pictures(d.Skin())
-    print(f"changed now: {n_i} images, {n_b} buttons, {rows} rows of flags; {fonts} 2x fonts; {made} textures drawn, {gone} removed")
+    made, unused, bad = pictures(d.Skin())
+    print(f"changed now: {n_i} images, {n_b} buttons, {rows} rows of flags; {fonts} 2x fonts; {made} textures drawn, {len(unused)} look unused (kept)")
+    for p in unused:
+        print("  looks unused:", p.relative_to(MEDIA))
     for x in sorted(set(left)):
         print("  still 1x:", x)
     for f, s in texts.items():

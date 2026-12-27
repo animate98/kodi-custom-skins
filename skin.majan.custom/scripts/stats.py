@@ -189,7 +189,7 @@ def main():
     mon = xbmc.Monitor()
     hist = []
     last = None          # (time, decoder total KB, net bytes, cpu total, cpu idle)
-    peak = total_kb = 0.0
+    peak = 0.0
     net0 = None
     tick = 0
     closed_since = None
@@ -220,7 +220,6 @@ def main():
                 hist.append(live)
                 hist = hist[-BARS:]
                 peak = max(peak, live)
-                total_kb += dkb
             prop("vbr", "paused" if paused else mbps(live))
             prop("vbr.unit", "" if paused else "Mb/s")
             if hist:

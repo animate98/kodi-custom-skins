@@ -14,6 +14,8 @@ Routes (grid.py), loaded one after another by the page (each marks Window(Home).
 """
 import colorsys
 import datetime
+import html
+import io
 import json
 import os
 import urllib.request
@@ -73,7 +75,6 @@ def tint(tmdb, backdrop_path):
     if rgb is None and backdrop_path:
         try:
             from PIL import Image
-            import io
             with urllib.request.urlopen(f"{IMG}w300{backdrop_path}", timeout=10) as r:
                 rgb = list(_pick(Image.open(io.BytesIO(r.read()))))
             cache[str(tmdb)] = rgb
@@ -143,7 +144,6 @@ def next_up(tmdb, imdb, data, lang):
         if prog.get("completed") and prog.get("completed") >= (prog.get("aired") or 1):
             return ("Watch again",) + start[1:]
     except Exception as e:
-        import xbmc
         xbmc.log(f"Grid helper: series page, no Trakt progress ({e})", xbmc.LOGWARNING)
     return start
 
@@ -160,7 +160,6 @@ def _years(data):
 
 def _language(code):
     try:
-        import xbmc
         return xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code.upper()
     except Exception:
         return code.upper()
@@ -269,7 +268,6 @@ def episodes(handle, params, add_items):
         for n, (_u, li, _f) in enumerate(items):
             if str(li.getVideoInfoTag().getEpisode()) == str(params.get("nexte")):
                 place = n
-    import html
     from hub import minutes_left, pill_width
     for _u, li, _f in items:
         tag = li.getVideoInfoTag()

@@ -1257,12 +1257,23 @@
 						<param name="art" value="$INFO[Container(9590).ListItemAbsolute(0).Art(poster)]"/>
 						<param name="title" value="$INFO[Container(9590).ListItemAbsolute(0).Label]"/>
 					</include>
-					<include content="Majan_FocusFrame"><param name="mask" value="px/pic_120x180.png"/></include>
+					<!-- (all of them, not Majan_FocusFrame: the setting changes while this shows; each in a group of its own, or it would fade) -->
+					<control type="group">
+						<include content="Majan_FocusLine"><param name="visible" value="true"/></include>
+					</control>
+					<control type="group">
+						<visible>$EXP[FocusOutlineOff] + $EXP[ReduceMotion]</visible>
+						<include content="Majan_FocusLineKept"><param name="visible" value="true"/></include>
+					</control>
+					<control type="group">
+						<visible>$EXP[IsLight]</visible>
+						<include content="Majan_FocusLight"><param name="mask" value="px/pic_120x180.png"/></include>
+					</control>
 					<include content="Majan_MarkUnwatched"><param name="visible" value="$EXP[ShowUnwatchedMarkers]"/></include>
 				</control>
 				<!-- second poster: watched tab; darker with "Dim the others" -->
 				<control type="group">
-					<include content="Dim_Beside"><param name="when" value="true"/></include>
+					<include content="Dim_BesideLive"><param name="when" value="true"/></include>
 					<left>176</left>
 					<top>60</top>
 					<width>96</width>

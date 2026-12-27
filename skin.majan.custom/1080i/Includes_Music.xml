@@ -274,30 +274,7 @@
 			<right>0</right>
 			<bottom>0</bottom>
 			<visible>!ListItem.IsParentFolder</visible>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture colordiffuse="bg_raised">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture diffuse="$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture diffuse="smooth/$PARAM[mask_round]" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="Majan_Fill"><param name="mask" value="$PARAM[mask_round]"/></include>
 			<control type="textbox">
 				<left>16</left>
 				<top>14</top>
@@ -307,36 +284,7 @@
 				<textcolor>text_tertiary</textcolor>
 				<label>$PARAM[title]</label>
 			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<fadetime>$PARAM[fadetime]</fadetime>
-				<texture background="true" diffuse="$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-				<visible>Skin.HasSetting(majan.roundedcorners) + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<fadetime>$PARAM[fadetime]</fadetime>
-				<texture background="true" diffuse="smooth/$PARAM[mask_round]" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<aspectratio>scale</aspectratio>
-				<fadetime>$PARAM[fadetime]</fadetime>
-				<texture background="true" colordiffuse="$PARAM[diffuse]">$PARAM[art]</texture>
-				<visible>!Skin.HasSetting(majan.roundedcorners)</visible>
-			</control>
+			<include content="VidView_ArtImage"><param name="art" value="$PARAM[art]"/><param name="mask" value="$PARAM[mask_round]"/><param name="color" value="$PARAM[diffuse]"/><param name="fade" value="$PARAM[fadetime]"/></include>
 			</control>
 		</definition>
 	</include>
@@ -404,33 +352,36 @@
 				<width>music_big</width>
 				<height>music_big</height>
 				<visible>Control.IsVisible(505) + !String.IsEmpty(Container(505).ListItemNoWrap($PARAM[offset]).Label)</visible>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<include>Music_Anim_BackdropFade</include>
-					<texture diffuse="px/pic_music_bigxmusic_big.png">$PARAM[tex]</texture>
-					<visible>Skin.HasSetting(majan.roundedcorners) + !$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<include>Music_Anim_BackdropFade</include>
-					<texture diffuse="smooth/px/pic_music_bigxmusic_big.png">$PARAM[tex]</texture>
-					<visible>$EXP[IsSmooth]</visible>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<right>0</right>
-					<bottom>0</bottom>
-					<include>Music_Anim_BackdropFade</include>
-					<texture>$PARAM[tex]</texture>
-					<visible>!Skin.HasSetting(majan.roundedcorners)</visible>
-				</control>
+				<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<right>0</right>
+						<bottom>0</bottom>
+						<include>Music_Anim_BackdropFade</include>
+						<texture diffuse="px/pic_music_bigxmusic_big.png">$PARAM[tex]</texture>
+					</control>
+				</include>
+				<include content="When" condition="$EXP[IsSmooth]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<right>0</right>
+						<bottom>0</bottom>
+						<include>Music_Anim_BackdropFade</include>
+						<texture diffuse="smooth/px/pic_music_bigxmusic_big.png">$PARAM[tex]</texture>
+					</control>
+				</include>
+				<include content="When" condition="!$EXP[IsRounded]">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<right>0</right>
+						<bottom>0</bottom>
+						<include>Music_Anim_BackdropFade</include>
+						<texture>$PARAM[tex]</texture>
+					</control>
+				</include>
 			</control>
 		</definition>
 	</include>

@@ -16,15 +16,8 @@
 	<!-- ============================================================= constants -->
 	<constant name="osd_box">72</constant>
 	<constant name="osd_box_f">88</constant>              <!-- osd_box + 16: button row height incl. focus-frame room -->                <!-- transport box (OSD.dc.html) -->
-	<constant name="osd_box_gap">14</constant>
 	<constant name="osd_box_icon">28</constant>
 	<constant name="osd_box_icon_pos">22</constant>       <!-- (72 - 28) / 2 -->
-	<constant name="osd_title_top">652</constant>         <!-- OSD title block -->
-	<constant name="osd_track_top">806</constant>         <!-- OSD progress track -->
-	<constant name="osd_buttons_top">900</constant>       <!-- OSD control row -->
-	<constant name="osd_bubble_w">120</constant>
-	<constant name="osd_bubble_h">30</constant>
-	<constant name="osd_bubble_left">36</constant>        <!-- page margin - half the bubble -->
 
 	<!-- =========================================================== expressions -->
 	<!-- A playback dialog covers the OSD: hide the OSD chrome underneath (Tracks/AVSettings/
@@ -33,10 +26,7 @@
 	<!-- The seek bar steps aside for the OSD / info (they draw their own progress) and for dialogs.
 	     Process info keeps the bar (it sits top-left, the bar bottom). -->
 	<expression name="OSD_SeekBarHidden">Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo) | Window.IsVisible(sliderdialog) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdcmssettings) | Window.IsVisible(videobookmarks) | Window.IsVisible(selectdialog) | Window.IsVisible(subtitlesearch) | Window.IsVisible(movieinformation)</expression>
-	<expression name="OSD_HasChapters">Integer.IsGreater(Player.ChapterCount,1)</expression>
 	<expression name="OSD_HasPrevNext">Integer.IsGreater(Player.ChapterCount,1) | Integer.IsGreater(Playlist.Length(video),1) | Player.HasSceneMarkers</expression>
-	<expression name="OSD_SeekActive">Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</expression>
-	<expression name="OSD_HasNext">!String.IsEmpty(VideoPlayer.offset(1).Title) + Window.IsActive(fullscreenvideo)</expression>
 	<expression name="OSD_OffsetBarBottom">String.IsEqual(Skin.String(passepartout.offsetbar),bottom)</expression>
 
 	<!-- ============================================================= variables -->

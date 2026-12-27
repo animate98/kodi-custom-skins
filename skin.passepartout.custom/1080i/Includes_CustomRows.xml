@@ -14,27 +14,7 @@
 	<expression name="CustomRow2On">Integer.IsGreater(Container(9882).NumItems,0)</expression>
 	<expression name="CustomRow3On">Integer.IsGreater(Container(9883).NumItems,0)</expression>
 	<expression name="CustomRowsFocus">Control.HasFocus(9881) | Control.HasFocus(9882) | Control.HasFocus(9883)</expression>
-	<expression name="CustomRowsAnyOn">Integer.IsGreater(Container(9881).NumItems,0) | Integer.IsGreater(Container(9882).NumItems,0) | Integer.IsGreater(Container(9883).NumItems,0)</expression>
 
-	<!-- folder target of row n: what the picker stored, else a guess from the path -->
-	<variable name="CustomRow_Target1">
-		<value condition="!String.IsEmpty(Skin.String(CustomRow.1.Target))">$INFO[Skin.String(CustomRow.1.Target)]</value>
-		<value condition="String.StartsWith(Skin.String(CustomRow.1.Path),musicdb://) | String.StartsWith(Skin.String(CustomRow.1.Path),library://music/) | String.StartsWith(Skin.String(CustomRow.1.Path),plugin://plugin.audio.) | String.StartsWith(Skin.String(CustomRow.1.Path),special://musicplaylists/) | String.Contains(Skin.String(CustomRow.1.Path),/playlists/music/)">music</value>
-		<value condition="String.StartsWith(Skin.String(CustomRow.1.Path),plugin://plugin.program.) | String.StartsWith(Skin.String(CustomRow.1.Path),plugin://script.)">programs</value>
-		<value>videos</value>
-	</variable>
-	<variable name="CustomRow_Target2">
-		<value condition="!String.IsEmpty(Skin.String(CustomRow.2.Target))">$INFO[Skin.String(CustomRow.2.Target)]</value>
-		<value condition="String.StartsWith(Skin.String(CustomRow.2.Path),musicdb://) | String.StartsWith(Skin.String(CustomRow.2.Path),library://music/) | String.StartsWith(Skin.String(CustomRow.2.Path),plugin://plugin.audio.) | String.StartsWith(Skin.String(CustomRow.2.Path),special://musicplaylists/) | String.Contains(Skin.String(CustomRow.2.Path),/playlists/music/)">music</value>
-		<value condition="String.StartsWith(Skin.String(CustomRow.2.Path),plugin://plugin.program.) | String.StartsWith(Skin.String(CustomRow.2.Path),plugin://script.)">programs</value>
-		<value>videos</value>
-	</variable>
-	<variable name="CustomRow_Target3">
-		<value condition="!String.IsEmpty(Skin.String(CustomRow.3.Target))">$INFO[Skin.String(CustomRow.3.Target)]</value>
-		<value condition="String.StartsWith(Skin.String(CustomRow.3.Path),musicdb://) | String.StartsWith(Skin.String(CustomRow.3.Path),library://music/) | String.StartsWith(Skin.String(CustomRow.3.Path),plugin://plugin.audio.) | String.StartsWith(Skin.String(CustomRow.3.Path),special://musicplaylists/) | String.Contains(Skin.String(CustomRow.3.Path),/playlists/music/)">music</value>
-		<value condition="String.StartsWith(Skin.String(CustomRow.3.Path),plugin://plugin.program.) | String.StartsWith(Skin.String(CustomRow.3.Path),plugin://script.)">programs</value>
-		<value>videos</value>
-	</variable>
 	<!-- row title on Home: the stored name, else a generic one -->
 	<variable name="CustomRow_Title1">
 		<value condition="!String.IsEmpty(Skin.String(CustomRow.1.Label))">$INFO[Skin.String(CustomRow.1.Label)]</value>
@@ -89,8 +69,6 @@
 		<value condition="!String.IsEmpty(ListItem.DBType) + !String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
 		<value condition="!String.IsEmpty(ListItem.DBType) + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 	</variable>
-	<!-- item is a menu folder (no media type): skins print its label on the card -->
-	<expression name="CustomRow_ItemIsMenu">String.IsEmpty(ListItem.DBType)</expression>
 
 	<!-- favourites offered in the picker: Kodi's own list, labels joined with | (up to 30) -->
 	<variable name="CustomRows_FavList">

@@ -11,17 +11,10 @@
 -->
 <includes>
 	<!-- ================================================================ constants -->
-	<constant name="search_query_y">160</constant>
-	<constant name="search_edit_y">184</constant>
 	<constant name="search_edit_h">80</constant>
 	<constant name="search_poster_w">170</constant>
 	<constant name="search_poster_h">255</constant>
 	<constant name="search_poster_pitch">194</constant>  <!-- gap 20 -->
-	<constant name="search_cover_w">120</constant>
-	<constant name="search_cover_pitch">140</constant>
-	<constant name="search_artist_w">240</constant>
-	<constant name="search_artist_h">56</constant>
-	<constant name="search_artist_pitch">256</constant>
 	<constant name="search_pad">22</constant>             <!-- zoom/lift/frame room inside the list clip rect -->
 	<constant name="search_list_x">108</constant>          <!-- items start at 96 -->
 
@@ -57,12 +50,6 @@
 	</variable>
 	<variable name="Search_PathTV">
 		<value condition="$EXP[Search_HasEncoded] + !Container(9101).IsUpdating">plugin://plugin.video.ppgrid/?mode=sd_search&amp;media=tvshows&amp;query=$INFO[Window(Home).Property(Daylight.Search.Encoded)]</value>
-		<value>special://skin/extras/empty/</value>
-	</variable>
-	<variable name="Search_PathAlbums">
-		<value>special://skin/extras/empty/</value>
-	</variable>
-	<variable name="Search_PathArtists">
 		<value>special://skin/extras/empty/</value>
 	</variable>
 
@@ -193,84 +180,6 @@
 		</definition>
 	</include>
 
-	<!-- Artists row: name tiles (0 of 155 artists have a thumb today, DATA 4.9), thumb when present -->
-	<include name="Search_ArtistRow">
-		<definition>
-			<control type="list" id="$PARAM[id]">
-				<left>104</left>  <!-- 0.9.3: tiles at 120 like the poster rows (was 96); zoom 6 + frame 7 needs 13px+ of clip room (items at 16) -->
-				<top>$PARAM[top]</top>
-				<width>1816</width>
-				<height>100</height>
-				<orientation>horizontal</orientation>
-				<onup>$PARAM[onup]</onup>
-				<ondown>noop</ondown>
-				<onleft>noop</onleft>
-				<onright>noop</onright>
-				<onback>9001</onback>
-				<scrolltime tween="cubic" easing="out">200</scrolltime>
-				<itemlayout width="search_artist_pitch" height="100">
-					<control type="group">
-						<left>16</left>
-						<top>search_pad</top>
-						<width>search_artist_w</width>
-						<height>search_artist_h</height>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>search_artist_w</width>
-							<height>search_artist_h</height>
-							<texture colordiffuse="$VAR[DL_Surface]">daylight/px/pill_56_search_artist_wxsearch_artist_h.png</texture>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>0</top>
-							<width>200</width>
-							<height>search_artist_h</height>
-							<font>ui_22_bold</font>
-							<textcolor>$VAR[DL_Ink2]</textcolor>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-					</control>
-				</itemlayout>
-				<focusedlayout width="search_artist_pitch" height="100">
-					<control type="group">
-						<left>16</left>
-						<top>search_pad</top>
-						<width>search_artist_w</width>
-						<height>search_artist_h</height>
-						<include>Anim_FocusZoom</include>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>search_artist_w</width>
-							<height>search_artist_h</height>
-							<texture colordiffuse="$VAR[DL_Surface]">daylight/px/pill_56_search_artist_wxsearch_artist_h.png</texture>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>0</top>
-							<width>200</width>
-							<height>search_artist_h</height>
-							<font>ui_22_bold</font>
-							<textcolor>$VAR[DL_Ink]</textcolor>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-						<control type="group">
-							<left>-5</left>
-							<top>-5</top>
-							<right>-5</right>
-							<bottom>-5</bottom>
-							<visible>Control.HasFocus($PARAM[id])</visible>
-							<control type="image"><!-- 4k:x2 --><left>0</left><top>0</top><width>200%</width><height>200%</height><animation effect="zoom" start="50" end="50" center="0,0" time="0" condition="true">Conditional</animation>
-								<texture border="66,0,66,0" colordiffuse="$VAR[DL_Accent]">daylight/pill_56_ring_2x.png</texture>
-							</control>
-						</control>
-					</control>
-				</focusedlayout>
-				<content target="music" limit="30">$PARAM[path]</content>
-			</control>
-		</definition>
-	</include>
 
 	<!-- ================================================================ layout -->
 	<!-- Query block: mono kicker, big edit field (opens DialogKeyboard on OK), hairline (accent when focused) -->

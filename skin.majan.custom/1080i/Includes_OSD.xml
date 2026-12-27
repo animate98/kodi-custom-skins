@@ -999,30 +999,33 @@
 	<include name="OSD_BookmarkItem">
 		<param name="label_color">text_secondary</param>
 		<definition>
-			<control type="image">
-				<left>8</left>
-				<top>12</top>
-				<width>320</width>
-				<height>180</height>
-				<texture colordiffuse="bg_raised">common/white.png</texture>
-				<visible>!$EXP[IsRounded]</visible>
-			</control>
-			<control type="image">
-				<left>8</left>
-				<top>12</top>
-				<width>320</width>
-				<height>180</height>
-				<texture diffuse="px/pic_320x180.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsRounded] + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>8</left>
-				<top>12</top>
-				<width>320</width>
-				<height>180</height>
-				<texture diffuse="smooth/px/pic_320x180.png" colordiffuse="bg_raised">common/white.png</texture>
-				<visible>$EXP[IsSmooth]</visible>
-			</control>
+			<include content="When" condition="!$EXP[IsRounded]">
+				<control type="image">
+					<left>8</left>
+					<top>12</top>
+					<width>320</width>
+					<height>180</height>
+					<texture colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsRounded] + !$EXP[IsSmooth]">
+				<control type="image">
+					<left>8</left>
+					<top>12</top>
+					<width>320</width>
+					<height>180</height>
+					<texture diffuse="px/pic_320x180.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<left>8</left>
+					<top>12</top>
+					<width>320</width>
+					<height>180</height>
+					<texture diffuse="smooth/px/pic_320x180.png" colordiffuse="bg_raised">common/white.png</texture>
+				</control>
+			</include>
 			<control type="label">
 				<left>8</left>
 				<top>12</top>
@@ -1034,26 +1037,30 @@
 				<label>$INFO[ListItem.Label2]</label>
 				<visible>String.IsEmpty(ListItem.Art(thumb))</visible>
 			</control>
-			<control type="image">
-				<left>8</left>
-				<top>12</top>
-				<width>320</width>
-				<height>180</height>
-				<aspectratio>scale</aspectratio>
-				<fadetime>120</fadetime>
-				<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
-				<visible>!String.IsEmpty(ListItem.Art(thumb)) + !$EXP[IsSmooth]</visible>
-			</control>
-			<control type="image">
-				<left>8</left>
-				<top>12</top>
-				<width>320</width>
-				<height>180</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<fadetime>120</fadetime>
-				<texture diffuse="smooth/px/pic_320x180.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
-				<visible>!String.IsEmpty(ListItem.Art(thumb)) + $EXP[IsSmooth]</visible>
-			</control>
+			<include content="When" condition="!$EXP[IsSmooth]">
+				<control type="image">
+					<left>8</left>
+					<top>12</top>
+					<width>320</width>
+					<height>180</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>120</fadetime>
+					<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+					<visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+				</control>
+			</include>
+			<include content="When" condition="$EXP[IsSmooth]">
+				<control type="image">
+					<left>8</left>
+					<top>12</top>
+					<width>320</width>
+					<height>180</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<fadetime>120</fadetime>
+					<texture diffuse="smooth/px/pic_320x180.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+					<visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+				</control>
+			</include>
 			<control type="label">
 				<left>8</left>
 				<top>206</top>
