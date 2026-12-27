@@ -251,6 +251,7 @@ def includes(texts):
 	<include name="Dim_Beside">
 		<definition>
 			<animation effect="fadediffuse" start="white" end="{DIM}" time="0" condition="{dim}">Conditional</animation>
+			<include content="Moments_Dim"><param name="when" value="$PARAM[when]"/></include>
 		</definition>
 	</include>
 	<!-- ... and the card that gets or loses the focus, while it grows or shrinks; without the row's focus it is as dark as the others.

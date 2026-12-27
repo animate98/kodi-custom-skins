@@ -275,6 +275,9 @@ def marked(control, typ, tmdb):
     put(f"next.{section(row)}", row)
 
 
+PICK = "Press OK and the row runs, slows down and stops at one of its titles."
+
+
 def finish(row, items):
     """what a row shows of a list: its first titles, then See all"""
     items = list(items)[:ROW]
@@ -285,6 +288,12 @@ def finish(row, items):
         li.setProperties({"terminus": "yes", "open": url})
         whole_list(li, row, url)
         items.append((ME + "mode=noop", li, False))
+        import moments
+        if row != LAST_EPISODES and moments.on():
+            li = xbmcgui.ListItem("Pick one for me")
+            li.setProperties({"terminus": "yes", "pick": "yes", "plotline": PICK})
+            li.getVideoInfoTag().setPlot(PICK)
+            items.append((ME + "mode=noop&pick=1", li, False))
     return items
 
 

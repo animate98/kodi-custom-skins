@@ -77,6 +77,19 @@ def has(cid):
     return f"Integer.IsGreater(Container({cid}).NumItems,0)"
 
 
+def flies(prop, on):
+    """the poster travels from and to its row on Home (make_mj_moments.py): this page is that title's, and its poster in its place"""
+    mine = f"!String.IsEmpty({HP}(mj.fly)) + String.IsEqual({HP}(mj.fly.tmdb),{HP}({prop}))"
+    opening, closing = f"{mine} + String.IsEmpty({HP}(mj.fly.there))", f"{mine} + Window.Next(home) + ![{on}]"
+    return {"mine": mine, "open": opening, "close": closing, "away": f"[{opening}] | [{closing}]"}
+
+
+def fly_window(prop, on):
+    f = flies(prop, on)
+    # (a page's onloads run when its animations have their first state: from there the poster comes)
+    return f"	<onload>SetProperty(mj.fly.there,1,home)</onload>\n" + include("Moments_Window", 1, open=f["open"], close=f["close"])
+
+
 # ---- motion -----------------------------------------------------------------------------------------------------------
 def moves(cond, effects, time=FOLD, indent=3):
     """effects while cond holds; at once with Reduce motion"""
@@ -369,11 +382,26 @@ def text_column(left, kicker, title, facts, text, credits="", most=6, most_two=5
 '''
 
 
-def picture(box, slim, art, title, rows_on, name="poster"):
+FOLDED = "<!-- its pictures -->\n"
+
+
+def picture(box, slim, art, title, rows_on, name="poster", fly=None):
+    """fly: for a poster that travels here from its row on Home (flies)"""
     x, y, w, h = box
+    if fly:
+        inner = picture(box, slim, art, title, rows_on, name)
+        away = {"away": fly["away"]}
+        head, own = inner.split(FOLDED)
+        own = f"""				<control type="group">
+{include("Moments_Turn", 5, **away)}{own.rsplit("			</control>", 1)[0]}				</control>
+			</control>
+"""
+        return (f"""{include("Moments_Curtain", 2, **away)}		<control type="group">
+{include("Moments_Travel", 3, **away)}{head}{include("Moments_TravelSize", 4, **away)}{include("Moments_Under", 4, mine=fly["mine"], **away)}{own}		</control>
+""")
     return f'''			<control type="group">
 				<left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>
-{fold(rows_on, box, slim)}				<control type="image"><width>{w}</width><height>{h}</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
+{fold(rows_on, box, slim)}{FOLDED}				<control type="image"><width>{w}</width><height>{h}</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 				<control type="textbox"><left>24</left><top>24</top><width>{w - 48}</width><height>120</height><font>section_24</font><textcolor>text_secondary</textcolor><label>{title}</label><visible>String.IsEmpty({art[0]})</visible></control>
 {include("VidView_ArtImage", 4, art=art[1], mask=f"px/pic_{w}x{h}.png", fade=120)}			</control>
 '''
@@ -584,14 +612,13 @@ def film():
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,9300,home)</onload>
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
 	<onunload>ClearProperty(mj.go,home)</onunload>
-{"".join(f"	<onunload>ClearProperty(sd.loaded.{t},home)</onunload>{chr(10)}" for t in ("ft", "fc", "fs", "fl"))}	<include>Anim_WindowOpenClose</include>
-	<controls>
+{"".join(f"	<onunload>ClearProperty(sd.loaded.{t},home)</onunload>{chr(10)}" for t in ("ft", "fc", "fs", "fl"))}{fly_window("mj.f.tmdb", on)}	<controls>
 		<include>Majan_Background</include>
 {include("VidView_ArtBackground", 2, scrim="common/scrim_left.png", scrim_flip="true")}{hidden(9300, "$VAR[Film_PathTitle]", "the film")}{show}{measure(f"$INFO[{S}.Plot]", title, 6)}		<control type="group">
 			<control type="group">
 {moves(on, [("fade", 'start="100" end="0"', 160), ("slide", 'start="0,0" end="0,-120"')], FOLD)}{text_column(680, "$VAR[Film_Kicker]", title, facts, (f"{S}.Plot", f"$INFO[{S}.Property(plot6)]", f"$INFO[{S}.Property(plot5)]"), credit)}{row}			</control>
-{picture((96, 168, 520, 780), SLIM, poster, title, on)}{slim_header(title, "$VAR[Film_Facts]", on)}		</control>
-{body}{include("Majan_TopBar", 2, index_on="false", title="$VAR[Film_Header]")}{full_text("$VAR[Film_Kicker]", title, f"$INFO[{S}.Plot]")}		<include>MJ_PovCover</include>
+{slim_header(title, "$VAR[Film_Facts]", on)}		</control>
+{body}{include("Majan_TopBar", 2, index_on="false", title="$VAR[Film_Header]")}{picture((96, 168, 520, 780), SLIM, poster, title, on, fly=flies("mj.f.tmdb", on))}{full_text("$VAR[Film_Kicker]", title, f"$INFO[{S}.Plot]")}		<include>MJ_PovCover</include>
 	</controls>
 </window>
 '''

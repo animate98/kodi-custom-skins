@@ -118,15 +118,18 @@ def home():
         if not cont:
             names += f'\t<expression name="Home_Open_{row}">Control.HasFocus({i}) + !{folders} + Integer.IsGreater(Container({i}).NumItems,0)</expression>\n'
             more = f"Container({i}).ListItem.Property(terminus)"
+            pick = f"!String.IsEmpty(Container({i}).ListItem.Property(pick))"
+            names += "".join(f'\t<variable name="Home_{k}_{row}">\n\t\t<value condition="{pick}">{a}</value>\n\t\t<value>{b}</value>\n\t</variable>\n' for k, a, b in (
+                ("TileTitle", f"$INFO[Container({i}).ListItem.Label]", info(f"r.{row}.title")), ("TileLine", f"$INFO[Container({i}).ListItem.Property(plotline)]", "The whole list, 20 titles to a page")))
             fade = "".join(f'\t\t\t\t<animation effect="fade" start="{a}" end="{b}" time="{t}" delay="{d}" condition="!Skin.HasSetting(majan.reducemotion)">{kind}</animation>\n'
                            for a, b, t, d, kind in ((0, 100, 160, 140, "Visible"), (100, 0, 60, 0, "Hidden")))
             info_blocks += (f'\t\t\t<control type="group">\n\t\t\t\t<top>home_row_y</top>\n\t\t\t\t<visible>{opened(row)}</visible>\n{fade}'
                             + include("Home_InfoMovie", 4, id=i, frame="false", y=OPEN_Y, visible=f"String.IsEmpty({more})")
                             # on See all: the list's own name
                             + f'\t\t\t\t<control type="group">\n\t\t\t\t\t<left>page_margin</left>\n\t\t\t\t\t<top>{OPEN_Y}</top>\n\t\t\t\t\t<visible>!String.IsEmpty({more})</visible>\n'
-                            + include("Home_InfoTitle", 5, title=info(f"r.{row}.title"))
+                            + include("Home_InfoTitle", 5, title=f"$VAR[Home_TileTitle_{row}]")
                             + '\t\t\t\t\t<control type="label"><left>0</left><top>107</top><width>page_width</width><height>24</height><font>mono_17</font>'
-                            + '<textcolor>text_secondary</textcolor><label>The whole list, 20 titles to a page</label></control>\n\t\t\t\t</control>\n\t\t\t</control>\n')
+                            + f'<textcolor>text_secondary</textcolor><label>$VAR[Home_TileLine_{row}]</label></control>\n\t\t\t\t</control>\n\t\t\t</control>\n')
         body += row_group(row, HOME_H, include(
             "Home_PosterRow", 5, id=i, row=row, title="$LOCALIZE[31996]" if cont else info(f"r.{row}.title"),
             sub="$LOCALIZE[31113]" if cont else info(f"r.{row}.sub"),
@@ -137,7 +140,7 @@ def home():
     up = f"ControlGroup(9119).HasFocus() + !Control.HasFocus(9120) + ![Control.HasFocus(9301) + String.IsEqual({P('n.cont')},0) + String.IsEqual({P('r.x1.kind')},folders)]"
     return f'''{names}	<expression name="Home_RowsUp">{up}</expression>
 	<!-- Home opens again and a row is to have the focus: not the menu item first (that hides the rows for a moment) -->
-	<expression name="Home_BackToRow">!String.IsEmpty({P("home.back")}) + String.IsEqual({P("day")},System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2)</expression>
+	<expression name="Home_BackToRow">!String.IsEmpty({P("home.back")}) + String.IsEqual({P("day")},System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2) + !{LOST}</expression>
 	<include name="Home_Rows">
 		<control type="group">
 {page_list(9119, "home_row_y", HOME_H, HOME_PITCH, body)}{info_blocks}		</control>
@@ -164,7 +167,7 @@ def hero(sec):
              cut(variables, r'\t<variable name="Spotlight\w+">.*?</variable>'),
              cut(home, r'\t<variable name="Home_SpotPlot\d">.*?</variable>'),
              cut(home, r'\t<include name="Home_Rotate\d+">[^\n]+</include>')]
-    parts += [cut(home, rf'\t<include name="{n}">.*?\n\t</include>') for n in ("Home_SpotlightText", "Home_SpotlightImage", "Home_Spotlight")]
+    parts += [cut(home, rf'\t<include name="{n}">.*?\n\t</include>') for n in ("Home_SpotlightIn", "Home_SpotlightNear", "Home_SpotlightText", "Home_SpotlightImage", "Home_Spotlight")]
     parts.append('\t<include name="Home_SpotlightList">\n' + cut(home, r'\t\t<control type="list" id="9101">.*?\n\t\t</control>') + "\n\t</include>")
     text = re.sub(r"<!--.*?-->", "", "\n".join(parts), flags=re.S)
     text = re.sub(r"\n\s*\n", "\n", text) + "\n"
@@ -202,7 +205,7 @@ def hero(sec):
             raise SystemExit(f"hero: Home's spotlight no longer has {a}")
         text = text.replace(a, b)
     text = re.sub(r"\b91(0[1-9]|1[0-2])\b", lambda m: str(base + int(m[1]) - (1 if int(m[1]) < 10 else 0)), text)
-    return re.sub(r"\b(Home_Spot\w+|Home_Rotate\d+|Spotlight(?:Arrows|Art|Runtime|MPAA|Title))\b", rf"\1_{sec}", text)
+    return re.sub(r"\b(Home_Spot\w+|Home_Rotate\d+|Spotlight(?:Arrows|Art|ArtNext|ArtPrev|Runtime|MPAA|Title))\b", rf"\1_{sec}", text)
 
 
 def hub(name, group, page, menu, tv):
@@ -215,9 +218,9 @@ def hub(name, group, page, menu, tv):
         out += hero(sec) + f'\t<expression name="Home_HubUp_{sec}">ControlGroup({group}).HasFocus() | String.IsEqual({P(f"n.{sec[0]}spot")},0)</expression>\n'
     out += f'\t<include name="{name}">\n\t\t<control type="group">\n'
     if sec:
-        out += (f'\t\t\t<control type="group">\n\t\t\t\t<animation effect="fade" start="100" end="0" time="160" condition="{up}">Conditional</animation>\n'
+        out += (f'\t\t\t<control type="group">\n\t\t\t\t<include content="Anim_TakeTurns"><param name="away" value="{up}"/></include>\n'
                 f'\t\t\t\t<include>Home_Spotlight_{sec}</include>\n' + include("Majan_Rule", 4, top="home_row_y", color="$VAR[ColorRuleStrong]") + '\t\t\t</control>\n'
-                f'\t\t\t<control type="group">\n\t\t\t\t<animation effect="fade" start="100" end="0" time="160" condition="!{up}">Conditional</animation>\n')
+                f'\t\t\t<control type="group">\n\t\t\t\t<include content="Anim_TakeTurns"><param name="away" value="!{up}"/></include>\n')
     first, body = page[0][1], ""
     for n, (row, i) in enumerate(page):
         last = n == len(page) - 1
@@ -242,22 +245,36 @@ def hub(name, group, page, menu, tv):
     return out + rows_page + "\t\t</control>\n\t</include>\n"
 
 
-def resets():
-    """Home.xml, as it opens: a new day (or a skin that has just loaded: its lists are empty, and 9118 is at its
-    first item until mj_home_here moves it) starts the rows afresh"""
-    # (the whole condition on each line: Kodi checks all of a window's onload conditions before it runs the first)
-    fresh = f"!String.IsEqual({P('day')},System.Date(yyyy-mm-dd)) | !Integer.IsEqual(Container(9118).CurrentItem,2)"
-    same = f"String.IsEqual({P('day')},System.Date(yyyy-mm-dd)) + Integer.IsEqual(Container(9118).CurrentItem,2)"
-    lines = [f'<onload condition="{fresh}">ClearProperty(mj.busy,home)</onload>']
+# the spotlight's list, the first to load, has its key but nothing in it: Kodi has loaded Home again
+LOST = f"[!String.IsEmpty({P('key.spot')}) + Integer.IsEqual(Container(9101).NumItems,0)]"
+
+
+def afresh(tag, given=""):
+    """every row of Home from the start, one after another, as this window's or timer's lines"""
+    out = [("ClearProperty(mj.busy,home)", "")]
     for row in ["spot", *SPOTS] + [r for _s, _g, page in PAGES[:3] for r, _i in page]:
-        lines.append(f'<onload condition="{fresh}">ClearProperty(mj.key.{row},home)</onload>')
-        lines.append(f'<onload condition="{fresh}">ClearProperty(mj.n.{row},home)</onload>')     # (0: hidden, and so never loaded)
+        out += [(f"ClearProperty(mj.key.{row},home)", ""), (f"ClearProperty(mj.n.{row},home)", "")]     # (0: hidden, and so never loaded)
     for sec, first in (("home", "spot"), ("movies", "mspot"), ("tv", "tspot")):
-        lines.append(f'<onload condition="{fresh}">SetProperty(mj.new.{sec},1,home)</onload>')
+        out.append((f"SetProperty(mj.new.{sec},1,home)", ""))
         if sec != "home":       # a row without a name is hidden, and a hidden list never loads
             row = f"{sec[0]}1"
-            lines.append(f'<onload condition="[{fresh}] + String.IsEmpty({P(f"r.{row}.title")})">SetProperty(mj.r.{row}.title,$LOCALIZE[31952],home)</onload>')
-        lines.append(f'<onload condition="{fresh}">SetProperty(mj.next.{sec},{first},home)</onload>')
+            out.append((f"SetProperty(mj.r.{row}.title,$LOCALIZE[31952],home)", f"String.IsEmpty({P(f'r.{row}.title')})"))
+        out.append((f"SetProperty(mj.next.{sec},{first},home)", ""))
+    lines = []
+    for do, when in out:
+        when = " + ".join(x for x in (given, when) if x)
+        lines.append(f'<{tag} condition="{when}">{do}</{tag}>' if when else f"<{tag}>{do}</{tag}>")
+    return lines
+
+
+def resets():
+    """Home.xml, as it opens: a new day starts the rows afresh, and so does a Home that Kodi has loaded again (it does
+    that after a setting has changed that Home's includes ask for: its lists are empty then, but the keys still there
+    would start them all at once, which crashes Kodi 22 RC). After a skin reload: the timer mj_home_here"""
+    # (the whole condition on each line: Kodi checks all of a window's onload conditions before it runs the first)
+    day = f"String.IsEqual({P('day')},System.Date(yyyy-mm-dd))"
+    same = f"{day} + !{LOST}"
+    lines = afresh("onload", f"[!{day} | {LOST}]")
     for sec, row in (("home", "cont"),):    # something played: this row again
         again = f"{same} + !String.IsEmpty({P('played')}) + !String.IsEmpty({P(f'key.{row}')})"
         lines += [f'<onload condition="{again} + String.IsEqual({P(f"n.{row}")},0)">ClearProperty(mj.n.{row},home)</onload>',    # (0: hidden, and a hidden list never loads)
@@ -340,9 +357,10 @@ def timers():
     spots = {9101: 9111, **{b: b + 11 for b, _r, _f in HEROES.values()}}        # its list: its Details button
     return out + f'''	<timer>
 		<name>mj_home_here</name>
-		<description>Home: this skin's lists have been told to load (Home_RowsOnload)</description>
+		<description>Kodi's start, or another skin: Home's lists are empty and 9118 is at its first item, which keeps them from loading. The
+			last ones' keys go first, or all would start at once with them, which crashes Kodi 22 RC</description>
 		<start reset="true">Window.IsActive(home) + Integer.IsEqual(Container(9118).CurrentItem,1)</start>
-		<onstart>Control.Move(9118,1)</onstart>
+{"".join(f"		{x}" + chr(10) for x in afresh("onstart"))}		<onstart>Control.Move(9118,1)</onstart>
 		<stop>Integer.IsEqual(Container(9118).CurrentItem,2) | Integer.IsGreater(Skin.TimerElapsedSecs(mj_home_here),0)</stop>
 	</timer>
 	<timer>

@@ -149,14 +149,13 @@ def window():
 	<onunload condition="Window.Next(home)">ClearProperty(mj.q,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.qn,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.s,home)</onunload>
-	<include>Anim_WindowOpenClose</include>
-	<controls>
+{g.fly_window("sd.series.tmdb", on)}	<controls>
 		<include>Majan_Background</include>
 {include("VidView_ArtBackground", 2, scrim="common/scrim_left.png", scrim_flip="true")}{g.hidden(9300, "$VAR[Show_PathShow]", "the show")}{g.measure(f"$INFO[{S}.Plot]", title, 6)}		<control type="group">
 			<control type="group">
 {g.moves(on, [("fade", 'start="100" end="0"', 160), ("slide", 'start="0,0" end="0,-120"')])}{g.text_column(680, "$VAR[Show_Kicker]", title, facts, plot, credits)}{buttons()}			</control>
-{g.picture((96, 168, 520, 780), g.SLIM, (f"{HP}(mj.show.poster)", "$VAR[Show_Poster]"), title, on)}{g.slim_header(title, "$VAR[Show_Line]", on)}		</control>
-{body}{include("Majan_TopBar", 2, index_on="false", title="$LOCALIZE[31578]", sub="$VAR[Show_Sub]")}{g.full_text("$VAR[Show_Kicker]", title, f"$INFO[{S}.Plot]")}		<include>MJ_PovCover</include>
+{g.slim_header(title, "$VAR[Show_Line]", on)}		</control>
+{body}{include("Majan_TopBar", 2, index_on="false", title="$LOCALIZE[31578]", sub="$VAR[Show_Sub]")}{g.picture((96, 168, 520, 780), g.SLIM, (f"{HP}(mj.show.poster)", "$VAR[Show_Poster]"), title, on, fly=g.flies("sd.series.tmdb", on))}{g.full_text("$VAR[Show_Kicker]", title, f"$INFO[{S}.Plot]")}		<include>MJ_PovCover</include>
 	</controls>
 </window>
 '''
@@ -170,6 +169,7 @@ def includes(variables):
     loaded = lambda tag: f"String.IsEqual({HP}(sd.loaded.{tag}),{STAMP}) + {here}"
     base = f"plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[{TMDB}]&amp;stamp=$INFO[{STAMP}]"
     nxt = f"next=$INFO[{P('next.season')}]"
+    other = f'		<value condition="!String.IsEqual({S}.UniqueID(tmdb),{TMDB})">{g.EMPTY}</value>\n'
     is_show = "String.IsEqual(ListItem.DBType,tvshow) + String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEmpty(ListItem.Property(open))"
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 {NOTE}
@@ -179,19 +179,21 @@ def includes(variables):
 	<expression name="Show_Multi">[{LOADED} + Integer.IsGreater({P('seasons')},1)] | [!{LOADED} + Integer.IsGreater({HP}(sd.series.nseasons),1)]</expression>
 	<variable name="Show_PathShow">
 		<value condition="!String.IsEmpty({TMDB}) + {g.may_load(STAMP)} + {here}">{base}&amp;mode=sd_series&amp;tag=sr</value>
-	</variable>
+		<!-- another one than the list still has: empty every list of the page, or the last show's facts, seasons and people stand under this title until its own are loaded -->
+{other}	</variable>
 	<variable name="Show_PathSeasons">
 		<value condition="{loaded("sr")} + {LOADED}">{base}&amp;mode=sd_seasons&amp;{nxt}&amp;tag=ss</value>
-	</variable>
+{other}	</variable>
 	<variable name="Show_PathEpisodes">
 		<value condition="{loaded("ss")} + String.IsEqual({HP}(sd.series.placed.s),{STAMP}) + !String.IsEmpty(Container(9310).ListItem.Property(season))">{base}&amp;mode=sd_episodes&amp;season=$INFO[Container(9310).ListItem.Property(season)]&amp;{nxt}&amp;nexte=$INFO[{P('next.episode')}]&amp;tag=se</value>
-	</variable>
+{other}	</variable>
 	<variable name="Show_Title">
-		<value condition="!String.IsEmpty({S}.Label)">$INFO[{S}.Label]</value>
+		<value condition="String.IsEmpty({HP}(sd.series.title))">$INFO[{S}.Label]</value>
 		<value>$INFO[{HP}(sd.series.title)]</value>
 	</variable>
+	<!-- (what it was opened with comes first: the list still has the last show until this one is loaded) -->
 	<variable name="Show_Poster">
-		<value condition="!String.IsEmpty({S}.Art(poster))">$INFO[{S}.Art(poster)]</value>
+		<value condition="String.IsEmpty({HP}(mj.show.poster))">$INFO[{S}.Art(poster)]</value>
 		<value>$INFO[{HP}(mj.show.poster)]</value>
 	</variable>
 	<variable name="Show_Kicker">
@@ -214,10 +216,10 @@ def includes(variables):
 	</variable>
 	<variable name="Show_PathPeople">
 		<value condition="{loaded("se")}">{base}&amp;mode=mj_people&amp;title=$ESCINFO[{HP}(sd.series.title)]&amp;tag=sc</value>
-	</variable>
+{other}	</variable>
 	<variable name="Show_PathLike">
 		<value condition="{loaded("sc")}">{base}&amp;mode=mj_related&amp;what=like&amp;tag=sl{g.again(9342)}</value>
-	</variable>
+{other}	</variable>
 	<variable name="Show_SeasonLine">
 		<value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
 		<value>$INFO[ListItem.Property(TotalEpisodes),, episodes]</value>

@@ -792,6 +792,10 @@
 		<value condition="$EXP[Wall_Border]">$VAR[Wall_PreviewSize] · $LOCALIZE[31514]</value>
 		<value>$VAR[Wall_PreviewSize] · $LOCALIZE[31515]</value>
 	</variable>
+	<variable name="Dlg_MomentsHint">
+		<value condition="$EXP[ReduceMotion]">Off while Reduce motion is on</value>
+		<value>A scene when you stop, a poster that travels with you</value>
+	</variable>
 	<variable name="Dlg_SkinHelp">
 		<value condition="Control.HasFocus(9553)">$LOCALIZE[31516][CR][CR]$LOCALIZE[31517]</value>
 		<value condition="Control.HasFocus(9540)">$LOCALIZE[31518]</value>
@@ -821,6 +825,7 @@
 		<value condition="Control.HasFocus(9521)">$LOCALIZE[31539]</value>
 		<value condition="Control.HasFocus(9523)">$LOCALIZE[31125]</value>
 		<value condition="Control.HasFocus(9530)">$LOCALIZE[31540]</value>
+		<value condition="Control.HasFocus(9533)">Moving along the rows stays quick. Stop on a title, and its scene comes up behind the page with its tagline. Posters travel to the title's page and back, and each row can pick a title for you.</value>
 		<value condition="Control.HasFocus(9531)">$LOCALIZE[31541]</value>
 		<value condition="Control.HasFocus(9517)">$LOCALIZE[31118]</value>
 		<value condition="Control.HasFocus(9532)">$LOCALIZE[31121]</value>

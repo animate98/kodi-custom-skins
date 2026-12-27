@@ -17,6 +17,7 @@
 	<include file="Includes_Home.xml"/>
 	<include file="Includes_Light.xml"/>
 	<include file="Includes_Rows.xml"/>
+	<include file="Includes_Moments.xml"/>
 	<include file="Includes_OSD.xml"/>
 	<include file="Includes_Search.xml"/>
 	<include file="Includes_Views_Video.xml"/>

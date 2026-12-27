@@ -6,19 +6,24 @@
 	<expression name="Show_Multi">[Integer.IsGreater(Container(9300).NumItems,0) + Integer.IsGreater(Container(9300).ListItem.Property(seasons),1)] | [!Integer.IsGreater(Container(9300).NumItems,0) + Integer.IsGreater(Window(Home).Property(sd.series.nseasons),1)]</expression>
 	<variable name="Show_PathShow">
 		<value condition="!String.IsEmpty(Window(Home).Property(sd.series.tmdb)) + !String.IsEmpty(Window(Home).Property(sd.series.stamp)) + String.IsEqual(Window(Home).Property(mj.go),Window(Home).Property(sd.series.stamp)) + [String.IsEmpty(Window(Home).Property(sd.series.away)) | String.IsEmpty(Window(Home).Property(sd.series.played))]">plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[Window(Home).Property(sd.series.tmdb)]&amp;stamp=$INFO[Window(Home).Property(sd.series.stamp)]&amp;mode=sd_series&amp;tag=sr</value>
+		<!-- another one than the list still has: empty every list of the page, or the last show's facts, seasons and people stand under this title until its own are loaded -->
+		<value condition="!String.IsEqual(Container(9300).ListItem.UniqueID(tmdb),Window(Home).Property(sd.series.tmdb))">special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Show_PathSeasons">
 		<value condition="String.IsEqual(Window(Home).Property(sd.loaded.sr),Window(Home).Property(sd.series.stamp)) + [String.IsEmpty(Window(Home).Property(sd.series.away)) | String.IsEmpty(Window(Home).Property(sd.series.played))] + Integer.IsGreater(Container(9300).NumItems,0)">plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[Window(Home).Property(sd.series.tmdb)]&amp;stamp=$INFO[Window(Home).Property(sd.series.stamp)]&amp;mode=sd_seasons&amp;next=$INFO[Container(9300).ListItem.Property(next.season)]&amp;tag=ss</value>
+		<value condition="!String.IsEqual(Container(9300).ListItem.UniqueID(tmdb),Window(Home).Property(sd.series.tmdb))">special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Show_PathEpisodes">
 		<value condition="String.IsEqual(Window(Home).Property(sd.loaded.ss),Window(Home).Property(sd.series.stamp)) + [String.IsEmpty(Window(Home).Property(sd.series.away)) | String.IsEmpty(Window(Home).Property(sd.series.played))] + String.IsEqual(Window(Home).Property(sd.series.placed.s),Window(Home).Property(sd.series.stamp)) + !String.IsEmpty(Container(9310).ListItem.Property(season))">plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[Window(Home).Property(sd.series.tmdb)]&amp;stamp=$INFO[Window(Home).Property(sd.series.stamp)]&amp;mode=sd_episodes&amp;season=$INFO[Container(9310).ListItem.Property(season)]&amp;next=$INFO[Container(9300).ListItem.Property(next.season)]&amp;nexte=$INFO[Container(9300).ListItem.Property(next.episode)]&amp;tag=se</value>
+		<value condition="!String.IsEqual(Container(9300).ListItem.UniqueID(tmdb),Window(Home).Property(sd.series.tmdb))">special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Show_Title">
-		<value condition="!String.IsEmpty(Container(9300).ListItem.Label)">$INFO[Container(9300).ListItem.Label]</value>
+		<value condition="String.IsEmpty(Window(Home).Property(sd.series.title))">$INFO[Container(9300).ListItem.Label]</value>
 		<value>$INFO[Window(Home).Property(sd.series.title)]</value>
 	</variable>
+	<!-- (what it was opened with comes first: the list still has the last show until this one is loaded) -->
 	<variable name="Show_Poster">
-		<value condition="!String.IsEmpty(Container(9300).ListItem.Art(poster))">$INFO[Container(9300).ListItem.Art(poster)]</value>
+		<value condition="String.IsEmpty(Window(Home).Property(mj.show.poster))">$INFO[Container(9300).ListItem.Art(poster)]</value>
 		<value>$INFO[Window(Home).Property(mj.show.poster)]</value>
 	</variable>
 	<variable name="Show_Kicker">
@@ -41,9 +46,11 @@
 	</variable>
 	<variable name="Show_PathPeople">
 		<value condition="String.IsEqual(Window(Home).Property(sd.loaded.se),Window(Home).Property(sd.series.stamp)) + [String.IsEmpty(Window(Home).Property(sd.series.away)) | String.IsEmpty(Window(Home).Property(sd.series.played))]">plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[Window(Home).Property(sd.series.tmdb)]&amp;stamp=$INFO[Window(Home).Property(sd.series.stamp)]&amp;mode=mj_people&amp;title=$ESCINFO[Window(Home).Property(sd.series.title)]&amp;tag=sc</value>
+		<value condition="!String.IsEqual(Container(9300).ListItem.UniqueID(tmdb),Window(Home).Property(sd.series.tmdb))">special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Show_PathLike">
 		<value condition="String.IsEqual(Window(Home).Property(sd.loaded.sc),Window(Home).Property(sd.series.stamp)) + [String.IsEmpty(Window(Home).Property(sd.series.away)) | String.IsEmpty(Window(Home).Property(sd.series.played))]">plugin://plugin.video.ppgrid/?media=tvshows&amp;tmdb_id=$INFO[Window(Home).Property(sd.series.tmdb)]&amp;stamp=$INFO[Window(Home).Property(sd.series.stamp)]&amp;mode=mj_related&amp;what=like&amp;tag=sl&amp;r=$INFO[Window(Home).Property(mj.again.9342)]</value>
+		<value condition="!String.IsEqual(Container(9300).ListItem.UniqueID(tmdb),Window(Home).Property(sd.series.tmdb))">special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Show_SeasonLine">
 		<value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>

@@ -21,7 +21,9 @@
 	     The first onload focuses 9001 while it is shown, exactly as the old default did; the onloads below override it.
 	     1.0.23: not while a hub is coming back: focusing 9001 on the way rewound that hub's rest timer, and its rows
 	     blanked and reloaded on every Back from a library window. -->
-	<defaultcontrol always="true">9006</defaultcontrol>
+	<!-- Not always: back from a title's page Home first has the row in focus that it was left from. Its rows are then in their place
+	     from the first frame, instead of sliding there from the top. -->
+	<defaultcontrol>9006</defaultcontrol>
 	<onload condition="!Skin.HasSetting(HideMenu.Home) + !Skin.HasSetting(HideMenu.Movies) + !$EXP[Home_RefocusValid]">SetFocus(9001)</onload>
 	<!-- Search left by way of a title's page: forget the search here as Search does when it is left for Home. Its notes hand over from one
 	     list to the next; kept past a skin reload (which empties the lists) all three started at once, which crashes Kodi 22 RC -->
@@ -76,7 +78,16 @@
 	<onload condition="$EXP[ArtBackgroundOn]">SetProperty(TMDbHelper.WidgetContainer,$VAR[Home_BlurContainer],home)</onload>
 	<!-- other windows must not inherit Home's container id (TMDb Helper reads it globally) -->
 	<onunload>ClearProperty(TMDbHelper.WidgetContainer,home)</onunload>
-	<include>Anim_WindowOpenClose</include>
+	<!-- left from a row for something that has no way back to it (playing, a settings page): remember the tab, where the onloads above
+	     go. Home then opens there at once instead of sliding there from the row. -->
+	<onunload condition="String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(majan.section),home) + !Skin.HasSetting(HideMenu.Home)">SetFocus(9301)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(majan.section),home) + !Skin.HasSetting(HideMenu.Home)">SetFocus(9120)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(majan.section),home) + !Skin.HasSetting(HideMenu.Home)">SetFocus(9001)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(majan.section),movies) + !Skin.HasSetting(HideMenu.Movies)">SetFocus(9411)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(majan.section),movies) + !Skin.HasSetting(HideMenu.Movies)">SetFocus(9002)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(majan.section),tv) + !Skin.HasSetting(HideMenu.TVShows)">SetFocus(9511)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(mj.home.back)) + String.IsEqual(Window(Home).Property(majan.section),tv) + !Skin.HasSetting(HideMenu.TVShows)">SetFocus(9003)</onunload>
+	<include content="Moments_Window"><param name="open" value="!String.IsEmpty(Window(Home).Property(mj.fly)) + [Window.Previous(1163) | Window.Previous(1159)]"/><param name="close" value="!String.IsEmpty(Window(Home).Property(mj.fly)) + [Window.Next(1163) | Window.Next(1159)]"/><param name="wait" value="160"/></include>
 	<controls>
 		<include>Majan_Background</include>
 		<include>Home_ArtBackground</include>
@@ -94,6 +105,7 @@
 		</control>
 		<include>Home_NowPlaying</include>
 		<include>Home_TopBar</include>
+		<include content="Moments_FlyHome"><param name="away" value="!String.IsEmpty(Window(Home).Property(mj.fly)) + [Window.Previous(1163) | Window.Previous(1159) | Window.Next(1163) | Window.Next(1159)]"/></include>
 		<include>MJ_PovCover</include>  <!-- custom -->
 	</controls>
 </window>

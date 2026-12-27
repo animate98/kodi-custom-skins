@@ -158,6 +158,7 @@
 				<left>1424</left><top>168</top><width>400</width><height>600</height>
 			<animation type="Conditional" condition="[Control.HasFocus(9331) | Control.HasFocus(9332)] + !Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="zoom" start="1424,168,400,600" end="1736,136,88,132" time="280" tween="cubic" easing="inout"/></animation>
 			<animation type="Conditional" condition="[Control.HasFocus(9331) | Control.HasFocus(9332)] + Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="zoom" start="1424,168,400,600" end="1736,136,88,132" time="0" tween="cubic" easing="inout"/></animation>
+<!-- its pictures -->
 				<control type="image"><width>400</width><height>600</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
 				<control type="textbox"><left>24</left><top>24</top><width>352</width><height>120</height><font>section_24</font><textcolor>text_secondary</textcolor><label>$INFO[Window(Home).Property(mj.p.name)]</label><visible>String.IsEmpty(Window(Home).Property(mj.p.photo))</visible></control>
 				<include content="VidView_ArtImage">

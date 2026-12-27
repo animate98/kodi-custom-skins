@@ -22,7 +22,11 @@
 	<onunload condition="Window.Next(home)">ClearProperty(mj.q,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.qn,home)</onunload>
 	<onunload condition="Window.Next(home)">ClearProperty(mj.s,home)</onunload>
-	<include>Anim_WindowOpenClose</include>
+	<onload>SetProperty(mj.fly.there,1,home)</onload>
+	<include content="Moments_Window">
+		<param name="open" value="!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + String.IsEmpty(Window(Home).Property(mj.fly.there))"/>
+		<param name="close" value="!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + Window.Next(home) + ![Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)]"/>
+	</include>
 	<controls>
 		<include>Majan_Background</include>
 		<include content="VidView_ArtBackground">
@@ -247,18 +251,6 @@
 				</include>
 			</control>
 			<control type="label"><left>1464</left><top>890</top><width>360</width><height>58</height><aligny>center</aligny><font>credits_22</font><textcolor>text_secondary</textcolor><label>$INFO[Container(9300).ListItem.Property(next.title)]$INFO[Container(9300).ListItem.Property(next.sub),  ·  ,]</label></control>
-			</control>
-			<control type="group">
-				<left>96</left><top>168</top><width>520</width><height>780</height>
-			<animation type="Conditional" condition="[Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)] + !Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="zoom" start="96,168,520,780" end="96,136,88,132" time="280" tween="cubic" easing="inout"/></animation>
-			<animation type="Conditional" condition="[Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)] + Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="zoom" start="96,168,520,780" end="96,136,88,132" time="0" tween="cubic" easing="inout"/></animation>
-				<control type="image"><width>520</width><height>780</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
-				<control type="textbox"><left>24</left><top>24</top><width>472</width><height>120</height><font>section_24</font><textcolor>text_secondary</textcolor><label>$VAR[Show_Title]</label><visible>String.IsEmpty(Window(Home).Property(mj.show.poster))</visible></control>
-				<include content="VidView_ArtImage">
-					<param name="art" value="$VAR[Show_Poster]"/>
-					<param name="mask" value="px/pic_520x780.png"/>
-					<param name="fade" value="120"/>
-				</include>
 			</control>
 			<control type="group">
 				<left>208</left><top>136</top>
@@ -958,6 +950,38 @@
 			<param name="title" value="$LOCALIZE[31578]"/>
 			<param name="sub" value="$VAR[Show_Sub]"/>
 		</include>
+		<include content="Moments_Curtain">
+			<param name="away" value="[!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + String.IsEmpty(Window(Home).Property(mj.fly.there))] | [!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + Window.Next(home) + ![Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)]]"/>
+		</include>
+		<control type="group">
+			<include content="Moments_Travel">
+				<param name="away" value="[!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + String.IsEmpty(Window(Home).Property(mj.fly.there))] | [!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + Window.Next(home) + ![Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)]]"/>
+			</include>
+			<control type="group">
+				<left>96</left><top>168</top><width>520</width><height>780</height>
+			<animation type="Conditional" condition="[Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)] + !Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="zoom" start="96,168,520,780" end="96,136,88,132" time="280" tween="cubic" easing="inout"/></animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)] + Skin.HasSetting(majan.reducemotion)" reversible="true"><effect type="zoom" start="96,168,520,780" end="96,136,88,132" time="0" tween="cubic" easing="inout"/></animation>
+				<include content="Moments_TravelSize">
+					<param name="away" value="[!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + String.IsEmpty(Window(Home).Property(mj.fly.there))] | [!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + Window.Next(home) + ![Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)]]"/>
+				</include>
+				<include content="Moments_Under">
+					<param name="mine" value="!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb))"/>
+					<param name="away" value="[!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + String.IsEmpty(Window(Home).Property(mj.fly.there))] | [!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + Window.Next(home) + ![Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)]]"/>
+				</include>
+				<control type="group">
+					<include content="Moments_Turn">
+						<param name="away" value="[!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + String.IsEmpty(Window(Home).Property(mj.fly.there))] | [!String.IsEmpty(Window(Home).Property(mj.fly)) + String.IsEqual(Window(Home).Property(mj.fly.tmdb),Window(Home).Property(sd.series.tmdb)) + Window.Next(home) + ![Control.HasFocus(9310) | Control.HasFocus(9320) | Control.HasFocus(9341) | Control.HasFocus(9342) | Control.HasFocus(9340)]]"/>
+					</include>
+				<control type="image"><width>520</width><height>780</height><texture colordiffuse="bg_raised">common/white.png</texture><visible>!$EXP[IsRounded]</visible></control>
+				<control type="textbox"><left>24</left><top>24</top><width>472</width><height>120</height><font>section_24</font><textcolor>text_secondary</textcolor><label>$VAR[Show_Title]</label><visible>String.IsEmpty(Window(Home).Property(mj.show.poster))</visible></control>
+				<include content="VidView_ArtImage">
+					<param name="art" value="$VAR[Show_Poster]"/>
+					<param name="mask" value="px/pic_520x780.png"/>
+					<param name="fade" value="120"/>
+				</include>
+				</control>
+			</control>
+		</control>
 		<!-- the whole text, while its scroll bar has the focus: Up and Down scroll, Back closes it -->
 		<control type="group" id="9200">
 			<visible allowhiddenfocus="true">ControlGroup(9200).HasFocus()</visible>

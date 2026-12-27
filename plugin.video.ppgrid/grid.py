@@ -98,6 +98,9 @@ def add_items(handle, item_list):
         import majan
         if PARAMS.get("row") == majan.LAST_EPISODES:
             majan.tidy_episodes(item_list)
+        import moments
+        if moments.on():
+            moments.seen(item_list, is_tv())
         item_list = majan.finish(PARAMS.get("row", ""), item_list)
     xbmcplugin.addDirectoryItems(handle, item_list)
     if home and PARAMS.get("seeall") == "1" and item_list:
@@ -509,6 +512,7 @@ def mj_row(handle, params):
     import daylight
     import fit
     import majan
+    import moments
     row = params.get("row", "spot")
     content = "movies"
     try:
@@ -544,7 +548,10 @@ def mj_row(handle, params):
             xbmcplugin.addDirectoryItems(handle, majan.finish(row, items))
         elif "line" in how:
             content = "videos"
-            xbmcplugin.addDirectoryItems(handle, majan.folder_items(int(how["line"])))
+            items = majan.folder_items(int(how["line"]))
+            if moments.on():
+                moments.glows(items)
+            xbmcplugin.addDirectoryItems(handle, items)
         elif "c" in how:
             if mj_cat(handle, how["t"], how["c"], 1):
                 majan.done(row)

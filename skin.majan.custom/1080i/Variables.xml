@@ -234,6 +234,16 @@
 		<value condition="!String.IsEmpty(Container(9101).ListItem.Art(landscape))">$INFO[Container(9101).ListItem.Art(landscape)]</value>
 		<value>$INFO[Container(9101).ListItem.Art(poster)]</value>
 	</variable>
+	<variable name="SpotlightArtNext">
+		<value condition="!String.IsEmpty(Container(9101).ListItem(1).Art(fanart))">$INFO[Container(9101).ListItem(1).Art(fanart)]</value>
+		<value condition="!String.IsEmpty(Container(9101).ListItem(1).Art(landscape))">$INFO[Container(9101).ListItem(1).Art(landscape)]</value>
+		<value>$INFO[Container(9101).ListItem(1).Art(poster)]</value>
+	</variable>
+	<variable name="SpotlightArtPrev">
+		<value condition="!String.IsEmpty(Container(9101).ListItem(-1).Art(fanart))">$INFO[Container(9101).ListItem(-1).Art(fanart)]</value>
+		<value condition="!String.IsEmpty(Container(9101).ListItem(-1).Art(landscape))">$INFO[Container(9101).ListItem(-1).Art(landscape)]</value>
+		<value>$INFO[Container(9101).ListItem(-1).Art(poster)]</value>
+	</variable>
 	<!-- the spotlight's title at its smallest size, cut to two lines by the grid helper (majan.py: two_lines) -->
 	<variable name="SpotlightArrows">
 		<value condition="Control.HasFocus(9110) | Control.HasFocus(9111) | Control.HasFocus(9112)">text_primary</value>

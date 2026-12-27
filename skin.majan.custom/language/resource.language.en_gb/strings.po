@@ -753,7 +753,7 @@ msgid "How often Home's top pick moves on to the next one. It waits while you're
 msgstr ""
 
 msgctxt "#31540"
-msgid "Pictures and rows fade instead of growing and sliding."
+msgid "Pictures and rows fade instead of growing and sliding, and the big picture stays until you change it."
 msgstr ""
 
 msgctxt "#31541"

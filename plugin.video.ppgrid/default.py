@@ -89,4 +89,9 @@ def fail(_e):
         pass
 
 
-main()
+
+if "mode=mj_pick" in sys.argv[2]:       # Majan's "Pick one for me": nothing of POV's
+    import moments
+    moments.pick(dict(parse_qsl(sys.argv[2][1:])).get("id", ""))
+else:
+    main()

@@ -592,21 +592,54 @@
 				<control type="button" id="9530">
 					<include>Dlg_SkinRowButton</include>
 					<onup>9531</onup>
-					<ondown>9532</ondown>
+					<ondown>9533</ondown>
 					<onback>9552</onback>
 					<onright condition="!Skin.HasSetting(majan.reducemotion)">Skin.SetBool(majan.reducemotion)</onright>
+					<onright condition="!Skin.HasSetting(majan.reducemotion) + Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onright>
 					<onleft condition="!Skin.HasSetting(majan.reducemotion)">SetFocus(9552)</onleft>
 					<onclick condition="!Skin.HasSetting(majan.reducemotion)">Skin.SetBool(majan.reducemotion)</onclick>
+					<onclick condition="!Skin.HasSetting(majan.reducemotion) + Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onclick>
 					<onleft condition="Skin.HasSetting(majan.reducemotion)">Skin.Reset(majan.reducemotion)</onleft>
+					<onleft condition="Skin.HasSetting(majan.reducemotion) + Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onleft>
 					<onclick condition="Skin.HasSetting(majan.reducemotion)">Skin.Reset(majan.reducemotion)</onclick>
+					<onclick condition="Skin.HasSetting(majan.reducemotion) + Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onclick>
 				</control>
 				<include content="Dlg_SegOption"><param name="left" value="710"/><param name="width" value="78"/><param name="label" value="$LOCALIZE[31072]"/><param name="selected" value="!Skin.HasSetting(majan.reducemotion)"/><param name="row" value="9530"/></include>
 				<include content="Dlg_SegOption"><param name="left" value="788"/><param name="width" value="72"/><param name="label" value="$LOCALIZE[31486]"/><param name="selected" value="Skin.HasSetting(majan.reducemotion)"/><param name="row" value="9530"/></include>
 				<include content="Dlg_SegFrame"><param name="left" value="710"/><param name="width" value="150"/></include>
 			</control>
-			<!-- ====== The welcome again -->
+			<!-- ====== Moments (Includes_Moments.xml): Home's rows load afresh, as some of it is in them. None with Reduce motion; the choice is kept -->
 			<control type="group">
 				<top>268</top>
+				<include content="Dlg_SkinRowChrome">
+					<param name="id" value="9533"/>
+					<param name="label" value="Moments"/>
+					<param name="hint" value="$VAR[Dlg_MomentsHint]"/>
+					<param name="enable" value="!$EXP[ReduceMotion]"/>
+				</include>
+				<control type="button" id="9533">
+					<include>Dlg_SkinRowButton</include>
+					<onup>9530</onup>
+					<ondown>9532</ondown>
+					<onback>9552</onback>
+					<onright condition="!Skin.HasSetting(majan.moments)">Skin.SetBool(majan.moments)</onright>
+					<onright condition="!Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onright>
+					<onleft condition="!Skin.HasSetting(majan.moments)">SetFocus(9552)</onleft>
+					<onclick condition="!Skin.HasSetting(majan.moments)">Skin.SetBool(majan.moments)</onclick>
+					<onclick condition="!Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onclick>
+					<onleft condition="Skin.HasSetting(majan.moments)">Skin.Reset(majan.moments)</onleft>
+					<onleft condition="Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onleft>
+					<onclick condition="Skin.HasSetting(majan.moments)">Skin.Reset(majan.moments)</onclick>
+					<onclick condition="Skin.HasSetting(majan.moments)">ClearProperty(mj.day,home)</onclick>
+					<enable>!$EXP[ReduceMotion]</enable>
+				</control>
+				<include content="Dlg_SegOption"><param name="left" value="710"/><param name="width" value="78"/><param name="label" value="$LOCALIZE[31072]"/><param name="selected" value="!$EXP[Moments_On]"/><param name="row" value="9533"/></include>
+				<include content="Dlg_SegOption"><param name="left" value="788"/><param name="width" value="72"/><param name="label" value="$LOCALIZE[31486]"/><param name="selected" value="$EXP[Moments_On]"/><param name="row" value="9533"/></include>
+				<include content="Dlg_SegFrame"><param name="left" value="710"/><param name="width" value="150"/></include>
+			</control>
+			<!-- ====== The welcome again -->
+			<control type="group">
+				<top>368</top>
 				<include content="Dlg_SkinRowChrome">
 					<param name="id" value="9532"/>
 					<param name="label" value="$LOCALIZE[31120]"/>
@@ -614,7 +647,7 @@
 				</include>
 				<control type="button" id="9532">
 					<include>Dlg_SkinRowButton</include>
-					<onup>9530</onup>
+					<onup>9533</onup>
 					<ondown>9531</ondown>
 					<onback>9552</onback>
 					<onleft>SetFocus(9552)</onleft>
@@ -634,7 +667,7 @@
 			</control>
 			<!-- ====== Reset all skin settings -->
 			<control type="group">
-				<top>368</top>
+				<top>468</top>
 				<include content="Dlg_SkinRowChrome">
 					<param name="id" value="9531"/>
 					<param name="label" value="$LOCALIZE[31487]"/>

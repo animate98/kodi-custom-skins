@@ -160,6 +160,27 @@
 		</animation>
 	</include>
 
+	<!-- Home's sections in the same place (Home, Movies, TV shows): the old one is gone before the new one comes, never both. -->
+	<include name="Anim_Section">
+		<animation type="Visible" condition="!Skin.HasSetting(majan.reducemotion)">
+			<effect type="fade" start="0" end="100" time="160" delay="100" tween="cubic" easing="out"/>
+		</animation>
+		<animation type="Visible" condition="Skin.HasSetting(majan.reducemotion)">
+			<effect type="fade" start="0" end="100" time="80" delay="100"/>
+		</animation>
+		<animation type="Hidden">
+			<effect type="fade" start="100" end="0" time="100"/>
+		</animation>
+	</include>
+
+	<!-- Two texts in the same place, one there while the other is not: leaves in 100 ms, comes once the other has left. One reversible
+	     animation (its second half waits), so that turning back halfway never jumps. params: away (condition) -->
+	<include name="Anim_TakeTurns">
+		<definition>
+			<animation type="Conditional" condition="$PARAM[away]"><effect type="fade" start="100" end="0" time="100"/><effect type="fade" start="100" end="100" time="100" delay="100"/></animation>
+		</definition>
+	</include>
+
 	<!-- Legacy alias (M1 Home spotlight / views). -->
 	<include name="Anim_VisibleFade">
 		<include>Anim_FadeVisible</include>
